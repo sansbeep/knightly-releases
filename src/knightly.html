@@ -6612,9 +6612,13 @@ var PieceImgs = (function () {
     'wb'.split('').forEach(function (c) {
       'pnbrqk'.split('').forEach(function (t) {
         var id = c + t, sym = document.getElementById(prefix + id); if (!sym) return;
-        var inner = sym.innerHTML, defs = '', seen = {}, re = /url\(#([^)]+)\)/g, m;
-        while ((m = re.exec(inner))) { if (seen[m[1]]) continue; seen[m[1]] = 1; var d = document.getElementById(m[1]); if (d) defs += d.outerHTML; }
-        var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 45" width="180" height="180">' + (defs ? '<defs>' + defs + '</defs>' : '') + inner + '</svg>';
+        var inner = sym.innerHTML, defs = '', seen = {}, queue = [inner], vb = sym.getAttribute('viewBox') || '0 0 45 45';
+        while (queue.length) {   // pull in everything the piece refers to: gradients, shared shapes, clip paths
+          var re = /(?:url\(#|href="#)([^)"]+)/g, m, txt = queue.pop();
+          while ((m = re.exec(txt))) { if (seen[m[1]]) continue; seen[m[1]] = 1; var d = document.getElementById(m[1]); if (d && d !== sym) { defs += d.outerHTML; queue.push(d.outerHTML); } }
+        }
+        var css = ''; if (/class="/.test(inner) && sym.ownerSVGElement) Array.prototype.forEach.call(sym.ownerSVGElement.querySelectorAll('style'), function (st) { css += st.outerHTML; });
+        var svg = '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="' + vb + '" width="180" height="180">' + css + (defs ? '<defs>' + defs + '</defs>' : '') + inner + '</svg>';
         var img = new Image(); img.onload = function () { img.ok = true; waiting.slice().forEach(function (f) { f(); }); };
         img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); set[id] = img;
       });
