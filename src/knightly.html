@@ -682,6 +682,10 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px rgba(
 .box.deck .pgrid{gap:8px}.box.deck .pgrid button{width:38px;height:38px}
 @media (max-width:640px){.box.drill{padding:22px 20px}.drill .dt{font-size:30px}.tile b{font-size:26px}}
 
+.updbar{position:fixed;right:24px;bottom:24px;z-index:60;display:none;align-items:center;gap:18px;max-width:420px;padding:16px 18px 16px 20px;border-radius:18px;background:var(--panel2);border:1px solid rgba(126,224,181,.32);box-shadow:0 18px 50px -14px rgba(0,0,0,.7)}
+.updbar.show{display:flex;animation:fbin .45s var(--ease)}
+.updbar div{display:flex;flex-direction:column;gap:3px;min-width:0}.updbar .btn{flex:none;white-space:nowrap}.updbar b{font-size:14.5px}.updbar span{font-size:12.5px;color:var(--muted);line-height:1.4}
+
 </style>
 </head>
 <body>
@@ -7161,7 +7165,17 @@ function viewSettings(root) {
     traySw.addEventListener('click', function () { prefs.tray = !prefs.tray; traySw.classList.toggle('on', prefs.tray); N.setPrefs(prefs); });
     grid.appendChild(h('div', { class: 'box' }, h('h3', { text: 'Desktop app' }),
       h('div', { class: 'tog' }, h('div', null, h('b', { text: 'Keep running in the tray' }), h('div', { class: 'muted', text: 'Closing the window keeps Knightly alive so reminders still arrive.' })), traySw),
-      h('div', { class: 'tog' }, h('div', null, h('b', { text: 'Launch at login' }), h('div', { class: 'muted', text: 'Start quietly in the tray when you sign in.' })), launchSw)));
+      h('div', { class: 'tog' }, h('div', null, h('b', { text: 'Launch at login' }), h('div', { class: 'muted', text: 'Start quietly in the tray when you sign in.' })), launchSw),
+      (function () {
+        var st = h('div', { class: 'muted' }), btn = h('button', { class: 'btn sm' });
+        function paint() {
+          var u = UPD.s || {}; btn.onclick = null;
+          if (u.state === 'ready') { st.textContent = 'Knightly ' + u.version + ' is ready to install.'; btn.textContent = 'Restart now'; btn.className = 'btn pri sm'; btn.onclick = function () { N.installUpdate(); }; }
+          else { st.textContent = u.state === 'checking' ? 'Checking…' : u.state === 'downloading' ? 'Downloading ' + (u.version || 'the update') + '…' : u.state === 'error' ? (u.msg || 'Could not check.') : u.state === 'current' ? 'You are on the latest version.' : 'Knightly checks for updates each time it starts.'; btn.textContent = 'Check for updates'; btn.className = 'btn sm'; btn.onclick = function () { N.checkUpdate(); }; }
+        }
+        UPD.subs.push(paint); paint();
+        return h('div', { class: 'tog' }, h('div', null, h('b', { text: 'Updates' }), st), btn);
+      })()));
   } else {
     grid.appendChild(h('div', { class: 'box' }, h('h3', { text: 'Desktop app' }), h('p', { text: 'The downloadable desktop version of Knightly works offline, lives in your system tray, and sends real notifications even when the window is closed.' }), h('p', { class: 'muted', text: 'You are using the web version.' })));
   }
@@ -7179,7 +7193,7 @@ function viewSettings(root) {
   rs.addEventListener('click', function () { settings.noResign = !settings.noResign; saveSettings(); rs.classList.toggle('on', !settings.noResign); });
   var pmSw = h('button', { class: 'sw' + (!settings.noPremove ? ' on' : ''), role: 'switch', 'aria-label': 'Premoves' });
   pmSw.addEventListener('click', function () { settings.noPremove = !settings.noPremove; saveSettings(); pmSw.classList.toggle('on', !settings.noPremove); });
-  grid.appendChild(h('div', { class: 'box' }, h('h3', { text: 'Playing' }), h('div', { class: 'tog' }, h('span', { text: 'Bots can resign' }), rs), h('div', { class: 'tog' }, h('span', { text: 'Premoves' }), pmSw), h('p', { class: 'muted', text: 'Turn this off and bots will always play on, even when they are losing badly.' })));
+  grid.appendChild(h('div', { class: 'box' }, h('h3', { text: 'Playing' }), h('div', { class: 'tog' }, h('div', null, h('b', { text: 'Bots can resign' }), h('div', { class: 'muted', text: 'Turn this off and bots will always play on, even when they are losing badly.' })), rs), h('div', { class: 'tog' }, h('div', null, h('b', { text: 'Premoves' }), h('div', { class: 'muted', text: 'Queue a move while the opponent is thinking. It plays if it is still legal.' })), pmSw)));
   // data
   var ta = h('textarea', { class: 'field', rows: 4, placeholder: 'Paste a Knightly backup here to restore it' });
   var resetArmed = false, resetBtn = ibtn('trash', 'Reset all progress', 'btn sm ghost', function () {
@@ -8419,6 +8433,7 @@ function init() {
   Notify.init();
   setupOnlineHooks();
   var NN = Notify.native();
+  if (NN && NN.onUpdate) setupUpdateBanner(NN);
   if (NN && NN.onOpen) NN.onOpen(function (route) { if (route === 'daily') go('puzzles', 'daily'); else go(VIEWS[route] ? route : 'today'); });
   window.addEventListener('resize', moveIndicator);
   window.addEventListener('hashchange', function () {
@@ -8475,6 +8490,24 @@ function setupOnlineHooks() {
   });
   setInterval(dot, 1500);
   if (typeof Net !== 'undefined') Net.autoStart();
+}
+
+
+/* desktop app only: a visible "restart to update" card, so installing never depends on a notification click */
+var UPD = { s: { state: 'idle' }, subs: [] };
+function setupUpdateBanner(N) {
+  var el = h('div', { class: 'updbar' });
+  document.body.appendChild(el);
+  function paint() {
+    var u = UPD.s; el.textContent = '';
+    el.classList.toggle('show', u.state === 'ready' || u.state === 'downloading');
+    if (u.state === 'ready') el.append(h('div', null, h('b', { text: 'Knightly ' + u.version + ' is ready' }), h('span', { text: 'Restart to finish updating. Your progress is kept.' })), h('button', { class: 'btn pri sm', text: 'Restart now', onclick: function () { N.installUpdate(); } }));
+    else if (u.state === 'downloading') el.append(h('div', null, h('b', { text: 'Downloading Knightly ' + (u.version || '') }), h('span', { text: 'It will ask you to restart when it is ready.' })));
+    UPD.subs.forEach(function (f) { try { f(); } catch (e) { } });
+  }
+  UPD.paint = paint;
+  N.onUpdate(function (u) { UPD.s = u || UPD.s; paint(); });
+  if (N.getUpdate) Promise.resolve(N.getUpdate()).then(function (u) { UPD.s = u || UPD.s; paint(); });
 }
 
 })();

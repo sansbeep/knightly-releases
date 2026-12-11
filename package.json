@@ -1,7 +1,7 @@
 {
   "name": "knightly",
   "productName": "Knightly",
-  "version": "3.6.2",
+  "version": "3.6.3",
   "description": "Learn chess with lessons, puzzles, a coach and daily reminders.",
   "author": "Knightly",
   "main": "app/main.js",

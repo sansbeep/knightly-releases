@@ -8,22 +8,46 @@ if (!app.requestSingleInstanceLock()) { app.quit(); process.exit(0); }
 app.setAppUserModelId('com.knightly.chess');
 
 /* ---- automatic updates: checks GitHub Releases on start, downloads quietly, and asks to restart ---- */
-let updater = null, updateVersion = null;
-function installUpdate() { quitting = true; try { updater.quitAndInstall(false, true); } catch (e) { app.quit(); } }
+let updater = null, updateVersion = null, upd = { state: 'idle', version: null, msg: '' };
+function logUpdate(m) { try { fs.appendFileSync(path.join(app.getPath('userData'), 'update.log'), new Date().toISOString() + ' ' + m + '\n'); } catch (e) { } }
+function pushUpdate(p) { upd = Object.assign(upd, p); refreshTray(); try { if (win && !win.isDestroyed()) win.webContents.send('update', upd); } catch (e) { } }
+function installUpdate() {
+  if (!updater || !updateVersion) return;
+  logUpdate('install requested for ' + updateVersion);
+  quitting = true;
+  try { if (tray) { tray.destroy(); tray = null; } } catch (e) { }
+  try { BrowserWindow.getAllWindows().forEach((w) => { try { w.destroy(); } catch (e) { } }); } catch (e) { }
+  try { updater.quitAndInstall(true, true); } catch (e) { logUpdate('quitAndInstall threw: ' + e.message); }
+  /* if the app is still alive a few seconds later, open the downloaded installer by hand instead */
+  setTimeout(() => {
+    try {
+      const f = updater.downloadedUpdateHelper && updater.downloadedUpdateHelper.file;
+      logUpdate('fallback, installer file: ' + f);
+      if (f) shell.openPath(f).then(() => app.exit(0)); else app.exit(0);
+    } catch (e) { app.exit(0); }
+  }, 6000);
+}
+function checkNow() { if (!updater) { pushUpdate({ state: 'none', msg: 'Updates are managed by your system.' }); return; } try { pushUpdate({ state: 'checking', msg: '' }); updater.checkForUpdates().catch((e) => { logUpdate('check failed: ' + (e && e.message)); pushUpdate({ state: 'error', msg: 'Could not check for updates.' }); }); } catch (e) { } }
 function setupUpdates() {
   if (!app.isPackaged || process.platform === 'darwin') return; /* Mac auto-update needs a signed app */
   try { updater = require('electron-updater').autoUpdater; } catch (e) { return; }
   updater.autoDownload = true;
   updater.autoInstallOnAppQuit = true;
-  updater.on('error', () => { });
+  updater.on('error', (e) => { logUpdate('error: ' + (e && e.message)); pushUpdate({ state: 'error', msg: 'The update hit a problem. It will try again.' }); });
+  updater.on('update-available', (info) => { logUpdate('available ' + info.version); pushUpdate({ state: 'downloading', version: info.version, msg: '' }); });
+  updater.on('update-not-available', () => { if (upd.state === 'checking') pushUpdate({ state: 'current', msg: 'You are on the latest version.' }); });
   updater.on('update-downloaded', (info) => {
-    updateVersion = info.version; refreshTray();
-    notify('Knightly ' + info.version + ' is ready', 'Click here to restart and finish updating. Your progress is kept.', 'update');
+    logUpdate('downloaded ' + info.version);
+    updateVersion = info.version; pushUpdate({ state: 'ready', version: info.version, msg: '' });
+    notify('Knightly ' + info.version + ' is ready', 'Open Knightly and press Restart now to finish updating. Your progress is kept.', 'update');
   });
   const check = () => { try { updater.checkForUpdates().catch(() => { }); } catch (e) { } };
   setTimeout(check, 4000);
   setInterval(check, 6 * 60 * 60 * 1000);
 }
+ipcMain.handle('getUpdate', () => upd);
+ipcMain.on('checkUpdate', () => checkNow());
+ipcMain.on('installUpdate', () => installUpdate());
 
 
 const ICON = path.join(__dirname, 'icon.png');
@@ -62,7 +86,7 @@ function notify(title, body, route) {
   try {
     if (!Notification.isSupported()) return false;
     const n = new Notification({ title, body, icon: ICON, silent: false });
-    n.on('click', () => { if (route === 'update' && updater && updateVersion) installUpdate(); else openWindow(route === 'update' ? 'today' : (route || 'today')); });
+    n.on('click', () => openWindow(route === 'update' ? 'today' : (route || 'today')));
     n.show(); return true;
   } catch (e) { return false; }
 }
@@ -104,7 +128,7 @@ function refreshTray() {
   if (!tray) return;
   try {
     tray.setContextMenu(Menu.buildFromTemplate([
-      ...(updateVersion ? [{ label: 'Restart to update to ' + updateVersion, click: installUpdate }, { type: 'separator' }] : []),
+      ...(updateVersion ? [{ label: 'Restart to update to ' + updateVersion, click: installUpdate }, { type: 'separator' }] : [{ label: 'Check for updates', click: checkNow }, { type: 'separator' }]),
       { label: 'Open Knightly', click: () => openWindow() },
       { label: 'Daily puzzle', click: () => openWindow('daily') },
       { label: 'Play a game', click: () => openWindow('play') },
