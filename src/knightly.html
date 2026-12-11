@@ -21,7 +21,7 @@
   --font-d:'Instrument Serif','Iowan Old Style','Georgia',serif;
   --font-b:'Figtree','Segoe UI',system-ui,-apple-system,sans-serif;
   --ease:cubic-bezier(.2,.7,.2,1);
-  --bs:min(calc(100vh - 190px),calc(100vw - 640px),700px);
+  --bs:min(calc(100vh - 190px),calc(100vw - 742px),700px);
   color-scheme:dark;
 }
 body[data-board="wood"]{--sq-l:#efd9b5;--sq-d:#b08358}
@@ -129,7 +129,7 @@ main{overflow:auto;padding:40px 48px 64px;min-width:0}
 
 /* ---- board ---- */
 .stage{display:grid;grid-template-columns:auto minmax(330px,410px);gap:40px;align-items:start;justify-content:center}
-.stage.tall{--bs:min(calc(100vh - 96px),calc(100vw - 660px),700px)}
+.stage.tall{--bs:min(calc(100vh - 96px),calc(100vw - 742px),700px)}
 .setup-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:56px;align-items:start}
 .setup-prev{position:sticky;top:8px;--bs:330px;padding-top:4px}
 .setup .levels{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -277,7 +277,7 @@ table.vals{border-collapse:collapse;margin:6px 0 10px}table.vals td{padding:4px 
 .gl dt{font-weight:700;margin-top:10px}.gl dd{margin:0 0 4px;color:var(--muted)}
 .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--panel3);border:1px solid var(--line2);padding:11px 18px;border-radius:14px;z-index:100;box-shadow:0 18px 40px rgba(0,0,0,.5);animation:rise .4s var(--ease)}
 
-@media (max-width:1180px){:root{--bs:min(calc(100vh - 190px),calc(100vw - 600px),640px)}.stage.tall{--bs:min(calc(100vh - 96px),calc(100vw - 600px),640px)}.setup-prev{--bs:260px}.setup-grid{gap:32px}main{padding:36px 32px 56px}.hero{padding:34px}.hero-board{--bs:230px}}
+@media (max-width:1180px){:root{--bs:min(calc(100vh - 190px),calc(100vw - 712px),640px)}.stage.tall{--bs:min(calc(100vh - 96px),calc(100vw - 712px),640px)}.setup-prev{--bs:260px}.setup-grid{gap:32px}main{padding:36px 32px 56px}.hero{padding:34px}.hero-board{--bs:230px}}
 @media (max-width:980px){
   #app{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}
   .nav{flex-direction:row;border-right:0;border-top:1px solid var(--line);padding:6px 8px;order:2;overflow-x:auto;justify-content:space-around;background:var(--bg)}
@@ -740,16 +740,16 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px rgba(
 .sect-h{margin:0 0 6px;font-family:var(--font-d);font-weight:400;font-size:30px;line-height:1.1}
 .sect-d{margin:0 0 18px;color:var(--muted);font-size:14.5px;line-height:1.55;max-width:560px}
 .scard{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:4px 28px}
-.srow{display:flex;align-items:center;justify-content:space-between;gap:16px 32px;padding:22px 0;border-top:1px solid var(--line);flex-wrap:wrap}
-.srow:first-child{border-top:0}
-.srow .st{flex:1 1 300px;min-width:0}
-.srow .st b{display:block;font-size:15px;font-weight:600;margin-bottom:4px}
-.srow .st span{display:block;color:var(--muted);font-size:13.5px;line-height:1.6}
-.srow .sc{flex:none;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end;max-width:100%}
-.srow .btn{white-space:nowrap}
-.srow.block{display:block}.srow.block .st{margin-bottom:16px}
-.srow.block .field{display:block}
-.srow.off .field.time{opacity:.4;pointer-events:none}
+.setrow{display:flex;align-items:center;justify-content:space-between;gap:16px 32px;padding:22px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.setrow:first-child{border-top:0}
+.setrow .st{flex:1 1 300px;min-width:0}
+.setrow .st b{display:block;font-size:15px;font-weight:600;margin-bottom:4px}
+.setrow .st span{display:block;color:var(--muted);font-size:13.5px;line-height:1.6}
+.setrow .sc{flex:none;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end;max-width:100%}
+.setrow .btn{white-space:nowrap}
+.setrow.block{display:block}.setrow.block .st{margin-bottom:16px}
+.setrow.block .field{display:block}
+.setrow.off .field.time{opacity:.4;pointer-events:none}
 .sw{width:44px;height:26px;border-radius:26px}.sw::after{top:4px;left:4px;width:18px;height:18px}.sw.on::after{transform:translateX(18px)}
 .btn.danger{border-color:rgba(242,114,124,.4);color:var(--bad)}.btn.danger:hover{background:rgba(242,114,124,.09);border-color:rgba(242,114,124,.7)}
 .themes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
@@ -762,7 +762,7 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px rgba(
 .goalopt .gx{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px}
 .goalopt .gl2{font-weight:700;color:var(--text);font-size:14.5px}.goalopt .gd{font-size:12.5px;line-height:1.45}
 .goalopt:hover{transform:translateY(-3px)}.goalopt.on{border-color:var(--hi);box-shadow:0 0 0 1px var(--hi) inset;background:rgba(126,224,181,.06)}
-@media (max-width:700px){.scard{padding:2px 20px}.themes,.goalopts{grid-template-columns:1fr}.srow .sc{justify-content:flex-start}}
+@media (max-width:700px){.scard{padding:2px 20px}.goalopts{grid-template-columns:1fr}.themes{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.setrow .sc{justify-content:flex-start}}
 
 /* ---- in-game opening card ---- */
 .box.opbox{padding:22px 24px}
@@ -787,6 +787,52 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px rgba(
 .opcard{content-visibility:auto;contain-intrinsic-size:auto 470px}
 .opboard{contain:layout paint}
 .opboard .mini-board{will-change:auto}
+
+/* ---- spacing pass: breathing room, consistent gaps ---- */
+p,.prompt,.muted,.sect-d,.card p{text-wrap:pretty}
+h1,.step-title,.card h4{text-wrap:balance}
+.card p{line-height:1.5}
+.card h4{margin-top:12px}
+.dcard{gap:10px}
+.dcard .chip{margin-top:12px}
+.row{gap:10px}
+.box p{line-height:1.55}
+.box h3{margin-bottom:12px}
+.box p + .field,.box p + textarea.field{margin-top:16px}
+.box .field + .field{margin-top:12px}
+.box .field + p,.box .field + .fb{margin-top:12px}
+.box p + .row,.box .field + .row,.box .fb + .row{margin-top:16px}
+.box>.row:first-child + .prompt{margin-top:16px}
+.box .prompt + .fb,.box .prompt + .row{margin-top:14px}
+.dots{margin-top:14px;gap:6px}
+.step-title{margin-bottom:10px}
+.ach-grid{gap:14px}
+.ach{padding:16px 18px;gap:16px}
+.ach b{display:block;margin-bottom:3px}
+.sect-h{margin-bottom:8px}
+.sect-h + .scard{margin-top:16px}
+.page-h{margin-bottom:34px}
+.page-h p{margin-top:10px}
+.setgrid .box{margin-bottom:16px!important}
+.stats-row,.tiles{gap:14px}
+.footer-nav{margin-top:18px}
+.panel{gap:16px}
+.box+.box{margin-top:16px}
+.opbox .optrack{margin-top:10px;gap:10px}
+.opbox .opblurb{margin-bottom:14px}
+.opbox .ophead{margin-bottom:14px}
+.opbox .opnote{margin-top:14px;padding:14px 16px}
+.opbox .bookmove{margin-top:14px}
+.segs{gap:6px}
+.chip{line-height:1.2}
+.sect-h{margin-bottom:16px}
+.sect-h + .sect-d{margin-top:-8px}
+.box:has(.tog)>.row:first-child{padding-bottom:16px;margin-bottom:8px;border-bottom:1px solid var(--line)}
+.box:has(.coachhead) .coachline{margin:8px 0}
+.box:has(.coachhead) .coachline.standing{margin:12px 0 10px}
+.box:has(.coachhead) .row{margin-top:12px!important;gap:10px}
+.box:has(.coachhead) .coachline.remark,.box:has(.coachhead) .coachline.opp{margin-top:16px;padding-top:14px}
+@media (max-width:700px){.setrow{flex-wrap:nowrap;gap:16px}.setrow .st{flex:1 1 auto}.setrow .sc{flex-wrap:wrap}.setrow.block{display:block}.setrow:has(.sc .btn+.btn){flex-wrap:wrap}.setrow .sc{justify-content:flex-end}}
 
 </style>
 </head>
@@ -7590,7 +7636,7 @@ function viewTrain(root) {
 }
 
 /* ---- Settings ---- */
-function sRow(title, desc, control, cls) { return h('div', { class: 'srow' + (cls ? ' ' + cls : '') }, h('div', { class: 'st' }, h('b', { text: title }), desc ? h('span', { text: desc }) : h('span', { style: 'display:none' })), control ? h('div', { class: 'sc' }, control) : h('span', { style: 'display:none' })); }
+function sRow(title, desc, control, cls) { return h('div', { class: 'setrow' + (cls ? ' ' + cls : '') }, h('div', { class: 'st' }, h('b', { text: title }), desc ? h('span', { text: desc }) : h('span', { style: 'display:none' })), control ? h('div', { class: 'sc' }, control) : h('span', { style: 'display:none' })); }
 function sSect(id, title, desc, rows) { return h('section', { class: 'sect', id: 'set-' + id }, h('h2', { class: 'sect-h', text: title }), desc ? h('p', { class: 'sect-d', text: desc }) : h('span', { style: 'display:none' }), h('div', { class: 'scard' }, rows)); }
 function sSwitch(label, on, fn) { var b = h('button', { class: 'sw' + (on ? ' on' : ''), role: 'switch', 'aria-label': label, 'aria-checked': on ? 'true' : 'false' }); b.addEventListener('click', function () { var now = !b.classList.contains('on'); b.classList.toggle('on', now); b.setAttribute('aria-checked', now ? 'true' : 'false'); fn(now); }); return b; }
 
@@ -7620,7 +7666,7 @@ function viewSettings(root) {
     sRow('Board theme', 'Applies to every board in the app.', null, 'block'),
     sRow('Sound effects', 'Moves, captures and checks make a sound.', sSwitch('Sound', !!settings.sound, function (on) { settings.sound = on; saveSettings(); if (on) sfx('move'); }))
   ])]);
-  sects[sects.length - 1][2].querySelector('.srow.block').appendChild(themes);
+  sects[sects.length - 1][2].querySelector('.setrow.block').appendChild(themes);
 
   // ---- Goals ----
   var goalBox = h('div', { class: 'goalopts' });
@@ -7651,7 +7697,7 @@ function viewSettings(root) {
   refreshStatus();
   var testBtns = [ibtn('bell', 'Send a test', 'btn sm', function () { var how = Notify.show('Knightly', 'Notifications are working. Time for a puzzle.'); if (how === 'toast') refreshStatus(); })];
   if (Notify.permission() === 'default' && !N) testBtns.push(ibtn('bell', 'Allow notifications', 'btn sm', function () { Notify.request().then(refreshStatus); }));
-  var notifRow = h('div', { class: 'srow' }, h('div', { class: 'st' }, h('b', { text: 'Notifications' }), status), h('div', { class: 'sc' }, testBtns));
+  var notifRow = h('div', { class: 'setrow' }, h('div', { class: 'st' }, h('b', { text: 'Notifications' }), status), h('div', { class: 'sc' }, testBtns));
   sects.push(['reminders', 'Reminders', sSect('reminders', 'Reminders', 'Gentle nudges that keep your streak alive.', [
     sRow('Daily practice reminder', 'A nudge at your chosen time if you have not hit your goal.', sSwitch('Daily reminder', !!ST.rem.on, function (on) { ST.rem.on = on; saveStats(); dim(); if (on && !N && Notify.permission() === 'default') Notify.request().then(function () { refreshStatus(); }); })),
     timeRow,
@@ -7678,7 +7724,7 @@ function viewSettings(root) {
     sects.push(['desktop', 'Desktop', sSect('desktop', 'Desktop app', 'Tray, start-up and updates for the installed app.', [
       sRow('Keep running in the tray', 'Closing the window keeps Knightly alive so reminders still arrive.', traySw),
       sRow('Launch at login', 'Start quietly in the tray when you sign in.', launchSw),
-      h('div', { class: 'srow' }, h('div', { class: 'st' }, h('b', { text: 'Updates' }), upStatus), h('div', { class: 'sc' }, upBtn))
+      h('div', { class: 'setrow' }, h('div', { class: 'st' }, h('b', { text: 'Updates' }), upStatus), h('div', { class: 'sc' }, upBtn))
     ])]);
   } else {
     sects.push(['desktop', 'Desktop', sSect('desktop', 'Desktop app', null, [sRow('Get the desktop app', 'The downloadable version works offline, lives in your system tray and sends real notifications even when the window is closed. You are using the web version.', null)])]);
@@ -7690,7 +7736,7 @@ function viewSettings(root) {
     if (!resetArmed) { resetArmed = true; resetBtn.querySelector('span').textContent = 'Click again to confirm'; setTimeout(function () { resetArmed = false; resetBtn.querySelector('span').textContent = 'Reset all progress'; }, 3500); return; }
     Stats.reset(); toast('Progress reset'); go('settings');
   });
-  var restore = h('div', { class: 'srow block' }, h('div', { class: 'st' }, h('b', { text: 'Restore from a backup' }), h('span', { text: 'Paste a backup below. This replaces the progress on this device.' })), ta, h('div', { class: 'row', style: 'margin-top:12px' }, ibtn('upload', 'Restore backup', 'btn sm', function () { try { Stats.importJson(ta.value); toast('Backup restored'); go('settings'); } catch (e) { toast('That backup could not be read'); } })));
+  var restore = h('div', { class: 'setrow block' }, h('div', { class: 'st' }, h('b', { text: 'Restore from a backup' }), h('span', { text: 'Paste a backup below. This replaces the progress on this device.' })), ta, h('div', { class: 'row', style: 'margin-top:12px' }, ibtn('upload', 'Restore backup', 'btn sm', function () { try { Stats.importJson(ta.value); toast('Backup restored'); go('settings'); } catch (e) { toast('That backup could not be read'); } })));
   sects.push(['data', 'Your data', sSect('data', 'Your data', 'Progress is stored on this device. Back it up or move it to another one.', [
     sRow('Back up your progress', 'Copies everything to your clipboard so you can paste it somewhere safe.', ibtn('download', 'Copy backup', 'btn sm', function () { copyText(Stats.exportJson()); })),
     restore,
