@@ -633,6 +633,15 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px rgba(
 .tkrow{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:9px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.45}
 .tkrow:first-of-type{border-top:0}
 .tkrow .btn{white-space:nowrap}
+.sq.premove::before{background:rgba(240,150,60,.55)}
+
+.skills{display:grid;gap:14px}
+.skrow{display:grid;gap:6px}
+.skhead{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.skhead .muted{font-size:12.5px}
+.skval{display:flex;gap:10px;align-items:baseline}
+.skval b{font-family:var(--font-d);font-weight:400;font-size:28px;line-height:1}
+.skval .muted{font-size:13px}
 
 </style>
 </head>
@@ -3307,7 +3316,7 @@ function BoardView(opts) {
   this.orientation = opts.orientation || 'w';
   this.pos = null;
   this.mode = null;               // {canSelect, targets, onMove, onClick}
-  this.marks = { last: {}, check: {}, extra: {}, sel: {} };
+  this.marks = { last: {}, check: {}, extra: {}, sel: {}, pre: {} };
   this.arrows = [];
   this.userArrows = []; this.userHL = {};
   this.selected = -1;
@@ -3397,7 +3406,7 @@ BP.renderMarks = function () {
   var self = this;
   for (var sq in this.sqEls) {
     var cls = [];
-    ['last', 'check', 'extra', 'sel'].forEach(function (g) { var l = self.marks[g][sq]; if (l) cls = cls.concat(l); });
+    ['last', 'check', 'extra', 'pre', 'sel'].forEach(function (g) { var l = self.marks[g][sq]; if (l) cls = cls.concat(l); });
     var u = this.userHL[sq]; if (u) cls.push('hl-red');
     this.sqEls[sq].className = 'sq' + (((sqRow(+sq) + sqCol(+sq)) & 1) ? ' d' : '') + (cls.length ? ' ' + cls.join(' ') : '');
   }
@@ -3582,6 +3591,44 @@ function rangeFill(inp) { var mn = +inp.min || 0, mx = +inp.max || 100; inp.styl
 document.addEventListener('input', function (e) { if (e.target && e.target.type === 'range') rangeFill(e.target); }, true);
 new MutationObserver(function (ms) { ms.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType !== 1) return; if (n.type === 'range') rangeFill(n); else if (n.querySelectorAll) Array.prototype.forEach.call(n.querySelectorAll('input[type=range]'), rangeFill); }); }); }).observe(document.documentElement, { childList: true, subtree: true });
 
+
+/* ---- Premoves: queue one move while it is the opponent's turn; it is played the moment it is yours, if it is still legal ---- */
+function Premove(board, api) {
+  var self = this; this.pre = null; this.base = null;
+  function own(sq) { var p = api.pos(); return p.b[sq] && (p.b[sq] >> 3) === api.color; }
+  function hypo(sq) {
+    var p = api.pos(), hp;
+    try { hp = p.turn === api.color ? p : new C.Position(K.nullFen(p.fen())); } catch (e) { return []; }
+    return legalTargets(hp, sq);
+  }
+  this.mode = function (b) {
+    self.base = b;
+    return {
+      touch: b.touch, onTouchLock: b.onTouchLock,
+      canSelect: function (sq) { return api.myTurn() ? b.canSelect(sq) : (api.premoveOn() && !api.blocked() && own(sq)); },
+      targets: function (sq) { return api.myTurn() ? b.targets(sq) : hypo(sq); },
+      onMove: function (from, to, promo) { if (api.myTurn()) return b.onMove(from, to, promo); self.set(from, to, promo); return false; }
+    };
+  };
+  this.set = function (from, to, promo) {
+    self.pre = { from: from, to: to, promo: promo || null }; var m = {}; m[from] = ['premove']; m[to] = ['premove']; board.setMarks('pre', m);
+    if (!settings.preTip) { settings.preTip = 1; saveSettings(); toast('Premove set. Click it or press Esc to cancel.'); }
+  };
+  this.cancel = function () { if (!self.pre) return; self.pre = null; board.setMarks('pre', {}); };
+  this.run = function () {
+    if (!self.pre) return false;
+    var p = self.pre; self.cancel();
+    if (!api.myTurn() || api.blocked()) return false;
+    var m = moveFromBoard(api.pos(), p.from, p.to, p.promo); if (!m) return false;
+    api.play(m); return true;
+  };
+  this.later = function () { setTimeout(function () { try { self.run(); } catch (e) { console.error(e); } }, 170); };
+  function key(e) { if (e.key === 'Escape' && self.pre) self.cancel(); }
+  function down(e) { if (!self.pre) return; var sq = board.eventSq(e); if (sq === self.pre.from || sq === self.pre.to) { self.cancel(); e.stopPropagation(); e.preventDefault(); } }
+  document.addEventListener('keydown', key); board.root.addEventListener('pointerdown', down, true);
+  this.dispose = function () { document.removeEventListener('keydown', key); board.root.removeEventListener('pointerdown', down, true); };
+}
+
 /* ---- Progress systems: XP, streak, daily goal, achievements, game history, reminders ---- */
 function dayKey(d) { d = d || new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
 function dayAdd(key, n) { var p = key.split('-'); var d = new Date(+p[0], +p[1] - 1, +p[2] + n); return dayKey(d); }
@@ -3737,6 +3784,34 @@ var Notify = {
     }
   },
   init: function () { Notify.sync(); setInterval(Notify.tick, 30000); setTimeout(Notify.tick, 4000); }
+};
+
+
+/* ---- Skill levels: one rating per area, moved by puzzles, graded games, drills and the calculation trainer ---- */
+var SKILLS = [
+  { id: 'tactics', name: 'Tactics', note: 'Puzzles and middlegame accuracy' },
+  { id: 'calc', name: 'Calculation', note: 'Finding every check and capture' },
+  { id: 'endgames', name: 'Endgames', note: 'Accuracy once few pieces remain' },
+  { id: 'openings', name: 'Openings', note: 'Accuracy in the first 10 moves' }
+];
+var Skill = {
+  get: function (c) { ST.skill = ST.skill || {}; return ST.skill[c] || (ST.skill[c] = { r: 800, n: 0, h: [] }); },
+  clamp: function (r) { return Math.max(300, Math.min(2600, Math.round(r))); },
+  note: function (s) { s.h = s.h || []; s.h.push([Date.now(), s.r]); if (s.h.length > 40) s.h.shift(); },
+  /* result against an opponent of known strength: score 1, 0.5 or 0 */
+  elo: function (c, opp, score, k) {
+    var s = Skill.get(c), kk = k || (s.n < 10 ? 40 : 24), exp = 1 / (1 + Math.pow(10, (opp - s.r) / 400));
+    s.r = Skill.clamp(s.r + kk * (score - exp)); s.n++; Skill.note(s); saveStats();
+  },
+  /* a measured performance level, blended in with weight w */
+  perf: function (c, perf, w, n) { var s = Skill.get(c); s.r = Skill.clamp(s.r + (perf - s.r) * (w || 0.2)); s.n += n || 1; Skill.note(s); saveStats(); },
+  /* average move accuracy (0-100) to a rough playing strength */
+  fromAccuracy: function (a) { return Math.max(300, Math.min(2400, 400 + (a - 40) / 60 * 1800)); },
+  puzzleRating: function (diff) { return 500 + (diff || 2) * 170; },
+  label: function (r) { return r < 600 ? 'Beginner' : r < 900 ? 'Novice' : r < 1200 ? 'Improver' : r < 1500 ? 'Club player' : r < 1800 ? 'Strong club' : 'Advanced'; },
+  ready: function (c) { return Skill.get(c).n >= 3; },
+  /* change over the last 14 days, if there is history */
+  delta: function (c) { var s = Skill.get(c), cut = Date.now() - 14 * 86400000, old = null; (s.h || []).forEach(function (p) { if (p[0] <= cut) old = p[1]; }); return old === null ? null : s.r - old; }
 };
 
 /* ---- Piece skins: definitions, unlock rules, applying ---- */
@@ -4989,7 +5064,7 @@ function playScreen(root, cfg) {
   var fen0 = cfg.startFen || CT.START, pos0 = new C.Position(fen0);
   var base = cfg.bookStart ? Bot.entryOf(P).ucis.slice(0, P.opening.startPly) : [];
   var st = { pos: pos0, plies: [], keys: [pos0.key()], color: color, coach: rules.coach, over: false, end: null, busy: false, thinking: false, view: null, hintStage: 0, hintData: null, evalW: 0, hasEval: false, dots: true, rings: rules.coach, dead: false, analyzing: null,
-    clock: [tc.base * 1000, tc.base * 1000], last: Date.now(), botScore: 0, badStreak: 0, drawAt: -99, insight: false, dev: null, guard: !!rules.takeback && !tc.base, botResign: !settings.noResign, help: null, hold: null, holdRes: null, stuck: false, idleT: 0, turnTok: 0, cache: {}, openName: null, prac: !!(Bot.entryOf(P) && (P.opening.mode === 'play' || P.opening.mode === 'face')) };
+    clock: [tc.base * 1000, tc.base * 1000], last: Date.now(), botScore: 0, badStreak: 0, drawAt: -99, insight: false, dev: null, guard: !!rules.takeback && !tc.base, botResign: !settings.noResign, premove: !settings.noPremove, threat: !!settings.threatCheck && !!rules.coach, help: null, hold: null, holdRes: null, stuck: false, idleT: 0, turnTok: 0, cache: {}, openName: null, prac: !!(Bot.entryOf(P) && (P.opening.mode === 'play' || P.opening.mode === 'face')) };
   var S = mkStage({ orientation: color === 0 ? 'w' : 'b', bars: true }), board = S.board;
   var topBar = h('div', { class: 'pbar' }), botBar = h('div', { class: 'pbar' });
   var evalBar = h('div', { class: 'evalbar' }, h('div', { class: 'w' }), h('span'));
@@ -5056,7 +5131,7 @@ function playScreen(root, cfg) {
     if (live && st.coach && st.rings && !st.over && !st.busy && vpos.turn === color) extra = ringMarks(vpos, color);
     if (st.hintStage >= 1 && st.hintData && live) { extra[st.hintData.from] = (extra[st.hintData.from] || []).concat(['hint']); }
     board.setMarks('extra', extra);
-    board.locked = !live || st.busy || st.over;
+    board.locked = !live || st.over || (st.busy && !(st.premove && !st.threat && !st.hold && !st.ask));
     renderBars(vpos);
   }
   function renderEval() {
@@ -5111,6 +5186,17 @@ function playScreen(root, cfg) {
       if (st.over) coachBox.appendChild(h('button', { class: 'btn sm', text: 'Analyze my game', onclick: analyzeAll }));
       return;
     }
+    if (st.ask) {
+      var A = st.ask;
+      if (A.loading) { coachBox.appendChild(h('p', { class: 'muted', style: 'text-align:center', text: 'Looking at what they are up to…' })); return; }
+      coachBox.appendChild(h('div', { class: 'coachline hold', text: 'Before you move.' }));
+      coachBox.appendChild(h('div', { class: 'coachline', text: 'Their last move set up a threat. Tap the piece that is in danger, or the piece making the threat.' }));
+      if (A.msg) coachBox.appendChild(h('div', { class: 'coachline hl red', text: A.msg }));
+      coachBox.appendChild(h('div', { class: 'row', style: 'margin-top:10px' },
+        h('button', { class: 'btn sm', text: 'I see no threat', onclick: function () { endAsk(false); } }),
+        h('button', { class: 'btn sm ghost', text: 'Skip', onclick: function () { endAsk(null); } })));
+      return;
+    }
     if (st.hold) {
       var hg = st.hold.g, hl = hg.lines.filter(function (l) { return !/^A better move|^You had a checkmate|^Another good|^Habit to build|^Tip:|^This move /.test(l); }).slice(0, 3);
       coachBox.appendChild(h('div', { class: 'row', style: 'margin-bottom:6px;justify-content:center' }, gradeChip(hg)));
@@ -5142,6 +5228,7 @@ function playScreen(root, cfg) {
       return;
     }
     if (st.retry) { }
+    if (st.askNote && st.view === null) coachBox.appendChild(h('div', { class: 'coachline hl ' + (st.askNote.ok ? 'grn' : 'red'), text: (st.askNote.ok ? 'Good eye. ' : 'This is what they were threatening. ') + st.askNote.texts.join(' ') }));
     if (st.hintStage >= 1 && st.hintData && st.view === null) coachBox.appendChild(h('div', { class: 'coachline', html: '<b>A hint:</b> ' + (st.hintStage === 1 ? st.hintData.soft : st.hintData.hard) }));
     if (st.hintStage === 1 && st.hintData && st.view === null && !st.busy && st.pos.turn === color) coachBox.appendChild(h('div', { class: 'row', style: 'margin-top:6px' }, h('button', { class: 'btn sm', text: 'Show the move', onclick: function () { st.hintStage = 2; board.setArrows([arrowObj(st.hintData.from, st.hintData.to)]); renderCoach(); } })));
     var idx = shownPlyIndex(), ply = idx > 0 ? st.plies[idx - 1] : null;
@@ -5234,7 +5321,9 @@ function playScreen(root, cfg) {
     ctlBox.appendChild(row);
     var togs = [];
     if (rules.coach) togs.push(tog('Show coach', 'coach', function () { renderEval(); if (st.coach) prefetch(); }));
+    if (rules.coach) togs.push(tog('Threat check', 'threat', function () { settings.threatCheck = st.threat; saveSettings(); if (st.threat) pm.cancel(); else if (st.ask) endAsk(null); }));
     if (rules.coach && rules.takeback && !tc.base) togs.push(tog('Stop me before big mistakes', 'guard'));
+    togs.push(tog('Premoves', 'premove', function () { settings.noPremove = !st.premove; saveSettings(); if (!st.premove) pm.cancel(); }));
     if (!cfg.tour) togs.push(tog('Opponent can resign', 'botResign', function () { settings.noResign = !st.botResign; saveSettings(); }));
     togs.push(tog('Show legal moves', 'dots', function () { board.mode.noDots = !st.dots; }));
     if (rules.coach) togs.push(tog('Highlight hanging pieces', 'rings'));
@@ -5328,7 +5417,7 @@ function playScreen(root, cfg) {
     ply.phase = st.plies.length < 20 ? 'opening' : np <= 14 ? 'endgame' : 'middlegame';
     st.plies.push(ply); sfxFor(info);
     if (tc.base) { if (st.plies.length > 2) st.clock[mover] += tc.inc * 1000; st.last = Date.now(); }
-    st.hintStage = 0; st.hintData = null; st.view = null; st.help = null; st.stuck = false; clearTimeout(st.idleT); board.setArrows([]);
+    st.hintStage = 0; st.hintData = null; st.view = null; st.help = null; st.askNote = null; st.stuck = false; clearTimeout(st.idleT); board.setArrows([]);
     renderBoard(anim); renderOpen(); renderMoves(); renderBanner(); renderInsight();
     return ply;
   }
@@ -5341,14 +5430,24 @@ function playScreen(root, cfg) {
   }
   function endGame(end) {
     if (st.over) return;
-    st.over = true; st.end = end; st.busy = false; st.thinking = false; sfx('end');
+    st.over = true; st.end = end; st.busy = false; st.thinking = false; sfx('end'); pm.cancel();
     stopTimers(); recordGame(end);
     renderAll();
     (async function () {
       if (st.coach && rules.coach && st.plies.some(function (p) { return p.by === 'u' && !p.grade; })) await analyzeAll();
       if (st.dead) return;
-      harvest(); renderBanner();
+      feedSkill(); harvest(); renderBanner();
     })();
+  }
+  /* accuracy in each phase of a coached game nudges your skill levels */
+  function feedSkill() {
+    if (st.skilled || !st.coach || cfg.noReview) return; st.skilled = true;
+    var by = { opening: [], middlegame: [], endgame: [] };
+    st.plies.forEach(function (p) { if (p.by === 'u' && p.grade && typeof p.grade.acc === 'number') by[p.phase || 'middlegame'].push(p.grade.acc); });
+    function avg(a) { return a.reduce(function (x, y) { return x + y; }, 0) / a.length; }
+    if (by.opening.length >= 4 && !cfg.unrated) Skill.perf('openings', Skill.fromAccuracy(avg(by.opening)), 0.2, by.opening.length);
+    if (by.endgame.length >= 3) Skill.perf('endgames', Skill.fromAccuracy(avg(by.endgame)), 0.25, by.endgame.length);
+    if (by.middlegame.length >= 4) Skill.perf('tactics', Skill.fromAccuracy(avg(by.middlegame)), 0.1, 1);
   }
   /* mistakes and blunders from this game go into your Review deck (spaced repetition) */
   function harvest() {
@@ -5470,7 +5569,7 @@ function playScreen(root, cfg) {
     if (st.dead || st.over || st.plies[st.plies.length - 1] !== ply || !g) return true;
     if ((g.grade === 'mistake' || g.grade === 'blunder') && st.guard && rules.takeback && !tc.base) {
       setThinking(false);
-      st.hold = { ply: ply, g: g, hint: K.hintFor(ply.fenBefore, g.bestUci) };
+      pm.cancel(); st.hold = { ply: ply, g: g, hint: K.hintFor(ply.fenBefore, g.bestUci) };
       renderAll();
       var dec = await new Promise(function (res) { st.holdRes = res; });
       st.hold = null; st.holdRes = null;
@@ -5486,12 +5585,52 @@ function playScreen(root, cfg) {
     var gate = st.coach && rules.coach ? verdict(ply) : null;
     await computerMove(gate); if (st.dead || st.over || tok !== st.turnTok) return;
     st.busy = false;
-    if (!checkEnd()) { renderAll(); prefetch(); armIdle(); }
+    if (!checkEnd()) { renderAll(); prefetch(); armIdle(); pm.later(); threatAsk(); }
   }
   async function startIfComputerFirst() {
     st.busy = true; renderAll();
     await computerMove(); if (st.dead || st.over) return;
-    st.busy = false; renderAll(); prefetch(); armIdle();
+    st.busy = false; renderAll(); prefetch(); armIdle(); pm.later(); threatAsk();
+  }
+  /* Threat check: before you move, say what their last move is aiming at. Builds the habit behind most hung pieces. */
+  async function threatAsk() {
+    var last = st.plies[st.plies.length - 1];
+    if (!st.threat || !st.coach || !rules.coach || !last || last.by !== 'c' || st.over || st.view !== null || st.pos.turn !== color || st.pos.inCheck() || st.ask) return;
+    var fen = st.pos.fen(), tok = st.turnTok;
+    st.ask = { loading: true }; renderCoach(); renderBoard();
+    var mine = st.cache[fen] && st.cache[fen].depth >= 4 ? st.cache[fen].res : await engine.analyze(fen, { depth: 4, exactRoot: true, timeMs: 600 });
+    if (!(st.cache[fen] && st.cache[fen].depth >= 4)) st.cache[fen] = { depth: 4, res: mine };
+    var th = await engine.analyze(K.nullFen(fen), { depth: 4, exactRoot: true, timeMs: 600 });
+    if (st.dead || st.over || st.pos.fen() !== fen || tok !== st.turnTok) { st.ask = null; return; }
+    var trm = (th.rootMoves || []).slice().sort(function (a, b) { return b.score - a.score; }), out = [];
+    if (trm.length && trm[0].score + mine.score >= 120) {
+      var tpos = new C.Position(K.nullFen(fen));
+      trm.filter(function (r) { return r.score >= trm[0].score - 40; }).slice(0, 2).forEach(function (r) {
+        var m = tpos.moveFromUci(r.move); if (!m) return;
+        var info = K.describeMove(tpos, m, 'opp');
+        out.push({ from: info.from, to: info.to, text: info.plain.replace(/\.$/, '') + info.sanNote + '.' + (info.phrases.length ? ' This move ' + K.joinPhrases(info.phrases, 2) + '.' : '') });
+      });
+    }
+    if (!out.length) { st.ask = null; renderAll(); return; }
+    var acc = []; out.forEach(function (t) { acc.push(t.from, t.to); });
+    st.ask = { threats: out, accept: acc, tries: 0 };
+    board.mode.onClick = answerThreat; renderAll();
+  }
+  function answerThreat(sq) {
+    var a = st.ask; if (!a || a.loading) return;
+    if (a.accept.indexOf(sq) >= 0) { endAsk(true, a.tries === 0); return; }
+    a.tries++; board.shake(); sfx('bad');
+    if (a.tries >= 2) { endAsk(false); return; }
+    a.msg = 'Not quite. Look again at what their last move is aiming at.'; renderCoach();
+  }
+  function endAsk(right, first) {
+    var a = st.ask; if (!a) return; delete board.mode.onClick; st.ask = null;
+    if (right === null) { renderAll(); return; }
+    ST.c.threatAsked = (ST.c.threatAsked || 0) + 1;
+    if (right && first) { ST.c.threatRight = (ST.c.threatRight || 0) + 1; Stats.award(3, 'threat check'); sfx('good'); } else saveStats();
+    st.askNote = { ok: !!right, texts: a.threats.map(function (t) { return t.text; }) };
+    board.setArrows(a.threats.map(function (t) { return { from: t.from, to: t.to, color: '#ef6b73' }; }));
+    renderAll();
   }
   /* Ask the coach: what they threaten, what they are after, and good ideas for you, drawn on the board. */
   function armIdle() {
@@ -5555,6 +5694,7 @@ function playScreen(root, cfg) {
     rewind(n);
   }
   function rewind(n) {
+    pm.cancel();
     st.turnTok++; st.help = null; st.stuck = false;
     st.plies.length -= n; st.keys.length -= n;
     st.pos = new C.Position(st.plies.length ? st.plies[st.plies.length - 1].fenAfter : fen0);
@@ -5562,27 +5702,37 @@ function playScreen(root, cfg) {
     var lastG = null; st.plies.forEach(function (p) { if (p.evalW !== undefined) lastG = p; });
     st.evalW = lastG ? lastG.evalW : 0; st.hasEval = !!lastG;
     renderAll();
-    if (st.pos.turn !== color) { var tk = st.turnTok; st.busy = true; renderAll(); computerMove().then(function () { if (st.dead || tk !== st.turnTok) return; st.busy = false; renderAll(); prefetch(); armIdle(); }); }
+    if (st.pos.turn !== color) { var tk = st.turnTok; st.busy = true; renderAll(); computerMove().then(function () { if (st.dead || tk !== st.turnTok) return; st.busy = false; renderAll(); prefetch(); armIdle(); pm.later(); threatAsk(); }); }
     else { st.busy = false; renderAll(); armIdle(); }
   }
 
   function canSelect(sq) { return st.view === null && !st.busy && !st.over && st.pos.turn === color && st.pos.b[sq] && (st.pos.b[sq] >> 3) === color; }
-  board.mode = {
+  function playUser(m) {
+    st.busy = true;
+    var uci = st.pos.uci(m), before = st.prac && !st.dev ? Bot.userBookMoves(P, { ucis: allUcis() }, st.pos.fen()) : [];
+    var ply = applyMove(m, 'u');
+    if (st.prac && !st.dev && before.length && !before.some(function (x) { return x.uci === uci; })) st.dev = { ply: st.plies.length - 1, expected: before.map(function (x) { return x.san; }) };
+    renderCoach(); renderSafety(); renderControls(); renderOpen();
+    afterUserMove(ply);
+  }
+  var pm = new Premove(board, {
+    color: color, pos: function () { return st.pos; },
+    myTurn: function () { return st.view === null && !st.busy && !st.over && !st.ask && st.pos.turn === color; },
+    blocked: function () { return st.over || st.view !== null || !!st.hold || !!st.ask; },
+    premoveOn: function () { return st.premove && !st.threat; },
+    play: playUser
+  });
+  board.mode = pm.mode({
     canSelect: canSelect, touch: !!rules.touch,
     onTouchLock: function (sq) { toast('Touch-move: you must move the ' + K.NAME[st.pos.b[sq] & 7] + ' on ' + C.sqName(sq) + '.'); },
     targets: function (sq) { return legalTargets(st.pos, sq); },
     onMove: function (from, to, promo) {
       if (st.busy || st.over || st.view !== null) return false;
       var m = moveFromBoard(st.pos, from, to, promo); if (!m) return false;
-      st.busy = true;
-      var uci = st.pos.uci(m), before = st.prac && !st.dev ? Bot.userBookMoves(P, { ucis: allUcis() }, st.pos.fen()) : [];
-      var ply = applyMove(m, 'u');
-      if (st.prac && !st.dev && before.length && !before.some(function (x) { return x.uci === uci; })) st.dev = { ply: st.plies.length - 1, expected: before.map(function (x) { return x.san; }) };
-      renderCoach(); renderSafety(); renderControls(); renderOpen();
-      afterUserMove(ply);
+      playUser(m);
       return true;
     }
-  };
+  });
   function onKey(e) {
     if (e.target && /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
     if (e.key === 'ArrowLeft') { var c = st.view === null ? st.plies.length : st.view; setView(Math.max(0, c - 1)); }
@@ -5603,7 +5753,7 @@ function playScreen(root, cfg) {
   function stopTimers() { clearInterval(timer); }
   renderAll();
   if (pos0.turn !== color) startIfComputerFirst(); else prefetch();
-  return function () { st.dead = true; stopTimers(); document.removeEventListener('keydown', onKey); };
+  return function () { st.dead = true; stopTimers(); pm.dispose(); document.removeEventListener('keydown', onKey); };
 }
 
 /* ---- Tournament practice: Swiss and round-robin events against a simulated field ---- */
@@ -6000,7 +6150,9 @@ function viewPuzzles(root, param) {
     st.pos.make(m); board.setPos(st.pos, { anim: anim || board.animFor(null, m) }); board.setMarks('last', lastMarks(m)); board.setMarks('check', checkMarks(st.pos)); board.setMarks('extra', {}); board.setArrows([]); sfxFor(info);
   }
   async function showSolution() {
-    if (st.busy) return; st.busy = true; st.usedSol = true;
+    if (st.busy) return; st.busy = true;
+    if (!st.usedSol && !progress.puzzles[st.pz.id]) Skill.elo('tactics', Skill.puzzleRating(st.pz.diff), 0);
+    st.usedSol = true;
     var pos = new C.Position(st.pz.fen); st.pos = pos; board.setPos(pos, { noAnim: true }); board.setMarks('check', {}); board.setMarks('last', {});
     for (var i = 0; i < st.pz.sol.length; i++) {
       await sleep(900); if (dead) return;
@@ -6011,6 +6163,7 @@ function viewPuzzles(root, param) {
   async function solved(msg) {
     st.solved = true; board.locked = true; sfx('good'); celebrate(board);
     var first = !progress.puzzles[st.pz.id];
+    if (first && !st.usedSol) Skill.elo('tactics', Skill.puzzleRating(st.pz.diff), st.fails === 0 && st.hinted === 0 ? 1 : 0.5);
     if (!st.usedSol) { progress.puzzles[st.pz.id] = true; saveProgress(); }
     var extra = '';
     if (!st.usedSol) {
@@ -6243,7 +6396,7 @@ function viewReview(root, param) {
     var m = st.pos.moveFromUci(cur.best);
     if (m) { board.setArrows([arrowObj(C.mFrom(m), C.mTo(m))]); var e = {}; e[C.mFrom(m)] = ['hint']; board.setMarks('extra', e); }
   }
-  function missed() { cur.step = Math.max(0, cur.step - 1); cur.due = Date.now() + 86400000; cur.tries = (cur.tries || 0) + 1; persist(); }
+  function missed() { Skill.elo(cur.end ? 'endgames' : 'tactics', 1000, 0, 16); cur.step = Math.max(0, cur.step - 1); cur.due = Date.now() + 86400000; cur.tries = (cur.tries || 0) + 1; persist(); }
   function showAnswer() {
     if (st.done) return;
     st.done = true; st.shown = true; board.locked = true; session.done++;
@@ -6262,6 +6415,7 @@ function viewReview(root, param) {
       var wasDue = cur.due <= Date.now();
       cur.step = Math.min(5, cur.step + 1); cur.due = cur.step >= 5 ? Date.now() + 365 * 86400000 : Date.now() + Mistakes.INT[cur.step - 1] * 86400000;
       persist(); if (wasDue) Stats.award(8, 'review'); else Stats.check();
+      Skill.elo(cur.end ? 'endgames' : 'tactics', 1000, 1, 16);
       render(msg || 'Correct. ' + (cur.step >= 5 ? 'Mastered. This one will not come back.' : 'It comes back in ' + Mistakes.INT[cur.step - 1] + (Mistakes.INT[cur.step - 1] === 1 ? ' day.' : ' days.')), 'ok');
     } else { missed(); render((msg || 'Correct.') + ' It will come back tomorrow, so it sticks.', 'ok'); }
   }
@@ -6285,6 +6439,116 @@ function viewReview(root, param) {
   };
   var first = dueList()[0] || pool().slice().sort(function (a, b) { return a.due - b.due; })[0];
   if (first && first.due <= Date.now()) load(first); else { cur = null; board.locked = true; var p0 = pool()[0]; board.setOrientation(p0 && p0.side === 1 ? 'b' : 'w'); board.setPos(new C.Position(p0 ? p0.fen : undefined), { noAnim: true }); render(''); }
+  return function () { dead = true; };
+}
+
+/* ---- Calculation trainer: list every check and capture before you choose a move ---- */
+function viewCalc(root) {
+  var S = mkStage(), board = S.board, dead = false;
+  var head = h('div', { class: 'box' }), body = h('div', { class: 'box' });
+  S.panel.append(head, body);
+  root.appendChild(h('div', { class: 'page' }, S.stage));
+  var c = null, session = { n: 0, pts: 0 }, last = -1;
+
+  function forcingMoves(pos) {
+    var out = [];
+    pos.legalMoves().forEach(function (m) {
+      var cap = !!(C.mFlags(m) & C.FL_CAP); pos.make(m); var chk = pos.inCheck(); pos.unmake();
+      if (cap || chk) out.push(pos.uci(m));
+    });
+    return out;
+  }
+  function pick() {
+    for (var t = 0; t < 80; t++) {
+      var i = Math.floor(Math.random() * CT.puzzles.length); if (i === last) continue;
+      var pz = CT.puzzles[i], pos = new C.Position(pz.fen), f = forcingMoves(pos);
+      if (f.length >= 2 && f.length <= 8) { last = i; return { pz: pz, pos: pos, base: new C.Position(pz.fen), us: pos.turn, forcing: f, found: [], junk: 0, phase: 'list', bestFails: 0, best: null, okFirst: null, msg: '', kind: 'info' }; }
+    }
+    return null;
+  }
+  function load() {
+    c = pick(); if (!c) { body.textContent = ''; body.appendChild(h('p', { class: 'muted', text: 'Could not find a position. Try again.' })); return; }
+    board.setOrientation(c.us === 0 ? 'w' : 'b'); board.setPos(c.pos, { noAnim: true }); board.setArrows([]); board.setMarks('last', {}); board.setMarks('extra', {}); board.setMarks('check', checkMarks(c.pos));
+    board.locked = false;
+    if (c.pz.kind === 'win') engine.analyze(c.pz.fen, { depth: 4, exactRoot: true }).then(function (r) {
+      if (dead || !c) return; var b = r.rootMoves[0].score; c.okFirst = r.rootMoves.filter(function (x) { return x.score >= b - 40; }).map(function (x) { return x.move; });
+    }).catch(function () { });
+    render();
+  }
+  function san(uci) { var m = c.base.moveFromUci(uci); return m ? c.base.san(m) : uci; }
+  function arrowsFor(list, color) { return list.map(function (u) { var m = c.base.moveFromUci(u); return m ? arrowObj(C.mFrom(m), C.mTo(m), color) : null; }).filter(Boolean); }
+
+  function render() {
+    head.textContent = '';
+    head.append(h('span', { class: 'eyebrow', text: 'Calculation' }), h('h2', { class: 'step-title', style: 'margin:6px 0 10px', text: 'Check every forcing move' }),
+      h('div', { class: 'phs' },
+        h('div', null, h('span', { class: 'muted', text: 'positions' }), h('b', { text: String(session.n) })),
+        h('div', null, h('span', { class: 'muted', text: 'average' }), h('b', { text: session.n ? Math.round(session.pts / session.n * 100) + '%' : '–' })),
+        h('div', null, h('span', { class: 'muted', text: 'level' }), h('b', { text: Skill.ready('calc') ? String(Skill.get('calc').r) : '–' }))));
+    body.textContent = '';
+    if (!c) return;
+    var side = c.us === 0 ? 'White' : 'Black';
+    if (c.phase === 'list') {
+      body.append(h('p', { class: 'prompt', text: side + ' to move. Before choosing, list every check and capture. There are ' + c.forcing.length + '. Play each one on the board and I will tick it off.' }));
+      var chips = h('div', { class: 'row', style: 'margin:6px 0' });
+      c.found.forEach(function (u) { chips.appendChild(h('span', { class: 'gchip best', text: san(u) })); });
+      for (var i = c.found.length; i < c.forcing.length; i++) chips.appendChild(h('span', { class: 'gchip', style: 'opacity:.45', text: '?' }));
+      body.appendChild(chips);
+      body.appendChild(h('div', { class: 'fb ' + c.kind, text: c.msg }));
+      body.appendChild(h('div', { class: 'row', style: 'margin-top:8px' }, ibtn('right', c.found.length === c.forcing.length ? 'Choose the move' : 'I am done', 'btn pri sm', toBest)));
+    } else if (c.phase === 'best') {
+      body.append(h('p', { class: 'prompt', text: 'Now choose the best move for ' + side + '.' }), h('div', { class: 'fb ' + c.kind, text: c.msg }));
+      body.appendChild(h('div', { class: 'row', style: 'margin-top:8px' }, h('button', { class: 'btn sm ghost', text: 'Show me', onclick: function () { finish(false, true); } })));
+    } else {
+      var missed = c.forcing.filter(function (u) { return c.found.indexOf(u) < 0; });
+      body.append(h('h3', { text: c.best ? 'Well calculated' : 'Not this time' }));
+      body.appendChild(h('p', { html: '<b>Forcing moves:</b> ' + c.found.length + ' of ' + c.forcing.length + (missed.length ? '. You missed ' + missed.map(san).join(', ') + '.' : '. All of them.') }));
+      body.appendChild(h('p', { html: '<b>Best move:</b> ' + (c.best ? 'found it. ' : 'it was ' + c.pz.sol[0] + '. ') + c.pz.why }));
+      body.appendChild(h('div', { class: 'row', style: 'margin-top:8px' }, ibtn('right', 'Next position', 'btn pri sm', load)));
+    }
+  }
+  function toBest() {
+    c.phase = 'best'; c.msg = c.found.length === c.forcing.length ? 'All ' + c.forcing.length + ' found.' : ''; c.kind = 'ok';
+    board.setArrows([]); render();
+  }
+  function finish(best, shown) {
+    c.phase = 'done'; c.best = best; board.locked = true;
+    var frac = c.found.length / c.forcing.length, score = 0.5 * frac + (best ? 0.5 : 0);
+    var missed = c.forcing.filter(function (u) { return c.found.indexOf(u) < 0; });
+    var arr = arrowsFor(missed, '#ef6b73').concat(arrowsFor(c.found, '#5fd29a'));
+    var sm = c.base.moveFromSan(c.pz.sol[0]); if (sm && !best) arr.push(arrowObj(C.mFrom(sm), C.mTo(sm), '#6aa9ff'));
+    board.setArrows(arr);
+    session.n++; session.pts += score; ST.c.calcDone = (ST.c.calcDone || 0) + 1;
+    Skill.elo('calc', Skill.puzzleRating(c.pz.diff), score);
+    if (!shown) { Stats.award(4 + Math.round(6 * frac) + (best ? 6 : 0), 'calculation'); if (best) { sfx('good'); celebrate(board); } }
+    render();
+  }
+  board.mode = {
+    canSelect: function (sq) { return c && c.phase !== 'done' && c.pos.b[sq] && (c.pos.b[sq] >> 3) === c.us; },
+    targets: function (sq) { return c && c.phase === 'best' ? legalTargets(c.pos, sq) : (c ? legalTargets(c.pos, sq) : []); },
+    onMove: function (from, to, promo) {
+      if (!c || c.phase === 'done') return false;
+      var m = moveFromBoard(c.pos, from, to, promo); if (!m) return false;
+      var uci = c.pos.uci(m);
+      if (c.phase === 'list') {
+        if (c.forcing.indexOf(uci) >= 0) {
+          if (c.found.indexOf(uci) >= 0) { c.msg = 'You already listed that one.'; c.kind = 'info'; }
+          else { c.found.push(uci); c.msg = 'Yes, ' + c.pos.san(m) + '.'; c.kind = 'ok'; sfx('good'); board.setArrows(arrowsFor(c.found, '#5fd29a')); }
+        } else { c.junk++; c.msg = 'That is a quiet move, not a check or a capture.'; c.kind = 'no'; board.shake(); sfx('bad'); }
+        if (c.found.length === c.forcing.length) { toBest(); c.msg = 'All ' + c.forcing.length + ' found. Now choose the best move.'; render(); }
+        else render();
+        return false;
+      }
+      var pz = c.pz, ok = sanStrip(c.pos.san(m)) === sanStrip(pz.sol[0]);
+      if (!ok && pz.kind === 'mate') ok = isMateMove(c.pos, m, pz.n);
+      if (!ok && pz.kind === 'win' && c.okFirst && c.okFirst.indexOf(uci) >= 0) ok = true;
+      if (ok) { c.pos.make(m); board.setPos(c.pos, { anim: board.animFor(null, m) }); board.setMarks('last', lastMarks(m)); finish(c.bestFails === 0, false); return true; }
+      c.bestFails++; board.shake(); sfx('bad');
+      if (c.bestFails >= 2) { finish(false, false); return false; }
+      c.msg = 'Not the best one. Look at your list again and try once more.'; c.kind = 'no'; render(); return false;
+    }
+  };
+  load();
   return function () { dead = true; };
 }
 
@@ -6635,6 +6899,17 @@ function viewProgress(root) {
     tile('learn', 'Lessons', lessonsDone() + ' / ' + CT.lessons.length, openingsMastered() + ' openings mastered'),
     tile('puzzles', 'Puzzles', puzzlesDone() + ' / ' + CT.puzzles.length, 'Rush best ' + (ST.c.rushBest || 0)),
     tile('play', 'Games', gs.length, w + 'W · ' + d + 'D · ' + l + 'L')));
+  // skill levels
+  var sk = h('div', { class: 'skills' });
+  SKILLS.forEach(function (S) {
+    var s = Skill.get(S.id), ok = Skill.ready(S.id), pct = Math.max(0, Math.min(100, (s.r - 400) / 1600 * 100)), dl = Skill.delta(S.id);
+    sk.appendChild(h('div', { class: 'skrow' },
+      h('div', { class: 'skhead' }, h('b', { text: S.name }), h('span', { class: 'muted', text: S.note })),
+      h('div', { class: 'skval' }, ok ? h('b', { text: String(s.r) }) : h('b', { class: 'muted', text: '–' }), h('span', { class: 'muted', text: ok ? Skill.label(s.r) + (dl ? ' · ' + (dl > 0 ? '+' : '') + dl + ' in 2 weeks' : '') : 'needs ' + (3 - s.n) + ' more result' + (3 - s.n === 1 ? '' : 's') })),
+      h('div', { class: 'bar thin' }, h('i', { style: 'width:' + (ok ? pct : 0) + '%' }))));
+  });
+  page.appendChild(h('div', { class: 'box' }, h('h3', null, h('span', { text: 'Skill levels' }), h('span', { class: 'muted', style: 'text-transform:none;letter-spacing:0;font-weight:500', text: 'estimates from your own results' })), sk,
+    h('p', { class: 'muted', style: 'font-size:12.5px;margin:10px 0 0', text: 'Puzzles and the calculation trainer move Tactics and Calculation. Endgames and Openings come from how accurately you play them in coached games. Your weakest area is the best place to train.' })));
   // heatmap
   var weeks = 26, today = dayKey(), tdow = new Date().getDay(), start = dayAdd(today, -(weeks * 7 - 1) - 0);
   var cell = 13, gap = 4, W = weeks * (cell + gap), H = 7 * (cell + gap);
@@ -6860,7 +7135,9 @@ function viewSettings(root) {
   grid.appendChild(h('div', { class: 'box' }, h('h3', { text: 'Appearance and sound' }), h('div', { class: 'tog' }, h('span', { text: 'Sound effects' }), snd), h('div', { class: 'tog' }, h('span', { text: 'Board theme' }), sws)));
   var rs = h('button', { class: 'sw' + (!settings.noResign ? ' on' : ''), role: 'switch', 'aria-label': 'Bots can resign' });
   rs.addEventListener('click', function () { settings.noResign = !settings.noResign; saveSettings(); rs.classList.toggle('on', !settings.noResign); });
-  grid.appendChild(h('div', { class: 'box' }, h('h3', { text: 'Playing bots' }), h('div', { class: 'tog' }, h('span', { text: 'Bots can resign' }), rs), h('p', { class: 'muted', text: 'Turn this off and bots will always play on, even when they are losing badly.' })));
+  var pmSw = h('button', { class: 'sw' + (!settings.noPremove ? ' on' : ''), role: 'switch', 'aria-label': 'Premoves' });
+  pmSw.addEventListener('click', function () { settings.noPremove = !settings.noPremove; saveSettings(); pmSw.classList.toggle('on', !settings.noPremove); });
+  grid.appendChild(h('div', { class: 'box' }, h('h3', { text: 'Playing' }), h('div', { class: 'tog' }, h('span', { text: 'Bots can resign' }), rs), h('div', { class: 'tog' }, h('span', { text: 'Premoves' }), pmSw), h('p', { class: 'muted', text: 'Turn this off and bots will always play on, even when they are losing badly.' })));
   // data
   var ta = h('textarea', { class: 'field', rows: 4, placeholder: 'Paste a Knightly backup here to restore it' });
   var resetArmed = false, resetBtn = ibtn('trash', 'Reset all progress', 'btn sm ghost', function () {
@@ -7796,7 +8073,7 @@ function viewOnline(root, param) {
       board.setPos(pos, anim ? { anim: anim } : { noAnim: true });
       var n = live ? g.plies.length : st.view, last = n > 0 ? g.plies[n - 1].m : null;
       board.setMarks('last', lastMarks(last)); board.setMarks('check', checkMarks(pos)); board.setMarks('extra', {});
-      board.locked = !live || !g.myTurn();
+      board.locked = !live || g.over || (!g.myTurn() && !!settings.noPremove);
       renderBars(pos);
     }
     function renderStatus() {
@@ -7881,7 +8158,14 @@ function viewOnline(root, param) {
     function renderAll(anim) { renderBoard(anim); renderStatus(); renderMoves(); renderControls(); }
     function setView(n) { if (n >= g.plies.length) n = null; else if (n < 0) n = 0; if (n === st.view) return; st.view = n; renderBoard(); renderMoves(); renderStatus(); }
 
-    board.mode = {
+    var pm = new Premove(board, {
+      color: g.color, pos: function () { return g.pos; },
+      myTurn: function () { return st.view === null && !g.over && g.myTurn(); },
+      blocked: function () { return g.over || st.view !== null; },
+      premoveOn: function () { return !settings.noPremove; },
+      play: function (m) { var before = new C.Position(g.pos.fen()), anim = board.animFor(before, m), ply = g.move(g.pos.uci(m)); if (!ply) return; sfxFor(ply.info); st.view = null; renderAll(anim); }
+    });
+    board.mode = pm.mode({
       canSelect: function (sq) { return st.view === null && g.myTurn() && g.pos.b[sq] && (g.pos.b[sq] >> 3) === g.color; },
       targets: function (sq) { return legalTargets(g.pos, sq); },
       onMove: function (from, to, promo) {
@@ -7890,19 +8174,19 @@ function viewOnline(root, param) {
         var ply = g.move(uci); if (!ply) return false;
         sfxFor(ply.info); st.view = null; renderAll(anim); return true;
       }
-    };
+    });
     var unsub = Net.on(function (ev, d) {
       if (ev === 'chal' && g.over) { renderStatus(); return; }
       if (ev !== 'gameupd' || d.g !== g) return;
       if (d.kind === 'clock') { renderClocks(); if (g.silent() > 45000 || st.quietShown) { st.quietShown = g.silent() > 45000; renderStatus(); } return; }
-      if (d.kind === 'move') { var ply = d.ply; if (ply.by === 'opp') { sfxFor(ply.info); st.view = null; renderAll(board.animFor(new C.Position(ply.fenBefore), ply.m)); } return; }
+      if (d.kind === 'move') { var ply = d.ply; if (ply.by === 'opp') { sfxFor(ply.info); st.view = null; renderAll(board.animFor(new C.Position(ply.fenBefore), ply.m)); pm.later(); } return; }
       if (d.kind === 'chat') { renderChatList(); return; }
-      if (d.kind === 'undo') { sfx('move'); st.view = null; renderAll(); return; }
-      if (d.kind === 'end') { sfx('end'); st.view = null; renderAll(); return; }
+      if (d.kind === 'undo') { pm.cancel(); sfx('move'); st.view = null; renderAll(); return; }
+      if (d.kind === 'end') { pm.cancel(); sfx('end'); st.view = null; renderAll(); return; }
       renderStatus(); renderControls();
     });
     renderAll();
-    return function () { unsub(); };
+    return function () { unsub(); pm.dispose(); };
   }
 
 
@@ -8027,10 +8311,11 @@ var VIEWS = {
   online: { title: 'Online', icon: 'globe', fn: viewOnline },
   puzzles: { title: 'Puzzles', icon: 'puzzles', fn: viewPuzzles },
   review: { title: 'Review', icon: 'undo', fn: viewReview },
+  calc: { title: 'Calculation', icon: 'bulb', fn: viewCalc },
   openings: { title: 'Openings', icon: 'openings', fn: viewOpenings },
   ref: { title: 'Cheat sheet', icon: 'ref', fn: viewRef }
 };
-var NAV = [['', ['today']], ['Learn', ['learn', 'play', 'online', 'puzzles', 'openings']], ['Practice', ['review', 'train', 'tournament', 'board']], ['You', ['progress', 'skins', 'ref', 'settings']]];
+var NAV = [['', ['today']], ['Learn', ['learn', 'play', 'online', 'puzzles', 'openings']], ['Practice', ['review', 'calc', 'train', 'tournament', 'board']], ['You', ['progress', 'skins', 'ref', 'settings']]];
 var curCleanup = null, curView = null, curParam = null;
 var appEl, navEl, mainEl, meEl;
 function refreshMe() {
