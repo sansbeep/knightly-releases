@@ -783,6 +783,11 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px rgba(
 .opbox .bookmove small{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:4px}
 .opbox .bookmove b{font-family:var(--font-d);font-weight:400;font-size:30px;color:var(--hi);line-height:1.05}
 
+/* openings library performance */
+.opcard{content-visibility:auto;contain-intrinsic-size:auto 470px}
+.opboard{contain:layout paint}
+.opboard .mini-board{will-change:auto}
+
 </style>
 </head>
 <body>
@@ -6574,7 +6579,8 @@ function LivePreview(o, size, opts) {
     el: wrap, board: board,
     start: function (delay) { if (reduce || running || dead) return; running = true; T(cycle, delay || 0); },
     stop: function () { if (!running) return; running = false; clear(); board.setPos(new C.Position(o.fen), { noAnim: true }); board.setMarks('last', {}); board.setMarks('check', {}); },
-    destroy: function () { dead = true; running = false; clear(); }
+    pause: function () { running = false; clear(); },
+    destroy: function () { dead = true; running = false; clear(); if (wrap.parentNode) wrap.parentNode.removeChild(wrap); }
   };
 }
 
@@ -6625,11 +6631,37 @@ function viewOpenings(root, param) {
       if (st.q && (o.name + ' ' + o.blurb + ' ' + o.tags.join(' ') + ' ' + (o.eco || '')).toLowerCase().indexOf(st.q) < 0) return false;
       return true;
     }
+    /* Keep the page light while scrolling: no animation and no new boards until scrolling settles,
+       then build boards only for cards on screen (staggered) and tear down the ones that left. */
+    var vis = [], settleT = null, buildT = [];
     function ensureIO() {
       if (io || typeof IntersectionObserver === 'undefined') return;
       io = new IntersectionObserver(function (es) {
-        es.forEach(function (e) { var p = e.target.__lp; if (!p) { if (e.isIntersecting && e.target.__make) e.target.__make(); p = e.target.__lp; } if (!p) return; if (e.isIntersecting) p.start(e.target.__delay || 0); else p.stop(); });
-      }, { rootMargin: '120px' });
+        es.forEach(function (e) { var i = vis.indexOf(e.target); if (e.isIntersecting) { if (i < 0) vis.push(e.target); } else if (i >= 0) vis.splice(i, 1); });
+        queueSettle();
+      }, { rootMargin: '60px' });
+    }
+    function onScroll() {
+      for (var i = 0; i < previews.length; i++) previews[i].pause();
+      buildT.forEach(clearTimeout); buildT = [];
+      queueSettle();
+    }
+    function queueSettle() { clearTimeout(settleT); settleT = setTimeout(settle, 160); }
+    function settle() {
+      if (dead) return;
+      var n = 0;
+      // free boards that are far off screen
+      grid.querySelectorAll('.opcard').forEach(function (el) {
+        if (el.__lp && el.__make && vis.indexOf(el) < 0) { var p = el.__lp, k = previews.indexOf(p); if (k >= 0) previews.splice(k, 1); p.destroy(); el.__lp = null; }
+      });
+      vis.forEach(function (el) {
+        var d = n++ * 60;
+        buildT.push(setTimeout(function () {
+          if (dead || vis.indexOf(el) < 0) return;
+          if (!el.__lp && el.__make) el.__make();
+          if (el.__lp) el.__lp.start((el.__delay || 0));
+        }, d));
+      });
     }
     function card(o, i) {
       var holder = h('div', { class: 'opboard' });
@@ -6639,13 +6671,14 @@ function viewOpenings(root, param) {
           h('div', { class: 'opmeta' }, h('span', { class: 'sidedot ' + o.side }), h('span', { text: (o.side === 'w' ? 'White' : 'Black') + ' · ' + o.level }), h('span', { class: 'sp' }), OP.starRow(OP.stars(o.id), 13)),
           h('h4', { text: o.name }), h('p', { text: o.blurb }),
           o.tags.length ? h('div', { class: 'row', style: 'gap:6px;margin-top:2px' }, o.tags.filter(function (t, j, a) { return a.indexOf(t) === j; }).map(function (t) { return h('span', { class: 'chip', text: t === 'trap' ? 'Trap' : 'Gambit' }); })) : null));
-      el.__delay = (i % 6) * 220;
+      el.__delay = (i % 4) * 260;
       el.__make = function () { var lp = LivePreview(o, 214, { gap: 560, hold: 2400 }); previews.push(lp); el.__lp = lp; holder.appendChild(lp.el); };
-      if (io) io.observe(el); else el.__make();
+      if (io) io.observe(el); else if (i < 9) el.__make();
       return el;
     }
     function fill() {
       previews = previews.filter(function (p) { if (p === heroLive) return true; p.destroy(); return false; });
+      buildT.forEach(clearTimeout); buildT = []; vis = [];
       if (io) { io.disconnect(); io.observe(heroEl); } else ensureIO();
       grid.textContent = '';
       var ms = all.filter(match); count.textContent = ms.length + (ms.length === 1 ? ' opening' : ' openings');
@@ -6654,7 +6687,8 @@ function viewOpenings(root, param) {
     }
     ensureIO(); heroEl.__lp = heroLive; fill();
     if (!io) heroLive.start(600);
-    cleanup = function () { dead = true; if (io) io.disconnect(); previews.forEach(function (p) { p.destroy(); }); };
+    root.addEventListener('scroll', onScroll, { passive: true });
+    cleanup = function () { dead = true; clearTimeout(settleT); buildT.forEach(clearTimeout); root.removeEventListener('scroll', onScroll); if (io) io.disconnect(); previews.forEach(function (p) { p.destroy(); }); };
   }
 
   /* ---- one opening: watch, learn, practise ---- */
