@@ -838,6 +838,53 @@ canvas.mini-board{display:block;border-radius:14px}
 .opboard{contain:none}
 canvas.mini-board{max-width:100%;height:auto!important;aspect-ratio:1}
 
+/* ---- position notes ---- */
+.insalert{padding:12px 14px;border-radius:12px;background:rgba(235,195,109,.08);border:1px solid rgba(235,195,109,.3);color:var(--warn);font-size:13.5px;line-height:1.5;margin:0 0 16px}
+.inshead{display:flex!important;flex-direction:row!important;align-items:center;justify-content:space-between;gap:10px;margin:0 0 18px}
+.inshead .eyebrow{margin:0}.inshead .chip{margin:0}
+.insverdict{display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:14px;background:var(--panel2);border:1px solid var(--line);margin-bottom:6px}
+.insverdict .il2{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.insverdict .sc{font-variant-numeric:tabular-nums;letter-spacing:.02em;color:var(--muted)}
+.insverdict .vw{font-family:var(--font-d);font-weight:400;font-size:22px;line-height:1.2}
+.insverdict .vw.good{color:var(--hi)}.insverdict .vw.warn{color:var(--warn)}.insverdict .vw.bad{color:var(--bad)}
+.insverdict .vw.pulse{animation:inspulse 1.2s ease-in-out infinite}
+@keyframes inspulse{50%{opacity:.45}}
+.insverdict .evbar{height:6px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:2px}
+.insverdict .evbar i{display:block;height:100%;border-radius:3px;background:var(--hi);transition:width .5s var(--ease,ease)}
+.insverdict small{font-size:12px;line-height:1.45;color:var(--muted)}
+.insrows{display:flex;flex-direction:column}
+.insrow{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:start;padding:14px 0;border-bottom:1px solid var(--line)}
+.insrow:last-child{border-bottom:0}
+.insrow .il{display:flex;align-items:center;gap:8px;padding-top:5px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.insrow .il i{flex:none;width:7px;height:7px;border-radius:50%;background:var(--dim)}
+.insrow b{display:block;font-family:var(--font-d);font-weight:400;font-size:18px;line-height:1.25}
+.insrow small{display:block;margin-top:3px;font-size:12.5px;color:var(--muted);line-height:1.45}
+.insrow.good .il i{background:var(--hi)}.insrow.good b{color:var(--hi)}
+.insrow.warn .il i{background:var(--warn)}.insrow.warn b{color:var(--warn)}
+.insrow.bad .il i{background:var(--bad)}.insrow.bad b{color:var(--bad)}
+.insh{margin:22px 0 12px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.box .insplan{list-style:none;margin:0!important;padding:0!important;display:flex;flex-direction:column;gap:10px}
+.box .insplan li{display:flex;gap:12px;align-items:flex-start;margin:0!important;padding:14px!important;border-radius:14px;border:1px solid var(--line)}
+.insplan li.first{background:rgba(126,224,181,.07);border-color:rgba(126,224,181,.3)}
+.insplan .n{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--panel2);color:var(--muted)}
+.insplan li.first .n{background:var(--hi);color:#08110d}
+.insplan li>div{min-width:0}
+.insplan b{display:block;font-weight:600;font-size:14px;line-height:1.45}
+.insplan p{margin:4px 0 0!important;font-size:12.5px;color:var(--muted);line-height:1.5}
+.insplan .btn{margin-top:10px}
+
+/* ---- notes under the board ---- */
+.under{display:contents}
+@media (min-width:981px){
+  .board-col .under{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start;margin-top:14px;width:calc(var(--bs) + 32px)}
+  .board-col .under>.box[style*="display: none"]{display:none}
+}
+@media (min-width:1280px){
+  .board-col .under .insrows{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
+  .board-col .under .insrow:nth-last-child(2):nth-child(odd){border-bottom:0}
+}
+@media (min-width:981px){.board-col .under>.box{margin:0!important}}
+
 </style>
 </head>
 <body>
@@ -2881,7 +2928,23 @@ var Coach = (function (C) {
     }
     if (diff >= 3 && phase !== 'endgame') plans.push('Swap pieces when you can. Each swap makes your extra pieces count for more.');
     if (!plans.length) plans.push('Move your least useful piece to a better square, keep your king safe and wait for your opponent to make a mistake.');
-    return { phase: phase, material: diff, facts: facts, plans: plans.slice(0, 4), alerts: alerts, turnName: mine };
+    /* a scannable summary: short tiles instead of paragraphs */
+    var tiles = [];
+    tiles.push({ label: 'Material', value: diff === 0 ? 'Level' : (diff > 0 ? '+' + diff : String(diff)), note: diff >= 3 ? 'Ahead: trade pieces' : diff <= -3 ? 'Behind: make threats' : diff === 0 ? 'Equal pieces' : diff > 0 ? 'Slightly ahead' : 'Slightly behind', tone: diff >= 1 ? 'good' : diff <= -1 ? 'warn' : 'plain' });
+    if (phase !== 'endgame') {
+      if (phase === 'opening' || r.nonPawn > 8) tiles.push({ label: 'Development', value: r.minorsHome[us] ? r.minorsHome[us] + ' to bring out' : 'Complete', note: r.minorsHome[us] ? 'Knights and bishops at home' : 'All pieces are in play', tone: r.minorsHome[us] >= 2 ? 'warn' : 'good' });
+      var shv = shield(pos, r, us);
+      tiles.push(castledSide ? { label: 'King', value: 'Castled', note: shv <= 1 ? 'Few pawns in front' : 'Safe behind pawns', tone: shv <= 1 ? 'warn' : 'good' }
+        : canCastle ? { label: 'King', value: 'Can castle', note: 'Still in the middle', tone: 'plain' }
+        : { label: 'King', value: 'Stuck', note: 'Cannot castle any more', tone: full > 8 ? 'bad' : 'plain' });
+    } else { var kd2 = Math.abs((r.king[us] & 7) - 3.5) + Math.abs((r.king[us] >> 4) - 3.5); tiles.push(kd2 > 3.5 ? { label: 'King', value: 'On the edge', note: 'Bring it toward the middle', tone: 'warn' } : { label: 'King', value: 'Central', note: 'Strong in the endgame', tone: 'good' }); }
+    var pw = pp.length ? { label: 'Pawns', value: 'Passed pawn', note: 'On ' + sq(pp[0]) + ', push it', tone: 'good' } : ppT.length ? { label: 'Pawns', value: 'Their passer', note: 'On ' + sq(ppT[0]) + ', block it', tone: 'bad' }
+      : (wk.iso.length || wk.dbl.length) ? { label: 'Pawns', value: wk.dbl.length ? 'Doubled' : 'Isolated', note: 'A long-term weakness', tone: 'warn' } : { label: 'Pawns', value: 'Healthy', note: 'No weaknesses', tone: 'plain' };
+    tiles.push(pw);
+    var bp = (r.pieces[us][BISHOP] || 0) >= 2 && (r.pieces[them][BISHOP] || 0) < 2, bpT = (r.pieces[them][BISHOP] || 0) >= 2 && (r.pieces[us][BISHOP] || 0) < 2;
+    if (bp || bpT) tiles.push({ label: 'Bishops', value: bp ? 'You have the pair' : 'They have the pair', note: bp ? 'Keep the board open' : 'Close it or trade one', tone: bp ? 'good' : 'warn' });
+    else if (r.rooks[us].length && phase !== 'opening') { var of0 = [0, 1, 2, 3, 4, 5, 6, 7].filter(function (f) { return fileStatus(r, f) === 'open'; }); tiles.push(rookNotes ? { label: 'Rooks', value: 'Open file', note: 'Already on one', tone: 'good' } : of0.length ? { label: 'Rooks', value: fl(of0[0]) + '-file is open', note: 'Put a rook there', tone: 'plain' } : { label: 'Rooks', value: 'Closed board', note: 'Trade pawns to open it', tone: 'plain' }); }
+    return { phase: phase, material: diff, facts: facts, plans: plans.slice(0, 4), alerts: alerts, turnName: mine, tiles: tiles };
   }
 
   /* ---------- game report ---------- */
@@ -5275,7 +5338,11 @@ function playScreen(root, cfg) {
   var boardRow = h('div', { class: 'board-row' }, evalBar, board.root);
   S.col.textContent = ''; S.col.append(topBar, boardRow, botBar);
   var banner = h('div'), openBox = h('div', { class: 'box opbox' }), coachBox = h('div', { class: 'box' }), insightBox = h('div', { class: 'box' }), safetyBox = h('div', { class: 'box' }), movesBox = h('div', { class: 'box' }), ctlBox = h('div', { class: 'box' });
-  S.panel.append(banner, openBox, coachBox, insightBox, safetyBox, movesBox, ctlBox);
+  // notes and safety sit under the board on wide screens (where the board column is otherwise empty), and inline in the side panel on narrow ones
+  var under = h('div', { class: 'under' }, insightBox, safetyBox), wideMQ = window.matchMedia('(min-width:981px)');
+  S.panel.append(banner, openBox, coachBox, movesBox, ctlBox);
+  function placeUnder() { if (wideMQ.matches) S.col.appendChild(under); else S.panel.insertBefore(under, movesBox); }
+  placeUnder(); if (wideMQ.addEventListener) wideMQ.addEventListener('change', function () { if (S.stage.isConnected) placeUnder(); });
   root.textContent = ''; root.appendChild(h('div', { class: 'page' }, S.stage));
   var clkEl = [null, null];
 
@@ -5489,14 +5556,52 @@ function playScreen(root, cfg) {
     insightBox.style.display = rules.coach && st.coach && st.insight ? '' : 'none';
     insightBox.textContent = ''; if (insightBox.style.display === 'none') return;
     var vp = viewPos();
-    insightBox.appendChild(h('h3', { text: 'Position notes' }));
-    if (vp.turn !== color) { insightBox.appendChild(h('p', { class: 'muted', text: 'Notes are written for the side to move. Wait for your turn, or step back to one of your own positions.' })); return; }
-    var I = K.insight(vp.fen());
-    insightBox.appendChild(h('div', { class: 'muted', style: 'margin-bottom:6px', text: 'Stage of the game: ' + I.phase }));
-    I.alerts.forEach(function (a) { insightBox.appendChild(h('div', { class: 'coachline', style: 'color:var(--warn,#f2a06a)', text: a })); });
-    I.facts.forEach(function (f) { insightBox.appendChild(h('div', { class: 'coachline', text: f })); });
-    insightBox.appendChild(h('div', { class: 'muted', style: 'margin:8px 0 4px', text: 'What you could do next' }));
-    I.plans.forEach(function (f) { insightBox.appendChild(h('div', { class: 'coachline tip', text: f })); });
+    var I0 = vp.turn === color ? K.insight(vp.fen()) : null;
+    insightBox.appendChild(h('div', { class: 'inshead' }, h('span', { class: 'eyebrow', text: 'Position notes' }), I0 ? h('span', { class: 'chip', text: I0.phase.charAt(0).toUpperCase() + I0.phase.slice(1) }) : h('span', { style: 'display:none' })));
+    if (!I0) { insightBox.appendChild(h('p', { class: 'muted', text: 'Notes are written for the side to move. Wait for your turn, or step back to one of your own positions.' })); return; }
+    var I = I0, fen0 = vp.fen(), ev = st.cache[fen0] && st.cache[fen0].depth >= 4 ? st.cache[fen0].res : null;
+    if (!ev && st.insBusy !== fen0) {
+      st.insBusy = fen0;
+      engine.analyze(fen0, { depth: 5, exactRoot: true, timeMs: 900 }).then(function (r) {
+        if (st.dead) return; if (!st.cache[fen0] || st.cache[fen0].depth < 5) st.cache[fen0] = { depth: 5, res: r };
+        if (st.insBusy === fen0) st.insBusy = null; if (st.insight) renderInsight();
+      });
+    }
+    I.alerts.forEach(function (a) { insightBox.appendChild(h('div', { class: 'insalert', text: a })); });
+    // verdict: who is better, from the engine
+    var vd = h('div', { class: 'insverdict' });
+    var best = null;
+    if (ev && ev.move) {
+      var cp = ev.score, mate = Math.abs(cp) > C.MATE - 100, wp = K.winPct(cp), a = Math.abs(cp);
+      var word = mate ? (cp > 0 ? 'You can force mate' : 'You are getting mated') : a < 40 ? 'About equal' : a < 100 ? (cp > 0 ? 'Slightly better' : 'Slightly worse') : a < 260 ? (cp > 0 ? 'Clearly better' : 'Clearly worse') : (cp > 0 ? 'Winning' : 'Losing');
+      var tone = mate ? (cp > 0 ? 'good' : 'bad') : a < 40 ? 'plain' : cp > 0 ? 'good' : a < 260 ? 'warn' : 'bad';
+      vd.appendChild(h('div', { class: 'il2' }, h('span', { text: 'Who is better' }), h('span', { class: 'sc', text: K.scoreText(cp) })));
+      vd.appendChild(h('b', { class: 'vw ' + tone, text: word }));
+      vd.appendChild(h('div', { class: 'evbar' }, h('i', { style: 'width:' + Math.round(wp) + '%' })));
+      vd.appendChild(h('small', { text: 'Engine check, ' + Math.round(wp) + '% winning chances for you.' }));
+      try { var bm = vp.moveFromUci(ev.move); if (bm) best = { m: bm, info: K.describeMove(vp, bm, 'you') }; } catch (e) { best = null; }
+    } else {
+      vd.appendChild(h('div', { class: 'il2' }, h('span', { text: 'Who is better' })));
+      vd.appendChild(h('b', { class: 'vw plain pulse', text: 'Checking the position' }));
+      vd.appendChild(h('div', { class: 'evbar' }, h('i', { style: 'width:50%' })));
+    }
+    insightBox.appendChild(vd);
+    var rows = h('div', { class: 'insrows' });
+    I.tiles.forEach(function (t) { rows.appendChild(h('div', { class: 'insrow ' + t.tone }, h('span', { class: 'il' }, h('i'), h('span', { text: t.label })), h('div', null, h('b', { text: t.value }), h('small', { text: t.note })))); });
+    insightBox.appendChild(rows);
+    insightBox.appendChild(h('div', { class: 'insh', text: 'What to do next' }));
+    var ol = h('ol', { class: 'insplan' }), items = [];
+    if (best) items.push({ head: 'Best move: ' + (best.info.san || best.info.short), rest: K.cap(best.info.short) + (best.info.phrases.length ? '. It ' + K.joinPhrases(best.info.phrases, 2) + '.' : '.'), mv: best.info });
+    I.plans.forEach(function (f) {
+      var cut = f.search(/[.!?](\s|$)/), head = cut > 0 && cut < f.length - 1 ? f.slice(0, cut + 1) : f;
+      items.push({ head: head, rest: f.slice(head.length).trim() });
+    });
+    items.slice(0, 3).forEach(function (it, i) {
+      var body = h('div', null, h('b', { text: it.head }), it.rest ? h('p', { text: it.rest }) : null);
+      if (it.mv) body.appendChild(h('button', { class: 'btn sm', text: 'Show on board', onclick: function () { board.setArrows([arrowObj(it.mv.from, it.mv.to)]); } }));
+      ol.appendChild(h('li', { class: i === 0 ? 'first' : '' }, h('span', { class: 'n', text: String(i + 1) }), body));
+    });
+    insightBox.appendChild(ol);
   }
   function renderSafety() { commit(safetyBox, build_renderSafety); }
   function build_renderSafety(safetyBox) {
