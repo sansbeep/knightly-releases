@@ -652,10 +652,10 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px rgba(
 .sidechip{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;padding:5px 13px 5px 10px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);color:var(--text)}
 .sidechip i{width:11px;height:11px;border-radius:50%;border:1.5px solid #6a6c76}
 .sidechip i.w{background:#f2f0ea}.sidechip i.b{background:#15161b}
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:28px}
-.tile{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:13px 14px 12px;display:flex;flex-direction:column;gap:3px;min-width:0}
-.tile b{font-family:var(--font-d);font-weight:400;font-size:30px;line-height:1.05}
-.tile span{font-size:12px;color:var(--muted)}
+.dtiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:28px}
+.dtile{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:13px 14px 12px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.dtile b{font-family:var(--font-d);font-weight:400;font-size:30px;line-height:1.05}
+.dtile span{font-size:12px;color:var(--muted)}
 .drill .dbody{display:flex;flex-direction:column;gap:20px;border-top:1px solid var(--line);padding-top:26px}
 .drill .dprompt{font-size:16px;line-height:1.65;margin:0;color:var(--muted)}
 .drill .dprompt b{color:var(--text);font-weight:700}
@@ -664,12 +664,12 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px rgba(
 .segs{display:flex;gap:6px}
 .segs i{flex:1;height:7px;border-radius:7px;background:var(--panel3);transition:background .35s,transform .35s var(--ease)}
 .segs i.on{background:var(--hi);transform:scaleY(1.2)}
-.found{display:flex;flex-wrap:wrap;gap:8px}
-.found span{padding:6px 13px;border-radius:10px;font-weight:700;font-size:14px;background:rgba(126,224,181,.1);color:var(--hi);border:1px solid rgba(126,224,181,.28);animation:pop .4s var(--ease)}
-.banner{padding:14px 18px;border-radius:14px;font-weight:600;line-height:1.5;border:1px solid var(--line);background:var(--panel2);animation:fbin .35s var(--ease)}
-.banner.ok{background:rgba(126,224,181,.09);border-color:rgba(126,224,181,.3);color:var(--good)}
-.banner.no{background:rgba(242,114,124,.09);border-color:rgba(242,114,124,.3);color:var(--bad)}
-.banner.info{color:var(--muted)}
+.dfound{display:flex;flex-wrap:wrap;gap:8px}
+.dfound span{padding:6px 13px;border-radius:10px;font-weight:700;font-size:14px;background:rgba(126,224,181,.1);color:var(--hi);border:1px solid rgba(126,224,181,.28);animation:pop .4s var(--ease)}
+.dbanner{padding:14px 18px;border-radius:14px;font-weight:600;line-height:1.5;border:1px solid var(--line);background:var(--panel2);animation:fbin .35s var(--ease)}
+.dbanner.ok{background:rgba(126,224,181,.09);border-color:rgba(126,224,181,.3);color:var(--good)}
+.dbanner.no{background:rgba(242,114,124,.09);border-color:rgba(242,114,124,.3);color:var(--bad)}
+.dbanner.info{color:var(--muted)}
 .callout{padding:18px 20px;border-radius:16px;background:var(--panel2);border:1px solid var(--line);line-height:1.65;animation:fbin .4s var(--ease)}
 .callout small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
 .callout .big{display:block;font-family:var(--font-d);font-size:34px;line-height:1.05;color:var(--hi);margin-bottom:8px}
@@ -680,11 +680,108 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px rgba(
 .drill .seg.wide{margin-bottom:22px}.drill .seg.wide button{padding:10px}
 .box.deck{padding:24px 28px 26px}.box.deck h3{margin-bottom:18px}
 .box.deck .pgrid{gap:8px}.box.deck .pgrid button{width:38px;height:38px}
-@media (max-width:640px){.box.drill{padding:22px 20px}.drill .dt{font-size:30px}.tile b{font-size:26px}}
+@media (max-width:640px){.box.drill{padding:22px 20px}.drill .dt{font-size:30px}.dtile b{font-size:26px}}
 
 .updbar{position:fixed;right:24px;bottom:24px;z-index:60;display:none;align-items:center;gap:18px;max-width:420px;padding:16px 18px 16px 20px;border-radius:18px;background:var(--panel2);border:1px solid rgba(126,224,181,.32);box-shadow:0 18px 50px -14px rgba(0,0,0,.7)}
 .updbar.show{display:flex;animation:fbin .45s var(--ease)}
 .updbar div{display:flex;flex-direction:column;gap:3px;min-width:0}.updbar .btn{flex:none;white-space:nowrap}.updbar b{font-size:14.5px}.updbar span{font-size:12.5px;color:var(--muted);line-height:1.4}
+
+/* ---- openings: library, live previews, trainer ---- */
+.sp{flex:1}
+.ophero{display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center;padding:44px 48px;border-radius:28px;border:1px solid var(--line);background:radial-gradient(560px 280px at 100% 0%,rgba(126,224,181,.10),transparent),var(--panel);margin-bottom:28px;overflow:hidden}
+.ophero h2{font-family:var(--font-d);font-weight:400;font-size:54px;line-height:1.02;margin:4px 0 16px}
+.ophero p{color:var(--muted);font-size:16.5px;line-height:1.65;max-width:440px;margin:0 0 22px}
+.ophero-b .mini-board{border-radius:18px;box-shadow:0 34px 60px -26px rgba(0,0,0,.85)}
+.opstrip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:34px}
+.opstrip div{border:1px solid var(--line);border-radius:18px;padding:18px 22px;display:flex;flex-direction:column;gap:4px}
+.opstrip b{font-family:var(--font-d);font-weight:400;font-size:38px;line-height:1.05}
+.opstrip span{font-size:12.5px;color:var(--muted)}
+.opfilters{display:flex;flex-direction:column;gap:18px;margin-bottom:22px}
+.opsearch{max-width:340px;flex:1}
+.opcount{margin:0 0 20px}
+.opgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:26px}
+.opcard{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:26px;padding:0;cursor:pointer;color:inherit;font:inherit;display:flex;flex-direction:column;overflow:hidden;transition:transform .35s var(--ease),border-color .25s,box-shadow .35s}
+.opcard:hover{transform:translateY(-5px);border-color:var(--line2);box-shadow:0 28px 50px -26px rgba(0,0,0,.85)}
+.opboard{display:flex;justify-content:center;align-items:center;padding:26px 26px 8px;min-height:262px;background:radial-gradient(260px 170px at 50% 0%,rgba(255,255,255,.045),transparent)}
+.opboard .mini-board{border-radius:14px;box-shadow:0 16px 30px -14px rgba(0,0,0,.85)}
+.opbody{padding:18px 26px 26px;display:flex;flex-direction:column;gap:12px}
+.opmeta{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--muted);font-weight:600}
+.sidedot{width:10px;height:10px;border-radius:50%;border:1.5px solid #6a6c76;flex:none}.sidedot.w{background:#f2f0ea}.sidedot.b{background:#15161b}
+.opbody h4{font-family:var(--font-d);font-weight:400;font-size:26px;line-height:1.1;margin:2px 0 0}
+.opbody p{color:var(--muted);font-size:14px;line-height:1.6;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ostars{display:inline-flex;gap:3px;color:var(--dim)}.ostars span{display:inline-flex}.ostars svg{stroke:currentColor}.ostars .on{color:var(--warn)}.ostars .on svg{fill:currentColor}
+.opdetail .back{margin-bottom:0}
+.ideas{display:grid;gap:10px;margin:18px 0 24px}
+.ideas div{display:flex;gap:14px;align-items:flex-start;padding:13px 16px;border-radius:14px;background:var(--panel2);border:1px solid var(--line);line-height:1.5;font-size:14.5px}
+.ideas b{flex:none;width:24px;height:24px;border-radius:50%;background:rgba(126,224,181,.12);color:var(--hi);display:grid;place-items:center;font-size:12.5px;margin-top:-1px}
+.segs.fine{gap:3px}.segs.fine i{height:5px;border-radius:5px}
+.story{padding:22px 24px;border-radius:18px;border:1px solid var(--line);background:var(--panel2);min-height:120px;animation:fbin .4s var(--ease)}
+.story.mine{border-color:rgba(126,224,181,.35);background:linear-gradient(180deg,rgba(126,224,181,.08),transparent),var(--panel2)}
+.story .sh{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
+.story .sh b{font-family:var(--font-d);font-weight:400;font-size:36px;line-height:1}
+.story .sh span{color:var(--dim);font-size:14px}.story .sh .who{margin-left:auto;font-size:12px;font-weight:600;color:var(--muted)}
+.story p{margin:0;line-height:1.65}
+.story.idle p{color:var(--muted)}
+.ohist{display:flex;flex-wrap:wrap;gap:6px}
+.ohist span{padding:5px 11px;border-radius:9px;font-size:12.5px;font-weight:600;color:var(--muted);border:1px solid var(--line);animation:pop .35s var(--ease)}
+.ohist span.mine{color:var(--hi);border-color:rgba(126,224,181,.3);background:rgba(126,224,181,.07)}
+.opresult{text-align:center;padding:14px 0 2px;animation:fbin .45s var(--ease)}
+.big-stars{display:flex;justify-content:center;margin-bottom:8px}.big-stars .ostars{gap:8px}
+.big-stars .ostars span{animation:pop .6s var(--ease) backwards}.big-stars .ostars span:nth-child(2){animation-delay:.15s}.big-stars .ostars span:nth-child(3){animation-delay:.3s}
+.box .opresult h3{font-family:var(--font-d);font-size:30px;letter-spacing:0;text-transform:none;color:var(--text);display:block;font-weight:400;margin:6px 0 8px}
+@media (max-width:900px){.ophero{grid-template-columns:1fr;padding:28px;gap:26px}.ophero h2{font-size:42px}.ophero-b{justify-self:center}.opstrip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ideasbox{margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}.ideasbox .eyebrow{margin-bottom:12px}.ideasbox .ideas{margin:0}
+.opdetail .seg.wide{margin:18px 0 0}.opdetail .dbody{margin-top:24px}
+
+/* ---- settings ---- */
+.page.setpage{max-width:780px}
+.setjump{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 38px}
+.sect{margin-bottom:44px;scroll-margin-top:24px}
+.sect-h{margin:0 0 6px;font-family:var(--font-d);font-weight:400;font-size:30px;line-height:1.1}
+.sect-d{margin:0 0 18px;color:var(--muted);font-size:14.5px;line-height:1.55;max-width:560px}
+.scard{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:4px 28px}
+.srow{display:flex;align-items:center;justify-content:space-between;gap:16px 32px;padding:22px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.srow:first-child{border-top:0}
+.srow .st{flex:1 1 300px;min-width:0}
+.srow .st b{display:block;font-size:15px;font-weight:600;margin-bottom:4px}
+.srow .st span{display:block;color:var(--muted);font-size:13.5px;line-height:1.6}
+.srow .sc{flex:none;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end;max-width:100%}
+.srow .btn{white-space:nowrap}
+.srow.block{display:block}.srow.block .st{margin-bottom:16px}
+.srow.block .field{display:block}
+.srow.off .field.time{opacity:.4;pointer-events:none}
+.sw{width:44px;height:26px;border-radius:26px}.sw::after{top:4px;left:4px;width:18px;height:18px}.sw.on::after{transform:translateX(18px)}
+.btn.danger{border-color:rgba(242,114,124,.4);color:var(--bad)}.btn.danger:hover{background:rgba(242,114,124,.09);border-color:rgba(242,114,124,.7)}
+.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.theme{border:1px solid var(--line);border-radius:18px;background:var(--panel2);padding:14px 14px 12px;cursor:pointer;display:flex;flex-direction:column;gap:10px;align-items:center;color:var(--muted);font-weight:600;font-size:13.5px;transition:transform .3s var(--ease),border-color .25s,color .25s}
+.theme i{display:block;width:100%;aspect-ratio:2/1;border-radius:10px;background:conic-gradient(var(--d) 25%,var(--l) 0 50%,var(--d) 0 75%,var(--l) 0) 0 0/50% 100%}
+.theme:hover{transform:translateY(-3px);color:var(--text)}.theme.on{border-color:var(--hi);color:var(--text);box-shadow:0 0 0 1px var(--hi) inset}
+.goalopts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.goalopt{border:1px solid var(--line);border-radius:18px;background:var(--panel2);padding:18px 18px 16px;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;color:var(--muted);transition:transform .3s var(--ease),border-color .25s}
+.goalopt b{font-family:var(--font-d);font-weight:400;font-size:40px;line-height:1;color:var(--text)}
+.goalopt .gx{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px}
+.goalopt .gl2{font-weight:700;color:var(--text);font-size:14.5px}.goalopt .gd{font-size:12.5px;line-height:1.45}
+.goalopt:hover{transform:translateY(-3px)}.goalopt.on{border-color:var(--hi);box-shadow:0 0 0 1px var(--hi) inset;background:rgba(126,224,181,.06)}
+@media (max-width:700px){.scard{padding:2px 20px}.themes,.goalopts{grid-template-columns:1fr}.srow .sc{justify-content:flex-start}}
+
+/* ---- in-game opening card ---- */
+.box.opbox{padding:22px 24px}
+.opbox .ophead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.opbox .ophead .eyebrow{margin:0}
+.bookchip{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;padding:4px 11px 4px 9px;border-radius:99px;border:1px solid var(--line2);color:var(--muted)}
+.bookchip i{width:8px;height:8px;border-radius:50%;background:currentColor}
+.bookchip.in{color:var(--hi);border-color:rgba(126,224,181,.35);background:rgba(126,224,181,.07)}
+.bookchip.out{color:var(--warn);border-color:rgba(235,195,109,.35);background:rgba(235,195,109,.07)}
+.opbox .opname{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;margin-bottom:8px}
+.opbox .opname b{font-family:var(--font-d);font-weight:400;font-size:26px;line-height:1.1}
+.opbox .opblurb{color:var(--muted);font-size:13.5px;line-height:1.55;margin:0 0 12px}
+.opbox .optrack{display:flex;flex-direction:column;gap:8px;margin:4px 0 2px}.opbox .optrack .muted{font-size:12.5px}
+.opbox .opnote{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);font-size:13.5px;line-height:1.55}
+.opbox .opnote b{color:var(--text)}.opbox .opnote span{color:var(--muted)}
+.opbox .opnote.bad{border-color:rgba(242,114,124,.35);background:rgba(242,114,124,.07)}.opbox .opnote.bad b{color:var(--bad)}
+.opbox .bookmove{margin-top:12px;padding:14px 16px;border-radius:14px;background:rgba(126,224,181,.07);border:1px solid rgba(126,224,181,.3)}
+.opbox .bookmove small{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:4px}
+.opbox .bookmove b{font-family:var(--font-d);font-weight:400;font-size:30px;color:var(--hi);line-height:1.05}
 
 </style>
 </head>
@@ -3675,9 +3772,9 @@ function Premove(board, api) {
 
 /* ---- drill screens (Review, Calculation): shared building blocks ---- */
 function sideChip(color) { return h('span', { class: 'sidechip' }, h('i', { class: color === 0 ? 'w' : 'b' }), h('span', { text: (color === 0 ? 'White' : 'Black') + ' to move' })); }
-function statTiles(list) { return h('div', { class: 'tiles' }, list.map(function (t) { return h('div', { class: 'tile' }, h('b', { text: String(t[1]) }), h('span', { text: t[0] })); })); }
+function statTiles(list) { return h('div', { class: 'dtiles' }, list.map(function (t) { return h('div', { class: 'dtile' }, h('b', { text: String(t[1]) }), h('span', { text: t[0] })); })); }
 function segBar(n, done) { var l = []; for (var i = 0; i < n; i++) l.push(h('i', { class: i < done ? 'on' : '', style: 'transition-delay:' + i * 40 + 'ms' })); return h('div', { class: 'segs' }, l); }
-function banner(msg, kind) { return h('div', { class: 'banner ' + (kind || 'info'), text: msg }); }
+function banner(msg, kind) { return h('div', { class: 'dbanner ' + (kind || 'info'), text: msg }); }
 function callout(label, big, text) { var d = h('div', { class: 'callout' }, h('small', { text: label })); if (big) d.appendChild(h('span', { class: 'big', text: big })); if (text) d.appendChild(h('div', { class: 'ctext', html: text })); return d; }
 
 /* ---- Progress systems: XP, streak, daily goal, achievements, game history, reminders ---- */
@@ -3781,12 +3878,12 @@ var Stats = {
   exportJson: function () { return JSON.stringify({ app: 'knightly', v: 2, progress: progress, stats: ST, games: Games.list(), settings: settings }); },
   importJson: function (txt) {
     var d = JSON.parse(txt); if (!d || d.app !== 'knightly') throw new Error('Not a Knightly backup');
-    if (d.progress) { progress.lessons = d.progress.lessons || {}; progress.puzzles = d.progress.puzzles || {}; progress.openings = d.progress.openings || {}; saveProgress(); }
+    if (d.progress) { progress.lessons = d.progress.lessons || {}; progress.puzzles = d.progress.puzzles || {}; progress.openings = d.progress.openings || {}; progress.opstars = d.progress.opstars || {}; saveProgress(); }
     if (d.stats) { for (var k in ST) delete ST[k]; for (var k2 in d.stats) ST[k2] = d.stats[k2]; ST.c = ST.c || {}; ST.ach = ST.ach || {}; ST.days = ST.days || {}; ST.daily = ST.daily || {}; ST.streak = ST.streak || { cur: 0, best: 0, last: '' }; ST.rem = ST.rem || { on: false, time: '19:00', saver: true, fired: '', firedSaver: '' }; saveStats(); }
     if (d.games) store.set('games', d.games);
   },
   reset: function () {
-    progress.lessons = {}; progress.puzzles = {}; progress.openings = {}; saveProgress();
+    progress.lessons = {}; progress.puzzles = {}; progress.openings = {}; progress.opstars = {}; saveProgress();
     var keep = ST.rem; for (var k in ST) delete ST[k];
     ST.xp = 0; ST.days = {}; ST.streak = { cur: 0, best: 0, last: '' }; ST.goal = 50; ST.ach = {}; ST.c = {}; ST.daily = {}; ST.rem = keep; ST.onboarded = true;
     store.set('games', []); saveStats();
@@ -4309,6 +4406,7 @@ function runLine(o) {
     var san = pos.san(m), info = K.describeMove(pos, m), anim = board.animFor(pos, m);
     pos.make(m); board.setPos(pos, { anim: anim }); board.setMarks('last', lastMarks(m)); board.setMarks('check', checkMarks(pos)); board.setMarks('extra', {}); sfxFor(info);
     log(san, entry[1], mine, num);
+    if (o.onPlay) o.onPlay({ idx: idx, san: san, comment: entry[1], mine: mine, num: num });
     if (o.onMove) o.onMove(idx + 1, o.moves.length);
   }
   function showHint(force) {
@@ -5121,7 +5219,7 @@ function playScreen(root, cfg) {
   var evalBar = h('div', { class: 'evalbar' }, h('div', { class: 'w' }), h('span'));
   var boardRow = h('div', { class: 'board-row' }, evalBar, board.root);
   S.col.textContent = ''; S.col.append(topBar, boardRow, botBar);
-  var banner = h('div'), openBox = h('div', { class: 'box' }), coachBox = h('div', { class: 'box' }), insightBox = h('div', { class: 'box' }), safetyBox = h('div', { class: 'box' }), movesBox = h('div', { class: 'box' }), ctlBox = h('div', { class: 'box' });
+  var banner = h('div'), openBox = h('div', { class: 'box opbox' }), coachBox = h('div', { class: 'box' }), insightBox = h('div', { class: 'box' }), safetyBox = h('div', { class: 'box' }), movesBox = h('div', { class: 'box' }), ctlBox = h('div', { class: 'box' });
   S.panel.append(banner, openBox, coachBox, insightBox, safetyBox, movesBox, ctlBox);
   root.textContent = ''; root.appendChild(h('div', { class: 'page' }, S.stage));
   var clkEl = [null, null];
@@ -5200,30 +5298,61 @@ function playScreen(root, cfg) {
     var i = st.plies.length; while (i > 0 && st.plies[i - 1].by !== 'u') i--; return i;
   }
   function renderOpen() { commit(openBox, build_renderOpen); }
+  /* where the game first left the opening book (if it did), and what theory played instead */
+  function bookLeave(ucis) {
+    if (!ucis.length) return null;
+    var pos = new C.Position();
+    for (var i = 0; i < ucis.length; i++) {
+      if (!Book.isBook(ucis.slice(0, i), ucis[i])) {
+        var m = pos.moveFromUci(ucis[i]), exp = Book.movesAt(pos.key()).map(function (x) { return x.san; });
+        return { ply: i, san: m ? pos.san(m) : ucis[i], byWhite: i % 2 === 0, expected: exp };
+      }
+      var mv = pos.moveFromUci(ucis[i]); if (!mv) return null; pos.make(mv);
+    }
+    return null;
+  }
   function build_renderOpen(openBox) {
     openBox.textContent = '';
     var name = curOpening(), e = Bot.entryOf(P);
     var show = openingTracked() && (st.plies.length > 0 || st.prac || base.length);
     openBox.style.display = show || st.prac ? '' : 'none';
     if (!(show || st.prac)) return;
-    var ucis = allUcis(), inBook = Book.linesMatching(ucis).length > 0 && ucis.length > 0;
-    openBox.appendChild(h('h3', null, h('span', { text: st.prac ? 'Opening trainer' : 'Opening' }), ucis.length ? h('span', { class: 'chip' + (inBook ? ' gold' : ''), text: inBook ? 'In book' : 'Out of book' }) : null));
-    if (name) openBox.appendChild(h('div', { class: 'opn' }, h('b', { text: name.name }), h('span', { class: 'muted', text: ' ' + name.eco })));
-    else if (!st.prac) openBox.appendChild(h('div', { class: 'muted', text: ucis.length ? 'No named opening yet.' : '' }));
+    var ucis = allUcis(), lines = Book.linesMatching(ucis), inBook = lines.length > 0 && ucis.length > 0;
+    openBox.appendChild(h('div', { class: 'ophead' }, h('span', { class: 'eyebrow', text: st.prac ? 'Opening trainer' : 'Opening' }),
+      ucis.length ? h('span', { class: 'bookchip ' + (inBook ? 'in' : 'out') }, h('i'), h('span', { text: inBook ? 'In book' : 'Out of book' })) : h('span', { style: 'display:none' })));
+    var meta = name ? OP.all().filter(function (o) { return o.name === name.name; })[0] : null;
+    if (name) openBox.appendChild(h('div', { class: 'opname' }, h('b', { text: name.name }), name.eco ? h('span', { class: 'chip', text: name.eco }) : h('span', { style: 'display:none' })));
+    else if (!st.prac) openBox.appendChild(h('div', { class: 'muted', style: 'font-size:14px', text: ucis.length ? 'No named opening yet.' : '' }));
+    if (meta && meta.blurb && !st.prac) openBox.appendChild(h('p', { class: 'opblurb', text: meta.blurb }));
+    // how far along the main line this game still is
+    if (!st.prac && inBook) {
+      var ent = Book.all()[lines[0]];
+      if (ent && ent.len > ucis.length) {
+        var tr = h('div', { class: 'segs fine' }); for (var q = 0; q < Math.min(ent.len, 30); q++) tr.appendChild(h('i', { class: q < ucis.length ? 'on' : '' }));
+        openBox.appendChild(h('div', { class: 'optrack' }, tr, h('span', { class: 'muted', text: 'Theory goes ' + Math.ceil(ent.len / 2) + ' moves deep. You are on move ' + Math.ceil(ucis.length / 2) + '.' })));
+      }
+    }
+    var lv = !inBook && ucis.length && openingTracked() ? bookLeave(ucis) : null;
+    if (lv && !st.prac) {
+      var who = (lv.byWhite === (color === 0)) ? 'You' : 'Your opponent';
+      openBox.appendChild(h('div', { class: 'opnote' }, h('b', { text: who + ' left the book' }), h('span', { text: ' on move ' + (Math.floor(lv.ply / 2) + 1) + ' with ' + lv.san + '.' + (lv.expected.length ? ' Theory played ' + lv.expected.slice(0, 2).join(' or ') + '.' : '') })));
+    }
+    if (st.over && meta && !st.prac) openBox.appendChild(h('div', { class: 'row', style: 'margin-top:12px' }, ibtn('openings', 'Study this opening', 'btn sm', function () { go('openings', meta.id); })));
     if (st.prac && e) {
-      var total = e.len, done = Math.min(ucis.length, total), onLine = Book.linesMatching(ucis).length > 0 && !st.dev;
-      openBox.appendChild(h('div', { class: 'muted', style: 'margin:4px 0 6px', text: (P.opening.mode === 'play' ? 'Practising ' : 'Facing ') + e.name + (e.owner === 'w' ? ' (White)' : ' (Black)') }));
-      openBox.appendChild(h('div', { class: 'bar', style: 'max-width:none' }, h('i', { style: 'width:' + Math.round(done / total * 100) + '%;animation:none' })));
+      var total = e.len, done = Math.min(ucis.length, total), onLine = lines.length > 0 && !st.dev;
+      openBox.appendChild(h('div', { class: 'muted', style: 'margin:2px 0 12px;font-size:13.5px', text: (P.opening.mode === 'play' ? 'You practise this as ' : 'You face this opening as ') + (P.opening.mode === 'play' ? (e.owner === 'w' ? 'White' : 'Black') : (e.owner === 'w' ? 'Black' : 'White')) + '.' }));
+      var trk = h('div', { class: 'segs fine' }); for (var z = 0; z < Math.min(total, 30); z++) trk.appendChild(h('i', { class: z < done ? 'on' : '' }));
+      openBox.appendChild(h('div', { class: 'optrack' }, trk, h('span', { class: 'muted', text: done + ' of ' + total + ' moves of the line' })));
       var turnMe = st.pos.turn === color && !st.over && st.view === null;
       if (st.dev) {
-        openBox.appendChild(h('div', { class: 'coachline', style: 'margin-top:8px', html: '<b>You left the line</b> on move ' + (Math.floor(st.dev.ply / 2) + 1) + '. The book continues with ' + (st.dev.expected.join(' or ') || 'another move') + '.' }));
-        if (rules.takeback && !tc.base) openBox.appendChild(h('div', { class: 'row', style: 'margin-top:6px' }, h('button', { class: 'btn sm', text: 'Take it back', onclick: function () { takeBack(); } })));
+        openBox.appendChild(h('div', { class: 'opnote bad' }, h('b', { text: 'You left the line' }), h('span', { text: ' on move ' + (Math.floor(st.dev.ply / 2) + 1) + '. The book continues with ' + (st.dev.expected.join(' or ') || 'another move') + '.' })));
+        if (rules.takeback && !tc.base) openBox.appendChild(h('div', { class: 'row', style: 'margin-top:10px' }, h('button', { class: 'btn sm', text: 'Take it back', onclick: function () { takeBack(); } })));
       } else if (ucis.length >= total && onLine) {
-        openBox.appendChild(h('div', { class: 'coachline', style: 'margin-top:8px', html: '<b>Line complete.</b> You are out of the prepared moves. Play on from here.' }));
+        openBox.appendChild(h('div', { class: 'opnote' }, h('b', { text: 'Line complete.' }), h('span', { text: ' You are out of the prepared moves. Play on from here.' })));
       } else if (turnMe && onLine) {
         var nxt = Bot.userBookMoves(P, { ucis: ucis }, st.pos.fen());
-        if (P.opening.hints && rules.hints && nxt.length) openBox.appendChild(h('div', { class: 'coachline', style: 'margin-top:8px', html: '<b>Book move:</b> ' + nxt.map(function (x) { return x.san; }).join(' or ') }));
-        else openBox.appendChild(h('div', { class: 'muted', style: 'margin-top:8px', text: 'Play the next move of the line from memory.' }));
+        if (P.opening.hints && rules.hints && nxt.length) openBox.appendChild(h('div', { class: 'bookmove' }, h('small', { text: 'Book move' }), h('b', { text: nxt.map(function (x) { return x.san; }).join(' or ') })));
+        else openBox.appendChild(h('div', { class: 'opnote' }, h('span', { text: 'Play the next move of the line from memory.' })));
       }
     }
   }
@@ -6262,61 +6391,6 @@ function viewPuzzles(root, param) {
   return function () { dead = true; };
 }
 
-/* ---- Openings ---- */
-function viewOpenings(root) {
-  var cleanup = null;
-  function list() {
-    if (cleanup) { cleanup(); cleanup = null; }
-    root.textContent = '';
-    var page = h('div', { class: 'page' }, h('div', { class: 'page-h' }, h('div', null, h('span', { class: 'eyebrow', text: 'Openings' }), h('h1', { text: 'Opening trainer' }), h('p', { text: 'Six reliable openings. Learn each line with explanations for every move, then practice it from memory.' }))));
-    var cards = h('div', { class: 'cards' });
-    CT.openings.forEach(function (o) {
-      var pr = progress.openings[o.id];
-      cards.appendChild(h('button', { class: 'card ocard' + (pr === 'mastered' ? ' done' : ''), onclick: function () { detail(o); } },
-        h('div', { class: 'top' }, h('span', { class: 'chip gold', text: 'You play ' + (o.side === 'w' ? 'White' : 'Black') }), pr ? h('span', { class: 'chip gold', html: (pr === 'mastered' ? icon('check', 12) + '&nbsp;Mastered' : 'Learned') }) : h('span', { class: 'muted', text: o.level })),
-        h('h4', { text: o.name }), h('p', { text: o.blurb })));
-    });
-    page.appendChild(cards); root.appendChild(page);
-  }
-  function detail(o) {
-    root.textContent = '';
-    var S = mkStage(), board = S.board, mode = 'learn', ctl = null;
-    var head = h('div', { class: 'box' }), logBox = h('div', { class: 'box' }), fb = h('div', { class: 'fb info' });
-    var log = h('div', { class: 'line-log' });
-    var seg = h('div', { class: 'seg' });
-    ['learn', 'practice'].forEach(function (m) { seg.appendChild(h('button', { class: m === mode ? 'on' : '', text: m === 'learn' ? 'Learn it' : 'Practice from memory', onclick: function () { mode = m; Array.prototype.forEach.call(seg.children, function (b, i) { b.classList.toggle('on', ['learn', 'practice'][i] === mode); }); start(); } })); });
-    var prog = h('span', { class: 'chip gold' });
-    head.append(h('button', { class: 'back', html: icon('left', 16) + '<span>All openings</span>', onclick: list }), h('h2', { class: 'step-title', style: 'margin:8px 0 4px', text: o.name }),
-      h('div', { class: 'row', style: 'margin-bottom:8px' }, h('span', { class: 'chip', text: 'You play ' + (o.side === 'w' ? 'White' : 'Black') }), h('span', { class: 'chip', text: o.level })),
-      h('p', { class: 'muted', style: 'margin:0 0 6px', text: 'Key ideas' }), h('ul', null, o.ideas.map(function (t) { return h('li', { text: t }); })), seg);
-    var hintBtn = h('button', { class: 'btn sm', text: 'Hint', onclick: function () { ctl && ctl.hint(); } });
-    var restart = h('button', { class: 'btn sm ghost', text: 'Restart', onclick: function () { start(); } });
-    logBox.append(h('div', { class: 'row', style: 'justify-content:space-between;margin-bottom:8px' }, h('h3', { style: 'margin:0', text: 'The line' }), prog), fb, h('div', { class: 'row', style: 'margin:6px 0' }, hintBtn, restart), log);
-    S.panel.append(head, logBox);
-    root.appendChild(h('div', { class: 'page' }, S.stage));
-    function start() {
-      if (ctl) ctl.destroy();
-      log.textContent = ''; setFb(fb, mode === 'learn' ? 'Follow the green arrow. Each move is explained as you play it.' : 'No arrows this time. Play the line from memory. Two wrong tries reveal a hint.', 'info');
-      prog.textContent = '0 / ' + o.moves.length;
-      ctl = runLine({
-        board: board, fen: CT.START, side: o.side, moves: o.moves, guided: mode === 'learn', log: log,
-        onMove: function (n, t) { prog.textContent = n + ' / ' + t; },
-        onMistake: function (n, exp) { setFb(fb, mode === 'learn' ? 'Not that one. The book move is ' + exp + '.' : (n >= 2 ? 'Not that one. Look at the hint arrow.' : 'Not the book move. Think about what this opening wants.'), 'no'); },
-        onDone: function (r) {
-          var good = mode === 'practice' && r.mistakes <= 2;
-          if (mode === 'practice') { if (good) { var firstM = progress.openings[o.id] !== 'mastered'; progress.openings[o.id] = 'mastered'; if (firstM) Stats.award(40, 'opening mastered'); else Stats.check(); setFb(fb, 'Line complete with ' + (r.mistakes ? r.mistakes + ' slip' + (r.mistakes > 1 ? 's' : '') : 'no mistakes') + '. Opening mastered!', 'ok'); } else setFb(fb, 'Line complete, but with ' + r.mistakes + ' mistakes. Try again to master it.', 'info'); }
-          else { if (!progress.openings[o.id]) { progress.openings[o.id] = 'learned'; Stats.award(15, 'opening learned'); } setFb(fb, 'You have played the whole line. Now switch to Practice and play it from memory.', 'ok'); }
-          saveProgress();
-        }
-      });
-    }
-    start();
-    cleanup = function () { if (ctl) ctl.destroy(); };
-  }
-  list();
-  return function () { if (cleanup) cleanup(); };
-}
-
 /* ---- Cheat sheet ---- */
 function viewRef(root) {
   var page = h('div', { class: 'page' }, h('div', { class: 'page-h' }, h('div', null, h('span', { class: 'eyebrow', text: 'Reference' }), h('h1', { text: 'Cheat sheet' }), h('p', { text: 'Everything you need on one page. Keep it open while you play.' }))));
@@ -6333,6 +6407,371 @@ function viewRef(root) {
   );
   page.appendChild(g); root.appendChild(page);
   return function () { };
+}
+
+/* Hand-written teaching notes for opening lines drawn from the opening book (keyed by book name).
+   level: Beginner / Intermediate / Advanced.  tag: 'gambit' or 'trap' for the fun filter.
+   notes: ply number (1 = White's first move) -> what the move is for.  ply: how many plies of the line to teach. */
+var OPEN_META = {
+  'Evans Gambit': { level: 'Intermediate', tag: 'gambit', blurb: 'Give a pawn, get a huge center and a fast attack.', ideas: ['Offer the b-pawn to pull Black\'s bishop off its diagonal', 'Follow with c3 and d4 to build a giant pawn center', 'Castle and aim every piece at Black\'s king'], notes: { 7: 'The Evans idea: give up a pawn to win time.', 8: 'Black takes the free pawn.', 9: 'Attacks the bishop and prepares d4.', 11: 'Strike in the center at once, before Black untangles.' } },
+  'Vienna Game': { level: 'Beginner', blurb: 'Develop the knight first and keep the f-pawn ready to strike.', ideas: ['Nc3 guards e4 and leaves f4 for later', 'The f4 break fights for the center and opens the f-file', 'Castle quickly and attack on the kingside'], notes: { 3: 'The Vienna: a knight to c3 before the other knight.', 5: 'The Vienna Gambit. Grab space and open the f-file.', 7: 'Takes e5. Black\'s knight will grab e4 back.' } },
+  'King\'s Gambit': { level: 'Intermediate', tag: 'gambit', blurb: 'The swashbuckling classic: a pawn for open lines and fast attacks.', ideas: ['Offer the f-pawn to open the f-file for your rook', 'Control the center with d4 and develop with tempo', 'Keep your king safe even while attacking'], notes: { 3: 'The King\'s Gambit. Offer a pawn to open lines.', 4: 'Black takes the gambit pawn.', 6: 'Black clings to the extra pawn with ...g5.', 7: 'h4 attacks the advanced pawn chain.' } },
+  'Four Knights Game': { level: 'Beginner', blurb: 'Simple, sound and symmetrical. Great for learning the basics.', ideas: ['Develop both knights before anything else', 'Pin the black knight with Bb5 and castle', 'Play d3 and Bg5 to build pressure slowly'], notes: { 7: 'Pins the knight to the king and prepares to castle.' } },
+  'Danish Gambit': { level: 'Intermediate', tag: 'gambit', blurb: 'Throw pawns at the center to get both bishops pointing at the king.', ideas: ['Sacrifice one or two pawns for rapid development', 'Both bishops aim straight at f7 and g7', 'If Black plays carefully they can give the pawns back'], notes: { 5: 'Offer another pawn. Development matters more than material here.', 9: 'Capture and both bishops now rake the board.' } },
+  'Ponziani Opening': { level: 'Beginner', blurb: 'A sneaky c3 to build a big center and surprise your opponent.', ideas: ['Prepare d4 with c3', 'Keep the pieces flexible', 'Watch for ...Nf6 hitting e4'], notes: { 5: 'The Ponziani: c3 prepares d4 with a big center.' } },
+  'Two Knights: Fried Liver Attack': { level: 'Intermediate', tag: 'trap', blurb: 'A famous trap: sacrifice a knight and drag the king into the open.', ideas: ['Ng5 doubles up on f7 together with the bishop', 'Nxf7 forces the king out into the open', 'This only works if Black plays the natural ...Nxd5'], notes: { 7: 'Ng5 piles a second attacker onto f7.', 11: 'The Fried Liver. The knight takes f7 and the king must come out.', 13: 'The queen check chases the king forward.' } },
+  'Scholar\'s Mate attack': { level: 'Beginner', tag: 'trap', blurb: 'The four-move trap every beginner falls into. Learn it so you can avoid it.', ideas: ['The queen and bishop both aim at f7', 'Black\'s natural-looking develop is a blunder', 'As Black, defend f7 and chase the queen away'], notes: { 5: 'Queen and bishop both attack f7.', 6: 'Black develops but misses the threat.', 7: 'Checkmate in four moves. Now you know how to stop it.' } },
+  'Petrov\'s Defense': { level: 'Beginner', blurb: 'Copy White\'s knight move and counterattack. Very solid.', ideas: ['Attack e4 straight away with a knight', 'Do not grab e4 too early, trade pieces smartly', 'Aim for a safe, equal position'], notes: { 4: 'Black counterattacks e4 immediately.' } },
+  'Philidor Defense': { level: 'Beginner', blurb: 'Defend e5 with a pawn and build a sturdy, flexible position.', ideas: ['Support e5 with ...d6', 'Develop knights to f6 and d7', 'Castle and break with ...c6 or ...exd4'], notes: { 4: 'Defends e5 with a pawn instead of a knight.' } },
+  'Ruy Lopez: Berlin Defense': { level: 'Intermediate', blurb: 'The "Berlin Wall": a super solid defence that is very hard to break.', ideas: ['Meet Bb5 with ...Nf6 and take on e4', 'Trade queens early for an endgame', 'Your king in the center is safe once the queens are off'], notes: { 8: 'Black grabs the e4 pawn and gets active.' } },
+  'Ruy Lopez: Exchange Variation': { level: 'Intermediate', blurb: 'Damage Black\'s pawns early and win the endgame slowly.', ideas: ['Take on c6 to double Black\'s pawns', 'Aim for a healthy kingside pawn majority', 'Trade queens and win the ending'], notes: { 7: 'Bxc6 wrecks Black\'s pawn structure.' } },
+  'Ruy Lopez: Open Variation': { level: 'Advanced', blurb: 'Black takes e4 and the game opens up with active play for both sides.', ideas: ['Black grabs the e4 pawn', 'White hits back with d4 and Bb3', 'Active pieces matter more than pawns here'], notes: { 10: 'Black takes the e4 pawn. The Open Variation.' } },
+  'Sicilian Defense: Najdorf Variation': { level: 'Advanced', blurb: 'The most respected Sicilian. ...a6 keeps every option open.', ideas: ['...a6 stops Nb5 and prepares ...b5', 'Black fights for the center with ...e5 or ...e6', 'Sharp, double-edged play with chances for both sides'], notes: { 10: '...a6 is the Najdorf move. It stops pieces landing on b5.' } },
+  'Sicilian Defense: Dragon Variation': { level: 'Intermediate', blurb: 'Fianchetto the bishop so it breathes fire down the long diagonal.', ideas: ['...g6 and ...Bg7 aim a bishop at White\'s queenside', 'White usually castles long and attacks with h4', 'Black counters on the c-file'], notes: { 10: '...g6 starts the Dragon: the bishop is coming to g7.' } },
+  'Sicilian Defense: Accelerated Dragon': { level: 'Intermediate', blurb: 'The Dragon, but sooner. Avoids some of the sharpest White tries.', ideas: ['Play ...g6 straight away', 'Keep ...d6 flexible', 'Control the long diagonal with the bishop'], notes: { 4: 'The Accelerated Dragon: ...g6 before ...d6.' } },
+  'Sicilian Defense: Sveshnikov': { level: 'Advanced', blurb: 'A bold structure with a hole on d5, paid back by active pieces.', ideas: ['Black plays ...e5 and accepts a weak d5 square', 'Active piece play compensates', 'Rich in famous tactical games'], notes: { 10: '...e5 is the Sveshnikov idea: grab space, accept d5.' } },
+  'Sicilian Defense: Taimanov Variation': { level: 'Intermediate', blurb: 'Flexible and tricky: Black keeps lots of options open.', ideas: ['Play ...e6 and ...Nc6 early', 'Aim for ...Qc7 and ...a6', 'Hit back with ...Nf6 and ...Bb4'], notes: { 8: '...Nc6 attacks the d4 knight right away.' } },
+  'Sicilian Defense: Alapin Variation': { level: 'Beginner', blurb: 'Avoid mountains of theory with a calm c3 and a big center.', ideas: ['c3 prepares d4 and a strong pawn center', 'Meet ...Nf6 with e5', 'Simple plans, little to memorise'], notes: { 3: 'The Alapin: c3 prepares d4 with a big center.' } },
+  'Sicilian Defense: Smith-Morra Gambit': { level: 'Intermediate', tag: 'gambit', blurb: 'Sacrifice a pawn for lasting development and open files.', ideas: ['Offer the d-pawn to open the d-file', 'Develop with Bc4, Nf3 and castle', 'Your pieces get a huge lead in activity'], notes: { 5: 'The Smith-Morra: give a pawn for open lines and quick development.' } },
+  'Sicilian Defense: Rossolimo Variation': { level: 'Intermediate', blurb: 'Pin the knight with Bb5 and play a quiet, comfortable game.', ideas: ['Develop with Bb5 right after ...Nc6', 'Damage Black\'s pawns with Bxc6', 'A good way to avoid heavy theory'], notes: { 5: 'The Rossolimo: pressure the knight that guards e5.' } },
+  'Sicilian Defense: Closed Variation': { level: 'Beginner', blurb: 'Keep the position closed and build a slow kingside attack.', ideas: ['Play g3 and Bg2 with the bishop on the long diagonal', 'Slowly build with d3 and Be3', 'No sharp theory to remember'], notes: { 3: 'The Closed Sicilian: a quiet knight before pushing the d-pawn.' } },
+  'French Defense: Winawer Variation': { level: 'Advanced', blurb: 'Pin the knight and fight for the dark squares. Very sharp.', ideas: ['...Bb4 pins the c3 knight', 'After e5, hit the center with ...c5', 'Black often gives up the bishop pair for pressure'], notes: { 6: 'The Winawer pins the knight to the king\'s defender.' } },
+  'French Defense: Advance Variation': { level: 'Beginner', blurb: 'Push e5 and gain space. Easy plans with a cramped Black.', ideas: ['The e5 pawn cramps Black\'s pieces', 'Support the center with c3 and Nf3', 'Black hits back with ...c5 and ...Qb6'], notes: { 5: 'Advance: grab space and shut in Black\'s bishop.' } },
+  'Caro-Kann Defense: Advance Variation': { level: 'Beginner', blurb: 'White pushes e5. Black develops the bishop outside the pawn chain.', ideas: ['Develop the light bishop to f5 before ...e6', 'Hit the center with ...c5', 'Keep everything protected'], notes: { 5: 'Advance Variation: White takes space with e5.' } },
+  'Caro-Kann Defense: Panov Attack': { level: 'Intermediate', blurb: 'White gets an isolated queen\'s pawn and active pieces.', ideas: ['Trade on d5 and play c4', 'White has the open lines, Black a solid position', 'Typical IQP middlegames with active play'], notes: { 7: 'The Panov: c4 attacks the center at once.' } },
+  'Pirc Defense': { level: 'Intermediate', blurb: 'Let White have the center, then strike at it with pieces and pawns.', ideas: ['Fianchetto the bishop to g7', 'Wait for White to overextend', 'Strike with ...c5 or ...e5 later'], notes: { 6: '...g6 prepares the bishop on g7.' } },
+  'Alekhine\'s Defense': { level: 'Intermediate', blurb: 'Tempt White into pushing pawns, then attack them.', ideas: ['Hit e4 right away with ...Nf6', 'Provoke White\'s pawns forward', 'Attack the overextended center later'], notes: { 2: 'Black attacks the e-pawn on the first move.', 4: 'The knight steps back to d5 after White chases it.' } },
+  'Modern Defense': { level: 'Intermediate', blurb: 'Fianchetto first and decide on the center later.', ideas: ['Play ...g6 and ...Bg7 immediately', 'Let White build, then undermine', 'Very flexible move orders'], notes: { 2: 'Develop the bishop on g7 before anything else.' } },
+  'Queen\'s Gambit Declined': { level: 'Beginner', blurb: 'Solid and classical. Black defends d5 and keeps the structure.', ideas: ['Protect d5 with ...e6', 'Develop knights and bishops naturally', 'Castle and free the position with ...c5 or ...dxc4'], notes: { 4: 'Black declines the pawn and defends d5.' } },
+  'Queen\'s Gambit Accepted': { level: 'Beginner', blurb: 'Take the pawn and give it back for a comfortable game.', ideas: ['Take on c4 and do not hold it', 'Develop and fight for the center with ...e6 and ...c5', 'Black gets an easy, healthy position'], notes: { 4: 'Black takes the offered pawn.' } },
+  'Slav Defense': { level: 'Intermediate', blurb: 'Support d5 with ...c6 and keep the bishop outside the pawns.', ideas: ['...c6 defends d5 without blocking the bishop', 'Develop the light bishop before ...e6', 'Very sturdy structure'], notes: { 4: 'The Slav: ...c6 supports d5 and keeps the bishop free.' } },
+  'Colle System': { level: 'Beginner', blurb: 'A simple setup: e3, Bd3, Nbd2, then e4.', ideas: ['Develop the knight to f3 and play e3', 'Place the bishop on d3 and castle', 'Break with e4 at the right moment'], notes: { 3: 'Solid development. The e-pawn will support the center.' } },
+  'Veresov Attack': { level: 'Beginner', blurb: 'Early Nc3 and Bg5: an easy attack with real teeth.', ideas: ['Develop the bishop to g5 before Black can', 'Follow with f3 and e4', 'Avoid mainstream theory'], notes: { 3: 'The Veresov: Nc3 before Nf3.' } },
+  'Blackmar-Diemer Gambit': { level: 'Intermediate', tag: 'gambit', blurb: 'Pawn sacrifice for a flood of attacking pieces.', ideas: ['Offer the e-pawn with e4', 'Recapture with a rapid attack on the kingside', 'Both bishops come out quickly'], notes: { 3: 'The Blackmar-Diemer: sacrifice a pawn for the attack.' } },
+  'Trompowsky Attack': { level: 'Intermediate', blurb: 'Pin the knight early and skip mountains of theory.', ideas: ['Bg5 hits the f6 knight at once', 'Aim for a double pawn if Black takes', 'Take Black out of book quickly'], notes: { 3: 'The Trompowsky: bishop out before the pawns.' } },
+  'Catalan Opening': { level: 'Intermediate', blurb: 'A bishop on the long diagonal with quiet, lasting pressure.', ideas: ['Fianchetto with g3 and Bg2', 'The bishop eyes the whole queenside', 'Slowly squeeze with small advantages'], notes: { 5: 'The Catalan: the bishop will live on g2.' } },
+  'King\'s Indian Defense': { level: 'Intermediate', blurb: 'Let White take the center, then attack it, then attack the king.', ideas: ['Fianchetto with ...g6 and ...Bg7', 'Break with ...e5 or ...c5', 'Often ends in a kingside pawn storm'], notes: { 6: '...Bg7 will aim at the center for the whole game.' } },
+  'Grunfeld Defense': { level: 'Advanced', blurb: 'Let White build a big center, then smash it.', ideas: ['Strike with ...d5 straight away', 'Hit the center from the side with ...c5 and the bishop on g7', 'Active pieces beat static pawns'], notes: { 6: '...d5 challenges the center at once.' } },
+  'Nimzo-Indian Defense': { level: 'Intermediate', blurb: 'Pin the knight and fight for e4 without a pawn.', ideas: ['...Bb4 pins the c3 knight', 'Control e4 with pieces', 'Trade the bishop for a knight to double White\'s pawns'], notes: { 6: 'The Nimzo pin: the bishop attacks the knight that guards e4.' } },
+  'Queen\'s Indian Defense': { level: 'Intermediate', blurb: 'A steady setup: ...b6 and ...Bb7 take control of e4.', ideas: ['Fianchetto the queen\'s bishop', 'Control e4 with pieces', 'Few weaknesses'], notes: { 6: '...b6 prepares the bishop on b7.' } },
+  'Benko Gambit': { level: 'Advanced', tag: 'gambit', blurb: 'Give a pawn for long-lasting pressure down the a- and b-files.', ideas: ['Sacrifice the b-pawn to open files', 'Fianchetto the king\'s bishop', 'Use the half-open files for a lasting initiative'], notes: { 6: '...b5! A pawn sacrifice to open the queenside.' } },
+  'Budapest Gambit': { level: 'Intermediate', tag: 'gambit', blurb: 'Sacrifice a pawn for quick pieces and a tricky trap or two.', ideas: ['Offer the e-pawn at move two', 'Win it back with active knights', 'Beware: stay careful with development'], notes: { 4: '...e5 offers a pawn right away for quick piece play.' } },
+  'Dutch Defense': { level: 'Intermediate', blurb: 'Fight for e4 with ...f5 and play for a kingside attack.', ideas: ['...f5 takes control of e4', 'Develop with ...Nf6 and ...g6', 'Aim for a strong kingside later'], notes: { 2: 'The Dutch: control the e4 square from move one.' } },
+  'Dutch Defense: Stonewall': { level: 'Intermediate', blurb: 'A strong wall of pawns: c6, d5, e6 and f5.', ideas: ['Build the f5, e6, d5, c6 wall', 'Keep a strong grip on e4', 'Play on the kingside with ...Qe8 and ...Qh5'], notes: { 8: 'The pawn wall is built: ...d5 completes it.' } },
+  'English Opening': { level: 'Intermediate', blurb: 'A flexible flank opening: control d5 and keep your options open.', ideas: ['c4 takes control of d5', 'Develop with Nc3, g3 and Bg2', 'Transpose into many setups'], notes: { 1: 'The English: control d5 without committing the center pawns.' } },
+  'Reti Opening': { level: 'Beginner', blurb: 'Develop first, take the center later. Hypermodern and simple.', ideas: ['Nf3 then fianchetto with g3 and Bg2', 'Fight for the center with pieces', 'Break with c4 or d4 at the right moment'], notes: { 1: 'The Reti: a knight first, and the center pawns later.' } },
+  'King\'s Indian Attack': { level: 'Beginner', blurb: 'A setup you can play against almost anything: Nf3, g3, Bg2, O-O, d3.', ideas: ['Play the same setup against many defences', 'Castle early', 'Break with e4 at the right moment'], notes: { 3: 'Fianchetto with g3, ready for the bishop on g2.' } },
+  'Bird Opening': { level: 'Intermediate', blurb: 'Take control of e5 with f4 and aim for a kingside attack.', ideas: ['f4 takes control of e5', 'Develop Nf3, e3 and Be2', 'Avoid weakening the king'], notes: { 1: 'The Bird: take e5 with the f-pawn.' } },
+  'Nimzo-Larsen Attack': { level: 'Intermediate', blurb: 'The bishop goes to b2 and pressures the center from a distance.', ideas: ['Fianchetto with b3 and Bb2', 'Pressure e5 from afar', 'Take Black out of known theory'], notes: { 1: 'b3 prepares the long diagonal for the bishop.' } },
+  'Grob Opening': { level: 'Intermediate', tag: 'trap', blurb: 'Meet with surprise: g4! can lead to tricks if Black is careless.', ideas: ['g4 grabs space on the kingside', 'The bishop on g2 targets b7', 'Risky: it only works with careful play'], notes: { 1: 'The Grob: a surprising flank pawn move.' } }
+};
+
+var OPEN_CATS = [
+  ['all', 'All'], ['open', 'Open games'], ['sicilian', 'Sicilian'], ['semi', '1.e4 defences'], ['qp', 'Queen\'s pawn'], ['indian', 'Indian'], ['flank', 'Flank'], ['gambit', 'Gambits and traps']
+];
+
+/* ---- Openings: library of lines you can learn, with live board previews and a fun trainer ---- */
+var OP = (function () {
+  var list = null, NAME = ['', 'pawn', 'knight', 'bishop', 'rook', 'queen', 'king'];
+  var CAP_PLY = 16;
+
+  /* a short, correct sentence for a move when no hand-written note exists */
+  function autoNote(pos, m, prevCap) {
+    var from = C.mFrom(m), to = C.mTo(m), fl = C.mFlags(m), pc = pos.b[from], t = pc & 7, col = pc >> 3, dest = C.sqName(to), s = '';
+    if (fl & (C.FL_CK | C.FL_CQ)) return 'Castles ' + (fl & C.FL_CK ? 'short' : 'long') + ': the king gets safe and a rook joins the game.';
+    var cap = !!(fl & C.FL_CAP), victim = cap ? ((fl & C.FL_EP) ? 1 : (pos.b[to] & 7)) : 0;
+    if (cap) s = prevCap === to ? 'Recaptures on ' + dest + ' to win the material back.' : 'Takes the ' + NAME[victim] + ' on ' + dest + '.';
+    else if (t === 1) s = (dest === 'e4' || dest === 'd4' || dest === 'e5' || dest === 'd5') ? 'Stakes a claim in the center.' : (dest[0] === 'c' || dest[0] === 'f') ? 'Pawn to ' + dest + ': gains space and helps the pieces.' : 'Pawn to ' + dest + ' for space and support.';
+    else if (t === 2 || t === 3) { var home = col === 0 ? 7 : 0; s = (from >> 4) === home ? 'Develops the ' + NAME[t] + ' to ' + dest + '.' : 'The ' + NAME[t] + ' goes to ' + dest + ' for a better square.'; }
+    else if (t === 4) s = 'The rook goes to the ' + dest[0] + '-file.';
+    else if (t === 5) s = 'The queen goes to ' + dest + '.';
+    else s = 'The king steps to ' + dest + '.';
+    pos.make(m); var chk = pos.inCheck(); pos.unmake();
+    return s + (chk ? ' It gives check.' : '');
+  }
+
+  function catOf(sans) {
+    var a = sans[0], b = sans[1];
+    if (a === 'e4') return b === 'e5' ? 'open' : b === 'c5' ? 'sicilian' : 'semi';
+    if (a === 'd4') return b === 'd5' ? 'qp' : 'indian';
+    return 'flank';
+  }
+
+  function finish(o) {
+    var pos = new C.Position();
+    for (var i = 0; i < o.moves.length; i++) { var m = pos.moveFromSan(o.moves[i][0]); if (!m) break; pos.make(m); }
+    o.fen = pos.fen(); o.cat = o.cat || catOf(o.moves.map(function (x) { return x[0]; }));
+    o.tags = o.tags || []; if (o.tag) o.tags.push(o.tag);
+    if (/Gambit|Fried Liver|Scholar|Wayward/.test(o.name) && o.tags.indexOf('gambit') < 0) o.tags.push('gambit');
+    return o;
+  }
+
+  function fromBook(e) {
+    var meta = OPEN_META[e.name] || {}, cap = meta.ply || CAP_PLY, sans = e.sans.slice(0, cap), pos = new C.Position(), moves = [], prevCap = -1;
+    for (var i = 0; i < sans.length; i++) {
+      var m = pos.moveFromSan(sans[i]); if (!m) break;
+      var note = (meta.notes && meta.notes[i + 1]) || autoNote(pos, m, prevCap);
+      prevCap = (C.mFlags(m) & C.FL_CAP) ? C.mTo(m) : -1;
+      moves.push([sans[i], note]); pos.make(m);
+    }
+    var fam = e.owner === 'w' ? 'An opening you play as White.' : 'A defence you play as Black.';
+    return finish({
+      id: 'b-' + e.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), name: e.name, side: e.owner, level: meta.level || 'Intermediate', eco: e.eco,
+      blurb: meta.blurb || (fam + ' Learn the first ' + Math.ceil(moves.length / 2) + ' moves.'), ideas: meta.ideas || ['Learn the first moves of the line', 'Notice which pieces it develops and where they go', 'Then play it from memory'],
+      moves: moves, tag: meta.tag, curated: !!meta.blurb
+    });
+  }
+
+  function build() {
+    if (list) return list;
+    var out = [], have = {};
+    CT.openings.forEach(function (o) { have[o.name] = 1; out.push(finish({ id: o.id, name: o.name, side: o.side, level: o.level, blurb: o.blurb, ideas: o.ideas, moves: o.moves, curated: true, eco: '' })); });
+    Book.all().forEach(function (e) {
+      if (!e.ok || e.len < 6 || have[e.name]) return; have[e.name] = 1;
+      out.push(fromBook(e));
+    });
+    list = out; return list;
+  }
+  function get(id) { var l = build(); for (var i = 0; i < l.length; i++) if (l[i].id === id) return l[i]; return null; }
+
+  function stars(id) {
+    var s = (progress.opstars || {})[id] || 0, p = progress.openings[id];
+    if (!s && p === 'mastered') s = 2; if (!s && p === 'learned') s = 1; return s;
+  }
+  function starRow(n, size) {
+    var d = h('span', { class: 'ostars', 'aria-label': n + ' of 3 stars' });
+    for (var i = 0; i < 3; i++) d.appendChild(h('span', { class: i < n ? 'on' : '', html: icon('star', size || 14) }));
+    return d;
+  }
+  function setStars(id, n) { progress.opstars = progress.opstars || {}; if ((progress.opstars[id] || 0) < n) { progress.opstars[id] = n; saveProgress(); } }
+  return { all: build, get: get, stars: stars, starRow: starRow, setStars: setStars, CAP_PLY: CAP_PLY };
+})();
+
+/* A board that plays an opening line on a loop. Only runs while visible, so a long library stays light. */
+function LivePreview(o, size, opts) {
+  opts = opts || {};
+  var board = new BoardView({ orientation: o.side === 'b' ? 'b' : 'w', coords: false }); board.locked = true;
+  var wrap = h('div', { class: 'mini-board', style: '--bs:' + size + 'px' }, board.root);
+  var timers = [], running = false, dead = false, pos = null;
+  var still = new C.Position(o.fen); board.setPos(still, { noAnim: true });
+  var reduce = false; try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { }
+  function clear() { timers.forEach(clearTimeout); timers = []; }
+  function T(f, ms) { timers.push(setTimeout(f, ms)); }
+  function cycle() {
+    if (dead || !running) return;
+    pos = new C.Position(); board.setPos(pos, { noAnim: true }); board.setMarks('last', {});
+    var i = 0, gap = opts.gap || 620;
+    (function step() {
+      if (dead || !running) return;
+      if (i >= o.moves.length) { T(cycle, opts.hold || 2600); return; }
+      var m = pos.moveFromSan(o.moves[i][0]); if (!m) { T(cycle, 2600); return; }
+      var anim = board.animFor(pos, m); pos.make(m); board.setPos(pos, { anim: anim }); board.setMarks('last', lastMarks(m)); board.setMarks('check', checkMarks(pos)); i++;
+      if (opts.onStep) opts.onStep(i, o.moves.length);
+      T(step, i === 1 ? gap + 300 : gap);
+    })();
+  }
+  return {
+    el: wrap, board: board,
+    start: function (delay) { if (reduce || running || dead) return; running = true; T(cycle, delay || 0); },
+    stop: function () { if (!running) return; running = false; clear(); board.setPos(new C.Position(o.fen), { noAnim: true }); board.setMarks('last', {}); board.setMarks('check', {}); },
+    destroy: function () { dead = true; running = false; clear(); }
+  };
+}
+
+function viewOpenings(root, param) {
+  var cleanup = null;
+  function list() {
+    if (cleanup) { cleanup(); cleanup = null; }
+    root.textContent = '';
+    root.scrollTop = 0;
+    var all = OP.all(), dead = false, previews = [], io = null, st = { side: 'all', cat: 'all', q: '' };
+    var learned = all.filter(function (o) { return OP.stars(o.id) >= 1; }).length, mastered = all.filter(function (o) { return OP.stars(o.id) >= 2; }).length, gold = all.filter(function (o) { return OP.stars(o.id) >= 3; }).length;
+    var page = h('div', { class: 'page' });
+    page.appendChild(h('div', { class: 'page-h' }, h('div', null, h('span', { class: 'eyebrow', text: 'Openings' }), h('h1', { text: 'Opening library' }), h('p', { text: all.length + ' openings. Every board plays its line live: watch one, then learn it move by move.' }))));
+
+    // opening of the day
+    var di = 0, dk = dayKey(); for (var k = 0; k < dk.length; k++) di = (di * 31 + dk.charCodeAt(k)) >>> 0;
+    var curated = all.filter(function (o) { return o.curated; }); var dayO = curated[di % curated.length];
+    var heroLive, heroEl;
+    var counter = h('span', { class: 'chip', text: '' });
+    heroLive = LivePreview(dayO, 300, { gap: 800, hold: 3200, onStep: function (i, n) { counter.textContent = 'Move ' + i + ' of ' + n; } });
+    previews.push(heroLive);
+    page.appendChild(h('div', { class: 'ophero' },
+      h('div', { class: 'ophero-t' },
+        h('span', { class: 'eyebrow', text: 'Opening of the day' }), h('h2', { text: dayO.name }), h('p', { text: dayO.blurb }),
+        h('div', { class: 'row', style: 'gap:8px' }, h('span', { class: 'chip gold', text: 'You play ' + (dayO.side === 'w' ? 'White' : 'Black') }), h('span', { class: 'chip', text: dayO.level }), counter),
+        h('div', { class: 'row', style: 'margin-top:18px' }, ibtn('right', 'Learn this opening', 'btn pri', function () { detail(dayO); }))),
+      (heroEl = h('div', { class: 'ophero-b' }, heroLive.el))));
+
+    // progress strip
+    page.appendChild(h('div', { class: 'opstrip' },
+      [['Learned', learned], ['Mastered', mastered], ['Three stars', gold], ['In the library', all.length]].map(function (t) { return h('div', null, h('b', { text: String(t[1]) }), h('span', { text: t[0] })); })));
+
+    // filters
+    var seg = h('div', { class: 'seg' }), chips = h('div', { class: 'chips' }), q = h('input', { class: 'field opsearch', placeholder: 'Search openings: Sicilian, Italian, gambit…' });
+    [['all', 'Both sides'], ['w', 'As White'], ['b', 'As Black']].forEach(function (s) { seg.appendChild(h('button', { class: st.side === s[0] ? 'on' : '', text: s[1], onclick: function () { st.side = s[0]; Array.prototype.forEach.call(seg.children, function (b, i) { b.classList.toggle('on', ['all', 'w', 'b'][i] === st.side); }); fill(); } })); });
+    OPEN_CATS.forEach(function (c) { chips.appendChild(h('button', { class: 'chip-b' + (st.cat === c[0] ? ' on' : ''), text: c[1], onclick: function () { st.cat = c[0]; Array.prototype.forEach.call(chips.children, function (b, i) { b.classList.toggle('on', OPEN_CATS[i][0] === st.cat); }); fill(); } })); });
+    q.addEventListener('input', function () { st.q = q.value.trim().toLowerCase(); fill(); });
+    page.appendChild(h('div', { class: 'opfilters' }, h('div', { class: 'row', style: 'gap:14px;justify-content:space-between' }, seg, q), chips));
+
+    var grid = h('div', { class: 'opgrid' }), count = h('p', { class: 'muted opcount' });
+    page.append(count, grid);
+    root.appendChild(page);
+
+    function match(o) {
+      if (st.side !== 'all' && o.side !== st.side) return false;
+      if (st.cat === 'gambit') { if (o.tags.indexOf('gambit') < 0 && o.tags.indexOf('trap') < 0) return false; }
+      else if (st.cat !== 'all' && o.cat !== st.cat) return false;
+      if (st.q && (o.name + ' ' + o.blurb + ' ' + o.tags.join(' ') + ' ' + (o.eco || '')).toLowerCase().indexOf(st.q) < 0) return false;
+      return true;
+    }
+    function ensureIO() {
+      if (io || typeof IntersectionObserver === 'undefined') return;
+      io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { var p = e.target.__lp; if (!p) { if (e.isIntersecting && e.target.__make) e.target.__make(); p = e.target.__lp; } if (!p) return; if (e.isIntersecting) p.start(e.target.__delay || 0); else p.stop(); });
+      }, { rootMargin: '120px' });
+    }
+    function card(o, i) {
+      var holder = h('div', { class: 'opboard' });
+      var el = h('button', { class: 'opcard', onclick: function () { detail(o); } },
+        holder,
+        h('div', { class: 'opbody' },
+          h('div', { class: 'opmeta' }, h('span', { class: 'sidedot ' + o.side }), h('span', { text: (o.side === 'w' ? 'White' : 'Black') + ' · ' + o.level }), h('span', { class: 'sp' }), OP.starRow(OP.stars(o.id), 13)),
+          h('h4', { text: o.name }), h('p', { text: o.blurb }),
+          o.tags.length ? h('div', { class: 'row', style: 'gap:6px;margin-top:2px' }, o.tags.filter(function (t, j, a) { return a.indexOf(t) === j; }).map(function (t) { return h('span', { class: 'chip', text: t === 'trap' ? 'Trap' : 'Gambit' }); })) : null));
+      el.__delay = (i % 6) * 220;
+      el.__make = function () { var lp = LivePreview(o, 214, { gap: 560, hold: 2400 }); previews.push(lp); el.__lp = lp; holder.appendChild(lp.el); };
+      if (io) io.observe(el); else el.__make();
+      return el;
+    }
+    function fill() {
+      previews = previews.filter(function (p) { if (p === heroLive) return true; p.destroy(); return false; });
+      if (io) { io.disconnect(); io.observe(heroEl); } else ensureIO();
+      grid.textContent = '';
+      var ms = all.filter(match); count.textContent = ms.length + (ms.length === 1 ? ' opening' : ' openings');
+      if (!ms.length) { grid.appendChild(h('p', { class: 'muted', text: 'Nothing matches. Try a different filter.' })); return; }
+      ms.forEach(function (o, i) { grid.appendChild(card(o, i)); });
+    }
+    ensureIO(); heroEl.__lp = heroLive; fill();
+    if (!io) heroLive.start(600);
+    cleanup = function () { dead = true; if (io) io.disconnect(); previews.forEach(function (p) { p.destroy(); }); };
+  }
+
+  /* ---- one opening: watch, learn, practise ---- */
+  function detail(o) {
+    if (cleanup) { cleanup(); cleanup = null; }
+    root.textContent = '';
+    root.scrollTop = 0;
+    var S = mkStage({ bars: false }), board = S.board, mode = 'learn', ctl = null, watchT = [], over = false;
+    S.panel.classList.add('drillp');
+    var total = o.moves.length, us = o.side === 'b' ? 1 : 0;
+    var seg = h('div', { class: 'seg wide' });
+    var MODES = [['watch', 'Watch'], ['learn', 'Learn it'], ['practice', 'From memory']];
+    MODES.forEach(function (m) { seg.appendChild(h('button', { class: m[0] === mode ? 'on' : '', text: m[1], onclick: function () { setMode(m[0]); } })); });
+    var starBox = h('div', { class: 'row', style: 'gap:10px' });
+    var head = h('div', { class: 'dhead' }), body = h('div', { class: 'dbody' });
+    var counter = h('b', { text: '0 of ' + total }), segs = h('div', { class: 'segs fine' }), story = h('div', { class: 'story' }), fb = h('div'), hist = h('div', { class: 'ohist' }), btns = h('div', { class: 'dbtns' }), result = h('div');
+    for (var i = 0; i < total; i++) segs.appendChild(h('i'));
+    function setSegs(n) { Array.prototype.forEach.call(segs.children, function (e, i) { e.classList.toggle('on', i < n); }); counter.textContent = n + ' of ' + total; }
+    head.append(
+      h('button', { class: 'back', html: icon('left', 16) + '<span>All openings</span>', onclick: list }),
+      h('div', { class: 'dh', style: 'margin-top:14px' }, h('span', { class: 'eyebrow', text: (OPEN_CATS.filter(function (c) { return c[0] === o.cat; })[0] || ['', ''])[1] + (o.eco ? ' · ' + o.eco : '') }), h('span', { class: 'sidechip' }, h('i', { class: o.side }), h('span', { text: 'You play ' + (o.side === 'w' ? 'White' : 'Black') }))),
+      h('h2', { class: 'dt', style: 'margin-bottom:12px', text: o.name }),
+      h('div', { class: 'row', style: 'gap:8px;margin-bottom:14px' }, h('span', { class: 'chip', text: o.level }), o.tags.indexOf('trap') >= 0 ? h('span', { class: 'chip gold', text: 'Trap' }) : (o.tags.indexOf('gambit') >= 0 ? h('span', { class: 'chip gold', text: 'Gambit' }) : h('span', { style: 'display:none' })), h('span', { class: 'sp' }), starBox),
+      h('p', { class: 'dprompt', text: o.blurb }),
+      seg);
+    body.append(h('div', { class: 'counter' }, counter, h('span', { class: 'muted', text: 'moves' })), segs, story, fb, hist, btns, result);
+    var ideasBox = h('div', { class: 'ideasbox' }, h('span', { class: 'eyebrow', text: 'Key ideas' }), h('div', { class: 'ideas' }, o.ideas.map(function (t, i) { return h('div', null, h('b', { text: String(i + 1) }), h('span', { text: t })); })));
+    S.panel.append(h('div', { class: 'box drill opdetail' }, head, body, ideasBox));
+    root.appendChild(h('div', { class: 'page' }, S.stage));
+
+    function paintStars() { starBox.textContent = ''; starBox.append(h('span', { class: 'muted', style: 'font-size:12.5px', text: ['Not started', 'Learned', 'Mastered', 'Three stars'][OP.stars(o.id)] }), OP.starRow(OP.stars(o.id), 16)); }
+    function numOf(i) { return Math.floor(i / 2) + 1; }
+    function showStory(i, san, note, mine, dim) {
+      story.textContent = '';
+      story.className = 'story' + (mine ? ' mine' : ' theirs');
+      story.append(h('div', { class: 'sh' }, h('span', { text: numOf(i) + (i % 2 ? '…' : '.') }), h('b', { text: san }), h('span', { class: 'who', text: (i % 2 === 0 ? 'White' : 'Black') + (mine ? ' · you' : ' · opponent') })), h('p', { text: note }));
+    }
+    function addHist(i, san, mine) { hist.appendChild(h('span', { class: mine ? 'mine' : '', text: (i % 2 === 0 ? numOf(i) + '. ' : '') + san })); }
+    function resetUi(prompt) {
+      story.textContent = ''; story.className = 'story idle'; story.appendChild(h('p', { text: prompt }));
+      fb.textContent = ''; hist.textContent = ''; result.textContent = ''; setSegs(0); paintStars();
+    }
+    function clearTimers() { watchT.forEach(clearTimeout); watchT = []; }
+    function stopAll() { clearTimers(); if (ctl) { ctl.destroy(); ctl = null; } }
+
+    function setMode(m) {
+      mode = m; Array.prototype.forEach.call(seg.children, function (b, i) { b.classList.toggle('on', MODES[i][0] === mode); }); start();
+    }
+    function buttons(list) { btns.textContent = ''; list.forEach(function (b) { if (b) btns.appendChild(b); }); }
+    function playOut() {
+      go('play', { autostart: true, color: us, profile: { name: 'Club', elo: 1300, start: { kind: 'fen', fen: o.fen, handicap: 'none', drill: '' }, color: us === 0 ? 'w' : 'b', coach: true } }, true);
+    }
+    function nextOpening() {
+      var l = OP.all().filter(function (x) { return x.cat === o.cat; }), i = l.indexOf(o); detail(l[(i + 1) % l.length]);
+    }
+    function doneCard(stars, lead, xp) {
+      result.textContent = '';
+      var c = h('div', { class: 'opresult' }, h('div', { class: 'big-stars' }, OP.starRow(stars, 34)), h('h3', { text: lead }), h('p', { class: 'muted', text: xp }));
+      result.appendChild(c);
+      buttons([
+        ibtn('right', 'Play it out against the computer', 'btn pri', playOut),
+        mode === 'learn' ? h('button', { class: 'btn', text: 'Now from memory', onclick: function () { setMode('practice'); } }) : h('button', { class: 'btn', text: 'Try again', onclick: start }),
+        h('button', { class: 'btn ghost', text: 'Next opening', onclick: nextOpening })
+      ]);
+    }
+
+    function start() {
+      stopAll(); board.setArrows([]); board.setMarks('extra', {});
+      board.locked = false;
+      if (mode === 'watch') return startWatch();
+      resetUi(mode === 'learn' ? 'Follow the green arrow. Every move is explained as you play it.' : 'No arrows this time. Play your side of the line from memory. Two slips show a hint.');
+      buttons([ibtn('bulb', 'Hint', 'btn', function () { ctl && ctl.hint(); }), h('button', { class: 'btn ghost', text: 'Restart', onclick: start })]);
+      ctl = runLine({
+        board: board, fen: CT.START, side: o.side, moves: o.moves, guided: mode === 'learn',
+        onPlay: function (e) { showStory(e.idx, e.san, e.comment, e.mine); addHist(e.idx, e.san, e.mine); fb.textContent = ''; setSegs(e.idx + 1); },
+        onMistake: function (n, exp) { fb.textContent = ''; fb.appendChild(banner(mode === 'learn' ? 'Not that one. The book move is ' + exp + '.' : (n >= 2 ? 'Not that one. Look at the hint arrow.' : 'Not the book move. Think about what this opening wants.'), 'no')); },
+        onDone: function (r) {
+          board.setArrows([]);
+          if (mode === 'practice') {
+            var good = r.mistakes <= 2, st = good ? (r.mistakes === 0 ? 3 : 2) : 1;
+            if (good) { var first = progress.openings[o.id] !== 'mastered'; progress.openings[o.id] = 'mastered'; if (first) Stats.award(40, 'opening mastered'); else Stats.check(); }
+            else if (!progress.openings[o.id]) progress.openings[o.id] = 'learned';
+            OP.setStars(o.id, st); saveProgress(); celebrate(board); paintStars();
+            doneCard(st, good ? (r.mistakes === 0 ? 'Flawless. Three stars.' : 'Mastered, with ' + r.mistakes + ' slip' + (r.mistakes > 1 ? 's' : '') + '.') : 'You made it through, with ' + r.mistakes + ' slips.', good ? (r.mistakes === 0 ? 'No slips at all. You know this line cold.' : 'Play it again with no slips to earn the third star.') : 'Two slips or fewer counts as mastered. Learn it once more, then try again.');
+          } else {
+            if (!progress.openings[o.id]) { progress.openings[o.id] = 'learned'; Stats.award(15, 'opening learned'); }
+            OP.setStars(o.id, 1); saveProgress(); paintStars();
+            doneCard(1, 'You played the whole line.', 'Now switch to From memory to turn it into two stars, then three.');
+          }
+        }
+      });
+    }
+
+    function startWatch() {
+      resetUi('Sit back. The line plays itself with a short note on every move.');
+      var pos = new C.Position(); board.setOrientation(o.side === 'b' ? 'b' : 'w'); board.setPos(pos, { noAnim: true }); board.setMarks('last', {}); board.setMarks('check', {}); board.locked = true; board.mode = null;
+      buttons([h('button', { class: 'btn', text: 'Pause', onclick: function () { paused = !paused; this.textContent = paused ? 'Resume' : 'Pause'; } }), h('button', { class: 'btn ghost', text: 'Replay', onclick: start })]);
+      var i = 0, paused = false;
+      function step() {
+        if (over) return; if (paused) { watchT.push(setTimeout(step, 300)); return; }
+        if (i >= total) {
+          buttons([ibtn('right', 'Learn it move by move', 'btn pri', function () { setMode('learn'); }), h('button', { class: 'btn', text: 'Watch again', onclick: start })]); return;
+        }
+        var m = pos.moveFromSan(o.moves[i][0]); if (!m) return;
+        var anim = board.animFor(pos, m), mine = (i % 2 === 0) === (us === 0);
+        pos.make(m); board.setPos(pos, { anim: anim }); board.setMarks('last', lastMarks(m)); board.setMarks('check', checkMarks(pos));
+        showStory(i, o.moves[i][0], o.moves[i][1], mine); addHist(i, o.moves[i][0], mine); setSegs(i + 1); i++;
+        watchT.push(setTimeout(step, 2600));
+      }
+      watchT.push(setTimeout(step, 700));
+    }
+    paintStars(); start();
+    cleanup = function () { over = true; stopAll(); };
+  }
+  var pre = param && OP.get(param);
+  if (pre) detail(pre); else list();
+  return function () { if (cleanup) cleanup(); };
 }
 
 /* ---- Review: your own mistakes, brought back until you stop repeating them (spaced repetition) ---- */
@@ -6537,12 +6976,12 @@ function viewCalc(root) {
     if (c.phase === 'list') {
       body.append(h('p', { class: 'dprompt', html: 'List every <b>check</b> and <b>capture</b> for ' + side + '. Play each one on the board and I will tick it off.' }),
         h('div', { class: 'counter' }, h('b', { text: c.found.length + ' of ' + N }), h('span', { class: 'muted', text: 'found' })), segBar(N, c.found.length));
-      if (c.found.length) body.appendChild(h('div', { class: 'found' }, c.found.map(function (u) { return h('span', { text: san(u) }); })));
+      if (c.found.length) body.appendChild(h('div', { class: 'dfound' }, c.found.map(function (u) { return h('span', { text: san(u) }); })));
       if (c.msg) body.appendChild(banner(c.msg, c.kind));
       body.appendChild(h('div', { class: 'dbtns' }, ibtn('right', c.found.length === N ? 'Choose the move' : 'I think that is all of them', 'btn pri', toBest)));
     } else if (c.phase === 'best') {
       body.append(h('p', { class: 'dprompt', html: 'Now choose the <b>best move</b> for ' + side + '. Look back at your list: one of those moves usually decides it.' }));
-      if (c.found.length) body.appendChild(h('div', { class: 'found' }, c.found.map(function (u) { return h('span', { text: san(u) }); })));
+      if (c.found.length) body.appendChild(h('div', { class: 'dfound' }, c.found.map(function (u) { return h('span', { text: san(u) }); })));
       if (c.msg) body.appendChild(banner(c.msg, c.kind));
       body.appendChild(h('div', { class: 'dbtns' }, h('button', { class: 'btn ghost', text: 'Show me the answer', onclick: function () { finish(false, true); } })));
     } else {
@@ -7117,21 +7556,52 @@ function viewTrain(root) {
 }
 
 /* ---- Settings ---- */
+function sRow(title, desc, control, cls) { return h('div', { class: 'srow' + (cls ? ' ' + cls : '') }, h('div', { class: 'st' }, h('b', { text: title }), desc ? h('span', { text: desc }) : h('span', { style: 'display:none' })), control ? h('div', { class: 'sc' }, control) : h('span', { style: 'display:none' })); }
+function sSect(id, title, desc, rows) { return h('section', { class: 'sect', id: 'set-' + id }, h('h2', { class: 'sect-h', text: title }), desc ? h('p', { class: 'sect-d', text: desc }) : h('span', { style: 'display:none' }), h('div', { class: 'scard' }, rows)); }
+function sSwitch(label, on, fn) { var b = h('button', { class: 'sw' + (on ? ' on' : ''), role: 'switch', 'aria-label': label, 'aria-checked': on ? 'true' : 'false' }); b.addEventListener('click', function () { var now = !b.classList.contains('on'); b.classList.toggle('on', now); b.setAttribute('aria-checked', now ? 'true' : 'false'); fn(now); }); return b; }
+
 function viewSettings(root) {
-  var N = Notify.native();
-  var page = h('div', { class: 'page narrow' }, h('div', { class: 'page-h' }, h('div', null, h('span', { class: 'eyebrow', text: 'Settings' }), h('h1', { text: 'Settings' }), h('p', { text: 'Goals, reminders and your data.' }))));
-  var grid = h('div', { class: 'setgrid' });
-  // goal
-  var goalSeg = h('div', { class: 'seg' });
-  [[30, 'Light'], [50, 'Regular'], [100, 'Serious']].forEach(function (g) {
-    goalSeg.appendChild(h('button', { class: ST.goal === g[0] ? 'on' : '', text: g[1] + ' · ' + g[0] + ' XP', onclick: function () { ST.goal = g[0]; saveStats(); Array.prototype.forEach.call(goalSeg.children, function (b) { b.classList.remove('on'); }); this.classList.add('on'); } }));
+  var N = Notify.native(), sects = [];
+  var page = h('div', { class: 'page narrow setpage' }, h('div', { class: 'page-h' }, h('div', null, h('span', { class: 'eyebrow', text: 'Settings' }), h('h1', { text: 'Settings' }), h('p', { text: 'Make Knightly play, look and remind you the way you like.' }))));
+
+  // ---- Playing ----
+  sects.push(['playing', 'Playing', sSect('playing', 'Playing', 'How games against the computer behave.', [
+    sRow('Premoves', 'Queue a move while the opponent is thinking. It plays by itself if it is still legal.', sSwitch('Premoves', !settings.noPremove, function (on) { settings.noPremove = !on; saveSettings(); })),
+    sRow('Bots can resign', 'Turn this off and bots will always play on, even when they are losing badly.', sSwitch('Bots can resign', !settings.noResign, function (on) { settings.noResign = !on; saveSettings(); })),
+    sRow('Threat check', 'In coached games, the coach asks what their last move is threatening before you reply. Premoves pause while it is on.', sSwitch('Threat check', !!settings.threatCheck, function (on) { settings.threatCheck = on; saveSettings(); }))
+  ])]);
+
+  // ---- Appearance ----
+  var themes = h('div', { class: 'themes' });
+  [['slate', 'Stone', '#e8e6df', '#858f8a'], ['wood', 'Wood', '#efd9b5', '#b08358'], ['moss', 'Green', '#ebecd3', '#739552']].forEach(function (o) {
+    var b = h('button', { class: 'theme' + ((settings.board || 'slate') === o[0] ? ' on' : ''), 'aria-label': 'Board theme ' + o[1], style: '--l:' + o[2] + ';--d:' + o[3] }, h('i'), h('span', { text: o[1] }));
+    b.addEventListener('click', function () {
+      settings.board = o[0]; saveSettings(); applyBoard();
+      Array.prototype.forEach.call(themes.children, function (x) { x.classList.remove('on'); }); b.classList.add('on');
+      Array.prototype.forEach.call(document.querySelectorAll('.nav .swatch'), function (x, k) { x.classList.toggle('on', ['slate', 'wood', 'moss'][k] === o[0]); });
+    });
+    themes.appendChild(b);
   });
-  grid.appendChild(h('div', { class: 'box' }, h('h3', { text: 'Daily goal' }), h('p', { class: 'muted', text: 'Reach your goal each day to grow your streak. A lesson is worth 50 XP, a puzzle 20, a daily puzzle 30, a finished game 30 or more.' }), goalSeg));
-  // reminders
-  var remSw = h('button', { class: 'sw' + (ST.rem.on ? ' on' : ''), role: 'switch', 'aria-label': 'Daily reminder' });
-  var saverSw = h('button', { class: 'sw' + (ST.rem.saver ? ' on' : ''), role: 'switch', 'aria-label': 'Streak saver' });
+  sects.push(['appearance', 'Appearance', sSect('appearance', 'Appearance and sound', 'Board colours and move sounds.', [
+    sRow('Board theme', 'Applies to every board in the app.', null, 'block'),
+    sRow('Sound effects', 'Moves, captures and checks make a sound.', sSwitch('Sound', !!settings.sound, function (on) { settings.sound = on; saveSettings(); if (on) sfx('move'); }))
+  ])]);
+  sects[sects.length - 1][2].querySelector('.srow.block').appendChild(themes);
+
+  // ---- Goals ----
+  var goalBox = h('div', { class: 'goalopts' });
+  [[30, 'Light', 'A quick puzzle a day'], [50, 'Regular', 'A lesson or a few puzzles'], [100, 'Serious', 'A real daily session']].forEach(function (g) {
+    var b = h('button', { class: 'goalopt' + (ST.goal === g[0] ? ' on' : '') }, h('b', { text: String(g[0]) }), h('span', { class: 'gx', text: 'XP a day' }), h('span', { class: 'gl2', text: g[1] }), h('span', { class: 'gd', text: g[2] }));
+    b.addEventListener('click', function () { ST.goal = g[0]; saveStats(); Array.prototype.forEach.call(goalBox.children, function (x) { x.classList.remove('on'); }); b.classList.add('on'); });
+    goalBox.appendChild(b);
+  });
+  var goalRow = sRow('Daily goal', 'Hit it each day to grow your streak. A lesson is worth 50 XP, a puzzle 20, the daily puzzle 30 and a finished game 30 or more.', null, 'block');
+  goalRow.appendChild(goalBox);
+  sects.push(['goal', 'Goal', sSect('goal', 'Daily goal', null, [goalRow])]);
+
+  // ---- Reminders ----
   var time = h('input', { type: 'time', class: 'field time', value: ST.rem.time });
-  var status = h('p', { class: 'muted', style: 'font-size:13px' });
+  var status = h('span');
   function permText() {
     var p = Notify.permission();
     if (N) return 'Desktop notifications are on. Reminders arrive even when the window is closed, as long as Knightly is running in the tray.';
@@ -7141,69 +7611,63 @@ function viewSettings(root) {
     return 'Allow notifications to get reminders outside the app.';
   }
   function refreshStatus() { status.textContent = permText(); }
-  remSw.addEventListener('click', function () {
-    ST.rem.on = !ST.rem.on; remSw.classList.toggle('on', ST.rem.on); saveStats();
-    if (ST.rem.on && !N && Notify.permission() === 'default') Notify.request().then(function () { refreshStatus(); });
-  });
-  saverSw.addEventListener('click', function () { ST.rem.saver = !ST.rem.saver; saverSw.classList.toggle('on', ST.rem.saver); saveStats(); });
+  var timeRow = sRow('Reminder time', 'When the nudge arrives, if you have not hit your goal yet.', time);
+  function dim() { timeRow.classList.toggle('off', !ST.rem.on); }
   time.addEventListener('change', function () { if (time.value) { ST.rem.time = time.value; ST.rem.fired = ''; saveStats(); } });
   refreshStatus();
-  grid.appendChild(h('div', { class: 'box' }, h('h3', { text: 'Reminders' }),
-    h('div', { class: 'tog' }, h('div', null, h('b', { text: 'Daily practice reminder' }), h('div', { class: 'muted', text: 'A nudge at your chosen time if you have not hit your goal.' })), remSw),
-    h('div', { class: 'tog' }, h('span', { text: 'Reminder time' }), time),
-    h('div', { class: 'tog' }, h('div', null, h('b', { text: 'Streak saver' }), h('div', { class: 'muted', text: 'An evening alert when your streak is about to end.' })), saverSw),
-    status,
-    h('div', { class: 'row', style: 'margin-top:8px' },
-      ibtn('bell', 'Send a test', 'btn sm', function () { var how = Notify.show('Knightly', 'Notifications are working. Time for a puzzle.'); if (how === 'toast') refreshStatus(); }),
-      Notify.permission() === 'default' && !N ? ibtn('bell', 'Allow notifications', 'btn sm', function () { Notify.request().then(refreshStatus); }) : null)));
-  // desktop prefs
+  var testBtns = [ibtn('bell', 'Send a test', 'btn sm', function () { var how = Notify.show('Knightly', 'Notifications are working. Time for a puzzle.'); if (how === 'toast') refreshStatus(); })];
+  if (Notify.permission() === 'default' && !N) testBtns.push(ibtn('bell', 'Allow notifications', 'btn sm', function () { Notify.request().then(refreshStatus); }));
+  var notifRow = h('div', { class: 'srow' }, h('div', { class: 'st' }, h('b', { text: 'Notifications' }), status), h('div', { class: 'sc' }, testBtns));
+  sects.push(['reminders', 'Reminders', sSect('reminders', 'Reminders', 'Gentle nudges that keep your streak alive.', [
+    sRow('Daily practice reminder', 'A nudge at your chosen time if you have not hit your goal.', sSwitch('Daily reminder', !!ST.rem.on, function (on) { ST.rem.on = on; saveStats(); dim(); if (on && !N && Notify.permission() === 'default') Notify.request().then(function () { refreshStatus(); }); })),
+    timeRow,
+    sRow('Streak saver', 'An evening alert when your streak is about to end.', sSwitch('Streak saver', !!ST.rem.saver, function (on) { ST.rem.saver = on; saveStats(); })),
+    notifRow
+  ])]); dim();
+
+  // ---- Desktop ----
   if (N && N.getPrefs) {
-    var launchSw = h('button', { class: 'sw', role: 'switch', 'aria-label': 'Launch at login' }), traySw = h('button', { class: 'sw', role: 'switch', 'aria-label': 'Keep running in tray' });
     var prefs = { launch: false, tray: true };
+    var traySw = sSwitch('Keep running in tray', true, function (on) { prefs.tray = on; N.setPrefs(prefs); });
+    var launchSw = sSwitch('Launch at login', false, function (on) { prefs.launch = on; N.setPrefs(prefs); });
     Promise.resolve(N.getPrefs()).then(function (p) { prefs = p || prefs; launchSw.classList.toggle('on', !!prefs.launch); traySw.classList.toggle('on', !!prefs.tray); });
-    launchSw.addEventListener('click', function () { prefs.launch = !prefs.launch; launchSw.classList.toggle('on', prefs.launch); N.setPrefs(prefs); });
-    traySw.addEventListener('click', function () { prefs.tray = !prefs.tray; traySw.classList.toggle('on', prefs.tray); N.setPrefs(prefs); });
-    grid.appendChild(h('div', { class: 'box' }, h('h3', { text: 'Desktop app' }),
-      h('div', { class: 'tog' }, h('div', null, h('b', { text: 'Keep running in the tray' }), h('div', { class: 'muted', text: 'Closing the window keeps Knightly alive so reminders still arrive.' })), traySw),
-      h('div', { class: 'tog' }, h('div', null, h('b', { text: 'Launch at login' }), h('div', { class: 'muted', text: 'Start quietly in the tray when you sign in.' })), launchSw),
-      (function () {
-        var st = h('div', { class: 'muted' }), btn = h('button', { class: 'btn sm' });
-        function paint() {
-          var u = UPD.s || {}; btn.onclick = null;
-          if (u.state === 'ready') { st.textContent = 'Knightly ' + u.version + ' is ready to install.'; btn.textContent = 'Restart now'; btn.className = 'btn pri sm'; btn.onclick = function () { N.installUpdate(); }; }
-          else { st.textContent = u.state === 'checking' ? 'Checking…' : u.state === 'downloading' ? 'Downloading ' + (u.version || 'the update') + '…' : u.state === 'error' ? (u.msg || 'Could not check.') : u.state === 'current' ? 'You are on the latest version.' : 'Knightly checks for updates each time it starts.'; btn.textContent = 'Check for updates'; btn.className = 'btn sm'; btn.onclick = function () { N.checkUpdate(); }; }
-        }
-        UPD.subs.push(paint); paint();
-        return h('div', { class: 'tog' }, h('div', null, h('b', { text: 'Updates' }), st), btn);
-      })()));
+    var upStatus = h('span'), upBtn = h('button', { class: 'btn sm' });
+    function paintUp() {
+      var u = UPD.s || {}; upBtn.onclick = null;
+      if (u.state === 'ready') { upStatus.textContent = 'Knightly ' + u.version + ' is ready to install.'; upBtn.textContent = 'Restart now'; upBtn.className = 'btn pri sm'; upBtn.onclick = function () { N.installUpdate(); }; }
+      else {
+        upStatus.textContent = u.state === 'checking' ? 'Checking for updates…' : u.state === 'downloading' ? 'Downloading ' + (u.version || 'the update') + '…' : u.state === 'error' ? (u.msg || 'Could not check.') : u.state === 'current' ? 'You are on the latest version.' : 'Knightly checks for updates each time it starts.';
+        upBtn.textContent = 'Check for updates'; upBtn.className = 'btn sm'; upBtn.onclick = function () { N.checkUpdate(); };
+      }
+    }
+    UPD.subs.push(paintUp); paintUp();
+    sects.push(['desktop', 'Desktop', sSect('desktop', 'Desktop app', 'Tray, start-up and updates for the installed app.', [
+      sRow('Keep running in the tray', 'Closing the window keeps Knightly alive so reminders still arrive.', traySw),
+      sRow('Launch at login', 'Start quietly in the tray when you sign in.', launchSw),
+      h('div', { class: 'srow' }, h('div', { class: 'st' }, h('b', { text: 'Updates' }), upStatus), h('div', { class: 'sc' }, upBtn))
+    ])]);
   } else {
-    grid.appendChild(h('div', { class: 'box' }, h('h3', { text: 'Desktop app' }), h('p', { text: 'The downloadable desktop version of Knightly works offline, lives in your system tray, and sends real notifications even when the window is closed.' }), h('p', { class: 'muted', text: 'You are using the web version.' })));
+    sects.push(['desktop', 'Desktop', sSect('desktop', 'Desktop app', null, [sRow('Get the desktop app', 'The downloadable version works offline, lives in your system tray and sends real notifications even when the window is closed. You are using the web version.', null)])]);
   }
-  // appearance
-  var snd = h('button', { class: 'sw' + (settings.sound ? ' on' : ''), role: 'switch', 'aria-label': 'Sound' });
-  snd.addEventListener('click', function () { settings.sound = !settings.sound; saveSettings(); snd.classList.toggle('on', settings.sound); if (settings.sound) sfx('move'); });
-  var sws = h('div', { class: 'swatches' });
-  [['slate', 'Stone', '#e8e6df', '#858f8a'], ['wood', 'Wood', '#efd9b5', '#b08358'], ['moss', 'Green', '#ebecd3', '#739552']].forEach(function (o) {
-    var b = h('button', { class: 'swatch' + ((settings.board || 'slate') === o[0] ? ' on' : ''), title: o[1], 'aria-label': 'Board theme ' + o[1], style: '--l:' + o[2] + ';--d:' + o[3] });
-    b.addEventListener('click', function () { settings.board = o[0]; saveSettings(); applyBoard(); Array.prototype.forEach.call(sws.children, function (x) { x.classList.remove('on'); }); b.classList.add('on'); var nv = document.querySelectorAll('.nav .swatch'); Array.prototype.forEach.call(nv, function (x, k) { x.classList.toggle('on', ['slate', 'wood', 'moss'][k] === o[0]); }); });
-    sws.appendChild(b);
-  });
-  grid.appendChild(h('div', { class: 'box' }, h('h3', { text: 'Appearance and sound' }), h('div', { class: 'tog' }, h('span', { text: 'Sound effects' }), snd), h('div', { class: 'tog' }, h('span', { text: 'Board theme' }), sws)));
-  var rs = h('button', { class: 'sw' + (!settings.noResign ? ' on' : ''), role: 'switch', 'aria-label': 'Bots can resign' });
-  rs.addEventListener('click', function () { settings.noResign = !settings.noResign; saveSettings(); rs.classList.toggle('on', !settings.noResign); });
-  var pmSw = h('button', { class: 'sw' + (!settings.noPremove ? ' on' : ''), role: 'switch', 'aria-label': 'Premoves' });
-  pmSw.addEventListener('click', function () { settings.noPremove = !settings.noPremove; saveSettings(); pmSw.classList.toggle('on', !settings.noPremove); });
-  grid.appendChild(h('div', { class: 'box' }, h('h3', { text: 'Playing' }), h('div', { class: 'tog' }, h('div', null, h('b', { text: 'Bots can resign' }), h('div', { class: 'muted', text: 'Turn this off and bots will always play on, even when they are losing badly.' })), rs), h('div', { class: 'tog' }, h('div', null, h('b', { text: 'Premoves' }), h('div', { class: 'muted', text: 'Queue a move while the opponent is thinking. It plays if it is still legal.' })), pmSw)));
-  // data
+
+  // ---- Data ----
   var ta = h('textarea', { class: 'field', rows: 4, placeholder: 'Paste a Knightly backup here to restore it' });
-  var resetArmed = false, resetBtn = ibtn('trash', 'Reset all progress', 'btn sm ghost', function () {
+  var resetArmed = false, resetBtn = ibtn('trash', 'Reset all progress', 'btn sm danger', function () {
     if (!resetArmed) { resetArmed = true; resetBtn.querySelector('span').textContent = 'Click again to confirm'; setTimeout(function () { resetArmed = false; resetBtn.querySelector('span').textContent = 'Reset all progress'; }, 3500); return; }
     Stats.reset(); toast('Progress reset'); go('settings');
   });
-  grid.appendChild(h('div', { class: 'box' }, h('h3', { text: 'Your data' }), h('p', { class: 'muted', text: 'Progress is stored on this device. Back it up or move it to another one.' }),
-    h('div', { class: 'row' }, ibtn('download', 'Copy backup', 'btn sm', function () { copyText(Stats.exportJson()); })),
-    h('div', { style: 'margin-top:12px' }, ta, h('div', { class: 'row', style: 'margin-top:8px' }, ibtn('upload', 'Restore backup', 'btn sm', function () { try { Stats.importJson(ta.value); toast('Backup restored'); go('settings'); } catch (e) { toast('That backup could not be read'); } }), resetBtn))));
-  page.appendChild(grid); root.appendChild(page);
+  var restore = h('div', { class: 'srow block' }, h('div', { class: 'st' }, h('b', { text: 'Restore from a backup' }), h('span', { text: 'Paste a backup below. This replaces the progress on this device.' })), ta, h('div', { class: 'row', style: 'margin-top:12px' }, ibtn('upload', 'Restore backup', 'btn sm', function () { try { Stats.importJson(ta.value); toast('Backup restored'); go('settings'); } catch (e) { toast('That backup could not be read'); } })));
+  sects.push(['data', 'Your data', sSect('data', 'Your data', 'Progress is stored on this device. Back it up or move it to another one.', [
+    sRow('Back up your progress', 'Copies everything to your clipboard so you can paste it somewhere safe.', ibtn('download', 'Copy backup', 'btn sm', function () { copyText(Stats.exportJson()); })),
+    restore,
+    sRow('Reset everything', 'Deletes your XP, streak, lessons, puzzles and achievements on this device. This cannot be undone.', resetBtn)
+  ])]);
+
+  // quick jump
+  var jump = h('div', { class: 'setjump' }, sects.map(function (s) { return h('button', { class: 'chip-b', text: s[1], onclick: function () { var el = document.getElementById('set-' + s[0]); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }); }));
+  page.appendChild(jump);
+  sects.forEach(function (s) { page.appendChild(s[2]); });
+  root.appendChild(page);
   return function () { };
 }
 
