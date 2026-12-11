@@ -643,6 +643,45 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px rgba(
 .skval b{font-family:var(--font-d);font-weight:400;font-size:28px;line-height:1}
 .skval .muted{font-size:13px}
 
+/* ---- drill screens: Review and Calculation ---- */
+.panel.drillp{gap:20px}.panel.drillp>.box+.box{margin-top:0}
+.box.drill{padding:30px 30px 28px}
+.drill .dh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.drill .dh .eyebrow{margin:0}
+.drill .dt{font-family:var(--font-d);font-weight:400;font-size:36px;line-height:1.05;margin:0 0 24px}
+.sidechip{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;padding:5px 13px 5px 10px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);color:var(--text)}
+.sidechip i{width:11px;height:11px;border-radius:50%;border:1.5px solid #6a6c76}
+.sidechip i.w{background:#f2f0ea}.sidechip i.b{background:#15161b}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:28px}
+.tile{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:13px 14px 12px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.tile b{font-family:var(--font-d);font-weight:400;font-size:30px;line-height:1.05}
+.tile span{font-size:12px;color:var(--muted)}
+.drill .dbody{display:flex;flex-direction:column;gap:20px;border-top:1px solid var(--line);padding-top:26px}
+.drill .dprompt{font-size:16px;line-height:1.65;margin:0;color:var(--muted)}
+.drill .dprompt b{color:var(--text);font-weight:700}
+.drill .counter{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:-6px}
+.drill .counter b{font-family:var(--font-d);font-weight:400;font-size:42px;line-height:1}
+.segs{display:flex;gap:6px}
+.segs i{flex:1;height:7px;border-radius:7px;background:var(--panel3);transition:background .35s,transform .35s var(--ease)}
+.segs i.on{background:var(--hi);transform:scaleY(1.2)}
+.found{display:flex;flex-wrap:wrap;gap:8px}
+.found span{padding:6px 13px;border-radius:10px;font-weight:700;font-size:14px;background:rgba(126,224,181,.1);color:var(--hi);border:1px solid rgba(126,224,181,.28);animation:pop .4s var(--ease)}
+.banner{padding:14px 18px;border-radius:14px;font-weight:600;line-height:1.5;border:1px solid var(--line);background:var(--panel2);animation:fbin .35s var(--ease)}
+.banner.ok{background:rgba(126,224,181,.09);border-color:rgba(126,224,181,.3);color:var(--good)}
+.banner.no{background:rgba(242,114,124,.09);border-color:rgba(242,114,124,.3);color:var(--bad)}
+.banner.info{color:var(--muted)}
+.callout{padding:18px 20px;border-radius:16px;background:var(--panel2);border:1px solid var(--line);line-height:1.65;animation:fbin .4s var(--ease)}
+.callout small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.callout .big{display:block;font-family:var(--font-d);font-size:34px;line-height:1.05;color:var(--hi);margin-bottom:8px}
+.callout .ctext{color:var(--muted)}.callout .ctext b{color:var(--text)}
+.drill .dbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:2px}
+.drill .dbtns .btn{height:46px;padding:0 22px;font-size:14.5px;border-radius:14px}
+.drill .dbtns .btn.pri{flex:1 1 100%}
+.drill .seg.wide{margin-bottom:22px}.drill .seg.wide button{padding:10px}
+.box.deck{padding:24px 28px 26px}.box.deck h3{margin-bottom:18px}
+.box.deck .pgrid{gap:8px}.box.deck .pgrid button{width:38px;height:38px}
+@media (max-width:640px){.box.drill{padding:22px 20px}.drill .dt{font-size:30px}.tile b{font-size:26px}}
+
 </style>
 </head>
 <body>
@@ -3629,6 +3668,14 @@ function Premove(board, api) {
   this.dispose = function () { document.removeEventListener('keydown', key); board.root.removeEventListener('pointerdown', down, true); };
 }
 
+
+/* ---- drill screens (Review, Calculation): shared building blocks ---- */
+function sideChip(color) { return h('span', { class: 'sidechip' }, h('i', { class: color === 0 ? 'w' : 'b' }), h('span', { text: (color === 0 ? 'White' : 'Black') + ' to move' })); }
+function statTiles(list) { return h('div', { class: 'tiles' }, list.map(function (t) { return h('div', { class: 'tile' }, h('b', { text: String(t[1]) }), h('span', { text: t[0] })); })); }
+function segBar(n, done) { var l = []; for (var i = 0; i < n; i++) l.push(h('i', { class: i < done ? 'on' : '', style: 'transition-delay:' + i * 40 + 'ms' })); return h('div', { class: 'segs' }, l); }
+function banner(msg, kind) { return h('div', { class: 'banner ' + (kind || 'info'), text: msg }); }
+function callout(label, big, text) { var d = h('div', { class: 'callout' }, h('small', { text: label })); if (big) d.appendChild(h('span', { class: 'big', text: big })); if (text) d.appendChild(h('div', { class: 'ctext', html: text })); return d; }
+
 /* ---- Progress systems: XP, streak, daily goal, achievements, game history, reminders ---- */
 function dayKey(d) { d = d || new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
 function dayAdd(key, n) { var p = key.split('-'); var d = new Date(+p[0], +p[1] - 1, +p[2] + n); return dayKey(d); }
@@ -6295,8 +6342,9 @@ var Mistakes = {
 
 function viewReview(root, param) {
   var S = mkStage(), board = S.board, dead = false, filter = param === 'end' ? 'end' : 'all';
-  var head = h('div', { class: 'box' }), body = h('div', { class: 'box' }), listBox = h('div', { class: 'box' });
-  S.panel.append(head, body, listBox);
+  var head = h('div', { class: 'dhead' }), body = h('div', { class: 'dbody' }), listBox = h('div', { class: 'box deck' });
+  S.panel.classList.add('drillp');
+  S.panel.append(h('div', { class: 'box drill' }, head, body), listBox);
   root.appendChild(h('div', { class: 'page' }, S.stage));
   var cur = null, st = null, session = { done: 0, right: 0 }, skipped = [];
 
@@ -6329,14 +6377,12 @@ function viewReview(root, param) {
   function renderHead() {
     var s = stats();
     head.textContent = '';
-    var tabs = h('div', { class: 'seg' }, [['all', 'All mistakes'], ['end', 'Endgames']].map(function (t) {
+    var tabs = h('div', { class: 'seg wide', style: 'margin-bottom:20px' }, [['all', 'All mistakes'], ['end', 'Endgames']].map(function (t) {
       return h('button', { class: filter === t[0] ? 'on' : '', text: t[1], onclick: function () { if (filter !== t[0]) { filter = t[0]; skipped = []; cur = null; st = null; next(); } } });
     }));
-    head.append(h('span', { class: 'eyebrow', text: 'Review' }), h('h2', { class: 'step-title', style: 'margin:6px 0 10px', text: filter === 'end' ? 'Endgame drills' : 'Your mistakes' }), tabs,
-      h('div', { class: 'phs', style: 'margin-top:12px' },
-        h('div', null, h('span', { class: 'muted', text: 'due now' }), h('b', { text: String(s.due) })),
-        h('div', null, h('span', { class: 'muted', text: 'in your deck' }), h('b', { text: String(s.total) })),
-        h('div', null, h('span', { class: 'muted', text: 'mastered' }), h('b', { text: String(s.mastered) }))));
+    head.append(h('div', { class: 'dh' }, h('span', { class: 'eyebrow', text: 'Review' }), cur ? sideChip(cur.side) : h('span', { style: 'display:none' })),
+      h('h2', { class: 'dt', text: filter === 'end' ? 'Endgame drills' : 'Fix your mistakes' }), tabs,
+      statTiles([['due now', s.due], ['in deck', s.total], ['mastered', s.mastered]]));
   }
   function nextDueText() {
     var l = pool().filter(function (m) { return m.step < 5; }).sort(function (a, b) { return a.due - b.due; });
@@ -6350,33 +6396,30 @@ function viewReview(root, param) {
     if (!cur) {
       var s = stats();
       if (!s.total) {
-        body.append(h('h3', { text: filter === 'end' ? 'No endgames yet' : 'Nothing to review yet' }),
-          h('p', { class: 'muted', text: filter === 'end' ? 'When you play a game with the coach on and slip in the ending, that exact position lands here so you can drill it.' : 'Play a game with the coach on. When you make a mistake or blunder, I save the position here and bring it back until you find the right move.' }),
-          h('div', { class: 'row', style: 'margin-top:10px' }, ibtn('right', 'Play a game', 'btn pri sm', function () { go('play'); })));
+        body.append(callout(filter === 'end' ? 'No endgames yet' : 'Nothing to review yet', '', filter === 'end' ? 'When you play a game with the coach on and slip in the ending, that exact position lands here so you can drill it.' : 'Play a game with the coach on. When you make a mistake or blunder, I save the position here and bring it back until you stop repeating it.'),
+          h('div', { class: 'dbtns' }, ibtn('right', 'Play a game', 'btn pri', function () { go('play'); })));
       } else {
-        body.append(h('h3', { text: 'All caught up' }),
-          h('p', { class: 'muted', text: (session.done ? 'You reviewed ' + session.done + ' position' + (session.done === 1 ? '' : 's') + ' this time, ' + session.right + ' right first try. ' : '') + (nextDueText() || 'Everything here is mastered.') }),
-          h('div', { class: 'row', style: 'margin-top:10px' }, ibtn('right', 'Play another game', 'btn pri sm', function () { go('play'); }), s.total ? h('button', { class: 'btn sm', text: 'Practise anyway', onclick: function () { var p = pool(); skipped = []; var m = p[Math.floor(Math.random() * p.length)]; if (m) load(m); } }) : null));
+        body.append(callout('All caught up', '', (session.done ? 'You reviewed ' + session.done + ' position' + (session.done === 1 ? '' : 's') + ' this time, ' + session.right + ' right first try. ' : '') + (nextDueText() || 'Everything here is mastered.')),
+          h('div', { class: 'dbtns' }, ibtn('right', 'Play another game', 'btn pri', function () { go('play'); }), s.total ? h('button', { class: 'btn', text: 'Practise anyway', onclick: function () { var p = pool(); skipped = []; if (p.length) load(p[0]); } }) : h('span', { style: 'display:none' })));
       }
       renderList(); return;
     }
     var it = cur;
-    body.append(h('div', { class: 'row', style: 'justify-content:space-between' }, h('span', { class: 'chip gold', text: it.end ? 'Endgame' : 'From your game' }), h('span', { class: 'muted', text: 'Step ' + Math.min(it.step, 5) + ' of 5' })),
-      h('p', { class: 'prompt', text: (it.side === 0 ? 'White' : 'Black') + ' to move. In your game you played ' + it.played + ' here, and it was a ' + (it.grade === 'blunder' ? 'blunder' : 'mistake') + '. Find a better move.' }));
-    body.appendChild(h('div', { class: 'fb ' + (kind || 'info'), text: msg || '' }));
-    if (st.hinted >= 1 && !st.done) body.appendChild(h('p', { class: 'muted', html: '<b>Hint:</b> ' + K.hintFor(it.fen, it.best).soft }));
+    body.append(h('div', { class: 'counter' }, h('span', { class: 'chip gold', text: it.end ? 'Endgame' : 'From your game' }), h('span', { class: 'muted', text: 'Step ' + Math.min(it.step, 5) + ' of 5' })), segBar(5, Math.min(it.step, 5)),
+      h('p', { class: 'dprompt', html: 'In your game you played <b>' + it.played + '</b> here, and it was a ' + (it.grade === 'blunder' ? 'blunder' : 'mistake') + '. Find a better move.' }));
+    if (msg) body.appendChild(banner(msg, kind || 'info'));
+    if (st.hinted >= 1 && !st.done) body.appendChild(callout('Hint', '', K.hintFor(it.fen, it.best).soft));
     if (st.done) {
-      body.appendChild(h('p', { html: '<b>The better move:</b> ' + (it.bestSan || '') }));
-      if (it.why) body.appendChild(h('p', { class: 'muted', html: '<b>What went wrong in your game:</b> ' + it.played + '. ' + it.why }));
+      body.appendChild(callout('The better move', it.bestSan || '', it.why ? 'What went wrong in your game: <b>' + it.played + '</b>. ' + it.why : ''));
     }
-    var row = h('div', { class: 'row', style: 'margin-top:8px' });
+    var row = h('div', { class: 'dbtns' });
     if (!st.done) {
-      row.appendChild(ibtn('bulb', st.hinted >= 1 ? 'Show the move' : 'Hint', 'btn sm', doHint));
-      row.appendChild(h('button', { class: 'btn sm ghost', text: 'Show answer', onclick: showAnswer }));
+      row.appendChild(ibtn('bulb', st.hinted >= 1 ? 'Show the move' : 'Give me a hint', 'btn', doHint));
+      row.appendChild(h('button', { class: 'btn ghost', text: 'Show answer', onclick: showAnswer }));
     } else {
-      row.appendChild(ibtn('right', dueList().filter(function (m) { return m.key !== it.key; }).length ? 'Next position' : 'Finish', 'btn pri sm', next));
-      if (it.end) row.appendChild(h('button', { class: 'btn sm', text: 'Play it out', onclick: playOut }));
-      row.appendChild(ibtn('reset', 'Try again', 'btn sm ghost', function () { load(it); }));
+      row.appendChild(ibtn('right', dueList().filter(function (m) { return m.key !== it.key; }).length ? 'Next position' : 'Finish', 'btn pri', next));
+      if (it.end) row.appendChild(h('button', { class: 'btn', text: 'Play it out', onclick: playOut }));
+      row.appendChild(ibtn('reset', 'Try again', 'btn ghost', function () { load(it); }));
     }
     body.appendChild(row);
     renderList();
@@ -6445,10 +6488,11 @@ function viewReview(root, param) {
 /* ---- Calculation trainer: list every check and capture before you choose a move ---- */
 function viewCalc(root) {
   var S = mkStage(), board = S.board, dead = false;
-  var head = h('div', { class: 'box' }), body = h('div', { class: 'box' });
-  S.panel.append(head, body);
+  var head = h('div', { class: 'dhead' }), body = h('div', { class: 'dbody' });
+  S.panel.classList.add('drillp');
+  S.panel.append(h('div', { class: 'box drill' }, head, body));
   root.appendChild(h('div', { class: 'page' }, S.stage));
-  var c = null, session = { n: 0, pts: 0 }, last = -1;
+  var c = null, session = { n: 0, pts: 0, run: 0 }, last = -1;
 
   function forcingMoves(pos) {
     var out = [];
@@ -6480,35 +6524,33 @@ function viewCalc(root) {
 
   function render() {
     head.textContent = '';
-    head.append(h('span', { class: 'eyebrow', text: 'Calculation' }), h('h2', { class: 'step-title', style: 'margin:6px 0 10px', text: 'Check every forcing move' }),
-      h('div', { class: 'phs' },
-        h('div', null, h('span', { class: 'muted', text: 'positions' }), h('b', { text: String(session.n) })),
-        h('div', null, h('span', { class: 'muted', text: 'average' }), h('b', { text: session.n ? Math.round(session.pts / session.n * 100) + '%' : '–' })),
-        h('div', null, h('span', { class: 'muted', text: 'level' }), h('b', { text: Skill.ready('calc') ? String(Skill.get('calc').r) : '–' }))));
+    if (c) head.appendChild(h('div', { class: 'dh' }, h('span', { class: 'eyebrow', text: 'Calculation' }), h('div', { class: 'row', style: 'gap:6px' }, session.run >= 2 ? h('span', { class: 'chip gold pop', text: session.run + ' in a row' }) : h('span', { style: 'display:none' }), sideChip(c.us))));
+    head.append(h('h2', { class: 'dt', text: 'Calculate before you move' }),
+      statTiles([['solved', session.n], ['average', session.n ? Math.round(session.pts / session.n * 100) + '%' : '–'], ['level', Skill.ready('calc') ? Skill.get('calc').r : '–']]));
     body.textContent = '';
     if (!c) return;
-    var side = c.us === 0 ? 'White' : 'Black';
+    var side = c.us === 0 ? 'White' : 'Black', N = c.forcing.length;
     if (c.phase === 'list') {
-      body.append(h('p', { class: 'prompt', text: side + ' to move. Before choosing, list every check and capture. There are ' + c.forcing.length + '. Play each one on the board and I will tick it off.' }));
-      var chips = h('div', { class: 'row', style: 'margin:6px 0' });
-      c.found.forEach(function (u) { chips.appendChild(h('span', { class: 'gchip best', text: san(u) })); });
-      for (var i = c.found.length; i < c.forcing.length; i++) chips.appendChild(h('span', { class: 'gchip', style: 'opacity:.45', text: '?' }));
-      body.appendChild(chips);
-      body.appendChild(h('div', { class: 'fb ' + c.kind, text: c.msg }));
-      body.appendChild(h('div', { class: 'row', style: 'margin-top:8px' }, ibtn('right', c.found.length === c.forcing.length ? 'Choose the move' : 'I am done', 'btn pri sm', toBest)));
+      body.append(h('p', { class: 'dprompt', html: 'List every <b>check</b> and <b>capture</b> for ' + side + '. Play each one on the board and I will tick it off.' }),
+        h('div', { class: 'counter' }, h('b', { text: c.found.length + ' of ' + N }), h('span', { class: 'muted', text: 'found' })), segBar(N, c.found.length));
+      if (c.found.length) body.appendChild(h('div', { class: 'found' }, c.found.map(function (u) { return h('span', { text: san(u) }); })));
+      if (c.msg) body.appendChild(banner(c.msg, c.kind));
+      body.appendChild(h('div', { class: 'dbtns' }, ibtn('right', c.found.length === N ? 'Choose the move' : 'I think that is all of them', 'btn pri', toBest)));
     } else if (c.phase === 'best') {
-      body.append(h('p', { class: 'prompt', text: 'Now choose the best move for ' + side + '.' }), h('div', { class: 'fb ' + c.kind, text: c.msg }));
-      body.appendChild(h('div', { class: 'row', style: 'margin-top:8px' }, h('button', { class: 'btn sm ghost', text: 'Show me', onclick: function () { finish(false, true); } })));
+      body.append(h('p', { class: 'dprompt', html: 'Now choose the <b>best move</b> for ' + side + '. Look back at your list: one of those moves usually decides it.' }));
+      if (c.found.length) body.appendChild(h('div', { class: 'found' }, c.found.map(function (u) { return h('span', { text: san(u) }); })));
+      if (c.msg) body.appendChild(banner(c.msg, c.kind));
+      body.appendChild(h('div', { class: 'dbtns' }, h('button', { class: 'btn ghost', text: 'Show me the answer', onclick: function () { finish(false, true); } })));
     } else {
       var missed = c.forcing.filter(function (u) { return c.found.indexOf(u) < 0; });
-      body.append(h('h3', { text: c.best ? 'Well calculated' : 'Not this time' }));
-      body.appendChild(h('p', { html: '<b>Forcing moves:</b> ' + c.found.length + ' of ' + c.forcing.length + (missed.length ? '. You missed ' + missed.map(san).join(', ') + '.' : '. All of them.') }));
-      body.appendChild(h('p', { html: '<b>Best move:</b> ' + (c.best ? 'found it. ' : 'it was ' + c.pz.sol[0] + '. ') + c.pz.why }));
-      body.appendChild(h('div', { class: 'row', style: 'margin-top:8px' }, ibtn('right', 'Next position', 'btn pri sm', load)));
+      body.appendChild(banner(c.best ? 'Well calculated.' : 'Not this time. Here is what to look at.', c.best ? 'ok' : 'no'));
+      body.appendChild(callout('Forcing moves', c.found.length + ' of ' + N, missed.length ? 'You missed <b>' + missed.map(san).join(', ') + '</b>. They are drawn in red on the board.' : 'You found all of them.'));
+      body.appendChild(callout('Best move', c.pz.sol[0], (c.best ? 'You found it. ' : '') + c.pz.why));
+      body.appendChild(h('div', { class: 'dbtns' }, ibtn('right', 'Next position', 'btn pri', load)));
     }
   }
   function toBest() {
-    c.phase = 'best'; c.msg = c.found.length === c.forcing.length ? 'All ' + c.forcing.length + ' found.' : ''; c.kind = 'ok';
+    c.phase = 'best'; c.msg = c.found.length === c.forcing.length ? 'All ' + c.forcing.length + ' found. Well done.' : ''; c.kind = 'ok';
     board.setArrows([]); render();
   }
   function finish(best, shown) {
@@ -6518,7 +6560,7 @@ function viewCalc(root) {
     var arr = arrowsFor(missed, '#ef6b73').concat(arrowsFor(c.found, '#5fd29a'));
     var sm = c.base.moveFromSan(c.pz.sol[0]); if (sm && !best) arr.push(arrowObj(C.mFrom(sm), C.mTo(sm), '#6aa9ff'));
     board.setArrows(arr);
-    session.n++; session.pts += score; ST.c.calcDone = (ST.c.calcDone || 0) + 1;
+    session.n++; session.pts += score; session.run = score >= 0.99 ? session.run + 1 : 0; ST.c.calcDone = (ST.c.calcDone || 0) + 1;
     Skill.elo('calc', Skill.puzzleRating(c.pz.diff), score);
     if (!shown) { Stats.award(4 + Math.round(6 * frac) + (best ? 6 : 0), 'calculation'); if (best) { sfx('good'); celebrate(board); } }
     render();
@@ -6535,7 +6577,7 @@ function viewCalc(root) {
           if (c.found.indexOf(uci) >= 0) { c.msg = 'You already listed that one.'; c.kind = 'info'; }
           else { c.found.push(uci); c.msg = 'Yes, ' + c.pos.san(m) + '.'; c.kind = 'ok'; sfx('good'); board.setArrows(arrowsFor(c.found, '#5fd29a')); }
         } else { c.junk++; c.msg = 'That is a quiet move, not a check or a capture.'; c.kind = 'no'; board.shake(); sfx('bad'); }
-        if (c.found.length === c.forcing.length) { toBest(); c.msg = 'All ' + c.forcing.length + ' found. Now choose the best move.'; render(); }
+        if (c.found.length === c.forcing.length) { toBest(); c.msg = 'All ' + c.forcing.length + ' found. Now choose the best move.'; c.kind = 'ok'; render(); }
         else render();
         return false;
       }
