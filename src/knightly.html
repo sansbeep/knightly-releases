@@ -833,6 +833,10 @@ h1,.step-title,.card h4{text-wrap:balance}
 .box:has(.coachhead) .row{margin-top:12px!important;gap:10px}
 .box:has(.coachhead) .coachline.remark,.box:has(.coachhead) .coachline.opp{margin-top:16px;padding-top:14px}
 @media (max-width:700px){.setrow{flex-wrap:nowrap;gap:16px}.setrow .st{flex:1 1 auto}.setrow .sc{flex-wrap:wrap}.setrow.block{display:block}.setrow:has(.sc .btn+.btn){flex-wrap:wrap}.setrow .sc{justify-content:flex-end}}
+.mini-board .piece svg{filter:none}
+canvas.mini-board{display:block;border-radius:14px}
+.opboard{contain:none}
+canvas.mini-board{max-width:100%;height:auto!important;aspect-ratio:1}
 
 </style>
 </head>
@@ -6598,36 +6602,91 @@ var OP = (function () {
   return { all: build, get: get, stars: stars, starRow: starRow, setStars: setStars, CAP_PLY: CAP_PLY };
 })();
 
-/* A board that plays an opening line on a loop. Only runs while visible, so a long library stays light. */
-function LivePreview(o, size, opts) {
-  opts = opts || {};
-  var board = new BoardView({ orientation: o.side === 'b' ? 'b' : 'w', coords: false }); board.locked = true;
-  var wrap = h('div', { class: 'mini-board', style: '--bs:' + size + 'px' }, board.root);
-  var timers = [], running = false, dead = false, pos = null;
-  var still = new C.Position(o.fen); board.setPos(still, { noAnim: true });
-  var reduce = false; try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { }
-  function clear() { timers.forEach(clearTimeout); timers = []; }
-  function T(f, ms) { timers.push(setTimeout(f, ms)); }
-  function cycle() {
-    if (dead || !running) return;
-    pos = new C.Position(); board.setPos(pos, { noAnim: true }); board.setMarks('last', {});
-    var i = 0, gap = opts.gap || 620;
-    (function step() {
-      if (dead || !running) return;
-      if (i >= o.moves.length) { T(cycle, opts.hold || 2600); return; }
-      var m = pos.moveFromSan(o.moves[i][0]); if (!m) { T(cycle, 2600); return; }
-      var anim = board.animFor(pos, m); pos.make(m); board.setPos(pos, { anim: anim }); board.setMarks('last', lastMarks(m)); board.setMarks('check', checkMarks(pos)); i++;
-      if (opts.onStep) opts.onStep(i, o.moves.length);
-      T(step, i === 1 ? gap + 300 : gap);
-    })();
+/* Lightweight previews. A preview is one <canvas> (no DOM pieces, no per-piece filters) and a single shared
+   animation loop drives every preview that is currently playing, so a long library stays smooth. */
+var PieceImgs = (function () {
+  var cache = {}, waiting = [];
+  function get(prefix) {
+    if (cache[prefix]) return cache[prefix];
+    var set = cache[prefix] = {};
+    'wb'.split('').forEach(function (c) {
+      'pnbrqk'.split('').forEach(function (t) {
+        var id = c + t, sym = document.getElementById(prefix + id); if (!sym) return;
+        var inner = sym.innerHTML, defs = '', seen = {}, re = /url\(#([^)]+)\)/g, m;
+        while ((m = re.exec(inner))) { if (seen[m[1]]) continue; seen[m[1]] = 1; var d = document.getElementById(m[1]); if (d) defs += d.outerHTML; }
+        var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 45" width="180" height="180">' + (defs ? '<defs>' + defs + '</defs>' : '') + inner + '</svg>';
+        var img = new Image(); img.onload = function () { img.ok = true; waiting.slice().forEach(function (f) { f(); }); };
+        img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); set[id] = img;
+      });
+    });
+    return set;
+  }
+  return { get: get, onLoad: function (f) { waiting.push(f); return function () { var i = waiting.indexOf(f); if (i >= 0) waiting.splice(i, 1); }; } };
+})();
+
+var PreviewLoop = (function () {
+  var active = [], on = false;
+  function frame(t) {
+    var any = false;
+    for (var i = 0; i < active.length; i++) { active[i].tick(t); any = true; }
+    if (any) requestAnimationFrame(frame); else on = false;
   }
   return {
-    el: wrap, board: board,
-    start: function (delay) { if (reduce || running || dead) return; running = true; T(cycle, delay || 0); },
-    stop: function () { if (!running) return; running = false; clear(); board.setPos(new C.Position(o.fen), { noAnim: true }); board.setMarks('last', {}); board.setMarks('check', {}); },
-    pause: function () { running = false; clear(); },
-    destroy: function () { dead = true; running = false; clear(); if (wrap.parentNode) wrap.parentNode.removeChild(wrap); }
+    add: function (p) { if (active.indexOf(p) < 0) active.push(p); if (!on) { on = true; requestAnimationFrame(frame); } },
+    remove: function (p) { var i = active.indexOf(p); if (i >= 0) active.splice(i, 1); }
   };
+})();
+
+function LivePreview(o, size, opts) {
+  opts = opts || {};
+  var dpr = Math.min(2, window.devicePixelRatio || 1), px = Math.round(size * dpr);
+  var cv = document.createElement('canvas'); cv.width = cv.height = px; cv.style.width = cv.style.height = size + 'px';
+  cv.className = 'mini-board'; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', o.name + ' board');
+  var ctx = cv.getContext('2d'), flip = o.side === 'b', cs = getComputedStyle(document.body);
+  var LIGHT = (cs.getPropertyValue('--sq-l') || '#e8e6df').trim(), DARK = (cs.getPropertyValue('--sq-d') || '#858f8a').trim();
+  var imgs = PieceImgs.get(typeof Skins !== 'undefined' ? Skins.prefix() : '');
+  var reduce = false; try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { }
+  var cell = px / 8, running = false, dead = false, pos = new C.Position(o.fen), last = null, slide = null, i = 0, phase = 'wait', at = 0, GAP = opts.gap || 620, HOLD = opts.hold || 2600, DUR = 320;
+  function xy(s) { var c = s & 7, r = s >> 4; if (flip) { c = 7 - c; r = 7 - r; } return [c * cell, r * cell]; }
+  function draw(t) {
+    for (var r = 0; r < 8; r++) for (var c = 0; c < 8; c++) { ctx.fillStyle = ((r + c) & 1) ? DARK : LIGHT; ctx.fillRect(c * cell, r * cell, cell + 1, cell + 1); }
+    if (last) { ctx.fillStyle = 'rgba(126,224,181,.38)'; last.forEach(function (s) { var p = xy(s); ctx.fillRect(p[0], p[1], cell + 1, cell + 1); }); }
+    var skip = {}; if (slide) slide.list.forEach(function (a) { skip[a.to] = 1; });
+    for (var s = 0; s < 128; s++) {
+      if (s & 0x88) { s += 7; continue; }
+      var pc = pos.b[s]; if (!pc || skip[s]) continue;
+      var im = imgs[pieceId(pc)]; if (!im || !im.ok) continue; var p = xy(s); ctx.drawImage(im, p[0], p[1], cell, cell);
+    }
+    if (slide) {
+      var k = Math.min(1, (t - slide.t0) / DUR); k = 1 - Math.pow(1 - k, 3);
+      slide.list.forEach(function (a) { var pc = pos.b[a.to]; if (!pc) return; var im = imgs[pieceId(pc)]; if (!im || !im.ok) return; var f = xy(a.from), g = xy(a.to); ctx.drawImage(im, f[0] + (g[0] - f[0]) * k, f[1] + (g[1] - f[1]) * k, cell, cell); });
+    }
+  }
+  function stillPos() { pos = new C.Position(o.fen); last = null; slide = null; }
+  var off = PieceImgs.onLoad(function () { if (!dead) draw(performance.now()); });
+  stillPos(); draw(0);
+  function reset(now) { pos = new C.Position(); last = null; slide = null; i = 0; phase = 'wait'; at = now + 500; draw(now); }
+  var api = {
+    el: cv, started: false,
+    tick: function (now) {
+      if (!running || dead) return;
+      if (phase === 'delay') { if (now < at) return; reset(now); return; }
+      if (phase === 'slide') { draw(now); if (now - slide.t0 >= DUR) { slide = null; phase = 'wait'; at = now + GAP; draw(now); } return; }
+      if (now < at) return;
+      if (phase === 'hold') { reset(now); return; }
+      if (i >= o.moves.length) { phase = 'hold'; at = now + HOLD; return; }
+      var m = pos.moveFromSan(o.moves[i][0]); if (!m) { phase = 'hold'; at = now + HOLD; return; }
+      var from = C.mFrom(m), to = C.mTo(m), fl = C.mFlags(m), list = [{ from: from, to: to }];
+      if (fl & C.FL_CK) list.push({ from: to + 1, to: to - 1 }); if (fl & C.FL_CQ) list.push({ from: to - 2, to: to + 1 });
+      pos.make(m); i++; last = [from, to]; slide = { list: list, t0: now }; phase = 'slide'; draw(now);
+      if (opts.onStep) opts.onStep(i, o.moves.length);
+    },
+    start: function (delay) { if (reduce || running || dead) return; running = true; phase = 'delay'; at = performance.now() + (delay || 0); PreviewLoop.add(api); },
+    pause: function () { if (!running) return; running = false; PreviewLoop.remove(api); },
+    stop: function () { if (!running) return; running = false; PreviewLoop.remove(api); stillPos(); draw(performance.now()); },
+    destroy: function () { dead = true; running = false; PreviewLoop.remove(api); off(); if (cv.parentNode) cv.parentNode.removeChild(cv); }
+  };
+  return api;
 }
 
 function viewOpenings(root, param) {
