@@ -8,7 +8,8 @@ if (!app.requestSingleInstanceLock()) { app.quit(); process.exit(0); }
 app.setAppUserModelId('com.knightly.chess');
 
 /* ---- automatic updates: checks GitHub Releases on start, downloads quietly, and asks to restart ---- */
-let updater = null;
+let updater = null, updateVersion = null;
+function installUpdate() { quitting = true; try { updater.quitAndInstall(false, true); } catch (e) { app.quit(); } }
 function setupUpdates() {
   if (!app.isPackaged || process.platform === 'darwin') return; /* Mac auto-update needs a signed app */
   try { updater = require('electron-updater').autoUpdater; } catch (e) { return; }
@@ -16,7 +17,8 @@ function setupUpdates() {
   updater.autoInstallOnAppQuit = true;
   updater.on('error', () => { });
   updater.on('update-downloaded', (info) => {
-    notify('Knightly ' + info.version + ' is ready', 'Restart Knightly to finish updating. Your progress is kept.', 'today');
+    updateVersion = info.version; refreshTray();
+    notify('Knightly ' + info.version + ' is ready', 'Click here to restart and finish updating. Your progress is kept.', 'update');
   });
   const check = () => { try { updater.checkForUpdates().catch(() => { }); } catch (e) { } };
   setTimeout(check, 4000);
@@ -60,7 +62,7 @@ function notify(title, body, route) {
   try {
     if (!Notification.isSupported()) return false;
     const n = new Notification({ title, body, icon: ICON, silent: false });
-    n.on('click', () => openWindow(route || 'today'));
+    n.on('click', () => { if (route === 'update' && updater && updateVersion) installUpdate(); else openWindow(route === 'update' ? 'today' : (route || 'today')); });
     n.show(); return true;
   } catch (e) { return false; }
 }
@@ -94,16 +96,22 @@ function makeTray() {
   if (tray) return;
   try {
     const img = nativeImage.createFromPath(path.join(__dirname, 'tray.png')).resize({ width: 18, height: 18 });
-    tray = new Tray(img); tray.setToolTip('Knightly');
+    tray = new Tray(img); tray.setToolTip('Knightly'); refreshTray();
+    tray.on('click', () => openWindow());
+  } catch (e) { tray = null; }
+}
+function refreshTray() {
+  if (!tray) return;
+  try {
     tray.setContextMenu(Menu.buildFromTemplate([
+      ...(updateVersion ? [{ label: 'Restart to update to ' + updateVersion, click: installUpdate }, { type: 'separator' }] : []),
       { label: 'Open Knightly', click: () => openWindow() },
       { label: 'Daily puzzle', click: () => openWindow('daily') },
       { label: 'Play a game', click: () => openWindow('play') },
       { type: 'separator' },
       { label: 'Quit', click: () => { quitting = true; app.quit(); } }
     ]));
-    tray.on('click', () => openWindow());
-  } catch (e) { tray = null; }
+  } catch (e) { }
 }
 
 ipcMain.on('notify', (e, title, body) => { notify(String(title || 'Knightly'), String(body || ''), 'today'); });
