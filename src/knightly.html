@@ -1030,6 +1030,66 @@ button.rchip.on{background:rgba(126,224,181,.14);border-color:rgba(126,224,181,.
 .bd{width:14px;height:14px;border-radius:50%;border:1px solid var(--line2)}
 .bd.win{background:var(--hi);border-color:var(--hi)}.bd.draw{background:var(--warn);border-color:var(--warn)}.bd.loss{background:rgba(242,114,124,.7);border-color:transparent}
 
+/* variants hub art */
+.vcard{--vc:126,224,181;overflow:hidden;padding-top:0;transition:transform .35s var(--ease),border-color .3s,box-shadow .35s}
+.vcard:hover{border-color:rgba(var(--vc),.45);box-shadow:0 14px 40px -18px rgba(var(--vc),.5)}
+.vcard .vhead{display:flex;align-items:center;gap:14px;margin-top:4px}
+.vcard .dic{margin:0;flex:none;color:rgb(var(--vc));background:rgba(var(--vc),.12)}
+.vcard:hover .dic{background:rgba(var(--vc),.2)}
+.vcard .vtag{color:rgb(var(--vc));display:block;margin-top:2px}
+.vcard .vhead h4{margin:0}
+.vcard .chip{margin-top:4px}
+.vart{position:relative;height:150px;margin:0 -24px 12px;border-bottom:1px solid var(--line);background:radial-gradient(260px 120px at 50% 120%,rgba(var(--vc),.2),transparent 70%),linear-gradient(180deg,rgba(var(--vc),.05),transparent);display:grid;place-items:center;overflow:hidden}
+.vcap{position:absolute;left:50%;bottom:11px;transform:translateX(-50%);font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:rgba(var(--vc),.9);white-space:nowrap}
+.vchk,.vachk{position:absolute;inset:0;display:grid}
+.vchk i.l,.vachk i.l{background:rgba(255,255,255,.1)}.vchk i.d,.vachk i.d{background:rgba(255,255,255,.03)}
+.vchk i,.vachk i{display:block}
+.vart svg{display:block;width:100%;height:100%}
+/* 960 */
+.v9row{position:relative;width:min(320px,80%);aspect-ratio:8/1;margin-top:-14px;border-radius:6px;overflow:hidden;box-shadow:0 0 0 1px var(--line2)}
+.vchk{grid-template-columns:repeat(8,1fr)}
+.v9pc{position:absolute;left:0;top:0;width:12.5%;height:100%;transition:transform .9s cubic-bezier(.6,.05,.2,1);will-change:transform}
+.v9row{transform:scale(1);height:40px;aspect-ratio:auto;width:min(320px,82%);overflow:visible}
+.v9row .vchk{border-radius:6px;overflow:hidden}
+.v9pc{height:auto;aspect-ratio:1;top:-4px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.4))}
+.v9row{width:min(320px,82%);height:auto;aspect-ratio:8/1.1;margin-top:-12px}
+.v9row .vchk{inset:auto 0 0 0;height:100%}
+/* antichess */
+.varow{position:relative;width:min(250px,70%);aspect-ratio:5/1;margin-top:-10px;box-shadow:0 0 0 1px var(--line2);border-radius:6px}
+.vachk{grid-template-columns:repeat(5,1fr);border-radius:6px;overflow:hidden}
+.vapc{position:absolute;top:-30%;width:20%;aspect-ratio:1;filter:drop-shadow(0 3px 3px rgba(0,0,0,.4))}
+.vapc.prey{left:60%;animation:vaprey 4s infinite}
+.vapc.hunt{left:0;animation:vahunt 4s infinite}
+@keyframes vahunt{0%,15%{left:0}35%,62%{left:60%}80%,100%{left:0}}
+@keyframes vaprey{0%,34%{opacity:1;transform:scale(1)}40%{opacity:0;transform:scale(.4) rotate(40deg)}78%{opacity:0;transform:scale(.4)}90%,100%{opacity:1;transform:scale(1)}}
+/* bughouse */
+.vbug2{position:relative;display:flex;gap:46px;align-items:flex-end;margin-top:-6px}
+.vbw{display:flex;flex-direction:column;align-items:center;gap:6px}
+.vbw b{font-size:11.5px;letter-spacing:.08em;color:rgba(var(--vc),.9)}
+.vbd{display:grid;grid-template-columns:repeat(4,1fr);width:84px;height:84px;border-radius:7px;overflow:hidden;box-shadow:0 0 0 1px var(--line2)}
+.vbd i{display:block}.vbd i.l{background:rgba(255,255,255,.1)}.vbd i.d{background:rgba(255,255,255,.03)}
+.vhop{position:absolute;left:27px;top:36px;width:30px;height:30px;animation:vhx 3.2s infinite cubic-bezier(.4,0,.6,1)}
+.vhop-in{width:100%;height:100%;animation:vhy 3.2s infinite;filter:drop-shadow(0 3px 3px rgba(0,0,0,.4))}
+@keyframes vhx{0%,12%{transform:translateX(0);opacity:1}62%{transform:translateX(128px)}80%,100%{transform:translateX(128px)}}
+@keyframes vhy{0%,12%{transform:translateY(0) scale(1)}37%{transform:translateY(-26px) scale(1.2)}62%{transform:translateY(34px) scale(1)}70%{transform:translateY(30px) scale(1)}80%,100%{transform:translateY(34px) scale(1)}}
+/* four player */
+.v4wrap{position:relative;width:128px;height:128px;margin-top:-6px}
+.v4plus{position:absolute;inset:0;background:rgba(255,255,255,.07);clip-path:polygon(33% 0,67% 0,67% 33%,100% 33%,100% 67%,67% 67%,67% 100%,33% 100%,33% 67%,0 67%,0 33%,33% 33%);box-shadow:0 0 0 1px var(--line2)}
+.v4cross{position:absolute;inset:0}
+.v4p{position:absolute;width:32px;height:32px;transition:transform .4s var(--ease),opacity .4s;opacity:.55}
+.v4p.on{transform:scale(1.3);opacity:1}
+.v4n{left:48px;top:2px}.v4e{right:2px;top:48px}.v4s{left:48px;bottom:2px}.v4w{left:2px;top:48px}
+.v4p svg{filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}
+.v4p.c0 svg{filter:sepia(1) saturate(5) hue-rotate(-40deg) brightness(.85) drop-shadow(0 2px 2px rgba(0,0,0,.5))}
+.v4p.c1 svg{filter:sepia(1) saturate(5) hue-rotate(170deg) brightness(.85) drop-shadow(0 2px 2px rgba(0,0,0,.5))}
+.v4p.c2 svg{filter:sepia(1) saturate(4) hue-rotate(5deg) brightness(1.1) drop-shadow(0 2px 2px rgba(0,0,0,.5))}
+.v4p.c3 svg{filter:sepia(1) saturate(5) hue-rotate(80deg) brightness(.8) drop-shadow(0 2px 2px rgba(0,0,0,.5))}
+@media(prefers-reduced-motion:reduce){.vapc,.vhop,.vhop-in{animation:none}.v9pc{transition:none}}
+.cards.big.vcards{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:720px){.cards.big.vcards{grid-template-columns:1fr}}
+.vcard .vart{align-self:stretch;width:auto;flex:none}
+.vcard .vhead,.vcard p{align-self:stretch}
+
 </style>
 </head>
 <body>
@@ -10181,6 +10241,46 @@ var VINFO = {
     rules: 'Pawn 1, knight 3, bishop 5, rook 5, queen 9. Pawns promote to queens on the 11th rank. No castling or en passant. A beaten player\'s pieces turn grey and stay on the board as obstacles.' }
 };
 var VORDER = ['960', 'anti', 'bug', 'four'];
+/* ---- hub card art: small animated scenes, one per variant ---- */
+var VCOL = { '960': '126,224,181', anti: '242,114,124', bug: '125,180,255', four: '235,195,109' };
+var VICON = {
+  '960': '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h4c4 0 6 10 10 10h4M3 17h4c1.6 0 2.8-1.2 3.8-2.8M21 7h-4c-1.6 0-2.8 1.2-3.8 2.8"/><path d="M18 4l3 3-3 3M18 14l3 3-3 3"/></svg>',
+  anti: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-2.5M9.5 20h5"/><path d="M6 18.5l-1.4-9 4 3L12 6l3.4 6.5 4-3-1.4 9z" transform="rotate(180 12 12)"/><path d="M12 3v2.5M10.2 4.2h3.6"/></svg>',
+  bug: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="8" height="8" rx="1.5"/><rect x="13.5" y="12" width="8" height="8" rx="1.5"/><path d="M10.5 6.5c3 0 5 2 5 5M13.2 9.4l2.3 2.3 2.3-2.3"/></svg>',
+  four: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/><circle cx="12" cy="12" r="1.6"/></svg>'
+};
+function vCheck(n, m) { var g = ''; for (var y = 0; y < m; y++) for (var x = 0; x < n; x++) g += '<i class="' + ((x + y) & 1 ? 'd' : 'l') + '"></i>'; return g; }
+function vArt(k, offs) {
+  var el = h('div', { class: 'vart vart-' + k, 'aria-hidden': 'true' }), t0 = null;
+  function every(ms, fn) { var id = setInterval(fn, ms); offs.push(function () { clearInterval(id); }); }
+  if (k === '960') {
+    var row = h('div', { class: 'v9row' }), cap = h('span', { class: 'vcap', text: 'Position 518' }), pcs = [], base = 'rnbqkbnr'.split('');
+    row.appendChild(h('div', { class: 'vchk', html: vCheck(8, 1) }));
+    base.forEach(function (c, i) { var p = h('div', { class: 'v9pc', html: pieceSvg('w' + c) }); p.style.transform = 'translateX(' + i * 100 + '%)'; pcs.push(p); row.appendChild(p); });
+    var order = [0, 1, 2, 3, 4, 5, 6, 7];
+    function shuffle() {
+      var o = order.slice(); for (var i = o.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = o[i]; o[i] = o[j]; o[j] = x; }
+      order = o; o.forEach(function (slot, pi) { pcs[pi].style.transform = 'translateX(' + slot * 100 + '%)'; });
+      cap.textContent = 'Position ' + (1 + Math.floor(Math.random() * 960));
+    }
+    every(2600, shuffle); el.append(row, cap);
+  } else if (k === 'anti') {
+    var strip = h('div', { class: 'vachk', html: vCheck(5, 1) }), hunter = h('div', { class: 'vapc hunt', html: pieceSvg('br') }), prey = h('div', { class: 'vapc prey', html: pieceSvg('wq') });
+    var bd = h('div', { class: 'varow' }, strip, prey, hunter);
+    el.append(bd, h('span', { class: 'vcap', text: 'You must capture' }));
+  } else if (k === 'bug') {
+    var A = h('div', { class: 'vbd', html: vCheck(4, 4) }), B = h('div', { class: 'vbd', html: vCheck(4, 4) });
+    var hop = h('div', { class: 'vhop' }, h('div', { class: 'vhop-in', html: pieceSvg('wn') }));
+    el.append(h('div', { class: 'vbug2' }, h('div', { class: 'vbw' }, A, h('b', { text: 'A' })), h('div', { class: 'vbw' }, B, h('b', { text: 'B' })), hop));
+  } else {
+    var ring = h('div', { class: 'v4cross' });
+    ['n', 'e', 's', 'w'].forEach(function (d, i) { ring.appendChild(h('div', { class: 'v4p v4' + d + ' c' + i, html: pieceSvg('wp') })); });
+    var step = 0; function turn() { step = (step + 1) % 4; var ps = ring.children; for (var i = 0; i < 4; i++) ps[i].classList.toggle('on', i === step); }
+    every(900, turn); ring.children[0].classList.add('on'); el.appendChild(h('div', { class: 'v4wrap' }, h('div', { class: 'v4plus' }), ring));
+  }
+  return el;
+}
+
 var VPENDING = null;                       // game waiting to be shown by the vplay route
 
 function vLabel(kind, s) {
@@ -10268,10 +10368,11 @@ function viewVariants(root) {
     var cards = h('div', { class: 'cards big vcards' });
     VORDER.forEach(function (k) {
       var I = VINFO[k], wins = ST.c['vw_' + k] || 0;
-      cards.appendChild(h('div', { class: 'card dcard vcard' },
-        h('div', { class: 'dic', html: icon(I.icon, 22) }), h('h4', { text: I.name }), h('span', { class: 'vtag', text: I.tag }), h('p', { text: I.blurb }),
+      var vc = h('div', { class: 'card dcard vcard' },
+        vArt(k, offs), h('div', { class: 'vhead' }, h('div', { class: 'dic', html: VICON[k] }), h('div', null, h('h4', { text: I.name }), h('span', { class: 'vtag', text: I.tag }))), h('p', { text: I.blurb }),
         h('div', { class: 'row vact' }, ibtn('play', 'Play bots', 'btn pri sm', function () { setup(k); }), ibtn('globe', 'Online', 'btn sm', function () { if (VON.ready()) VON.host(k); })),
-        wins ? h('span', { class: 'chip gold', text: wins + (wins === 1 ? ' win' : ' wins') }) : null));
+        wins ? h('span', { class: 'chip gold', text: wins + (wins === 1 ? ' win' : ' wins') }) : null);
+      vc.style.setProperty('--vc', VCOL[k]); cards.appendChild(vc);
     });
     page.appendChild(cards);
     page.appendChild(onlineBox());
