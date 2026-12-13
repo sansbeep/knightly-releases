@@ -1169,6 +1169,12 @@ button.vrchip.on{background:rgba(126,224,181,.14);border-color:rgba(126,224,181,
 @media(prefers-reduced-motion:reduce){.vrow2.auto .vprog{animation:none}}
 .vsplit .vdemo{position:static}
 
+/* lesson card header: number or tick on the left, duration pill on the right, one shared centre line */
+.card .n{min-height:26px;align-items:center}
+.card .n .mn{display:inline-flex;align-items:center;justify-content:center;height:22px;padding:0 10px;border-radius:99px;background:var(--panel2);box-shadow:inset 0 0 0 1px var(--line);font-size:11.5px;font-weight:600;letter-spacing:.02em;color:var(--muted);line-height:1;white-space:nowrap}
+.card.done .n .mn{color:var(--dim)}
+.card .n .tick{width:26px;height:26px}
+
 </style>
 </head>
 <body>
@@ -4592,7 +4598,7 @@ function viewLearn(root) {
       n++;
       var ok = progress.lessons[l.id];
       cards.appendChild(h('button', { class: 'card' + (ok ? ' done' : ''), onclick: function () { go('lesson', l.id); } },
-        h('div', { class: 'n' }, ok ? h('span', { class: 'tick', html: icon('check', 13) }) : h('span', { class: 'num', text: (n < 10 ? '0' : '') + n }), h('span', { text: l.mins + ' min' })),
+        h('div', { class: 'n' }, ok ? h('span', { class: 'tick', html: icon('check', 13) }) : h('span', { class: 'num', text: (n < 10 ? '0' : '') + n }), h('span', { class: 'mn', text: l.mins + ' min' })),
         h('h4', { text: l.title }), h('p', { text: l.blurb })));
     });
     sec.appendChild(cards); page.appendChild(sec);
