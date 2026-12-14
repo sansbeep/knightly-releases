@@ -46,6 +46,17 @@ Update later with `brew upgrade --cask knightly`. If Homebrew says the tap is no
 2. Make it executable: `chmod +x Knightly-*.AppImage`
 3. Run it: `./Knightly-*.AppImage` (or double-click it in your file manager).
 
+## What's new in 3.13
+
+- **Ranks instead of numbers.** Ratings now show as a rank with an emblem: Pawn, Knight, Bishop, Rook, Queen, King and Grandmaster, each with three divisions. The number still drives it underneath, and you can see it by hovering the rank.
+- **A cleaner Online tab.** One Find a game action, then Play, Friends, Live and Ranking tabs. Challenges show on every tab. Private rooms and connection settings sit behind a link and a button.
+- **Profile pictures.** Pick an icon and a colour, or upload a photo. Photos stay on your device; friends see your icon.
+- **Two players on one laptop.** A new tab in Play, with names, a clock, optional board turning, take backs and draw offers.
+- **Show moves for any piece.** Click any piece, yours or your opponent's, to see where it can go. It can be turned off in Settings.
+- **More openings.** The Alien Gambit, Martian Gambit, Gotham Scandinavian, Hector, Schaeffer, Halloween, Stafford, Legal's Mate and the Shilling Trap.
+- **Premove fix.** Online games now resync themselves if two moves cross in flight, so neither side is left waiting until both flag.
+- **Spacing.** Even gaps between boxes in the Play tabs, and Play tab labels that fit on a phone.
+
 ## What's new in 3.12
 
 - **Midwinter, simpler:** one small tree, a plain evergreen garland, a few slow flakes and a red accent on each quest. Red, green and gold, nothing else.
