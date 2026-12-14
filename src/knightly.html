@@ -1270,43 +1270,65 @@ button.vrchip.on{background:rgba(126,224,181,.14);border-color:rgba(126,224,181,
 main.still .page,main.still .cards>*,main.still .panel>*,main.still .ref-grid>*,main.still .setup>*,main.still .chapter,main.still .page-h,main.still .hero,main.still .tile,main.still .tcard,main.still .ach,main.still .hero-board .board-wrap,main.still .vdcap>*,main.still .prow,main.still .hc,main.still .skin{animation:none}
 main.still .bar i,main.still .wd .wbar i{animation:none}
 
-/* ---- Midwinter: a festive hero, candy-stripe quest tags ---- */
+/* ---- Midwinter: flat evergreen, one small tree, red and gold ---- */
 :root{--mwr:214,80,90;--mwg:227,189,114;--mwe:79,174,134}
-.mw-hero{position:relative;overflow:hidden;border-radius:26px;padding:48px 0 0;margin-bottom:10px;border:1px solid rgba(var(--mwg),.22);background:radial-gradient(560px 280px at 90% -8%,rgba(var(--mwr),.24),transparent 70%),radial-gradient(640px 320px at 2% 0%,rgba(var(--mwe),.2),transparent 70%),linear-gradient(180deg,#10211b,#09110e 74%)}
+.mw-hero{position:relative;overflow:hidden;border-radius:24px;padding:44px 0 0;margin-bottom:10px;border:1px solid rgba(var(--mwe),.22);background:linear-gradient(180deg,#0e1f19,#0a1411)}
 .mw-snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
-.mw-lights{position:absolute;left:0;right:0;top:0;height:24px;pointer-events:none;z-index:1}
-.mw-lights svg{position:absolute;inset:0;width:100%;height:100%}
-.mw-lights i{position:absolute;width:6px;height:10px;margin-left:-3px;border-radius:50% 50% 50% 50%/35% 35% 65% 65%;background:rgb(var(--c));box-shadow:0 0 10px 2px rgba(var(--c),.55);animation:mwtw 2.8s ease-in-out infinite}
-@keyframes mwtw{0%,100%{opacity:1}50%{opacity:.3}}
+.mw-tree{position:absolute;right:36px;top:30px;width:74px;z-index:2;display:block}
+.mw-tree svg{display:block;width:100%;height:auto}
 .mw-top{position:relative;z-index:2;padding:0 34px 6px}
 .mw-top .eyebrow{color:rgb(var(--mwg))}
-.mw-top h1{font-size:clamp(40px,5.6vw,68px);line-height:1;letter-spacing:-.02em;margin:0 0 12px}
+.mw-top h1{font-size:clamp(40px,5.6vw,64px);line-height:1;letter-spacing:-.02em;margin:0 0 12px}
 .mw-top p{max-width:560px;color:var(--muted);margin:0 0 22px;line-height:1.5}
 .mw-hero .mwrow{margin:0 0 16px}
 .mw-hero .mwrow b{color:rgb(var(--mwg))}
 .mw-hero .garland{position:relative;z-index:2;background:none;border:0;border-radius:0;overflow:visible}
-.mw-hero .gcap{background:rgba(4,9,7,.45);border-top:1px solid rgba(var(--mwg),.18)}
+.mw-hero .gcap{background:rgba(4,9,7,.4);border-top:1px solid rgba(var(--mwe),.2)}
 .mw .cc-sec{display:flex;align-items:center;gap:14px}
-.mw .cc-sec::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(var(--mwg),.4),transparent)}
-.mw .yq{position:relative;overflow:hidden;padding-left:28px}
-.mw .yq::before{content:'';position:absolute;left:0;top:0;bottom:0;width:7px;background:repeating-linear-gradient(180deg,rgb(var(--mwr)) 0 9px,rgba(255,255,255,.9) 9px 13px);opacity:.85}
-.mw .yq.done::before{opacity:.28}
-.mw .yq.ready{border-color:rgba(var(--mwg),.5);box-shadow:0 14px 34px -18px rgba(var(--mwg),.55)}
+.mw .cc-sec::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(var(--mwe),.35),transparent)}
+.mw .yq{position:relative;overflow:hidden;padding-left:24px}
+.mw .yq::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:rgb(var(--mwr));opacity:.9}
+.mw .yq.done::before{opacity:.3}
+.mw .yq.ready{border-color:rgba(var(--mwg),.45)}
 .mw .yq.ready .yq-i,.mw .yq.done .yq-i{background:rgba(var(--mwg),.14);color:rgb(var(--mwg));box-shadow:inset 0 0 0 1.5px rgba(var(--mwg),.55)}
 .mw .yq .bar i{background:rgb(var(--mwg))}
 .mw .yq .btn.pri{background:rgb(var(--mwg));color:#1a1407;border-color:transparent}
-.mw .cc{border-color:rgba(var(--mwg),.12)}
-.mwlink{border-color:rgba(var(--mwg),.26);background:linear-gradient(90deg,rgba(var(--mwr),.12),rgba(var(--mwg),.04))}
+.mwlink{border-color:rgba(var(--mwe),.28);background:linear-gradient(90deg,rgba(var(--mwe),.1),rgba(var(--mwe),.02))}
 .nav button.nv[data-v="midwinter"] .ic{color:rgb(var(--mwg))}
-.nav button.nv[data-v="midwinter"]::after{content:'';position:absolute;right:14px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:rgb(var(--mwr));box-shadow:0 0 8px rgba(var(--mwr),.85);animation:mwtw 2.4s ease-in-out infinite}
+.nav button.nv[data-v="midwinter"]::after{content:'';position:absolute;right:14px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:rgb(var(--mwr))}
 @media (max-width:760px){
-  .mw-hero{border-radius:20px;padding-top:44px}
+  .mw-hero{border-radius:20px;padding-top:50px}
+  .mw-tree{right:18px;top:14px;width:42px}
   .mw-top{padding:0 18px 4px}
   .mw-hero .mwrow{gap:22px}
   .mw-hero .mwrow b{font-size:32px}
   .nav button.nv[data-v="midwinter"]::after{right:10px;top:6px;margin-top:0}
 }
-@media (prefers-reduced-motion:reduce){.mw-lights i,.nav button.nv[data-v="midwinter"]::after{animation:none}}
+
+/* Play tabs: a pill that glides, and content that rises in */
+.seg.pill::before{content:'';position:absolute;left:3px;top:3px;bottom:3px;width:calc((100% - 12px) / 4);border-radius:10px;background:var(--panel3);box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 4px 12px -4px rgba(0,0,0,.5);transform:translateX(calc(var(--to,0) * (100% + 2px)))}
+.seg.pill.slide::before{animation:pillslide .4s var(--ease)}
+.seg.pill button{position:relative;z-index:1}
+.seg.pill button.on{background:none;box-shadow:none}
+@keyframes pillslide{from{transform:translateX(calc(var(--from,0) * (100% + 2px)))}}
+@keyframes tabin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+main .setup.tabfx>*{animation:tabin .36s var(--ease) backwards;animation-delay:calc(var(--j,0) * 45ms)}
+@media (prefers-reduced-motion:reduce){.seg.pill.slide::before,main .setup.tabfx>*{animation:none}}
+/* Mac update panel in Settings */
+.setrow.macrow{display:block}
+.macup{display:flex;flex-direction:column;gap:18px}
+.macstep{display:flex;flex-direction:column;gap:8px}
+.macstep b{font-size:14px}
+.macstep>span,.macstep>p{font-size:13px;color:var(--muted);line-height:1.5;margin:0}
+.macstep ol{margin:0;padding-left:18px;color:var(--muted);font-size:13px;line-height:1.75}
+.cmdrow{display:flex;align-items:center;gap:10px;padding:6px 6px 6px 14px;border-radius:12px;background:var(--panel2)}
+.cmdrow code{flex:1;min-width:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.cmdrow code::-webkit-scrollbar{display:none}
+.macver{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 14px;border-radius:12px;border:1px solid var(--line)}
+.macver span{font-size:13px;color:var(--muted)}
+.macver .row{gap:8px}
+a.btn{text-decoration:none}
+.macver a.btn:not(.pri){color:var(--text)}
 
 </style>
 </head>
@@ -6037,9 +6059,9 @@ function yuleGarland(play) {
     wake(); draw();
   }
   function step(tms) {
-    var g = 0.5, damp = 0.985, i, b, n, wf = wind && tms < 2400 ? Math.sin(tms / 260) * 0.05 * (1 - tms / 2400) : 0;
+    var g = 0.5, damp = 0.955, i, b, n, wf = wind && tms < 2400 ? Math.sin(tms / 260) * 0.05 * (1 - tms / 2400) : 0;
     for (i = 0; i < rope.length; i++) { n = rope[i]; if (n.fix) continue; var vx = (n.x - n.px) * damp, vy = (n.y - n.py) * damp; n.px = n.x; n.py = n.y; n.x += vx; n.y += vy + g * 0.6; }
-    for (i = 0; i < balls.length; i++) { b = balls[i]; if (drag && drag.k === i) continue; var bx = (b.x - b.px) * 0.992, by = (b.y - b.py) * 0.992; b.px = b.x; b.py = b.y; b.x += bx + wf; b.y += by + g; }
+    for (i = 0; i < balls.length; i++) { b = balls[i]; if (drag && drag.k === i) continue; var bx = (b.x - b.px) * 0.965, by = (b.y - b.py) * 0.965; b.px = b.x; b.py = b.y; b.x += bx + wf; b.y += by + g; }
     for (var it = 0; it < 12; it++) {
       for (i = 0; i < rope.length - 1; i++) {
         var a = rope[i], c = rope[i + 1], dx = c.x - a.x, dy = c.y - a.y, d = Math.sqrt(dx * dx + dy * dy) || 1e-6;
@@ -6062,26 +6084,11 @@ function yuleGarland(play) {
   function draw() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
     ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-    // a fir garland: dark green core, lighter needles, a few small coloured lights
-    var core = lit ? '120,92,38' : '33,88,64', ndl = lit ? '235,195,109' : '92,186,144', lcol = ['214,80,90', '235,195,109', '143,199,230', '126,224,181'];
-    function ropePath() { ctx.beginPath(); ctx.moveTo(rope[0].x, rope[0].y); for (var q = 1; q < rope.length - 1; q++) ctx.quadraticCurveTo(rope[q].x, rope[q].y, (rope[q].x + rope[q + 1].x) / 2, (rope[q].y + rope[q + 1].y) / 2); ctx.lineTo(rope[rope.length - 1].x, rope[rope.length - 1].y); }
-    ctx.strokeStyle = 'rgb(' + core + ')'; ctx.lineWidth = 5.5; ropePath(); ctx.stroke();
-    ctx.strokeStyle = 'rgba(' + ndl + ',.4)'; ctx.lineWidth = 1.2; ropePath(); ctx.stroke();
-    ctx.lineWidth = 1.3; ctx.strokeStyle = 'rgba(' + ndl + ',.85)';
-    var cnt = 0, i;
-    for (i = 0; i < rope.length - 1; i++) {
-      var ra = rope[i], rc = rope[i + 1], ang = Math.atan2(rc.y - ra.y, rc.x - ra.x);
-      for (var j = 0; j < 3; j++, cnt++) {
-        var px = ra.x + (rc.x - ra.x) * j / 3, py = ra.y + (rc.y - ra.y) * j / 3, nl = 5 + (cnt % 3) * 1.6;
-        ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px + Math.cos(ang + 2.1) * nl, py + Math.sin(ang + 2.1) * nl); ctx.moveTo(px, py); ctx.lineTo(px + Math.cos(ang - 2.1) * nl, py + Math.sin(ang - 2.1) * nl); ctx.stroke();
-      }
-    }
-    cnt = 0;
-    for (i = 1; i < rope.length - 1; i += 2) {
-      var lc = lcol[cnt++ % 4]; ctx.fillStyle = 'rgb(' + lc + ')'; ctx.shadowColor = 'rgba(' + lc + ',.9)'; ctx.shadowBlur = 9; ctx.beginPath(); ctx.arc(rope[i].x, rope[i].y + 2, 2.4, 0, 6.3); ctx.fill();
-    }
-    ctx.shadowBlur = 0;
-    [rope[0], rope[rope.length - 1]].forEach(function (n) { ctx.fillStyle = 'rgba(235,195,109,.85)'; ctx.beginPath(); ctx.arc(n.x, n.y, 3.6, 0, 6.3); ctx.fill(); });
+    // a plain evergreen rope, gold once every bauble is hung
+    ctx.strokeStyle = lit ? 'rgba(227,189,114,.9)' : 'rgba(79,174,134,.85)'; ctx.lineWidth = 2.6; ctx.beginPath(); ctx.moveTo(rope[0].x, rope[0].y);
+    for (var i = 1; i < rope.length - 1; i++) ctx.quadraticCurveTo(rope[i].x, rope[i].y, (rope[i].x + rope[i + 1].x) / 2, (rope[i].y + rope[i + 1].y) / 2);
+    ctx.lineTo(rope[rope.length - 1].x, rope[rope.length - 1].y); ctx.stroke();
+    [rope[0], rope[rope.length - 1]].forEach(function (n) { ctx.fillStyle = 'rgba(227,189,114,.9)'; ctx.beginPath(); ctx.arc(n.x, n.y, 3.4, 0, 6.3); ctx.fill(); });
     var narrow = W / 7 < 84;
     balls.forEach(function (b, k) {
       var f = infoFor(k), c = f.c, n = rope[b.ni], rgb = c.hue, ang = Math.atan2(b.y - n.y, b.x - n.x), tx = b.x - Math.cos(ang) * b.r, ty = b.y - Math.sin(ang) * b.r;
@@ -6118,9 +6125,17 @@ function yuleGarland(play) {
       b.px = b.x; b.py = b.y; b.x = tx; b.y = ty; drag.moved += Math.abs(p.x - drag.sx) + Math.abs(p.y - drag.sy); wakeKeep(); return;
     }
     var i = hit(p); if (i !== hover) { hover = i; canvas.style.cursor = i >= 0 ? 'grab' : ''; }
-    if (i >= 0 && !reduce) { var b2 = balls[i], mx = p.x - pv.x, my = p.y - pv.y; b2.px -= mx * 0.35; b2.py -= my * 0.2; wakeKeep(); } else if (i < 0) draw();
+    if (i >= 0 && !reduce) {
+      // a light, sideways nudge: only for a real sweep of the pointer, at most every ~90 ms, and never more than about a pixel a step
+      var b2 = balls[i], mx = p.x - pv.x, my = p.y - pv.y, tn = Date.now();
+      if (Math.abs(mx) + Math.abs(my) > 3 && tn - (b2.nt || 0) > 90) { b2.nt = tn; b2.px -= Math.max(-1, Math.min(1, mx * 0.04)); wakeKeep(); }
+    } else if (i < 0) draw();
   });
-  function release() { if (!drag) return; var b = balls[drag.k]; drag = null; wakeKeep(); }
+  function release() {
+    if (!drag) return; var b = balls[drag.k]; drag = null;
+    var vx = b.x - b.px, vy = b.y - b.py, vm = Math.sqrt(vx * vx + vy * vy); if (vm > 4) { b.px = b.x - vx * 4 / vm; b.py = b.y - vy * 4 / vm; }   // a flick lets go gently
+    wakeKeep();
+  }
   canvas.addEventListener('pointerup', release); canvas.addEventListener('pointercancel', release);
   canvas.addEventListener('pointerleave', function () { hover = -1; ptr.in = false; if (!drag) draw(); });
   var ro = window.ResizeObserver ? new ResizeObserver(function () { if (root.clientWidth && Math.abs(root.clientWidth - W) > 1) build(); }) : null;
@@ -6150,8 +6165,8 @@ function mwSnow(host) {
   function size() {
     var w = host.clientWidth, hh = host.clientHeight; if (!w || !hh || (w === W && hh === H)) return;
     W = w; H = hh; dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-    var n = Math.round(Math.min(90, W * H / 7500)); fl = [];
-    for (var i = 0; i < n; i++) fl.push({ x: Math.random() * W, y: Math.random() * H, r: 0.7 + Math.random() * 1.9, v: 9 + Math.random() * 20, a: 0.25 + Math.random() * 0.55, p: Math.random() * 6.28, f: 0.4 + Math.random() * 0.9 });
+    var n = Math.round(Math.min(34, W * H / 16000)); fl = [];
+    for (var i = 0; i < n; i++) fl.push({ x: Math.random() * W, y: Math.random() * H, r: 0.8 + Math.random() * 1.5, v: 7 + Math.random() * 12, a: 0.2 + Math.random() * 0.45, p: Math.random() * 6.28, f: 0.4 + Math.random() * 0.9 });
   }
   function paint(t, dt) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
@@ -6171,17 +6186,9 @@ function mwSnow(host) {
     stop: function () { dead = true; cancelAnimationFrame(raf); }
   };
 }
-/* A string of lights along the top edge: a wire in scallops with a few bulbs hung in each, twinkling out of step. */
-function mwLights() {
-  var n = window.innerWidth < 700 ? 5 : 9, cols = ['214,80,90', '227,189,114', '79,174,134', '143,199,230'], el = h('div', { class: 'mw-lights', 'aria-hidden': 'true' });
-  var d = 'M0 3'; for (var k = 0; k < n; k++) d += ' Q' + ((k + 0.5) * 1000 / n).toFixed(1) + ' 19 ' + ((k + 1) * 1000 / n).toFixed(1) + ' 3';
-  el.innerHTML = '<svg viewBox="0 0 1000 22" preserveAspectRatio="none"><path d="' + d + '" fill="none" stroke="rgba(227,189,114,.4)" stroke-width="1.4" vector-effect="non-scaling-stroke"/></svg>';
-  var idx = 0;
-  for (k = 0; k < n; k++) [0.2, 0.5, 0.8].forEach(function (t) {
-    var y = 3 + 32 * t * (1 - t) - 1;
-    el.appendChild(h('i', { style: 'left:' + ((k + t) / n * 100).toFixed(2) + '%;top:' + y.toFixed(1) + 'px;--c:' + cols[idx % 4] + ';animation-delay:-' + (idx * 0.43).toFixed(2) + 's' })); idx++;
-  });
-  return el;
+/* One small, flat tree: three layers, a gold star and three baubles. It is the whole Christmas mark of the page. */
+function mwTree() {
+  return h('span', { class: 'mw-tree', 'aria-hidden': 'true', html: '<svg viewBox="0 0 64 80"><polygon points="32,1 34.4,6.6 40.5,7.1 35.9,11 37.3,17 32,13.8 26.7,17 28.1,11 23.5,7.1 29.6,6.6" fill="#e3bd72"/><path d="M32 16L46 36H18Z M32 28L50 52H14Z M32 42L54 68H10Z" fill="#3f9d78"/><rect x="28" y="68" width="8" height="8" rx="1.5" fill="#8a5a3c"/><circle cx="30" cy="48" r="2.3" fill="#d6505a"/><circle cx="38" cy="60" r="2.3" fill="#e3bd72"/><circle cx="24" cy="62" r="2.3" fill="#d6505a"/></svg>' });
 }
 function viewMidwinter(root) {
   var garland = null, snow = null, statsEl = null, qbox = null;
@@ -6209,7 +6216,7 @@ function viewMidwinter(root) {
   garland = yuleGarland(play);
   var hero = h('div', { class: 'mw-hero' });
   snow = mwSnow(hero);
-  hero.append(snow.el, mwLights(),
+  hero.append(snow.el, mwTree(),
     h('div', { class: 'mw-top' }, h('span', { class: 'eyebrow', text: on0 ? 'Midwinter event, until 6 January' : 'Midwinter event' }), h('h1', { text: 'Midwinter at court' }),
       h('p', { text: on0 ? 'Seven festive opponents have taken over the Court. Beat each one to hang their bauble, and claim quests for XP.' : 'The Court is quiet. Midwinter returns every December.' }), statsEl),
     garland);
@@ -6276,7 +6283,7 @@ function viewPlay(root, param) {
   var cleanup = null;
   var last = store.get('opp', null);
   var P = Bot.merge(last || { name: 'Club', elo: 1400 });
-  var tab = (last && last.__tab) || 'quick';
+  var tab = (last && last.__tab) || 'quick', swapFrom = null;
   if (param && param.profile) { P = Bot.merge(param.profile); tab = 'custom'; }
   if (param && param.tab) tab = param.tab;
   function leave() { if (cleanup) { cleanup(); cleanup = null; } }
@@ -6357,9 +6364,11 @@ function viewPlay(root, param) {
     /* ---- Quick tab ---- */
     var left = h('div', { class: 'setup' });
     var tabs = h('div', { class: 'seg wide' });
+    var TAB_IDS = ['quick', 'custom', 'partners', 'court'];
     [['quick', 'Quick'], ['custom', 'Custom'], ['partners', 'Partners'], ['court', 'The Court']].forEach(function (t) {
-      tabs.appendChild(h('button', { class: tab === t[0] ? 'on' : '', text: t[1], onclick: function () { tab = t[0]; setup(); } }));
+      tabs.appendChild(h('button', { class: tab === t[0] ? 'on' : '', text: t[1], onclick: function () { if (tab === t[0]) return; swapFrom = tab; tab = t[0]; setup(); } }));
     });
+    tabs.classList.add('pill'); tabs.style.setProperty('--to', TAB_IDS.indexOf(tab));
     var content = h('div', { class: 'setup' });
     left.append(tabs, content);
 
@@ -6384,7 +6393,7 @@ function viewPlay(root, param) {
       if (![1, 2, 3, 4].some(function (i) { return LEVELS[i].name === P.name && LEVELS[i].elo === P.elo; })) { P = Bot.merge({ name: LEVELS[2].name, elo: LEVELS[2].elo, color: P.color, clock: P.clock, coach: P.coach }); Array.prototype.forEach.call(lvls.children, function (x, i2) { x.classList.toggle('on', i2 === 1); }); }
       renderColor(); renderCoachBox();
       content.append(colorBox, h('div', { class: 'box' }, h('h3', { text: 'Opponent strength' }), lvls), coachBox,
-        h('div', { class: 'row' }, ibtn('right', 'Start game', 'btn pri', startNow), h('button', { class: 'btn ghost', text: 'Customise this opponent', onclick: function () { tab = 'custom'; setup(); } })));
+        h('div', { class: 'row' }, ibtn('right', 'Start game', 'btn pri', startNow), h('button', { class: 'btn ghost', text: 'Customise this opponent', onclick: function () { swapFrom = tab; tab = 'custom'; setup(); } })));
     }
 
     /* ---- Custom tab ---- */
@@ -6505,7 +6514,7 @@ function viewPlay(root, param) {
           h('div', null, h('b', { text: item.name }), h('div', { class: 'muted', text: Bot.describe(p) }), item.note ? h('div', { class: 'muted', style: 'margin-top:4px', text: item.note }) : null),
           h('div', { class: 'row' },
             h('button', { class: 'btn sm pri', text: 'Play', onclick: function () { P = Bot.merge(Object.assign({}, p, { color: P.color === 'r' ? 'r' : P.color, coach: P.coach })); var cc = Bot.forcedColor(P); if (cc === null) cc = P.color === 'b' ? 1 : P.color === 'w' ? 0 : randInt(2); store.set('opp', Object.assign({}, P, { __tab: 'partners' })); launch(P, cc); } }),
-            h('button', { class: 'btn sm', text: 'Edit', onclick: function () { P = Bot.merge(p); tab = 'custom'; setup(); } }),
+            h('button', { class: 'btn sm', text: 'Edit', onclick: function () { P = Bot.merge(p); swapFrom = tab; tab = 'custom'; setup(); } }),
             own ? h('button', { class: 'btn sm ghost', html: icon('trash', 14), 'aria-label': 'Delete', onclick: function () { store.set('sparring', store.get('sparring', []).filter(function (x) { return x.id !== item.id; })); setup(); } }) : null));
         return c;
       }
@@ -6518,6 +6527,11 @@ function viewPlay(root, param) {
       content.append(colorBox, coachBox);
     }
     page.appendChild(courtSide ? h('div', { class: 'setup-grid court' }, left) : h('div', { class: 'setup-grid' }, left, h('div', { class: 'setup-prev' }, prev.root, prevCap, sumBox)));
+    if (swapFrom && swapFrom !== tab) {   // a tab change: the pill glides across and the new content rises in, one piece after another
+      tabs.style.setProperty('--from', TAB_IDS.indexOf(swapFrom)); tabs.classList.add('slide'); content.classList.add('tabfx');
+      Array.prototype.forEach.call(content.children, function (c, k) { c.style.setProperty('--j', Math.min(k, 7)); });
+    }
+    swapFrom = null;
     root.appendChild(page);
     refreshPreview();
   }
@@ -8869,6 +8883,8 @@ function viewBoard(root, param) {
   return function () { dead = true; document.removeEventListener('keydown', onKey); };
 }
 
+/* the version this build ships as; the release step bumps it with package.json */
+var KN_VERSION = '3.12.0';
 /* ---- Today, Progress, Train, Settings ---- */
 function miniBoard(fen, size) {
   var pos = new C.Position(fen), b = new BoardView({ orientation: pos.turn === 0 ? 'w' : 'b', coords: false });
@@ -9032,6 +9048,33 @@ function pgnOf(g) {
   var out = ''; g.sans.forEach(function (s, i) { out += (i % 2 === 0 ? (i / 2 + 1) + '. ' : '') + s + ' '; });
   return head + out + res + '\n';
 }
+/* Mac has no auto-update (Apple only allows that for signed apps), so this panel makes the manual route short. */
+function macUpdatePanel() {
+  var REL = 'https://github.com/sansbeep/knightly-releases/releases/latest';
+  function cmd(text) { return h('div', { class: 'cmdrow' }, h('code', { text: text }), ibtn('copy', 'Copy', 'btn sm ghost', function () { copyText(text); toast('Copied'); })); }
+  var verBox = h('div', { class: 'macver' }, h('span', { text: 'Checking for a newer version…' })), verSpan = verBox.firstChild;
+  function cmpV(a, b) { a = String(a).split('.').map(Number); b = String(b).split('.').map(Number); for (var i = 0; i < 3; i++) { var d = (a[i] || 0) - (b[i] || 0); if (d) return d; } return 0; }
+  function showFail() { verSpan.textContent = 'You have ' + KN_VERSION + '. Could not check for newer ones just now.'; verBox.appendChild(h('a', { class: 'btn sm', href: REL, target: '_blank', rel: 'noopener', text: 'Open releases' })); }
+  try {
+    fetch('https://api.github.com/repos/sansbeep/knightly-releases/releases/latest', { headers: { Accept: 'application/vnd.github+json' } }).then(function (r) { if (!r.ok) throw new Error('x'); return r.json(); }).then(function (j) {
+      var ver = String(j.tag_name || '').replace(/^v/, ''); if (!/^\d+\.\d+\.\d+$/.test(ver)) throw new Error('v');
+      if (cmpV(ver, KN_VERSION) <= 0) { verSpan.textContent = 'You are on the latest version, ' + KN_VERSION + '.'; return; }
+      verSpan.textContent = 'Knightly ' + ver + ' is out. You have ' + KN_VERSION + '.';
+      var row = h('div', { class: 'row' });
+      (j.assets || []).forEach(function (a) {
+        var arm = /arm64-mac\.zip$/.test(a.name), intel = /-mac\.zip$/.test(a.name) && !arm; if (!arm && !intel) return;
+        row.appendChild(h('a', { class: 'btn sm' + (arm ? ' pri' : ''), href: a.browser_download_url, target: '_blank', rel: 'noopener', text: arm ? 'Apple Silicon (M1 and later)' : 'Intel' }));
+      });
+      verBox.appendChild(row.children.length ? row : h('a', { class: 'btn sm', href: REL, target: '_blank', rel: 'noopener', text: 'Open releases' }));
+    }).catch(showFail);
+  } catch (e) { showFail(); }
+  return h('div', { class: 'macup' },
+    h('div', { class: 'macstep' }, h('b', { text: 'Fastest: Homebrew' }), h('span', { text: 'Quit Knightly, paste this into Terminal, then open Knightly again. Your games and progress stay put.' }), cmd('brew upgrade --cask knightly'),
+      h('span', { text: 'Not installed with Homebrew yet? Run these two once. After that, the line above is all you need.' }), cmd('brew tap sansbeep/knightly https://github.com/sansbeep/knightly-releases'), cmd('brew install --cask knightly')),
+    h('div', { class: 'macstep' }, h('b', { text: 'Without Homebrew' }),
+      h('ol', null, h('li', { text: 'Download the zip for your Mac below. The Apple menu, then About This Mac, says Apple M-something or Intel.' }), h('li', { text: 'Quit Knightly, double-click the zip, and drag Knightly onto Applications. Choose Replace.' }), h('li', { text: 'First time after an update, right-click Knightly and choose Open, then Open again.' })), verBox));
+}
+
 function copyText(txt) {
   var ok = false;
   try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(function () { toast('Copied to clipboard'); }, function () { fallback(); }); return; } } catch (e) { }
@@ -9243,7 +9286,7 @@ function viewSettings(root) {
     var traySw = sSwitch('Keep running in tray', true, function (on) { prefs.tray = on; N.setPrefs(prefs); });
     var launchSw = sSwitch('Launch at login', false, function (on) { prefs.launch = on; N.setPrefs(prefs); });
     Promise.resolve(N.getPrefs()).then(function (p) { prefs = p || prefs; launchSw.classList.toggle('on', !!prefs.launch); traySw.classList.toggle('on', !!prefs.tray); });
-    var upStatus = h('span'), upBtn = h('button', { class: 'btn sm' });
+    var upStatus = h('span'), upBtn = h('button', { class: 'btn sm' }), isMac = /Mac/i.test(navigator.platform || navigator.userAgent || '') && !/iPhone|iPad/i.test(navigator.userAgent || '');
     function paintUp() {
       var u = UPD.s || {}; upBtn.onclick = null;
       if (u.state === 'ready') { upStatus.textContent = 'Knightly ' + u.version + ' is ready to install.'; upBtn.textContent = 'Restart now'; upBtn.className = 'btn pri sm'; upBtn.onclick = function () { N.installUpdate(); }; }
@@ -9256,7 +9299,7 @@ function viewSettings(root) {
     sects.push(['desktop', 'Desktop', sSect('desktop', 'Desktop app', 'Tray, start-up and updates for the installed app.', [
       sRow('Keep running in the tray', 'Closing the window keeps Knightly alive so reminders still arrive.', traySw),
       sRow('Launch at login', 'Start quietly in the tray when you sign in.', launchSw),
-      h('div', { class: 'setrow' }, h('div', { class: 'st' }, h('b', { text: 'Updates' }), upStatus), h('div', { class: 'sc' }, upBtn))
+      isMac ? h('div', { class: 'setrow macrow' }, h('div', { class: 'st' }, h('b', { text: 'Updating on Mac' })), macUpdatePanel()) : h('div', { class: 'setrow' }, h('div', { class: 'st' }, h('b', { text: 'Updates' }), upStatus), h('div', { class: 'sc' }, upBtn))
     ])]);
   } else {
     sects.push(['desktop', 'Desktop', sSect('desktop', 'Desktop app', null, [sRow('Get the desktop app', 'The downloadable version works offline, lives in your system tray and sends real notifications even when the window is closed. You are using the web version.', null)])]);

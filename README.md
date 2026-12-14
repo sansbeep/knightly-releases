@@ -46,6 +46,13 @@ Update later with `brew upgrade --cask knightly`. If Homebrew says the tap is no
 2. Make it executable: `chmod +x Knightly-*.AppImage`
 3. Run it: `./Knightly-*.AppImage` (or double-click it in your file manager).
 
+## What's new in 3.12
+
+- **Midwinter, simpler:** one small tree, a plain evergreen garland, a few slow flakes and a red accent on each quest. Red, green and gold, nothing else.
+- **Calmer baubles:** a light brush of the cursor no longer sets them spinning. They sway a little and settle quickly, and a flick on release is capped.
+- **Smoother Play tabs:** the selector glides between Quick, Custom, Partners and The Court, and the new page rises in piece by piece.
+- **Updating on Mac:** Settings now has an "Updating on Mac" panel with the one-line Homebrew command (with copy buttons), a no-Homebrew route, and a check for the newest version.
+
 ## What's new in 3.11
 
 - **Midwinter, properly festive:** snow, a string of lights, a fir garland with baubles you can swing and drag, and candy-stripe quest tags. Until 6 January.
