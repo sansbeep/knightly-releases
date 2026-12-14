@@ -1,8 +1,8 @@
 cask "knightly" do
-  version "3.10.0"
+  version "3.11.0"
   arch arm: "-arm64", intel: ""
-  sha256 arm:   "0ada84c5f0008fbc7c7c0e268a3fe89c519e67d4b825c6582bc43d7574874091",
-         intel: "af73613197cf9077283680cede330806dd5e596a6fe65758376f590eab032958"
+  sha256 arm:   "69059cd7b5fbfd067ee2d98be3933e92b7104b0069f6c5dcffc595cb2aff8bac",
+         intel: "32a339dbfebed1c131c0a339747060c7be2e96786604d3d7d67ff18dbcdbe213"
 
   url "https://github.com.knightly.chess-releases/releases/download/v#{version}/Knightly-#{version}#{arch}-mac.zip"
   name "Knightly"
