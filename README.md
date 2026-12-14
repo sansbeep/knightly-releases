@@ -1,7 +1,79 @@
 # Knightly
 
-Learn chess with lessons, puzzles and a coach. Download the latest version from the Releases page.
+Learn chess with short lessons, puzzles, a coach, openings, tournaments, online play and a few chess variants. It runs as a desktop app on Windows, Mac and Linux, and also in the browser.
 
-- Windows: run `Knightly-Setup-x.y.z.exe`. The app updates itself from then on.
-- Linux: run the `.AppImage`. It updates itself.
-- Mac: download the zip for your chip (Apple Silicon or Intel). Updates are manual.
+## Download
+
+**[Go to the latest release](../../releases/latest)** and scroll to **Assets** at the bottom of the page. Pick the one file for your computer:
+
+| Your computer | Download this file | Updates |
+|---|---|---|
+| Windows 10 or 11 | `Knightly-Setup-<version>.exe` | Automatic |
+| Mac with Apple chip (M1, M2, M3, M4) | `Knightly-<version>-arm64-mac.zip` | Manual |
+| Mac with Intel chip | `Knightly-<version>-mac.zip` | Manual |
+| Linux | `Knightly-<version>.AppImage` | Automatic |
+
+Ignore the other files (`.blockmap`, `latest*.yml`). They are used by the updater.
+
+Not sure which Mac you have? Apple menu, then **About This Mac**. If it says "Chip: Apple M…" take the arm64 file. If it says "Processor: Intel", take the other one.
+
+## Install
+
+### Windows
+1. Download `Knightly-Setup-<version>.exe` and double-click it.
+2. A blue **"Windows protected your PC"** box may appear, because the app is not code-signed. Click **More info**, then **Run anyway**.
+3. Pick an install folder (or keep the default) and finish. Knightly appears in the Start menu.
+
+### Mac
+1. Download the zip for your chip (see the table) and double-click it to unzip. You get **Knightly**.
+2. Drag **Knightly** into your **Applications** folder.
+3. The first time, macOS will refuse to open it because the app is not signed. **Right-click** Knightly, choose **Open**, then click **Open** again. You only do this once.
+4. If macOS still says the app is damaged, open Terminal and run:
+   `xattr -cr /Applications/Knightly.app`
+
+### Linux
+1. Download the `.AppImage`.
+2. Make it executable: `chmod +x Knightly-*.AppImage`
+3. Run it: `./Knightly-*.AppImage` (or double-click it in your file manager).
+
+## Updating
+
+- **Windows and Linux:** Knightly checks for updates a few seconds after it starts and every few hours. When one has downloaded, press **Restart now** in the app. You can also check by hand in **Settings**.
+- **Mac:** updates are manual, because Apple only allows automatic updates for signed apps. Download the new zip from the latest release and drag it over the old app in Applications.
+- Your progress, settings and account are kept when you update or reinstall.
+- If the in-app update ever fails, just download the newest file from the latest release and install it over the old one.
+
+## Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| Windows blocks the installer | **More info**, then **Run anyway** |
+| Mac says the app cannot be opened | Right-click, **Open**, then **Open** |
+| Mac says the app is damaged | `xattr -cr /Applications/Knightly.app` in Terminal |
+| The app shows an old version | You are running an old install. Download the newest file and install it over it. |
+| Linux AppImage will not start | `chmod +x` it, and on some systems install `libfuse2` |
+| No sound | Check **Settings**, then Sound, and your system volume |
+
+## Good to know
+
+- Online play uses public message servers. Anyone who knows a table code can join, so do not share codes you want private.
+- Variant tables (Chess960, Bughouse, Four-player, Antichess) are run by whoever opens them. If the host leaves, the table closes.
+- Unsigned apps trigger the warnings above. This is expected and not a sign anything is wrong.
+
+## Versions
+
+Every version is listed on the [Releases](../../releases) page with its files. Older versions stay available if you need to go back.
+
+## For developers
+
+```
+src/knightly.html   the whole web app, one file
+app/                the desktop shell (Electron)
+build/              app icons
+tools/prepare.js    copies the web app into the shell
+.github/workflows/  builds the Windows, Mac and Linux installers
+```
+
+Run it locally: `npm install`, then `npm start`.
+Build installers: `npm run dist:win`, `npm run dist:mac` or `npm run dist:linux`.
+Releases are built by the **release** workflow in GitHub Actions. Run it from the Actions tab and it publishes the installers for the version in `package.json`.
