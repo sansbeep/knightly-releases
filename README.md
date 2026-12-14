@@ -31,6 +31,16 @@ Not sure which Mac you have? Apple menu, then **About This Mac**. If it says "Ch
 4. If macOS still says the app is damaged, open Terminal and run:
    `xattr -cr /Applications/Knightly.app`
 
+#### Mac, with Homebrew (easiest)
+If you use [Homebrew](https://brew.sh), two commands install Knightly and clear the "unidentified developer" warning for you:
+
+```
+brew tap sansbeep/knightly https://github.com/sansbeep/knightly-releases
+brew install --cask knightly
+```
+
+Update later with `brew upgrade --cask knightly`. If Homebrew says the tap is not trusted, run `brew trust sansbeep/knightly` once and repeat the install. Newer Homebrew versions ask for that for any third-party tap.
+
 ### Linux
 1. Download the `.AppImage`.
 2. Make it executable: `chmod +x Knightly-*.AppImage`
@@ -40,12 +50,12 @@ Not sure which Mac you have? Apple menu, then **About This Mac**. If it says "Ch
 
 - **The Court:** fifteen real knights, counts and dukes (Squires, Knights, Dukes and Counts) at different strengths. They talk while they play and keep a record against you. Find them in **Play**, under **The Court**.
 - **Ozymandias:** the sealed seat at the top of The Court. He plays at the maximum setting of Knightly's own engine, up to about six seconds a move. He is very strong, but he is not Stockfish.
-- **Midwinter event:** until 6 January, a page of its own with a tree, nine quests and seven festive opponents.
+- **Midwinter event:** until 6 January, a page of its own with a garland of baubles you can swing and drag, nine quests and seven festive opponents.
 
 ## Updating
 
 - **Windows and Linux:** Knightly checks for updates a few seconds after it starts and every few hours. When one has downloaded, press **Restart now** in the app. You can also check by hand in **Settings**.
-- **Mac:** updates are manual, because Apple only allows automatic updates for signed apps. Download the new zip from the latest release and drag it over the old app in Applications.
+- **Mac:** updates are manual, because Apple only allows automatic updates for signed apps. With Homebrew, run `brew upgrade --cask knightly`. Otherwise download the new zip from the latest release and drag it over the old app in Applications.
 - Your progress, settings and account are kept when you update or reinstall.
 - If the in-app update ever fails, just download the newest file from the latest release and install it over the old one.
 

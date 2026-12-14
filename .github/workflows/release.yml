@@ -29,3 +29,30 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           CSC_IDENTITY_AUTO_DISCOVERY: false
+  cask:
+    # Keeps the Homebrew cask in Casks/knightly.rb pointing at the newest Mac build.
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Render the cask for this version
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          mkdir -p dl
+          gh release download "v$VERSION" --repo "$GITHUB_REPOSITORY" --dir dl --pattern "Knightly-$VERSION-mac.zip" --pattern "Knightly-$VERSION-arm64-mac.zip"
+          SHA_ARM=$(sha256sum "dl/Knightly-$VERSION-arm64-mac.zip" | cut -d' ' -f1)
+          SHA_INTEL=$(sha256sum "dl/Knightly-$VERSION-mac.zip" | cut -d' ' -f1)
+          mkdir -p Casks
+          sed -e "s/@VERSION@/$VERSION/" -e "s/@SHA_ARM@/$SHA_ARM/" -e "s/@SHA_INTEL@/$SHA_INTEL/" tools/cask.template.rb > Casks/knightly.rb
+          rm -rf dl
+      - name: Commit the cask
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Casks/knightly.rb
+          git diff --cached --quiet || git commit -m "Update Homebrew cask to $(node -p "require('./package.json').version")"
+          git push origin HEAD:main
