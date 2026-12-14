@@ -36,6 +36,12 @@ Not sure which Mac you have? Apple menu, then **About This Mac**. If it says "Ch
 2. Make it executable: `chmod +x Knightly-*.AppImage`
 3. Run it: `./Knightly-*.AppImage` (or double-click it in your file manager).
 
+## What's new in 3.10
+
+- **The Court:** fifteen real knights, counts and dukes (Squires, Knights, Dukes and Counts) at different strengths. They talk while they play and keep a record against you. Find them in **Play**, under **The Court**.
+- **Ozymandias:** the sealed seat at the top of The Court. He plays at the maximum setting of Knightly's own engine, up to about six seconds a move. He is very strong, but he is not Stockfish.
+- **Midwinter event:** until 6 January, a page of its own with a tree, nine quests and seven festive opponents.
+
 ## Updating
 
 - **Windows and Linux:** Knightly checks for updates a few seconds after it starts and every few hours. When one has downloaded, press **Restart now** in the app. You can also check by hand in **Settings**.
@@ -59,6 +65,10 @@ Not sure which Mac you have? Apple menu, then **About This Mac**. If it says "Ch
 - Online play uses public message servers. Anyone who knows a table code can join, so do not share codes you want private.
 - Variant tables (Chess960, Bughouse, Four-player, Antichess) are run by whoever opens them. If the host leaves, the table closes.
 - Unsigned apps trigger the warnings above. This is expected and not a sign anything is wrong.
+
+## Credits
+
+The emblems in The Court are icons from [game-icons.net](https://game-icons.net) by Lorc, Delapouite and contributors, used under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
 
 ## Versions
 
