@@ -4,10 +4,10 @@ cask "knightly" do
   sha256 arm:   "@SHA_ARM@",
          intel: "@SHA_INTEL@"
 
-  url "https://github.com.knightly.chess-releases/releases/download/v#{version}/Knightly-#{version}#{arch}-mac.zip"
+  url "https://github.com/sansbeep/knightly-releases/releases/download/v#{version}/Knightly-#{version}#{arch}-mac.zip"
   name "Knightly"
   desc "Learn chess with lessons, puzzles, a coach, openings and online play"
-  homepage "https://github.com.knightly.chess-releases"
+  homepage "https://github.com/sansbeep/knightly-releases"
 
   depends_on macos: ">= :big_sur"
 
