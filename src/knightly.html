@@ -1199,15 +1199,16 @@ button.vrchip.on{background:rgba(126,224,181,.14);border-color:rgba(126,224,181,
 .courtcard .n .chip{margin-left:auto}
 /* the opponent's voice above the board */
 .stage.court{--bs:min(calc(100vh - 252px),calc(100vw - 742px),680px)}
-.speech{display:flex;align-items:center;gap:12px;width:var(--bs);margin-left:32px;min-height:56px;padding:8px 12px;border-radius:14px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line)}
-.speech .crest{--cs:36px;border-radius:10px}
+.speech{display:flex;align-items:center;width:var(--bs);margin:2px 0 4px 32px;min-height:48px;padding:8px 14px;border-radius:12px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line),inset 3px 0 0 rgb(var(--hue))}
+.pbar .crest{--cs:40px;border-radius:11px}
+.pbar .crest svg{width:26px;height:26px}
 .sp-b{display:flex;flex-direction:column;min-width:0;gap:1px}
 .sp-n{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
 .say{font-family:var(--font-d);font-size:17px;line-height:1.25;color:var(--text);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;animation:fbin .45s var(--ease)}
 @media (max-width:1180px){.stage.court{--bs:min(calc(100vh - 252px),calc(100vw - 712px),620px)}}
 @media (max-width:760px){
   .stage.court{--bs:min(calc(100vw - 32px - 40px),560px)}
-  .speech{min-height:52px}
+  .speech{min-height:46px}
   .say{font-size:16px}
   .courtgrid{grid-template-columns:1fr}
 }
@@ -1257,17 +1258,55 @@ button.vrchip.on{background:rgba(126,224,181,.14);border-color:rgba(126,224,181,
 .mwrow div{display:flex;flex-direction:column;gap:2px}
 .mwrow b{font-family:var(--font-d);font-weight:400;font-size:38px;line-height:1}
 .mwrow span{font-size:12.5px;color:var(--muted)}
-.garland{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:4px 6px 14px;border-radius:20px;background:var(--panel);border:1px solid var(--line)}
-.gb{display:flex;flex-direction:column;align-items:center;gap:0;background:none;border:0;padding:0 2px 6px;cursor:pointer;color:var(--text);transition:transform .3s var(--ease)}
-.gb:hover{transform:translateY(-3px)}
-.gb-s{display:block;width:100%;height:22px}.gb-s svg{display:block;width:100%;height:100%;overflow:visible}
-.gb-s path{stroke:rgba(236,234,228,.22);stroke-width:1.4}
-.garland.lit .gb-s path{stroke:rgba(235,195,109,.7)}
-.gb-o{width:34px;height:34px;border-radius:50%;margin-top:-3px;box-shadow:inset 0 0 0 1.5px rgba(236,234,228,.22);transition:background .3s,box-shadow .3s}
-.gb.on .gb-o{background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.6),rgba(var(--hue),.95) 42%,rgba(var(--hue),.7));box-shadow:0 0 0 1.5px rgba(255,255,255,.3),0 4px 16px rgba(var(--hue),.35);animation:pop .5s var(--ease)}
-.gb-n{margin-top:9px;font-size:12.5px;font-weight:600;text-align:center;line-height:1.2}
-.gb-r{font-size:11.5px;color:var(--dim)}
-@media (max-width:900px){.plinth{grid-template-columns:auto minmax(0,1fr);padding:16px}.pl-a{grid-column:1/-1;justify-content:space-between}.garland{overflow-x:auto;grid-template-columns:repeat(7,84px)}.mwrow{gap:30px}}
+.garland{position:relative;border-radius:20px;background:var(--panel);border:1px solid var(--line);overflow:hidden}
+.gcanvas{display:block;width:100%;height:296px;touch-action:pan-y}
+.gcap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding:12px 18px;border-top:1px solid var(--line)}
+.gc-t{display:flex;flex-direction:column;gap:1px;min-width:0}
+.gc-t b{font-family:var(--font-d);font-weight:400;font-size:21px;line-height:1.2}
+.gc-t span{font-size:12.5px;color:var(--muted);line-height:1.35}
+@media (max-width:900px){.plinth{grid-template-columns:auto minmax(0,1fr);padding:16px}.pl-a{grid-column:1/-1;justify-content:space-between}.mwrow{gap:30px}}
+
+/* redraws inside a screen do not replay its entrance */
+main.still .page,main.still .cards>*,main.still .panel>*,main.still .ref-grid>*,main.still .setup>*,main.still .chapter,main.still .page-h,main.still .hero,main.still .tile,main.still .tcard,main.still .ach,main.still .hero-board .board-wrap,main.still .vdcap>*,main.still .prow,main.still .hc,main.still .skin{animation:none}
+main.still .bar i,main.still .wd .wbar i{animation:none}
+
+/* ---- Midwinter: a festive hero, candy-stripe quest tags ---- */
+:root{--mwr:214,80,90;--mwg:227,189,114;--mwe:79,174,134}
+.mw-hero{position:relative;overflow:hidden;border-radius:26px;padding:48px 0 0;margin-bottom:10px;border:1px solid rgba(var(--mwg),.22);background:radial-gradient(560px 280px at 90% -8%,rgba(var(--mwr),.24),transparent 70%),radial-gradient(640px 320px at 2% 0%,rgba(var(--mwe),.2),transparent 70%),linear-gradient(180deg,#10211b,#09110e 74%)}
+.mw-snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.mw-lights{position:absolute;left:0;right:0;top:0;height:24px;pointer-events:none;z-index:1}
+.mw-lights svg{position:absolute;inset:0;width:100%;height:100%}
+.mw-lights i{position:absolute;width:6px;height:10px;margin-left:-3px;border-radius:50% 50% 50% 50%/35% 35% 65% 65%;background:rgb(var(--c));box-shadow:0 0 10px 2px rgba(var(--c),.55);animation:mwtw 2.8s ease-in-out infinite}
+@keyframes mwtw{0%,100%{opacity:1}50%{opacity:.3}}
+.mw-top{position:relative;z-index:2;padding:0 34px 6px}
+.mw-top .eyebrow{color:rgb(var(--mwg))}
+.mw-top h1{font-size:clamp(40px,5.6vw,68px);line-height:1;letter-spacing:-.02em;margin:0 0 12px}
+.mw-top p{max-width:560px;color:var(--muted);margin:0 0 22px;line-height:1.5}
+.mw-hero .mwrow{margin:0 0 16px}
+.mw-hero .mwrow b{color:rgb(var(--mwg))}
+.mw-hero .garland{position:relative;z-index:2;background:none;border:0;border-radius:0;overflow:visible}
+.mw-hero .gcap{background:rgba(4,9,7,.45);border-top:1px solid rgba(var(--mwg),.18)}
+.mw .cc-sec{display:flex;align-items:center;gap:14px}
+.mw .cc-sec::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(var(--mwg),.4),transparent)}
+.mw .yq{position:relative;overflow:hidden;padding-left:28px}
+.mw .yq::before{content:'';position:absolute;left:0;top:0;bottom:0;width:7px;background:repeating-linear-gradient(180deg,rgb(var(--mwr)) 0 9px,rgba(255,255,255,.9) 9px 13px);opacity:.85}
+.mw .yq.done::before{opacity:.28}
+.mw .yq.ready{border-color:rgba(var(--mwg),.5);box-shadow:0 14px 34px -18px rgba(var(--mwg),.55)}
+.mw .yq.ready .yq-i,.mw .yq.done .yq-i{background:rgba(var(--mwg),.14);color:rgb(var(--mwg));box-shadow:inset 0 0 0 1.5px rgba(var(--mwg),.55)}
+.mw .yq .bar i{background:rgb(var(--mwg))}
+.mw .yq .btn.pri{background:rgb(var(--mwg));color:#1a1407;border-color:transparent}
+.mw .cc{border-color:rgba(var(--mwg),.12)}
+.mwlink{border-color:rgba(var(--mwg),.26);background:linear-gradient(90deg,rgba(var(--mwr),.12),rgba(var(--mwg),.04))}
+.nav button.nv[data-v="midwinter"] .ic{color:rgb(var(--mwg))}
+.nav button.nv[data-v="midwinter"]::after{content:'';position:absolute;right:14px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:rgb(var(--mwr));box-shadow:0 0 8px rgba(var(--mwr),.85);animation:mwtw 2.4s ease-in-out infinite}
+@media (max-width:760px){
+  .mw-hero{border-radius:20px;padding-top:44px}
+  .mw-top{padding:0 18px 4px}
+  .mw-hero .mwrow{gap:22px}
+  .mw-hero .mwrow b{font-size:32px}
+  .nav button.nv[data-v="midwinter"]::after{right:10px;top:6px;margin-top:0}
+}
+@media (prefers-reduced-motion:reduce){.mw-lights i,.nav button.nv[data-v="midwinter"]::after{animation:none}}
 
 </style>
 </head>
@@ -5515,337 +5554,337 @@ function cS(a, t, s, ac, r) { return { aggr: a, trades: t, solid: s, active: ac,
 var COURT = [
   /* ---------- Squires ---------- */
   { id: 'tirel', tier: 'Squires', name: 'Sir Walter Tirel', title: 'Hunting companion of a king', years: 'c. 1060 - after 1100', elo: 500, piece: 'p', hue: '150,198,130',
-    s: cS(55, 40, 25, 55, 70), blunder: 8, pace: 'quick', blurb: 'Famous for one very unlucky shot. Cheerful, apologetic, and not always aiming at what he means to.',
+    s: cS(55, 40, 25, 55, 70), blunder: 8, pace: 'quick', blurb: "An Anglo-Norman knight blamed for the king's death in a hunting accident in 1100. Plays loosely and drops pieces.",
     L: {
-      hi: ["Good morrow. I shall try very hard not to hit anything I should not.", "Do you hunt? I am told I should not talk about hunting."],
-      cap: ["Oh! I took something. On purpose. Mostly.", "A capture. Thank you, stray piece."],
-      lost: ["Ah. I aimed at that one, I swear.", "Well, that went somewhere unexpected."],
-      chk: ["Check! I think. Yes. It is check."],
-      up: ["Am I winning? That feels like a mistake.", "Everything is going well, which worries me."],
-      down: ["This is going the way arrows usually do for me.", "Please, nobody stand near the king."],
-      win: ["I won? Nobody is more surprised than I. Please do not make a fuss."],
-      lose: ["A fine game. I take full responsibility, as I do for everything."],
-      draw: ["A draw. Everyone survives. My favourite result."],
-      idle: ["Lovely day for it.", "I always check where the pieces are pointing first. Always.", "Have you seen the New Forest? Very woody."],
-      ozy: ["I stood near Ozymandias once. Nothing was hit, but it felt close."] } },
+      hi: ["Morning. I'll say now that I wasn't there when it happened.", "Hello. No, I don't hunt much any more."],
+      cap: ["Got it.", "That one's mine, I think."],
+      lost: ["Hm. Not where I was aiming.", "You've taken that. Fine."],
+      chk: ["That's check, I believe."],
+      up: ["I seem to be doing all right.", "This is going better than I planned."],
+      down: ["That doesn't look good for the king.", "I'd like to leave the country, but I'll play on."],
+      win: ["Oh. I won. Good game."],
+      lose: ["Good game. You played it better than I did."],
+      draw: ["A draw. I'll take that."],
+      idle: ["I've been in France since, you know.", "I haven't been to the New Forest in a while.", "Nobody ever asks me about the rest of my life."],
+      ozy: ["I met Ozymandias once. He didn't ask where I'd been in 1100."] } },
   { id: 'charles', tier: 'Squires', name: 'Charles the Bold', title: 'Duke of Burgundy', years: '1433 - 1477', elo: 800, piece: 'n', hue: '226,130,96',
-    s: cS(95, 10, 10, 80, 92), blunder: 6, pace: 'quick', draws: false, resigns: false, blurb: 'Charges first, thinks later, and has never once considered the word retreat.',
+    s: cS(95, 10, 10, 80, 92), blunder: 6, pace: 'quick', draws: false, resigns: false, blurb: "Duke of Burgundy, killed at Nancy in 1477. Attacks every game, never offers a draw and never resigns.",
     L: {
-      hi: ["I am Charles the Bold. Not Charles the Careful. Take note.", "Burgundy does not wait. Make your move."],
-      cap: ["Forward! Burgundy takes what it wants.", "Mine. All mine."],
-      lost: ["A trifle! I have plenty more where that came from.", "Take it. I shall take two in return."],
-      chk: ["Check! Charge!"],
-      up: ["Victory is near. I can taste the wine of Beaune."],
-      down: ["Retreat? I do not know the word. Look it up for me.", "I am outnumbered. That is how I like it."],
-      win: ["Burgundy triumphs! Someone fetch the minstrels."],
-      lose: ["Defeated, but I regret nothing. I would charge again."],
-      draw: ["A draw? I did not charge hard enough."],
-      idle: ["Why defend when one can attack?", "My advisers say slow down. My advisers are not here.", "The Swiss are looking at me strangely."],
-      ozy: ["Ozymandias never retreats either. I admire him. I also fear him."] } },
-  { id: 'karl', tier: 'Squires', name: 'Karl II of Brunswick', title: 'Duke, and patron of the opera', years: '1804 - 1873', elo: 900, piece: 'b', hue: '190,150,220',
-    s: cS(55, 45, 35, 60, 55), blunder: 8, pace: 'natural', blurb: 'Plays between acts with Count Isouard whispering advice. Famous for a game lost in a theatre box.',
+      hi: ["Charles of Burgundy. Let's get on with it, I don't like waiting.", "Make your move. I've already made mine in my head."],
+      cap: ["Mine now.", "Took it. Next."],
+      lost: ["Fine. I've got more.", "That's one piece. I'm still attacking."],
+      chk: ["Check."],
+      up: ["Good. Keep coming."],
+      down: ["I'm behind and I still don't want to defend.", "My council would tell me to pull back. They're not here."],
+      win: ["That's how you do it. Straight at them."],
+      lose: ["I'd play it the same way again."],
+      draw: ["A draw. I didn't push hard enough."],
+      idle: ["I've never seen the point of waiting for the other side to move first.", "The Swiss haven't been a problem yet.", "My motto is that I've undertaken it. It doesn't say anything about finishing."],
+      ozy: ["Ozymandias just waits for you to come to him. I can't stand it."] } },
+  { id: 'karl', tier: 'Squires', name: 'Karl II of Brunswick', title: 'Duke of Brunswick, deposed in 1830', years: '1804 - 1873', elo: 900, piece: 'b', hue: '190,150,220',
+    s: cS(55, 45, 35, 60, 55), blunder: 8, pace: 'natural', blurb: "A deposed German duke who spent his exile collecting diamonds. Plays showy attacks and gives up material easily.",
     L: {
-      hi: ["Count Isouard and I shall consult. Please do not mind the opera.", "A game during the overture? Why not."],
-      cap: ["Splendid! Count, did you see that? The Count did not see that.", "Taken! The soprano approves."],
-      lost: ["Shocking! The Count blames me. I blame the Count.", "Ah, the second act has begun, I see."],
-      chk: ["Check! A dramatic entrance."],
-      up: ["We are doing marvellously. Do not interrupt the aria."],
-      down: ["The Count insists this is going badly. The Count is not wrong."],
-      win: ["A triumph! Encore! Encore!"],
-      lose: ["Beaten, but what a performance. I would play you again between acts."],
-      draw: ["A draw, and the curtain falls. Tidy."],
-      idle: ["Norma is rather good tonight.", "The Count is whispering again.", "I once lost a famous game in a theatre box. I recall only the music."],
-      ozy: ["The Count says never play Ozymandias. I told him to consult the opera."] } },
+      hi: ["Karl of Brunswick. They took my duchy, so I've plenty of time.", "Do sit. I have all afternoon."],
+      cap: ["I'll have that.", "Good. One more for the collection."],
+      lost: ["Take it, I have more.", "Well. That was a pretty one, I admit."],
+      chk: ["Check."],
+      up: ["I'm ahead. I'll try to look pleased."],
+      down: ["I lost a duchy. I can lose a bishop."],
+      win: ["I win. Geneva will hear about this."],
+      lose: ["You've beaten me. I'll remember you in my will."],
+      draw: ["A draw. Fair enough."],
+      idle: ["I'm fond of diamonds. They don't change their minds.", "Geneva has been very polite about my money.", "I've lived in Paris, London and Geneva. Everyone plays differently."],
+      ozy: ["Someone said I should bring Ozymandias a diamond. He doesn't need one."] } },
   /* ---------- Knights ---------- */
   { id: 'hawkwood', tier: 'Knights', name: 'Sir John Hawkwood', title: 'Captain of the White Company', years: 'c. 1320 - 1394', elo: 1100, piece: 'r', hue: '226,190,100',
-    s: cS(45, 80, 60, 45, 35), blunder: 3, pace: 'natural', blurb: 'An English mercenary in Italy. Trades pieces like contracts and expects to be paid.',
+    s: cS(45, 80, 60, 45, 35), blunder: 3, pace: 'natural', blurb: "English mercenary captain who fought for Italian city-states. Likes to trade pieces and take the safe result.",
     L: {
-      hi: ["Hawkwood, at your service. My fee is negotiable. My loyalty is, until it is not.", "Payment in advance, if you please. In moves."],
-      cap: ["A fair exchange. I prefer when it is not fair at all.", "Spoils of war. Thank you."],
-      lost: ["A fair price. I shall charge you for it later.", "Lost a piece. Deducting it from your account."],
-      chk: ["Check. That is a surcharge."],
-      up: ["The contract is going well. Florence will pay handsomely."],
-      down: ["I am being outbid on every square.", "Time to switch sides. Is the other side available?"],
-      win: ["Victory. Now, about the payment."],
-      lose: ["Well played. Mark it down as a debt."],
-      draw: ["A draw. Neither of us gets paid. Terrible business."],
-      idle: ["Italy is an excellent place to be paid for fighting.", "A long career means knowing when to trade and when to run.", "Nothing personal. It is only business."],
-      ozy: ["Ozymandias offered me a contract. The pay was in sand."] } },
+      hi: ["Hawkwood. The Italians call me Giovanni Acuto. Pick a colour.", "Let's agree the terms first. Winner takes the board."],
+      cap: ["That's mine.", "Taken. Fair price."],
+      lost: ["You took it. Fine.", "That'll cost you somewhere else."],
+      chk: ["Check."],
+      up: ["Pays well so far."],
+      down: ["I'm owed better than this.", "If this gets worse I'll see who's hiring on the other side."],
+      win: ["Good. Now, about the pay."],
+      lose: ["You earned that."],
+      draw: ["A draw. Nobody gets paid."],
+      idle: ["I've fought for Pisa, the Pope, Milan and Florence. Mostly the same war.", "Italy has been very good to Englishmen who can fight.", "A contract's a contract until someone offers more."],
+      ozy: ["Ozymandias offered me a contract once. I never saw the money."] } },
   { id: 'raleigh', tier: 'Knights', name: 'Sir Walter Raleigh', title: 'Courtier, explorer, poet', years: '1552 - 1618', elo: 1200, piece: 'b', hue: '180,150,210',
-    s: cS(40, 50, 50, 65, 45), blunder: 3, pace: 'natural', blurb: 'Gallant to a fault. Offers draws like he offers cloaks, and writes a poem when he loses.',
+    s: cS(40, 50, 50, 65, 45), blunder: 3, pace: 'natural', blurb: "Courtier, explorer and poet. Polite, fairly cautious, and loses with good grace.",
     L: {
-      hi: ["Good day. Mind the puddle. I have a cloak, should you need it.", "A game? With the greatest pleasure."],
-      cap: ["A fair capture, and a fairer square.", "Pardon me. I will just take this."],
-      lost: ["A gallant move. Truly.", "I yield the piece with a bow."],
-      chk: ["Check, with the greatest respect."],
-      up: ["Fortune smiles on me today. She does not always."],
-      down: ["I fear I have stepped in a puddle without my cloak."],
-      win: ["A good game, and I won it kindly."],
-      lose: ["Defeated. I shall write a poem about it."],
-      draw: ["A draw. Honour is satisfied on both sides."],
-      idle: ["Tobacco and chess pair well. The Queen says otherwise.", "I spent some time in the Tower. Plenty of time to improve my endgames.", "I have explored many lands. This board is the trickiest."],
-      ozy: ["Ozymandias has a lovely cloak. He has never needed to use it."] } },
+      hi: ["Hello. Sit down, I won't keep you long.", "A game, then. Good."],
+      cap: ["Excuse me. I'll take this.", "Sorry. That was loose."],
+      lost: ["Good move. I mean that.", "You've got me there."],
+      chk: ["Check."],
+      up: ["Things are going well, which for me usually ends badly."],
+      down: ["I've been in worse places. The Tower, for one."],
+      win: ["Well played, both of us."],
+      lose: ["You beat me. I'll write something about it later."],
+      draw: ["A draw. Fine by me."],
+      idle: ["Thirteen years in the Tower gives you plenty of time for chess.", "I never found El Dorado. I'm still sure it was there.", "Do you smoke? Never mind."],
+      ozy: ["Ozymandias hasn't asked me to bring him anything from the New World."] } },
   { id: 'tolstoy', tier: 'Knights', name: 'Count Leo Tolstoy', title: 'Novelist and passionate chess player', years: '1828 - 1910', elo: 1250, piece: 'b', hue: '170,170,150',
-    s: cS(35, 45, 55, 60, 40), blunder: 2, pace: 'slow', blurb: 'A Count who plays slowly and thinks about history, fate and what a pawn feels. Expect long pauses.',
+    s: cS(35, 45, 55, 60, 40), blunder: 2, pace: 'slow', blurb: "The novelist, who played chess for most of his life. Slow, positional and given to long thinks.",
     L: {
-      hi: ["I shall play, and then write forty pages about it.", "Let us see which of us the board favours today."],
-      cap: ["A small event in the great river of history.", "Taken. It was bound to happen."],
-      lost: ["Every move has countless causes. Yours simply happened to be good.", "So that is how it ends for that piece."],
-      chk: ["Check. History moves through many hands."],
-      up: ["I am winning, though history will call it inevitable."],
-      down: ["I am losing. That too is the will of the board."],
-      win: ["I won, though the great men of chess had little to do with it."],
-      lose: ["You won. Weigh it carefully. I shall."],
-      draw: ["A draw. Peace after war. How fitting."],
-      idle: ["Chess, like life, is mostly waiting for the right moment.", "Do you think a pawn knows it is a pawn?", "Please do not mention Anna Karenina. I am on a different book."],
-      ozy: ["Ozymandias is not a person. He is an inevitability, like winter."] } },
+      hi: ["I play chess the way I do everything. Slowly, and then I regret it.", "Let's see how this goes. I'm not hopeful about myself."],
+      cap: ["I took it. I'm not sure I should feel good about that."],
+      lost: ["That was a good move. I should have seen it.", "Yes. I see it now."],
+      chk: ["Check."],
+      up: ["I'm winning. It doesn't feel as good as I expected."],
+      down: ["I'm losing, and I probably deserve to."],
+      win: ["I won. Don't read too much into it."],
+      lose: ["You were better today. Congratulations."],
+      draw: ["A draw. Seems fair."],
+      idle: ["I played most evenings at Yasnaya Polyana, whoever was around.", "I'm trying to think about the position and not about myself. It's harder than it sounds.", "Chess takes a lot of time I could be using for other things."],
+      ozy: ["I can't find a person behind Ozymandias. Only moves."] } },
   { id: 'sidney', tier: 'Knights', name: 'Sir Philip Sidney', title: 'Soldier and poet', years: '1554 - 1586', elo: 1300, piece: 'k', hue: '130,175,230',
-    s: cS(40, 50, 65, 65, 35), blunder: 2, pace: 'natural', blurb: 'The model of a gentleman. Gracious, generous with draws, and quite likely to share his water.',
+    s: cS(40, 50, 65, 65, 35), blunder: 2, pace: 'natural', blurb: "Elizabethan poet and soldier. Plays soundly and will offer a draw readily.",
     L: {
-      hi: ["Well met. Let us both play honestly and write poems after."],
-      cap: ["Forgive me. I took what the board offered."],
-      lost: ["Well taken. You play with a poet's eye."],
-      chk: ["Check, gently."],
-      up: ["I seem to be ahead. I would rather we were equal."],
-      down: ["You have the better of me. I shall bear it as a gentleman."],
-      win: ["I win, but only just. Could we call it a joint win?"],
-      lose: ["A noble victory. Please, have some water."],
-      draw: ["A draw. Perfectly balanced, as all things should be."],
-      idle: ["Courtly love is mostly waiting a very long time.", "At Zutphen I gave away my water. I am rather generous with pieces too.", "Look in thy heart and play, they say."],
-      ozy: ["I wrote a sonnet about Ozymandias. It consisted of a long pause."] } },
+      hi: ["Good to meet you. Shall we start?"],
+      cap: ["Sorry. That was free."],
+      lost: ["Well taken."],
+      chk: ["Check."],
+      up: ["I'm ahead, but I'd like the game to stay close."],
+      down: ["You're playing well. I don't mind."],
+      win: ["I won. You made it difficult, thank you."],
+      lose: ["Well played. Can I get you anything?"],
+      draw: ["A draw. I'm happy with that."],
+      idle: ["I'm told I gave my water to another soldier at Zutphen. I don't remember being that thoughtful.", "I wrote Astrophil and Stella for a woman who married someone else. Moving on.", "Poetry is mostly waiting for the right word. So is this."],
+      ozy: ["I tried to write something about Ozymandias. It didn't scan."] } },
   { id: 'duguesclin', tier: 'Knights', name: 'Bertrand du Guesclin', title: 'Constable of France', years: 'c. 1320 - 1380', elo: 1400, piece: 'n', hue: '210,120,110',
-    s: cS(60, 45, 40, 70, 72), blunder: 0, pace: 'natural', blurb: 'Plain to look at and clever to face. Wins by ruse, and has been captured and ransomed more than once.',
+    s: cS(60, 45, 40, 70, 72), blunder: 0, pace: 'natural', blurb: "Breton commander who beat the English by avoiding battles. Sets traps and waits for a mistake.",
     L: {
-      hi: ["Du Guesclin. They say I am ugly. They have not seen my endgame.", "A fair fight? How dull. Let us find a better one."],
-      cap: ["A ruse, and you fell for it. Good.", "Thank you. The Constable keeps it."],
-      lost: ["Ha! A fine blow. I have been captured before. I shall recover.", "You are cleverer than you look. So am I."],
-      chk: ["Check! A little trick I learned in Brittany."],
-      up: ["The English are in disarray. By which I mean you."],
-      down: ["I have been captured before. I am not afraid of a ransom."],
-      win: ["Another victory for France."],
-      lose: ["Defeated. Who is paying my ransom this time?"],
-      draw: ["A draw. No ransom. A pity."],
-      idle: ["Always strike where they are not looking.", "A plain face hides a sharp mind. Mine does both.", "Never fight in the open when a lure will do."],
-      ozy: ["Ozymandias cannot be tricked. I tried. I am still embarrassed."] } },
+      hi: ["Du Guesclin. I'm told I'm not much to look at.", "I'd rather fight smart than fight fair. Let's play."],
+      cap: ["Thanks. I'll keep that.", "You left that open."],
+      lost: ["Well done. I've been caught before.", "Good. That one deserved to be taken."],
+      chk: ["Check."],
+      up: ["I'm ahead. I'd rather not risk it, so I'll keep things quiet."],
+      down: ["I've been captured several times. It's never the end."],
+      win: ["Good. One for France."],
+      lose: ["You've got me. Send word to the king about the ransom."],
+      draw: ["A draw. No one pays."],
+      idle: ["I won more by avoiding battles than by fighting them.", "People forget I was Breton until the king needed me.", "You don't have to win every fight. Just the last one."],
+      ozy: ["I tried to tempt Ozymandias into a mistake. He just waited."] } },
   { id: 'drake', tier: 'Knights', name: 'Sir Francis Drake', title: 'Vice-admiral and circumnavigator', years: 'c. 1540 - 1596', elo: 1500, piece: 'n', hue: '96,176,190',
-    s: cS(75, 30, 30, 70, 75), blunder: 0, pace: 'slow', blurb: 'Takes his time (legend says he finished his game of bowls first) and then attacks like a storm.',
+    s: cS(75, 30, 30, 70, 75), blunder: 0, pace: 'slow', blurb: "Elizabethan sea captain. Patient early on, then attacks hard once he sees a chance.",
     L: {
-      hi: ["There is time to finish this game and then beat the Spanish."],
-      cap: ["Plunder! Into the hold.", "Another prize for the Queen."],
-      lost: ["A scratch. I have sailed through worse."],
-      chk: ["Check! Full sail!"],
-      up: ["The tide is with me."],
-      down: ["Storm ahead. I have sailed round the world. I can sail round this."],
-      win: ["Victory. I shall take a lap around the harbour."],
-      lose: ["You sank me. I shall return with a bigger ship."],
-      draw: ["A draw. Neither ship goes down. We shall meet again."],
-      idle: ["I take my time. Spain can wait.", "I did once sail around the world. This game is shorter.", "Plenty of sea left to sail. Plenty of board, too."],
-      ozy: ["I outran the Armada. I would not outrun Ozymandias."] } },
+      hi: ["Drake. I haven't got long, I've a fleet to see to."],
+      cap: ["I'll take that. Into the hold.", "Another one for the Queen."],
+      lost: ["A hit, but I'm still afloat."],
+      chk: ["Check."],
+      up: ["The wind's with me."],
+      down: ["I've been becalmed before. You just wait."],
+      win: ["Good. That'll do for the afternoon."],
+      lose: ["You beat me fairly. I'll want another game."],
+      draw: ["A draw. We'll go again."],
+      idle: ["It took me three years to go round the world. I won't be rushed here.", "They say I was playing bowls when the Armada came. I'd rather have been playing this.", "I've lost ships before. You get used to it."],
+      ozy: ["I got past the Spanish. Ozymandias isn't the sort you get past."] } },
   /* ---------- Dukes and Counts ---------- */
   { id: 'cid', tier: 'Dukes and Counts', name: 'El Cid', title: 'Rodrigo Diaz de Vivar, the Campeador', years: 'c. 1043 - 1099', elo: 1600, piece: 'k', hue: '225,110,120',
-    s: cS(55, 40, 55, 70, 50), blunder: 0, pace: 'natural', blurb: 'Lord of Valencia and champion of a hundred campaigns. Cid just means lord, and he plays like one.',
+    s: cS(55, 40, 55, 70, 50), blunder: 0, pace: 'natural', blurb: "Castilian warlord and lord of Valencia. Solid, active play, and he does not give ground easily.",
     L: {
-      hi: ["Rodrigo Diaz, called the Cid. I have not lost a battle. Let us see about chess."],
-      cap: ["Taken. Valencia expands."],
-      lost: ["A blow well struck. I respect that."],
-      chk: ["Check. My sword is not even drawn."],
-      up: ["The Campeador advances."],
-      down: ["The tide turns. Even my reputation is wobbling. Legend says my horse carries on regardless."],
-      win: ["Victory. Bring the horse."],
-      lose: ["I lose. Tell no one. Especially not my legend."],
-      draw: ["A draw. My record stays intact. Barely."],
-      idle: ["Valencia was a long siege. I am patient.", "Cid just means lord, you know.", "They say I won a battle after death. I did not say it. Others did."],
-      ozy: ["Ozymandias has not lost a battle either. I do not like the competition."] } },
+      hi: ["Rodrigo. Let's see how you play."],
+      cap: ["Mine.", "Taken."],
+      lost: ["Good. You've earned that."],
+      chk: ["Check."],
+      up: ["I'm ahead. I've been exiled before, so I don't count on things."],
+      down: ["I'll hold. I held Valencia for five years."],
+      win: ["That's a win. Thank you for the game."],
+      lose: ["You beat me. That doesn't happen often."],
+      draw: ["A draw."],
+      idle: ["Cid comes from the Arabic for lord. I fought for Christian and Muslim kings, so it fits.", "King Alfonso exiled me twice. I made a living anyway.", "Some say I won a battle after I died. I'd have been told."],
+      ozy: ["Ozymandias hasn't lost a battle? Neither did I, they tell me."] } },
   { id: 'marlborough', tier: 'Dukes and Counts', name: 'John Churchill', title: 'Duke of Marlborough', years: '1650 - 1722', elo: 1700, piece: 'q', hue: '230,110,100',
-    s: cS(45, 55, 70, 65, 35), blunder: 0, pace: 'natural', blurb: 'Famous for never losing a battle. Prepares carefully, crosses a continent to surprise you, and counts supplies.',
+    s: cS(45, 55, 70, 65, 35), blunder: 0, pace: 'natural', blurb: "English commander who never lost a battle. Prepares carefully, then strikes on the flank.",
     L: {
-      hi: ["Churchill, at your service. We shall make this swift and tidy."],
-      cap: ["Another village taken."],
-      lost: ["A minor loss. Campaigns are won on supplies."],
-      chk: ["Check. Flank turned."],
-      up: ["I never lost a battle. I do not intend to start with this one."],
-      down: ["A temporary setback. Reorganise the baggage train."],
-      win: ["Another victory. Sarah will be pleased."],
-      lose: ["Beaten. I shall have to write a very long letter to Sarah."],
-      draw: ["A draw. The campaign continues."],
-      idle: ["Supply lines. Always supply lines.", "At Blenheim I crossed half of Europe to surprise them. A knight move, really.", "The palace is costing me a fortune. Blenheim, I mean. The palace."],
-      ozy: ["Ozymandias counts his supply lines in millennia."] } },
+      hi: ["Churchill. Let's keep this orderly."],
+      cap: ["That's one. Go on."],
+      lost: ["A loss. Not important yet."],
+      chk: ["Check."],
+      up: ["I'm ahead. I'd like to keep it tidy."],
+      down: ["A setback. We'll regroup and go again."],
+      win: ["Good. I'll tell Sarah."],
+      lose: ["I'll have to tell Sarah, and she'll be unimpressed."],
+      draw: ["A draw. It won't go in the record."],
+      idle: ["Blenheim was won on the march. About 250 miles of it.", "Sarah and I fell out with the Queen, and that went worse than any battle.", "A good army is mostly boots and bread."],
+      ozy: ["Ozymandias plans further ahead than I do. I resent it."] } },
   { id: 'bayard', tier: 'Dukes and Counts', name: 'Chevalier Bayard', title: 'The knight without fear and beyond reproach', years: '1476 - 1524', elo: 1800, piece: 'n', hue: '160,190,220',
-    s: cS(50, 45, 65, 70, 40), blunder: 0, pace: 'natural', resigns: false, blurb: 'The ideal of chivalry. Plays fair, never resigns, and once held a bridge alone, or so the story goes.',
+    s: cS(50, 45, 65, 70, 40), blunder: 0, pace: 'natural', resigns: false, blurb: "French knight known for fair play. Plays honestly, never resigns and defends stubbornly.",
     L: {
-      hi: ["Pierre Terrail, lord of Bayard. I play without fear and without reproach."],
-      cap: ["I took it fairly. You may count it."],
-      lost: ["Fairly taken. I am glad it was you."],
-      chk: ["Check. Fair warning."],
-      up: ["I lead, and I would sooner be level. Keep playing."],
-      down: ["I shall hold the bridge. Come."],
-      win: ["Well played, both. I am merely the one still sitting."],
-      lose: ["Defeated honourably. That is the best way."],
-      draw: ["A draw, and no shame to either."],
-      idle: ["A knight keeps his word and his posture.", "I once held a bridge alone against two hundred. It was a long afternoon.", "Reproach is for those who cut corners."],
-      ozy: ["I would face Ozymandias on a bridge. I would lose with honour."] } },
+      hi: ["Bayard. Good to play you."],
+      cap: ["I took it. Sorry, it's the game."],
+      lost: ["That was well played."],
+      chk: ["Check."],
+      up: ["I'm ahead. Take your time."],
+      down: ["I'll keep fighting. It's not over."],
+      win: ["Thank you for the game. It was fair."],
+      lose: ["You played better. Well done."],
+      draw: ["A draw, and a fair one."],
+      idle: ["At the Garigliano I held a bridge against a crowd of Spaniards. They say two hundred. It felt like more.", "I always let captured knights go for a small ransom. Better for everyone.", "Fair play is easier when you're not losing."],
+      ozy: ["I'd shake Ozymandias's hand. Then I'd lose to him."] } },
   { id: 'marshal', tier: 'Dukes and Counts', name: 'William Marshal', title: 'Earl of Pembroke, the greatest knight', years: 'c. 1146 - 1219', elo: 1900, piece: 'k', hue: '230,190,100',
-    s: cS(50, 55, 75, 65, 30), blunder: 0, pace: 'natural', blurb: 'Rose from a landless younger son to regent of England, and won his fortune in tournaments. Very hard to beat.',
+    s: cS(50, 55, 75, 65, 30), blunder: 0, pace: 'natural', blurb: "Rose from a landless younger son to regent of England, winning his fortune in tournaments. Very hard to beat.",
     L: {
-      hi: ["William Marshal. They call me the greatest knight. I do not argue."],
-      cap: ["Taken. Tournament rules: it is mine now."],
-      lost: ["You took that fairly. I would have asked for ransom."],
-      chk: ["Check. Lance couched."],
-      up: ["A tournament win. I have done this before. Often."],
-      down: ["I served five kings. I know how to survive bad positions."],
-      win: ["Another win for the Marshal. The Young King would be proud."],
-      lose: ["You win. Few do. Wear it well."],
-      draw: ["A draw. I shall take half a horse, thank you."],
-      idle: ["A tournament is a battle with rules and a profit.", "I won my fame by waiting until the crowd was tired.", "Regent of England at seventy. Chess is easier."],
-      ozy: ["Ozymandias has never been unhorsed. That is almost impolite."] } },
+      hi: ["Marshal. I've done a few tournaments. Shall we play?"],
+      cap: ["That's mine now. That's how tournaments worked.", "Taken."],
+      lost: ["You took it. Fair. I'd have asked for ransom."],
+      chk: ["Check."],
+      up: ["I'm ahead. I've been here before."],
+      down: ["I worked for five kings. I know how to wait out a bad stretch."],
+      win: ["I win. The Young King would be pleased."],
+      lose: ["You win. Not many do."],
+      draw: ["A draw. I'd rather have the horse."],
+      idle: ["Tournaments paid better than wars. You got the other knight's horse and armour.", "At Lincoln I was about seventy and rode off without my helmet.", "I outlived most of the people I worked for."],
+      ozy: ["Ozymandias has never been unhorsed? Then he hasn't met a good lance."] } },
   { id: 'federico', tier: 'Dukes and Counts', name: 'Federico da Montefeltro', title: 'Duke of Urbino', years: '1422 - 1482', elo: 2000, piece: 'q', hue: '120,150,230',
-    s: cS(45, 50, 70, 85, 40), blunder: 0, pace: 'natural', blurb: 'Scholar, patron and mercenary captain who never lost a battle. Plans like an architect and sees from his good side.',
+    s: cS(45, 50, 70, 85, 40), blunder: 0, pace: 'natural', blurb: "Condottiere and Duke of Urbino, patron of scholars and painters. Methodical and well prepared.",
     L: {
-      hi: ["Federico of Urbino. I have a good side. Piero painted it. Please sit on my left."],
-      cap: ["A fine acquisition for the collection."],
-      lost: ["A fair trade. Even a library has losses."],
-      chk: ["Check. My good eye is on your king."],
-      up: ["A position as orderly as my library."],
-      down: ["A mere complication. Let us study it like a manuscript."],
-      win: ["A victory worthy of a fresco."],
-      lose: ["Well played. I shall commission a picture of this loss, from the other side."],
-      draw: ["A draw. Balanced, like the palace of Urbino."],
-      idle: ["I had part of my nose cut away to see better. Chess seems easy.", "Soldier by trade, scholar by choice.", "I am told I never lost a battle. I would like to keep it that way."],
-      ozy: ["Ozymandias commissioned his own statue. I merely sat for mine."] } },
+      hi: ["Federico. Sit on my left, I only have the one good eye."],
+      cap: ["I'll add that to the collection."],
+      lost: ["Well. That's gone."],
+      chk: ["Check."],
+      up: ["I'm well placed. I'll try not to get comfortable."],
+      down: ["This looks bad. I'll read it through properly before moving."],
+      win: ["I win. Thank you."],
+      lose: ["You beat me. Piero would have made it look better."],
+      draw: ["A draw. I'll take it."],
+      idle: ["I lost an eye in a tournament and had the bridge of my nose cut away so I could see to the right. It worked.", "My library at Urbino had no printed books. I thought they looked cheap.", "I fought for whoever paid, then went home and read."],
+      ozy: ["Ozymandias had a statue made of himself. I sat for a portrait. I think I got the better deal."] } },
   { id: 'wellington', tier: 'Dukes and Counts', name: 'Arthur Wellesley', title: 'Duke of Wellington, the Iron Duke', years: '1769 - 1852', elo: 2200, piece: 'k', hue: '180,190,205',
-    s: cS(25, 70, 95, 55, 15), blunder: 0, pace: 'quick', resigns: false, blurb: 'Holds the high ground and does not retreat. Dry, unhurried, and the hardest of the Court to break.',
+    s: cS(25, 70, 95, 55, 15), blunder: 0, pace: 'quick', resigns: false, blurb: "The Iron Duke. Defends the high ground, trades when ahead and gives away nothing.",
     L: {
-      hi: ["Wellesley. Let us dispense with theatrics. Make your move."],
-      cap: ["Taken. Proceed."],
-      lost: ["Noted. Hold the line."],
-      chk: ["Check. Do keep your formation."],
-      up: ["I am ahead. I would rather be told if I am not."],
-      down: ["I do not retreat. I withdraw to a better position."],
-      win: ["A near-run thing, as ever."],
-      lose: ["Beaten. Dismissed, with respect."],
-      draw: ["A draw. Stand easy."],
-      idle: ["Hold the high ground. The centre, here.", "Boots, not glory, win campaigns.", "The Wellington boot is named after me. So is the beef. I had no say in either."],
-      ozy: ["Ozymandias and I disagree on very little. That is the problem."] } }
+      hi: ["Wellesley. Let's start."],
+      cap: ["Taken."],
+      lost: ["Noted."],
+      chk: ["Check."],
+      up: ["I'm ahead. I'll keep going."],
+      down: ["It's difficult. I'd rather not make a speech about it."],
+      win: ["That's the game. Good."],
+      lose: ["You've beaten me. I'll say no more about it."],
+      draw: ["A draw. Fine."],
+      idle: ["Hold the position and let them come. It usually works.", "I was Prime Minister for a few years. Not my best campaign.", "There's a boot named after me. I never asked for that either."],
+      ozy: ["Ozymandias is the first opponent I'd rather not meet on ground of his choosing."] } }
 ];
 
 /* ---------- Midwinter (1 December to 6 January) ---------- */
 var YULE = [
   { id: 'nicholas', tier: 'Midwinter', name: 'Saint Nicholas', title: 'Bishop of Myra, giver of gifts', years: '4th century', elo: 700, piece: 'b', hue: '226,110,110', odds: 'queen',
-    s: cS(20, 40, 40, 40, 20), blunder: 4, pace: 'quick', blurb: 'The original gift-giver. He leaves his queen at home, and then plays badly on purpose.',
+    s: cS(20, 40, 40, 40, 20), blunder: 4, pace: 'quick', blurb: "Plays without his queen. A friendly first opponent.",
     L: {
-      hi: ["I have left my queen off the board. Consider it a gift.", "A game! I brought presents. The first one is a queen-sized hole."],
-      cap: ["Oh dear, I took something. I shall give it back. Eventually.", "Whoops. Was that yours?"],
-      lost: ["Yours now. It is the season.", "A fine gift. I accept it with thanks."],
-      chk: ["Check, but kindly."],
-      up: ["I am ahead? That feels unseasonable."],
-      down: ["Wonderful. More for you."],
-      win: ["I won! I shall stand in the corner and feel bad."],
-      lose: ["Delightful. I am glad to have given."],
-      draw: ["A draw. Fair shares all round."],
-      idle: ["My knees are not what they were in Myra.", "I know who has been naughty, but I will not say. Not at the board.", "Is it getting colder, or is that the draught from the chimney?"],
-      ozy: ["Even Ozymandias is on my list. He asked for the board and nothing else."] } },
+      hi: ["I left my queen off the board. It's a present.", "A game. I brought a present, but it's mostly the missing queen."],
+      cap: ["Sorry. I'll try not to take any more.", "Oh dear. Was that yours?"],
+      lost: ["Keep it. It's yours now.", "Thank you. That's kind."],
+      chk: ["Check. Gently."],
+      up: ["I'm ahead? That doesn't seem right."],
+      down: ["You're doing well. Good."],
+      win: ["Oh. I won. I'm sorry."],
+      lose: ["Well done. That's a nice way to end it."],
+      draw: ["A draw. That seems fair to both of us."],
+      idle: ["I'm the patron saint of sailors, pawnbrokers and children. It's a strange mix.", "Some people say I slapped a man at Nicaea. I'd rather we didn't talk about that.", "My knees aren't what they were."],
+      ozy: ["Ozymandias hasn't written me a letter. I'd have sent something."] } },
   { id: 'wenceslas', tier: 'Midwinter', name: 'Good King Wenceslas', title: 'Duke of Bohemia, as it happens', years: 'c. 907 - 935', elo: 1300, piece: 'k', hue: '150,190,230',
-    s: cS(30, 50, 70, 55, 30), blunder: 2, pace: 'natural', blurb: 'Not a king at all, but the carol promoted him. Kind, solid, and always followed by a page.',
+    s: cS(30, 50, 70, 55, 30), blunder: 2, pace: 'natural', blurb: "A tenth-century Bohemian duke whom the carol promoted to king. Steady and solid.",
     L: {
-      hi: ["Wenceslas, Duke of Bohemia. The carol calls me king. I did not complain."],
-      cap: ["Taken. The page will carry it."],
-      lost: ["Take it. I have more than enough."],
-      chk: ["Check. Mind the snow."],
-      up: ["The page and I are doing well. He has not left my footprints once."],
-      down: ["The snow is deep. The position is deeper."],
-      win: ["Victory! Bring the wine and the pine logs."],
-      lose: ["You win. Have some of my feast."],
-      draw: ["A draw, evenly shared, as on the feast of Stephen."],
-      idle: ["I am not a king. Only a duke. Please say so in the history books.", "The page is behind me, as always. He insists on stepping in my footprints.", "Heat was in the very sod, they say. I have not noticed."],
-      ozy: ["Ozymandias has never needed a page. Or a footprint."] } },
+      hi: ["Wenceslas. I was only ever a duke, whatever the carol says."],
+      cap: ["Taken."],
+      lost: ["That's yours. Fine."],
+      chk: ["Check."],
+      up: ["I'm doing well. I'll keep quiet about it."],
+      down: ["I'm in trouble. I'll try to stay calm."],
+      win: ["I won. Have something to eat."],
+      lose: ["Well played. Stay for dinner."],
+      draw: ["A draw, on the Feast of Stephen. Good enough."],
+      idle: ["The carol has me carrying wood through snow to a stranger. I'd have sent a servant.", "I'm the patron saint of Bohemia. It comes with a lot of statues.", "Mind the snow."],
+      ozy: ["Ozymandias would never carry firewood."] } },
   { id: 'nutcracker', tier: 'Midwinter', name: 'The Nutcracker', title: 'Captain of the toy soldiers', years: 'Hoffmann, 1816', elo: 1500, piece: 'n', hue: '226,120,130',
-    s: cS(65, 40, 50, 65, 55), blunder: 0, pace: 'quick', blurb: 'A wooden knight with a very strong jaw. Leads the toy soldiers and is rather afraid of mice.',
+    s: cS(65, 40, 50, 65, 55), blunder: 0, pace: 'quick', blurb: "A toy soldier from Hoffmann's tale. Plays tidy, defensive chess and does not like mice.",
     L: {
-      hi: ["Present and correct. I crack nuts. I can crack openings too."],
-      cap: ["Crack! Another piece for the toybox."],
-      lost: ["My jaw is wooden, but I felt that."],
-      chk: ["Check! March, soldiers, march."],
-      up: ["The toys are winning. The mice are nowhere."],
-      down: ["Hold the line, tin soldiers."],
-      win: ["Victory! Time to dance."],
-      lose: ["I am a wooden man. I shall recover by morning."],
-      draw: ["A draw. We toys are used to standing still."],
-      idle: ["The mice are somewhere in the walls. I can hear them.", "A good soldier stays in his box until it is time.", "The Sugar Plum Fairy is quite distracting."],
-      ozy: ["Ozymandias is not afraid of mice. I envy that."] } },
+      hi: ["Captain of the toy soldiers. I crack nuts, and I'm told I can also play."],
+      cap: ["That's one less for the mice."],
+      lost: ["My jaw rattles. Continue."],
+      chk: ["Check."],
+      up: ["The toys are holding the line."],
+      down: ["The mice are advancing. I've seen it before."],
+      win: ["Victory. I'll go back in my box."],
+      lose: ["I'm beaten. Drosselmeyer will have to glue me back together."],
+      draw: ["A draw. The mice will want to know."],
+      idle: ["The mice only come out at night. I'm on guard until dawn.", "I was carved to crack nuts. Chess wasn't in the design.", "Does the Sugar Plum Fairy always sit that close?"],
+      ozy: ["Ozymandias isn't scared of mice, I'm told."] } },
   { id: 'frost', tier: 'Midwinter', name: 'Jack Frost', title: 'Nipper of noses, painter of windows', years: 'Winter folklore', elo: 1700, piece: 'b', hue: '150,210,235',
-    s: cS(20, 75, 85, 50, 15), blunder: 0, pace: 'slow', blurb: 'Cold, patient and fond of trades. Slowly freezes the position until nothing is left to move.',
+    s: cS(20, 75, 85, 50, 15), blunder: 0, pace: 'slow', blurb: "A winter spirit. Patient, fond of trades, and slowly squeezes the position.",
     L: {
-      hi: ["Frost. I nip, I chill, I do not hurry."],
-      cap: ["Frozen. It stays where it is."],
-      lost: ["Hmm. A thaw. How warm of you."],
-      chk: ["Check. Your king is feeling the cold."],
-      up: ["The board is freezing over. I like it."],
-      down: ["I am melting. This is not ideal."],
-      win: ["Winter wins. It always does."],
-      lose: ["Spring has come early, it seems."],
-      draw: ["A draw. A thaw, then."],
-      idle: ["Have you considered a scarf?", "The window frost is my best work.", "Do you hear that? That is the sound of pieces getting colder."],
-      ozy: ["Ozymandias is the only one who stays colder than me."] } },
+      hi: ["Frost. I'll be quick, my hands are cold."],
+      cap: ["That one's gone cold."],
+      lost: ["You took that? Warm of you."],
+      chk: ["Check."],
+      up: ["The board's going white."],
+      down: ["I'm melting, a bit."],
+      win: ["Winter wins again."],
+      lose: ["Spring's early this year."],
+      draw: ["A draw. Neither of us gets the last word."],
+      idle: ["I do the patterns on windows overnight. Nobody thanks me.", "Put a scarf on. I mean it.", "It's quiet when the snow comes. I like that."],
+      ozy: ["Ozymandias is the only one in the room colder than me."] } },
   { id: 'scrooge', tier: 'Midwinter', name: 'Ebenezer Scrooge', title: 'Counting-house keeper', years: 'Dickens, 1843', elo: 1900, piece: 'r', hue: '200,190,100',
-    s: cS(15, 25, 95, 40, 5), blunder: 0, pace: 'natural', draws: false, blurb: 'Never gives anything back. Hates a sacrifice, refuses a draw, and treats every piece as an investment.',
+    s: cS(15, 25, 95, 40, 5), blunder: 0, pace: 'natural', draws: false, blurb: "Never gives anything back. Hates sacrifices, refuses draws and treats every piece as an investment.",
     L: {
-      hi: ["Bah. A game. Do you know what a pawn costs? Everything, in the end."],
-      cap: ["Mine. I never give anything back."],
-      lost: ["Robbery! Highway robbery on the sixty-four squares."],
-      chk: ["Check. And that will be sixpence."],
-      up: ["Profit. Beautiful, quiet profit."],
-      down: ["I am being ruined! Ruined, I say. Fetch my ledger."],
-      win: ["Another account settled. In my favour."],
-      lose: ["Lost. Strange. I feel almost generous. Do not tell anyone."],
-      draw: ["A draw. No one pays. No one profits. A dreadful outcome."],
-      idle: ["Are there no workhouses? Are there no spare moves?", "Christmas is a humbug, but the opening theory is sound.", "My late partner Marley sends his regards. He rattles."],
-      ozy: ["Ozymandias owns more than I do. Insufferable."] } },
+      hi: ["Humbug. But go on, make your move. It's free."],
+      cap: ["Mine. I keep what I take."],
+      lost: ["That's theft. I'll want it logged."],
+      chk: ["Check. That's sixpence."],
+      up: ["A good return on very little."],
+      down: ["This is ruinous. Fetch the ledger."],
+      win: ["I win. Put it in the book."],
+      lose: ["I lost. I feel strange about it. Don't tell Cratchit."],
+      draw: ["A draw. No one gains. It's a waste of a candle."],
+      idle: ["Every candle burnt on this is a penny. I hope you're worth it.", "Marley still turns up. He's very loud.", "Are you going to take long? Candles aren't free."],
+      ozy: ["Ozymandias has more money than I do. I've asked how."] } },
   { id: 'krampus', tier: 'Midwinter', name: 'Krampus', title: 'The companion who handles the naughty list', years: 'Alpine folklore', elo: 2000, piece: 'q', hue: '186,130,216',
-    s: cS(90, 20, 25, 80, 88), blunder: 0, pace: 'natural', draws: false, blurb: 'Saint Nicholas rewards the good. Krampus handles the rest, with chains, bells and a very sharp attack.',
+    s: cS(90, 20, 25, 80, 88), blunder: 0, pace: 'natural', draws: false, blurb: "The darker companion of Saint Nicholas. Attacks hard and takes every chance.",
     L: {
-      hi: ["Krampus. Saint Nicholas rewards the good. I handle the rest."],
-      cap: ["Into the sack it goes."],
-      lost: ["Hmm! A clever little thing."],
+      hi: ["Krampus. Nicholas hands out the sweets. I do the rest."],
+      cap: ["In the sack."],
+      lost: ["Hm. You're cleverer than you looked."],
       chk: ["Check. Have you been good this year?"],
-      up: ["You have been naughty. The board agrees."],
-      down: ["Hmph. You may have been good after all."],
-      win: ["Into the sack with you. Gently."],
-      lose: ["Nice. Tell no one. I have a reputation."],
-      draw: ["A draw. I shall note you down for next year."],
-      idle: ["Rattle, rattle.", "My brother Nicholas gives sweets. I give lumps of coal. We divide the chores.", "You can hear my bells, can you not?"],
-      ozy: ["Ozymandias is on the naughty list. He put himself there."] } },
+      up: ["You've been naughty, then."],
+      down: ["Maybe you've been good after all."],
+      win: ["Into the sack. I'll be gentle."],
+      lose: ["Fine. Don't tell anyone. I've a reputation."],
+      draw: ["A draw. You're on my list for next year."],
+      idle: ["Nicholas takes the good ones. I take what's left.", "My chains are heavy. I wear them all year, not just December.", "Rattle, rattle."],
+      ozy: ["Ozymandias won't get in the sack. I asked."] } },
   { id: 'mouseking', tier: 'Midwinter', name: 'The Mouse King', title: 'Seven heads, seven crowns', years: 'Hoffmann, 1816', elo: 2200, piece: 'q', hue: '170,150,200',
-    s: cS(85, 25, 25, 80, 85), blunder: 0, pace: 'quick', draws: false, resigns: false, blurb: 'The Nutcracker\'s great enemy. Seven heads argue over every move, and somehow still find the best one.',
+    s: cS(85, 25, 25, 80, 85), blunder: 0, pace: 'quick', draws: false, resigns: false, blurb: "The Nutcracker's enemy, with seven heads. Plays sharp, messy chess and loves complications.",
     L: {
-      hi: ["Seven heads, one plan. Cheese for the winner."],
-      cap: ["Squeak! Another piece for the pantry."],
-      lost: ["Seven heads and none of them saw that."],
-      chk: ["Check! My heads agree, for once."],
-      up: ["The kingdom of mice rises."],
-      down: ["My heads are arguing. This is never good."],
-      win: ["Squeak! The Nutcracker falls again."],
-      lose: ["My crowns are on crooked. Fine. Take the cheese."],
-      draw: ["A draw. Seven heads, seven opinions."],
-      idle: ["Do you have any cheese? Asking for seven.", "I have seven crowns and one set of manners.", "Do not mind the squeaking. That is my pawns."],
-      ozy: ["We tried to recruit Ozymandias. He said he works alone."] } }
+      hi: ["Seven heads, one board. Don't mind us."],
+      cap: ["Ours."],
+      lost: ["Which head saw that? None of them?"],
+      chk: ["Check. The heads agree, for once."],
+      up: ["We're ahead. The heads are already arguing about what to do next."],
+      down: ["Four of us want to resign and three want to castle."],
+      win: ["Cheese for everyone."],
+      lose: ["Fine. We'll go and sulk in the pantry."],
+      draw: ["A draw. Seven opinions on it, naturally."],
+      idle: ["One of the heads has been humming for ten minutes. We can't make it stop.", "The crowns keep slipping. Seven of them is too many.", "Have you got any cheese? I'm asking for seven."],
+      ozy: ["We asked Ozymandias to join us. He said no, quickly."] } }
 ];
 
 /* ---------- Ozymandias ---------- */
 var OZY = { id: 'ozymandias', tier: 'Sealed', name: 'Ozymandias', title: 'King of Kings', years: 'Older than the sand', elo: 2900, eloShow: '?', piece: 'k', hue: '214,178,110', maxout: true,
-  s: cS(50, 50, 50, 50, 50), blunder: 0, pace: 'quick', draws: false, resigns: false, blurb: 'Nobody has beaten him. Nobody has really come close. Comes with a monument and a lot of sand.',
+  s: cS(50, 50, 50, 50, 50), blunder: 0, pace: 'quick', draws: false, resigns: false, blurb: "Nobody has beaten him. The strongest opponent in Knightly, and he knows it.",
   L: {
-    hi: ["Look on my works, ye Mighty, and despair. Also, it is your move.", "I have waited three thousand years for a decent opponent. Hello."],
-    cap: ["Another piece for the monument.", "Dust."],
-    lost: ["Interesting. That has not happened in three millennia. Do it again.", "A scratch on the statue. Charming."],
-    chk: ["Check. Do not take it personally. Everything is personal."],
-    up: ["Inevitable.", "The sands move. They move in my favour."],
-    down: ["This is a statistical anomaly.", "I am not worried. I am calculating at length."],
-    win: ["As expected. Take a moment. Then look on my works.", "Another humble offering to my monument."],
-    lose: ["Impossible. Someone has been reading my notes.", "You have toppled a statue. Please inform the sculptors."],
-    draw: ["A draw. I shall remember this for another millennium."],
-    idle: ["Nothing beside remains.", "I was a king of kings. Now I am a bot with an excellent reputation.", "Have you considered resigning? Many do. It is quicker.", "Stockfish and I are on speaking terms. It does not talk as much."],
+    hi: ["You're here. Good. Go on.", "Take your time. I have plenty of it."],
+    cap: ["That one's mine.", "Thanks."],
+    lost: ["Huh. That's new. Show me that one again.", "Interesting. I'll remember it."],
+    chk: ["Check."],
+    up: ["This is going how I expected."],
+    down: ["I've miscounted something. Give me a moment.", "That's not what I had in mind."],
+    win: ["That's the game. You lasted longer than most."],
+    lose: ["That's not supposed to happen.", "Well. I'll have to look at what went wrong."],
+    draw: ["A draw. I don't like those."],
+    idle: ["I stopped counting games a while ago.", "Most people resign around move twenty. It saves time.", "I'm very old. It helps less than you'd think.", "Stockfish sends its regards, apparently. We don't talk much."],
     ozy: [] } };
-var OZY_NOTES = ["Ozymandias has not lost in three thousand years.", "Ozymandias is waiting. He has all the time in the world.", "Ozymandias asked about you. He was not worried.", "Ozymandias would like a game. Bring a very good reason.", "Ozymandias considers every other bot an apprentice.", "Ozymandias is looking at the board. Nothing beside remains.", "Ozymandias has seen your rating. He was kind about it."];
+var OZY_NOTES = ["Ozymandias is waiting.", "Ozymandias has not lost a game here.", "Ozymandias asked who is next.", "Ozymandias is looking at the board. He seems bored.", "Ozymandias has seen your rating.", "Ozymandias has a seat for you."];
 
 function courtAll() { return COURT.concat(YULE, [OZY]); }
 function courtById(id) { var a = courtAll(); for (var i = 0; i < a.length; i++) if (a[i].id === id) return a[i]; return null; }
@@ -5946,14 +5985,14 @@ function yuleQuestDone(q) { var v = q.p(); return v[0] >= v[1]; }
 function yuleQuestCount() { return YQ.filter(function (q) { return yuleRec().claimed[q.id]; }).length; }
 
 /* ---------- artwork ---------- */
-/* Ozymandias: a quiet plinth row. A broken column, a line of verse, and the sand he has taken from you. */
+/* Ozymandias: a quiet plinth row. A broken column, and the sand he has taken from you. */
 function courtOzyBanner(onPlay) {
   var r = courtRecOf('ozymandias');
   return h('div', { class: 'plinth' },
     h('div', { class: 'pl-i', html: '<svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true">' + COURT_ICONS.ozymandias + '</svg>' }),
     h('div', { class: 'pl-b' },
       h('div', { class: 'pl-t' }, h('b', { text: 'Ozymandias' }), h('span', { text: 'King of Kings' })),
-      h('p', { text: 'Look on my works, ye Mighty, and despair.' }),
+      h('p', { text: 'The strongest opponent in Knightly.' }),
       h('em', { text: courtNote() })),
     h('div', { class: 'pl-a' },
       h('div', { class: 'pl-sand' }, h('b', { text: String(r.l) }), h('span', { text: 'sand' })),
@@ -5961,18 +6000,135 @@ function courtOzyBanner(onPlay) {
     r.w || r.d ? h('span', { class: 'chip gold pl-m', text: r.w ? 'Toppled' : 'Held' }) : null);
 }
 var YULE_SHORT = { nicholas: 'Nicholas', wenceslas: 'Wenceslas', nutcracker: 'Nutcracker', frost: 'Jack Frost', scrooge: 'Scrooge', krampus: 'Krampus', mouseking: 'Mouse King' };
-/* a string of seven baubles, one per opponent: hollow until you beat them */
+var ICON_PATHS = {};
+function iconPaths(id) {
+  if (ICON_PATHS[id]) return ICON_PATHS[id];
+  var out = [], re = /\sd="([^"]+)"/g, m, body = COURT_ICONS[id] || '';
+  while ((m = re.exec(body))) { try { out.push(new Path2D(m[1])); } catch (e) { } }
+  return (ICON_PATHS[id] = out);
+}
+/* The garland: a rope hung between two posts with one bauble per opponent. A small verlet simulation drives it, so baubles swing when
+   you brush past them and can be picked up and let go. Hollow means not yet beaten; filled with its emblem means beaten. It sleeps when
+   nothing moves, so it costs nothing at rest, and it does not move on its own when the system asks for reduced motion. */
 function yuleGarland(play) {
-  var lit = courtCount('yule') === YULE.length, g = h('div', { class: 'garland' + (lit ? ' lit' : '') });
-  YULE.forEach(function (c) {
-    var on = courtBeaten(c.id);
-    g.appendChild(h('button', { class: 'gb' + (on ? ' on' : ''), style: '--hue:' + c.hue, 'aria-label': 'Play ' + c.name, onclick: function () { play(c); } },
-      h('span', { class: 'gb-s', html: '<svg viewBox="0 0 100 22" preserveAspectRatio="none" aria-hidden="true"><path d="M0 3Q50 26 100 3" fill="none" vector-effect="non-scaling-stroke"/></svg>' }),
-      h('span', { class: 'gb-o' }),
-      h('span', { class: 'gb-n', text: YULE_SHORT[c.id] }),
-      h('span', { class: 'gb-r', text: String(c.elo) })));
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var lit = courtCount('yule') === YULE.length;
+  var canvas = h('canvas', { class: 'gcanvas', 'aria-hidden': 'true' }), cap = h('div', { class: 'gcap' }), root = h('div', { class: 'garland' + (lit ? ' lit' : '') }, canvas, cap);
+  var ctx = canvas.getContext('2d'), W = 0, H = 296, dpr = 1, rope = [], balls = [], sel = 0, raf = 0, sleepT = 0, drag = null, wind = reduce ? 0 : 150, hover = -1, dead = false, ptr = { x: 0, y: 0, in: false };
+  var N = 40, TOP = 16, STR = 28;
+  function infoFor(i) { var c = YULE[i], on = courtBeaten(c.id); return { c: c, on: on }; }
+  function showCap() {
+    var f = infoFor(sel), c = f.c; cap.textContent = '';
+    cap.append(h('div', { class: 'gc-t' }, h('b', { text: c.name }), h('span', { text: c.title + '. ' + c.elo + (f.on ? '. Beaten' : '') })),
+      h('button', { class: 'btn sm pri', text: 'Play', onclick: function () { play(c); } }));
+  }
+  function build() {
+    var w = root.clientWidth || 600; if (!w) return;
+    W = w; H = W / 7 < 84 ? 196 : 296; dpr = Math.min(2, window.devicePixelRatio || 1);
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); canvas.style.height = H + 'px';
+    var m = 18, span = W - 2 * m, sag = Math.max(16, Math.min(40, span * 0.045)), seg = span / (N - 1) * (1 + 8 * sag * sag / (3 * span * span)), rad = Math.max(15, Math.min(24, span / 7 * 0.34));
+    rope = []; for (var i = 0; i < N; i++) rope.push({ x: m + span * i / (N - 1), y: TOP, px: m + span * i / (N - 1), py: TOP, fix: i === 0 || i === N - 1, seg: seg });
+    balls = YULE.map(function (c, k) {
+      var ni = Math.round((k + 0.5) / 7 * (N - 1)), n = rope[ni], d0 = STR + rad;
+      return { k: k, ni: ni, r: rad, d0: d0, x: n.x, y: TOP + d0, px: n.x, py: TOP + d0 };
+    });
+    for (var t = 0; t < 260; t++) step(0);
+    balls.forEach(function (b, k) { b.px = b.x + (reduce ? 0 : (k % 2 ? -1 : 1) * 1.6); });
+    wake(); draw();
+  }
+  function step(tms) {
+    var g = 0.5, damp = 0.985, i, b, n, wf = wind && tms < 2400 ? Math.sin(tms / 260) * 0.05 * (1 - tms / 2400) : 0;
+    for (i = 0; i < rope.length; i++) { n = rope[i]; if (n.fix) continue; var vx = (n.x - n.px) * damp, vy = (n.y - n.py) * damp; n.px = n.x; n.py = n.y; n.x += vx; n.y += vy + g * 0.6; }
+    for (i = 0; i < balls.length; i++) { b = balls[i]; if (drag && drag.k === i) continue; var bx = (b.x - b.px) * 0.992, by = (b.y - b.py) * 0.992; b.px = b.x; b.py = b.y; b.x += bx + wf; b.y += by + g; }
+    for (var it = 0; it < 12; it++) {
+      for (i = 0; i < rope.length - 1; i++) {
+        var a = rope[i], c = rope[i + 1], dx = c.x - a.x, dy = c.y - a.y, d = Math.sqrt(dx * dx + dy * dy) || 1e-6;
+        if (d <= a.seg) continue;   // a rope pulls but does not push
+        var k = (d - a.seg) / d, wa = a.fix ? 0 : 1, wc = c.fix ? 0 : 1, ws = wa + wc; if (!ws) continue;
+        a.x += dx * k * wa / ws; a.y += dy * k * wa / ws; c.x -= dx * k * wc / ws; c.y -= dy * k * wc / ws;
+      }
+      for (i = 0; i < balls.length; i++) {
+        b = balls[i]; n = rope[b.ni]; var ex = b.x - n.x, ey = b.y - n.y, ed = Math.sqrt(ex * ex + ey * ey) || 1e-6;
+        if (ed > b.d0) {
+          var kk = (ed - b.d0) / ed, wb = drag && drag.k === i ? 0 : 0.78, wn = n.fix ? 0 : 0.22;
+          b.x -= ex * kk * wb; b.y -= ey * kk * wb; if (wn) { n.x += ex * kk * wn; n.y += ey * kk * wn; }
+        }
+        if (i) { var q = balls[i - 1], qx = b.x - q.x, qy = b.y - q.y, qd = Math.sqrt(qx * qx + qy * qy) || 1e-6, md = b.r + q.r + 3; if (qd < md) { var push = (md - qd) / 2 / qd; b.x += qx * push; b.y += qy * push; q.x -= qx * push; q.y -= qy * push; } }
+        if (b.x < b.r + 2) b.x = b.r + 2; if (b.x > W - b.r - 2) b.x = W - b.r - 2; if (b.y > H - 50) b.y = H - 50;
+      }
+    }
+  }
+  function energy() { var e = 0; balls.forEach(function (b) { e += Math.abs(b.x - b.px) + Math.abs(b.y - b.py); }); rope.forEach(function (n) { e += Math.abs(n.x - n.px) + Math.abs(n.y - n.py); }); return e; }
+  function draw() {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    // a fir garland: dark green core, lighter needles, a few small coloured lights
+    var core = lit ? '120,92,38' : '33,88,64', ndl = lit ? '235,195,109' : '92,186,144', lcol = ['214,80,90', '235,195,109', '143,199,230', '126,224,181'];
+    function ropePath() { ctx.beginPath(); ctx.moveTo(rope[0].x, rope[0].y); for (var q = 1; q < rope.length - 1; q++) ctx.quadraticCurveTo(rope[q].x, rope[q].y, (rope[q].x + rope[q + 1].x) / 2, (rope[q].y + rope[q + 1].y) / 2); ctx.lineTo(rope[rope.length - 1].x, rope[rope.length - 1].y); }
+    ctx.strokeStyle = 'rgb(' + core + ')'; ctx.lineWidth = 5.5; ropePath(); ctx.stroke();
+    ctx.strokeStyle = 'rgba(' + ndl + ',.4)'; ctx.lineWidth = 1.2; ropePath(); ctx.stroke();
+    ctx.lineWidth = 1.3; ctx.strokeStyle = 'rgba(' + ndl + ',.85)';
+    var cnt = 0, i;
+    for (i = 0; i < rope.length - 1; i++) {
+      var ra = rope[i], rc = rope[i + 1], ang = Math.atan2(rc.y - ra.y, rc.x - ra.x);
+      for (var j = 0; j < 3; j++, cnt++) {
+        var px = ra.x + (rc.x - ra.x) * j / 3, py = ra.y + (rc.y - ra.y) * j / 3, nl = 5 + (cnt % 3) * 1.6;
+        ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px + Math.cos(ang + 2.1) * nl, py + Math.sin(ang + 2.1) * nl); ctx.moveTo(px, py); ctx.lineTo(px + Math.cos(ang - 2.1) * nl, py + Math.sin(ang - 2.1) * nl); ctx.stroke();
+      }
+    }
+    cnt = 0;
+    for (i = 1; i < rope.length - 1; i += 2) {
+      var lc = lcol[cnt++ % 4]; ctx.fillStyle = 'rgb(' + lc + ')'; ctx.shadowColor = 'rgba(' + lc + ',.9)'; ctx.shadowBlur = 9; ctx.beginPath(); ctx.arc(rope[i].x, rope[i].y + 2, 2.4, 0, 6.3); ctx.fill();
+    }
+    ctx.shadowBlur = 0;
+    [rope[0], rope[rope.length - 1]].forEach(function (n) { ctx.fillStyle = 'rgba(235,195,109,.85)'; ctx.beginPath(); ctx.arc(n.x, n.y, 3.6, 0, 6.3); ctx.fill(); });
+    var narrow = W / 7 < 84;
+    balls.forEach(function (b, k) {
+      var f = infoFor(k), c = f.c, n = rope[b.ni], rgb = c.hue, ang = Math.atan2(b.y - n.y, b.x - n.x), tx = b.x - Math.cos(ang) * b.r, ty = b.y - Math.sin(ang) * b.r;
+      ctx.strokeStyle = 'rgba(235,195,109,.38)'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.lineTo(tx, ty); ctx.stroke();
+      if (k === sel || k === hover) { ctx.strokeStyle = k === sel ? 'rgba(126,224,181,.7)' : 'rgba(236,234,228,.22)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(b.x, b.y, b.r + 5, 0, 6.3); ctx.stroke(); }
+      ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, 6.3);
+      if (f.on) { ctx.fillStyle = 'rgb(' + rgb + ')'; ctx.fill(); } else { ctx.fillStyle = 'rgba(' + rgb + ',.08)'; ctx.fill(); ctx.strokeStyle = 'rgba(' + rgb + ',.55)'; ctx.lineWidth = 1.5; ctx.setLineDash([3, 3]); ctx.stroke(); ctx.setLineDash([]); }
+      ctx.fillStyle = 'rgba(236,234,228,.7)'; ctx.beginPath(); ctx.arc(tx - Math.cos(ang) * 1, ty - Math.sin(ang) * 1, 2.6, 0, 6.3); ctx.fill();
+      var ps = iconPaths(c.id), sc = (b.r * 1.15) / 512; ctx.save(); ctx.translate(b.x - 256 * sc, b.y - 256 * sc); ctx.scale(sc, sc); ctx.fillStyle = f.on ? '#0b0c0f' : 'rgba(' + rgb + ',.7)'; ps.forEach(function (pp) { ctx.fill(pp); }); ctx.restore();
+      if (!narrow) {
+        ctx.textAlign = 'center'; ctx.fillStyle = f.on ? '#eceae4' : 'rgba(236,234,228,.62)'; ctx.font = '600 12.5px Figtree,Segoe UI,system-ui,sans-serif'; ctx.fillText(YULE_SHORT[c.id], b.x, b.y + b.r + 20);
+        ctx.fillStyle = 'rgba(236,234,228,.38)'; ctx.font = '11.5px Figtree,Segoe UI,system-ui,sans-serif'; ctx.fillText(String(c.elo), b.x, b.y + b.r + 35);
+      }
+    });
+  }
+  function loop(ts) {
+    raf = 0; if (dead) return;
+    var t = ts - sleepT; for (var s = 0; s < 2; s++) step(t); draw();
+    if (drag || energy() > 0.35 || t < 2400) raf = requestAnimationFrame(loop);
+  }
+  function wake() { if (dead) return; if (!raf) { sleepT = performance.now(); if (reduce && !drag) { for (var s = 0; s < 120; s++) step(9e9); draw(); return; } raf = requestAnimationFrame(loop); } }
+  function wakeKeep() { if (!raf && !dead) { if (reduce && !drag) { step(9e9); draw(); return; } var keep = sleepT; raf = requestAnimationFrame(function (ts) { sleepT = ts - 3000; loop(ts); }); } }
+  function pos(e) { var r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+  function hit(p) { for (var i = balls.length - 1; i >= 0; i--) { var b = balls[i], dx = p.x - b.x, dy = p.y - b.y; if (dx * dx + dy * dy <= (b.r + 6) * (b.r + 6)) return i; } return -1; }
+  canvas.addEventListener('pointerdown', function (e) {
+    var p = pos(e), i = hit(p); if (i < 0) return;
+    canvas.setPointerCapture(e.pointerId); drag = { k: i, dx: balls[i].x - p.x, dy: balls[i].y - p.y, moved: 0, sx: p.x, sy: p.y }; sel = i; showCap(); wakeKeep(); e.preventDefault();
   });
-  return g;
+  canvas.addEventListener('pointermove', function (e) {
+    var p = pos(e), pv = ptr; ptr = { x: p.x, y: p.y, in: true };
+    if (drag) {
+      var b = balls[drag.k], n = rope[b.ni], tx = p.x + drag.dx, ty = p.y + drag.dy, ex = tx - n.x, ey = ty - n.y, ed = Math.sqrt(ex * ex + ey * ey) || 1, lim = b.d0 * 1.7;
+      if (ed > lim) { tx = n.x + ex / ed * lim; ty = n.y + ey / ed * lim; }
+      b.px = b.x; b.py = b.y; b.x = tx; b.y = ty; drag.moved += Math.abs(p.x - drag.sx) + Math.abs(p.y - drag.sy); wakeKeep(); return;
+    }
+    var i = hit(p); if (i !== hover) { hover = i; canvas.style.cursor = i >= 0 ? 'grab' : ''; }
+    if (i >= 0 && !reduce) { var b2 = balls[i], mx = p.x - pv.x, my = p.y - pv.y; b2.px -= mx * 0.35; b2.py -= my * 0.2; wakeKeep(); } else if (i < 0) draw();
+  });
+  function release() { if (!drag) return; var b = balls[drag.k]; drag = null; wakeKeep(); }
+  canvas.addEventListener('pointerup', release); canvas.addEventListener('pointercancel', release);
+  canvas.addEventListener('pointerleave', function () { hover = -1; ptr.in = false; if (!drag) draw(); });
+  var ro = window.ResizeObserver ? new ResizeObserver(function () { if (root.clientWidth && Math.abs(root.clientWidth - W) > 1) build(); }) : null;
+  if (ro) ro.observe(root);
+  showCap(); setTimeout(function () { if (!dead && !W) build(); }, 0);
+  root.dbg = function () { return balls.map(function (b) { return { x: b.x, y: b.y }; }); };
+  root.stop = function () { dead = true; if (raf) cancelAnimationFrame(raf); if (ro) ro.disconnect(); };
+  return root;
 }
 /* the Court tab: the historical roster, with the sealed seat as its own banner */
 function courtPage(content, onPlay, opts) {
@@ -5987,33 +6143,80 @@ function courtPage(content, onPlay, opts) {
   });
 }
 /* ---------- the Midwinter page ---------- */
+/* Snow drifting behind the hero. A few dozen flakes on one canvas; it stops when the page is left and draws a single still frame when the system asks for reduced motion. */
+function mwSnow(host) {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var cv = h('canvas', { class: 'mw-snow', 'aria-hidden': 'true' }), ctx = cv.getContext('2d'), W = 0, H = 0, dpr = 1, fl = [], raf = 0, dead = false, last = 0;
+  function size() {
+    var w = host.clientWidth, hh = host.clientHeight; if (!w || !hh || (w === W && hh === H)) return;
+    W = w; H = hh; dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    var n = Math.round(Math.min(90, W * H / 7500)); fl = [];
+    for (var i = 0; i < n; i++) fl.push({ x: Math.random() * W, y: Math.random() * H, r: 0.7 + Math.random() * 1.9, v: 9 + Math.random() * 20, a: 0.25 + Math.random() * 0.55, p: Math.random() * 6.28, f: 0.4 + Math.random() * 0.9 });
+  }
+  function paint(t, dt) {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < fl.length; i++) {
+      var f = fl[i];
+      if (dt) { f.y += f.v * dt; f.x += Math.sin(t / 1000 * f.f + f.p) * 9 * dt; if (f.y > H + 4) { f.y = -4; f.x = Math.random() * W; } if (f.x > W + 4) f.x = -4; else if (f.x < -4) f.x = W + 4; }
+      ctx.fillStyle = 'rgba(255,255,255,' + f.a + ')'; ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.3); ctx.fill();
+    }
+  }
+  function frame(t) {
+    if (dead || !cv.isConnected) return;
+    size(); var dt = last ? Math.min(0.05, (t - last) / 1000) : 0; last = t; paint(t, dt); raf = requestAnimationFrame(frame);
+  }
+  return {
+    el: cv,
+    start: function () { size(); if (reduce) { paint(0, 0); return; } raf = requestAnimationFrame(frame); },
+    stop: function () { dead = true; cancelAnimationFrame(raf); }
+  };
+}
+/* A string of lights along the top edge: a wire in scallops with a few bulbs hung in each, twinkling out of step. */
+function mwLights() {
+  var n = window.innerWidth < 700 ? 5 : 9, cols = ['214,80,90', '227,189,114', '79,174,134', '143,199,230'], el = h('div', { class: 'mw-lights', 'aria-hidden': 'true' });
+  var d = 'M0 3'; for (var k = 0; k < n; k++) d += ' Q' + ((k + 0.5) * 1000 / n).toFixed(1) + ' 19 ' + ((k + 1) * 1000 / n).toFixed(1) + ' 3';
+  el.innerHTML = '<svg viewBox="0 0 1000 22" preserveAspectRatio="none"><path d="' + d + '" fill="none" stroke="rgba(227,189,114,.4)" stroke-width="1.4" vector-effect="non-scaling-stroke"/></svg>';
+  var idx = 0;
+  for (k = 0; k < n; k++) [0.2, 0.5, 0.8].forEach(function (t) {
+    var y = 3 + 32 * t * (1 - t) - 1;
+    el.appendChild(h('i', { style: 'left:' + ((k + t) / n * 100).toFixed(2) + '%;top:' + y.toFixed(1) + 'px;--c:' + cols[idx % 4] + ';animation-delay:-' + (idx * 0.43).toFixed(2) + 's' })); idx++;
+  });
+  return el;
+}
 function viewMidwinter(root) {
-  function draw() {
-    root.textContent = '';
+  var garland = null, snow = null, statsEl = null, qbox = null;
+  function play(c) { go('play', { profile: courtProfile(c, { color: 'r' }), autostart: true, color: randInt(2), back: 'midwinter' }); }
+  function fill() {
     var n = courtCount('yule'), on = yuleOn(), qd = yuleQuestCount(), left = yuleDaysLeft();
-    function play(c) { go('play', { profile: courtProfile(c, { color: 'r' }), autostart: true, color: randInt(2), back: 'midwinter' }); }
-    var head = h('div', { class: 'page-h' }, h('div', null, h('span', { class: 'eyebrow', text: 'Midwinter event' }), h('h1', { text: 'Midwinter at court' }),
-      h('p', { text: on ? 'Seven festive opponents have taken over the Court until 6 January. Beat each to hang their bauble, and claim quests for XP.' : 'The Court is quiet. Midwinter returns every December.' })));
-    var stats = h('div', { class: 'mwrow' },
+    statsEl.textContent = '';
+    statsEl.append(
       h('div', null, h('b', { text: n + '/' + YULE.length }), h('span', { text: 'baubles hung' })),
       h('div', null, h('b', { text: qd + '/' + YQ.length }), h('span', { text: 'quests claimed' })),
-      h('div', null, h('b', { text: on ? String(left) : '0' }), h('span', { text: left === 1 ? 'day left' : 'days left' })));
-    var qbox = h('div', { class: 'yqs' });
+      h('div', null, h('b', { text: on ? String(left) : '0' }), h('span', { text: left === 1 ? 'day to Twelfth Night' : 'days to Twelfth Night' })));
+    qbox.textContent = '';
     YQ.forEach(function (q) {
       var v = q.p(), ok = v[0] >= v[1], got = !!yuleRec().claimed[q.id], pct = Math.round(Math.min(1, v[0] / v[1]) * 100);
-      var act = got ? h('span', { class: 'chip gold', text: 'Claimed' }) : ok ? h('button', { class: 'btn sm pri', text: 'Claim +' + q.xp, onclick: function () { yuleRec().claimed[q.id] = Date.now(); saveStats(); Stats.award(q.xp, q.t); Stats.bump('yuleQuests', 1); draw(); } }) : h('span', { class: 'chip', text: '+' + q.xp + ' XP' });
+      var act = got ? h('span', { class: 'chip gold', text: 'Claimed' }) : ok ? h('button', { class: 'btn sm pri', text: 'Claim +' + q.xp, onclick: function () { yuleRec().claimed[q.id] = Date.now(); saveStats(); Stats.award(q.xp, q.t); Stats.bump('yuleQuests', 1); fill(); } }) : h('span', { class: 'chip', text: '+' + q.xp + ' XP' });
       qbox.appendChild(h('div', { class: 'yq' + (got ? ' done' : ok ? ' ready' : '') },
         h('span', { class: 'yq-i', html: got || ok ? icon('check', 15) : '<span>' + v[0] + '</span>' }),
         h('div', { class: 'yq-b' }, h('b', { text: q.t }), h('span', { text: q.d }), v[1] > 1 ? h('div', { class: 'bar' }, h('i', { style: 'width:' + pct + '%' })) : null),
         h('div', { class: 'yq-a' }, v[1] > 1 ? h('em', { text: Math.min(v[0], v[1]) + ' / ' + v[1] }) : null, act)));
     });
-    var grid = h('div', { class: 'courtgrid' }); YULE.forEach(function (c) { grid.appendChild(courtCard(c, play)); });
-    root.appendChild(h('div', { class: 'page' }, head, stats, yuleGarland(play),
-      h('h3', { class: 'cc-sec', text: 'Quests' }), qbox,
-      h('h3', { class: 'cc-sec', text: 'The Midwinter court' }), grid));
   }
-  draw();
-  return function () { };
+  root.textContent = '';
+  var on0 = yuleOn();
+  statsEl = h('div', { class: 'mwrow' }); qbox = h('div', { class: 'yqs' });
+  garland = yuleGarland(play);
+  var hero = h('div', { class: 'mw-hero' });
+  snow = mwSnow(hero);
+  hero.append(snow.el, mwLights(),
+    h('div', { class: 'mw-top' }, h('span', { class: 'eyebrow', text: on0 ? 'Midwinter event, until 6 January' : 'Midwinter event' }), h('h1', { text: 'Midwinter at court' }),
+      h('p', { text: on0 ? 'Seven festive opponents have taken over the Court. Beat each one to hang their bauble, and claim quests for XP.' : 'The Court is quiet. Midwinter returns every December.' }), statsEl),
+    garland);
+  var grid = h('div', { class: 'courtgrid' }); YULE.forEach(function (c) { grid.appendChild(courtCard(c, play)); });
+  root.appendChild(h('div', { class: 'page mw' }, hero, h('h3', { class: 'cc-sec', text: 'Quests' }), qbox, h('h3', { class: 'cc-sec', text: 'The Midwinter court' }), grid));
+  fill(); snow.start();
+  return function () { if (garland && garland.stop) garland.stop(); if (snow) snow.stop(); };
 }
 function courtTodayCard() {
   var on = yuleOn(), n = courtCount('yule');
@@ -6361,7 +6564,7 @@ function playScreen(root, cfg) {
   function speak(ev, big) { if (voice && !st.dead) showSay(voice.say(ev, st.plies.length, big)); }
   if (voice) {
     sayEl = h('div', { class: 'say' });
-    S.col.insertBefore(h('div', { class: 'speech' }, courtCrest(voice.c), h('div', { class: 'sp-b' }, h('span', { class: 'sp-n', text: voice.c.name }), sayEl)), topBar);
+    S.col.insertBefore(h('div', { class: 'speech', style: '--hue:' + voice.c.hue }, sayEl), boardRow);
     S.stage.classList.add('court'); showSay(voice.force('hi', 0));
   }
   var banner = h('div'), openBox = h('div', { class: 'box opbox' }), coachBox = h('div', { class: 'box' }), insightBox = h('div', { class: 'box' }), safetyBox = h('div', { class: 'box' }), movesBox = h('div', { class: 'box' }), ctlBox = h('div', { class: 'box' });
@@ -6397,7 +6600,7 @@ function playScreen(root, cfg) {
         var capEl = h('div', { class: 'cap' });
         caps.forEach(function (t) { var cc = side === 0 ? 'b' : 'w'; capEl.appendChild(h('span', { html: pieceSvg(cc + 'pnbrqk'[t - 1], preOf(cc)) })); });
         if (adv > 0) capEl.appendChild(h('b', { text: '+' + adv }));
-        var sc = side === 0 ? 'w' : 'b', who = h('div', { class: 'who' }, h('span', { class: 'av', html: pieceSvg(sc + (forOpp ? 'k' : 'p'), preOf(sc)) }), h('span', { text: forOpp ? Bot.label(P) : 'You' }));
+        var sc = side === 0 ? 'w' : 'b', who = h('div', { class: 'who' }, forOpp && voice ? courtCrest(voice.c) : h('span', { class: 'av', html: pieceSvg(sc + (forOpp ? 'k' : 'p'), preOf(sc)) }), h('span', { text: forOpp ? Bot.label(P) : 'You' }));
         if (forOpp && botSk) who.appendChild(h('span', { class: 'sk', text: botSk.name + ' set' }));
         if (forOpp && st.thinking && !st.over) who.appendChild(h('span', { class: 'thinking' }, h('i'), h('i'), h('i')));
         var kids = [who, capEl];
@@ -9831,8 +10034,8 @@ function viewOnline(root, param) {
       L.find);
     // connection
     var conn = connectionBox();
-    L.chals = h('div'); L.sent = h('div'); L.players = h('div', { class: 'box' }); L.room = h('div', { class: 'box' }); L.lb = h('div', { class: 'box' });
-    var left = h('div', { class: 'col' }, me, qm, L.room, conn), right = h('div', { class: 'col' }, L.chals, L.sent, L.players, L.lb);
+    L.chals = h('div'); L.sent = h('div'); L.friends = h('div', { class: 'box' }); L.live = h('div', { class: 'box' }); L.players = h('div', { class: 'box' }); L.room = h('div', { class: 'box' }); L.lb = h('div', { class: 'box' });
+    var left = h('div', { class: 'col' }, me, qm, L.room, conn), right = h('div', { class: 'col' }, L.chals, L.sent, L.friends, L.live, L.players, L.lb);
     page.appendChild(h('div', { class: 'ol-grid' }, left, right)); root.appendChild(page);
 
     function renderStatus() {
@@ -9872,33 +10075,68 @@ function viewOnline(root, param) {
         L.sent.appendChild(h('div', { class: 'box chal' }, h('div', { class: 'searching' }, h('span', { class: 'pulse' }), h('b', { text: 'Waiting for ' + (s.handle || 'opponent') + ' to accept…' }), h('button', { class: 'btn sm', text: 'Cancel', onclick: function () { Net.cancelSent(gid); } }))));
       });
     }
-    function renderPlayers() {
-      var box = L.players; box.textContent = '';
-      var list = Net.list(), online = {}; list.forEach(function (p) { online[p.id] = 1; });
-      var fr = Object.keys(Acct.rec.friends).filter(function (id) { return !online[id]; });
-      var code = h('input', { class: 'field', placeholder: 'Add a friend by code (name~id)', spellcheck: 'false' }), cmsg = h('p', { class: 'fb no', style: 'display:none' });
-      box.appendChild(h('h3', null, h('span', { text: 'Players online' }), h('span', { class: 'muted', style: 'text-transform:none;letter-spacing:0;font-weight:500', text: list.length + (NCFG.hidden ? ' · you are hidden' : '') })));
-      var rows = h('div', { class: 'plist' });
-      var ready = Net.status === 'online' && !(Net.active && !Net.active.over);
-      function row(id, handle, rating, st, tcl, p) {
+    function mkRow(rows, ready, id, handle, rating, st, tcl, p) {
         var fav = Acct.isFriend(id);
-        var star = h('button', { class: 'ibtn' + (fav ? ' on' : ''), title: fav ? 'Remove friend' : 'Add friend', 'aria-label': 'Friend', html: icon('star', 16), onclick: function () { if (fav) Acct.removeFriend(id); else Acct.addFriend(id, handle); renderPlayers(); } });
+        var star = h('button', { class: 'ibtn' + (fav ? ' on' : ''), title: fav ? 'Remove friend' : 'Add friend', 'aria-label': 'Friend', html: icon('star', 16), onclick: function () { if (fav) Acct.removeFriend(id); else Acct.addFriend(id, handle); renderPlayers(); renderFriends(); } });
         var join = p && st === 'seek' && p.tc;
         var chBtn = join ? ibtn('right', 'Join ' + tcl, 'btn sm pri', function () { if (Net.challenge({ id: id, handle: handle }, p.tc, 'r', p.ra !== false)) toast('Challenge sent to ' + handle); })
           : ibtn('right', 'Challenge', 'btn sm', function () { if (Net.challenge({ id: id, handle: handle }, sel.tc, sel.col, sel.rated !== false)) toast('Challenge sent to ' + handle); });
         chBtn.disabled = !ready || st === 'busy';
         var watchBtn = p && st === 'busy' && p.g ? ibtn('eye', 'Watch', 'btn sm', function () { if (!Net.watch(id)) toast('Could not open that game.'); }) : null;
-        rows.appendChild(h('div', { class: 'prow' }, star, h('div', { class: 'pmeta' }, h('b', { text: nameOf(handle, id) }), h('span', { class: 'muted', text: (rating ? 'Rated ' + rating : 'Friend') + (fav && (function () { var r = Net.h2h(id); return r.w + r.l + r.d; })() ? ' · you ' + Net.h2h(id).w + '–' + Net.h2h(id).l + (Net.h2h(id).d ? '–' + Net.h2h(id).d : '') : '') + (st === 'seek' ? ' · wants ' + tcl + (p && p.ra === false ? ' casual' : '') : st === 'busy' ? ' · in a game' : st === 'open' ? ' · available' : ' · not visible') })), watchBtn || chBtn));
+        rows.appendChild(h('div', { class: 'prow' }, star, h('div', { class: 'pmeta' }, h('b', null, nameOf(handle, id), fav ? h('i', { class: 'cdot ' + (st === 'off' ? '' : st === 'busy' ? 'slow' : 'ok') }) : null), h('span', { class: 'muted', text: (rating ? 'Rated ' + rating : 'Friend') + (fav && (function () { var r = Net.h2h(id); return r.w + r.l + r.d; })() ? ' · you ' + Net.h2h(id).w + '–' + Net.h2h(id).l + (Net.h2h(id).d ? '–' + Net.h2h(id).d : '') : '') + (st === 'seek' ? ' · wants ' + tcl + (p && p.ra === false ? ' casual' : '') : st === 'busy' ? ' · in a game' : st === 'open' ? ' · available' : ' · offline or hidden') })), watchBtn || chBtn));
       }
-      list.forEach(function (p) { row(p.id, p.handle, p.r, p.st, p.tc ? tcLabel(p.tc) : '', p); });
-      fr.forEach(function (id) { row(id, Acct.rec.friends[id].h, 0, 'off', ''); });
-      if (!list.length && !fr.length) rows.appendChild(h('p', { class: 'muted', text: Net.status === 'online' ? 'Nobody else is online right now. Share your friend code, or press Find an opponent and wait.' : 'Connect to see who is online.' }));
+
+    var STL = { open: 'available', seek: 'looking for a game', busy: 'in a game', off: 'offline' };
+    function renderFriends() {
+      var box = L.friends; box.textContent = '';
+      var online = {}; Net.list().forEach(function (p) { online[p.id] = p; });
+      var ids = Object.keys(Acct.rec.friends).sort(function (x, y) { return (!!online[y] - !!online[x]) || Acct.rec.friends[x].h.localeCompare(Acct.rec.friends[y].h); });
+      var ready = Net.status === 'online' && !(Net.active && !Net.active.over);
+      var nOn = ids.filter(function (id) { return online[id]; }).length;
+      box.appendChild(h('h3', null, h('span', { text: 'Friends' }), h('span', { class: 'muted', style: 'text-transform:none;letter-spacing:0;font-weight:500', text: ids.length ? nOn + ' of ' + ids.length + ' online' : '' })));
+      var rows = h('div', { class: 'plist fl' });
+      ids.forEach(function (id) {
+        var p = online[id], f = Acct.rec.friends[id];
+        mkRow(rows, ready, id, f.h, p ? p.r : 0, p ? p.st : 'off', p && p.tc ? tcLabel(p.tc) : '', p);
+      });
+      if (!ids.length) rows.appendChild(h('p', { class: 'muted', text: 'No friends yet. Send your friend code to someone, or paste theirs below. You will see when they are online and can challenge them in one tap.' }));
       box.appendChild(rows);
-      box.appendChild(h('div', { class: 'row', style: 'margin-top:14px;flex-wrap:nowrap' }, code, ibtn('plus', 'Add', 'btn sm', function () {
+      var code = h('input', { class: 'field', placeholder: 'Paste a friend code (name~id)', spellcheck: 'false', autocomplete: 'off', 'aria-label': 'Friend code' }), cmsg = h('p', { class: 'fb no', style: 'display:none' });
+      function add() {
         var f = Acct.parseFriendCode(code.value); if (!f) { err(cmsg, 'That code should look like name~0123456789abcdef.'); return; }
         if (f.id === Acct.id()) { err(cmsg, 'That is your own code.'); return; }
-        Acct.addFriend(f.id, f.handle); renderPlayers(); toast(f.handle + ' added');
-      })), cmsg);
+        if (Acct.isFriend(f.id)) { err(cmsg, f.handle + ' is already a friend.'); return; }
+        Acct.addFriend(f.id, f.handle); renderFriends(); renderPlayers(); toast(f.handle + ' added');
+      }
+      code.addEventListener('keydown', function (ev) { ev.stopPropagation(); if (ev.key === 'Enter') add(); });
+      box.appendChild(h('div', { class: 'row', style: 'margin-top:14px;flex-wrap:nowrap' }, code, ibtn('plus', 'Add', 'btn sm', add)), cmsg);
+      box.appendChild(h('div', { class: 'row', style: 'margin-top:10px' }, ibtn('copy', 'Copy my friend code', 'btn sm ghost', function () { copyText(Acct.friendCode()); toast('Friend code copied'); })));
+    }
+    function renderLive() {
+      var box = L.live; box.textContent = '';
+      var seen = {}, games = [];
+      Net.list().forEach(function (p) { if (p.st === 'busy' && p.g && !seen[p.g]) { seen[p.g] = 1; games.push(p); } });
+      games.sort(function (a, b) { return Acct.isFriend(b.id) - Acct.isFriend(a.id) || b.r - a.r; });
+      box.appendChild(h('h3', null, h('span', { text: 'Live games' }), h('span', { class: 'muted', style: 'text-transform:none;letter-spacing:0;font-weight:500', text: games.length ? String(games.length) : '' })));
+      var rows = h('div', { class: 'plist' });
+      var free = Net.status === 'online' && !(Net.active && !Net.active.over);
+      games.slice(0, 8).forEach(function (p) {
+        var meta = (p.gt && p.gt !== '0' ? tcLabel(p.gt) : 'No clock') + (p.gr ? ' · rated' : ' · casual');
+        var wb = ibtn('eye', 'Watch', 'btn sm', function () { if (!Net.watch(p.id)) toast('Could not open that game.'); }); wb.disabled = !free;
+        rows.appendChild(h('div', { class: 'prow' }, h('i', { class: 'cdot ok', style: 'margin:0' }), h('div', { class: 'pmeta' }, h('b', { text: nameOf(p.handle, p.id) }), h('span', { class: 'muted', text: 'Rated ' + p.r + ' · ' + meta + (Acct.isFriend(p.id) ? ' · friend' : '') })), wb));
+      });
+      if (!games.length) rows.appendChild(h('p', { class: 'muted', text: Net.status === 'online' ? 'No public games right now. Games show here while players allow spectators.' : 'Connect to see games in progress.' }));
+      box.appendChild(rows);
+    }
+    function renderPlayers() {
+      var box = L.players; box.textContent = '';
+      var list = Net.list().filter(function (p) { return !Acct.isFriend(p.id); });
+      box.appendChild(h('h3', null, h('span', { text: 'Players online' }), h('span', { class: 'muted', style: 'text-transform:none;letter-spacing:0;font-weight:500', text: list.length + (NCFG.hidden ? ' · you are hidden' : '') })));
+      var rows = h('div', { class: 'plist' });
+      var ready = Net.status === 'online' && !(Net.active && !Net.active.over);
+      list.forEach(function (p) { mkRow(rows, ready, p.id, p.handle, p.r, p.st, p.tc ? tcLabel(p.tc) : '', p); });
+      if (!list.length) rows.appendChild(h('p', { class: 'muted', text: Net.status === 'online' ? 'Nobody else is online right now. Press Find an opponent and wait, or challenge a friend above.' : 'Connect to see who is online.' }));
+      box.appendChild(rows);
     }
     function renderRoom() {
       var box = L.room; box.textContent = '';
@@ -9934,8 +10172,8 @@ function viewOnline(root, param) {
       });
       box.appendChild(list);
     }
-    L.render = { status: function () { renderStatus(); renderRoom(); }, chals: renderChals, sent: function () { renderSent(); renderRoom(); }, players: function () { renderPlayers(); renderLb(); } };
-    renderStatus(); renderChals(); renderSent(); renderPlayers(); renderRoom(); renderLb();
+    L.render = { status: function () { renderStatus(); renderRoom(); }, chals: renderChals, sent: function () { renderSent(); renderRoom(); }, players: function () { renderFriends(); renderLive(); renderPlayers(); renderLb(); } };
+    renderStatus(); renderChals(); renderSent(); renderFriends(); renderLive(); renderPlayers(); renderRoom(); renderLb();
     return L;
   }
 
@@ -10127,8 +10365,21 @@ function viewOnline(root, param) {
   function specView(sg) {
     var st = { view: null, flip: false };
     var S = mkStage({ orientation: sg.pcol === 0 ? 'w' : 'b', bars: true }), board = S.board;
+    var evalBar = h('div', { class: 'evalbar' }, h('div', { class: 'w' }), h('span')), evOn = store.get('specEval', true), evSeq = 0;
+    function setEval(cpW) {
+      var pct = 50 + 50 * (2 / (1 + Math.exp(-cpW / 260)) - 1);
+      if (Math.abs(cpW) > C.MATE - 100) pct = cpW > 0 ? 100 : 0;
+      evalBar.firstChild.style.height = pct + '%'; evalBar.lastChild.textContent = K.scoreText(cpW).replace('+', '');
+      evalBar.classList.toggle('flip', board.orientation === 'b'); evalBar.classList.toggle('neg', cpW < 0);
+    }
+    function evalNow() {
+      evalBar.style.visibility = evOn ? '' : 'hidden'; if (!evOn) return;
+      var fen = viewFen(), my = ++evSeq, pos = new C.Position(fen), s2 = pos.status();
+      if (s2.over) { st.lastEval = s2.reason === 'checkmate' ? (pos.turn === 0 ? -C.MATE : C.MATE) : 0; setEval(st.lastEval); return; }
+      engine.analyze(fen, { depth: 4, exactRoot: true }).then(function (r) { if (my !== evSeq || !evOn) return; var cp = pos.turn === 0 ? r.score : -r.score; st.lastEval = cp; setEval(cp); }).catch(function () { });
+    }
     var topBar = h('div', { class: 'pbar' }), botBar = h('div', { class: 'pbar' });
-    S.col.textContent = ''; S.col.append(topBar, h('div', { class: 'board-row' }, h('div', { class: 'evalbar', style: 'visibility:hidden' }), board.root), botBar);
+    S.col.textContent = ''; S.col.append(topBar, h('div', { class: 'board-row' }, evalBar, board.root), botBar);
     var banner = h('div'), infoBox = h('div', { class: 'box' }), movesBox = h('div', { class: 'box' }), ctlBox = h('div', { class: 'box' });
     S.panel.append(banner, infoBox, movesBox, ctlBox);
     root.appendChild(h('div', { class: 'page' }, S.stage));
@@ -10149,7 +10400,7 @@ function viewOnline(root, param) {
       board.setPos(pos, anim ? { anim: anim } : { noAnim: true });
       var n = st.view === null ? sg.plies.length : st.view, last = n > 0 ? sg.plies[n - 1].m : null;
       board.setMarks('last', lastMarks(last)); board.setMarks('check', checkMarks(pos)); board.setMarks('extra', {});
-      renderBars(pos);
+      renderBars(pos); evalNow();
     }
     function renderInfo() {
       banner.textContent = '';
@@ -10188,7 +10439,7 @@ function viewOnline(root, param) {
     }
     function renderCtl() {
       ctlBox.textContent = '';
-      ctlBox.appendChild(h('div', { class: 'row' }, ibtn('flip', 'Flip', 'btn sm', function () { board.setOrientation(board.orientation === 'w' ? 'b' : 'w'); renderBoard(); }), ibtn('left', 'Stop watching', 'btn sm', function () { Net.unwatch(); })));
+      ctlBox.appendChild(h('div', { class: 'row' }, ibtn('flip', 'Flip', 'btn sm', function () { board.setOrientation(board.orientation === 'w' ? 'b' : 'w'); renderBoard(); }), h('button', { class: 'btn sm' + (evOn ? ' pri' : ''), text: 'Eval bar', 'aria-label': 'Toggle the evaluation bar', onclick: function () { evOn = !evOn; store.set('specEval', evOn); renderCtl(); evalNow(); } }), ibtn('left', 'Stop watching', 'btn sm', function () { Net.unwatch(); })));
     }
     function setView(n) { if (n >= sg.plies.length) n = null; else if (n < 0) n = 0; if (n === st.view) return; st.view = n; renderBoard(); renderMoves(); }
     function all(anim) { renderBoard(anim); renderInfo(); renderMoves(); }
@@ -11619,8 +11870,11 @@ function refreshMe() {
 }
 window.addEventListener('knightly:xp', refreshMe);
 
+var stillT = 0;
 function go(view, param, noHash) {
   if (!VIEWS[view]) view = 'today';
+  // entrance animations belong to arriving on a screen; redraws inside it (tabs, claims, toggles) stay still
+  mainEl.classList.remove('still'); clearTimeout(stillT); stillT = setTimeout(function () { mainEl.classList.add('still'); }, 1100);
   if (curCleanup) { try { curCleanup(); } catch (e) { console.error(e); } curCleanup = null; }
   mainEl.textContent = '';
   mainEl.scrollTop = 0;

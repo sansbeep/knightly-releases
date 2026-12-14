@@ -46,7 +46,15 @@ Update later with `brew upgrade --cask knightly`. If Homebrew says the tap is no
 2. Make it executable: `chmod +x Knightly-*.AppImage`
 3. Run it: `./Knightly-*.AppImage` (or double-click it in your file manager).
 
-## What's new in 3.10
+## What's new in 3.11
+
+- **Midwinter, properly festive:** snow, a string of lights, a fir garland with baubles you can swing and drag, and candy-stripe quest tags. Until 6 January.
+- **The Court speaks plainer:** every historical bot and Midwinter opponent has new lines, with real details in place of stock jokes. Each now shows their emblem as their one avatar at the board.
+- **Friends and live games:** a Friends panel with online status, head-to-head record and one-tap challenges, a Live games list to watch from, and an optional eval bar while spectating.
+- **No more screen flashes:** switching tabs or claiming a quest no longer fades the whole screen out and back.
+- **Homebrew on Mac:** `brew tap sansbeep/knightly https://github.com/sansbeep/knightly-releases` then `brew install --cask knightly`.
+
+## Earlier: 3.10
 
 - **The Court:** fifteen real knights, counts and dukes (Squires, Knights, Dukes and Counts) at different strengths. They talk while they play and keep a record against you. Find them in **Play**, under **The Court**.
 - **Ozymandias:** the sealed seat at the top of The Court. He plays at the maximum setting of Knightly's own engine, up to about six seconds a move. He is very strong, but he is not Stockfish.
