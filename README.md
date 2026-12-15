@@ -46,6 +46,14 @@ Update later with `brew upgrade --cask knightly`. If Homebrew says the tap is no
 2. Make it executable: `chmod +x Knightly-*.AppImage`
 3. Run it: `./Knightly-*.AppImage` (or double-click it in your file manager).
 
+## What's new in 3.14
+
+- **A bigger rank.** Your rank now has its own card on Online and Progress: a large emblem, the rank name, your Elo beside it, three diamond pips for your division, a progress bar to the next division, and a plain description of what the rank means. "See all ranks" opens the whole ladder.
+- **Rank and Elo together.** Everywhere a rank shows, the number is beside it, for example Bishop II · 1342.
+- **Game review names your opponent.** Online and two-player games no longer say "Computer".
+- **Scrooge** has a top hat instead of a pile of coins.
+- **Online tabs** are equal width, so the highlight sits exactly on the active tab.
+
 ## What's new in 3.13
 
 - **Ranks instead of numbers.** Ratings now show as a rank with an emblem: Pawn, Knight, Bishop, Rook, Queen, King and Grandmaster, each with three divisions. The number still drives it underneath, and you can see it by hovering the rank.

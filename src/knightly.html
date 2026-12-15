@@ -1374,7 +1374,7 @@ a.btn{text-decoration:none}
 .linkbtn{background:none;border:0;padding:6px 0;color:var(--dim);font:inherit;font-size:13.5px;cursor:pointer;text-decoration:underline;text-decoration-color:rgba(255,255,255,.22);text-underline-offset:4px;transition:color .2s}
 .linkbtn:hover{color:var(--text)}
 .olpane.tabfx>*{animation:tabin .36s var(--ease) backwards;animation-delay:calc(var(--j,0) * 45ms)}
-@media(max-width:560px){.box.acct .me-top{flex-wrap:wrap}.me-id{min-width:calc(100% - 70px)}.me-top .rkc-em{width:48px;height:48px}}
+@media(max-width:560px){.box.acct .me-top{flex-wrap:wrap}.me-id{min-width:calc(100% - 96px)}.me-top .rkc-em{width:48px;height:48px}}
 @media (prefers-reduced-motion:reduce){.olpane.tabfx>*{animation:none}}
 
 /* Avatars */
@@ -1413,6 +1413,74 @@ a.btn{text-decoration:none}
 
 .page>.ol-tabs{margin-top:18px}
 .page>div:empty{display:none}
+
+/* Rank numbers beside the name */
+.rnk-n{color:var(--dim);font-weight:500;font-variant-numeric:tabular-nums}
+.rnk-n::before{content:'\00b7';margin-right:8px}
+/* The big rank card */
+.rhero{display:flex;align-items:center;gap:32px;padding:30px 32px;border-radius:22px;border:1px solid rgba(var(--rk),.3);background:radial-gradient(120% 140% at 0% 0%,rgba(var(--rk),.16),rgba(var(--rk),.02) 60%)}
+.rh-em{width:128px;height:128px;flex:none;border-radius:34px;background:rgba(var(--rk),.16);color:rgb(var(--rk));display:grid;place-items:center;box-shadow:0 0 0 1px rgba(var(--rk),.22) inset}
+.rh-em svg{width:66%;height:66%;fill:currentColor}
+.rh-t{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:0}
+.rh-line{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin-top:6px}
+.rh-name{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:56px;line-height:1}
+.rh-elo{display:inline-flex;align-items:baseline;gap:6px;color:var(--dim)}
+.rh-elo b{font-size:26px;font-weight:600;color:var(--text);font-variant-numeric:tabular-nums}
+.rh-elo span{font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.rh-gist{font-size:16px;margin-top:8px;color:rgb(var(--rk))}
+.rh-prog{width:100%;max-width:440px;margin-top:18px}
+.rh-prog .rkc-bar{height:8px}
+.rh-next{display:flex;justify-content:space-between;margin-top:8px;font-size:13px;color:var(--dim)}
+.rh-next span:last-child{color:var(--text);font-weight:600}
+.rh-mean{margin:16px 0 0;max-width:560px;line-height:1.6;font-size:14.5px}
+.rh-act{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.rhero.none .rh-name{font-size:40px}
+/* The ladder */
+.rladder{display:flex;flex-direction:column;gap:10px}
+.rl-row{display:flex;gap:16px;align-items:flex-start;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--panel2)}
+.rl-row.me{border-color:rgba(var(--rk),.6);background:linear-gradient(90deg,rgba(var(--rk),.14),rgba(var(--rk),.03))}
+.rl-row.past{opacity:.72}
+.rl-t{flex:1;min-width:0}
+.rl-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.rl-h b{font-size:17px}
+.rl-r{color:var(--dim);font-size:13px;font-variant-numeric:tabular-nums}
+.rl-you{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:99px;background:rgba(var(--rk),.2);color:rgb(var(--rk));font-weight:600}
+.rl-g{margin-top:3px;color:rgb(var(--rk));font-size:14px}
+.rl-t p{margin:6px 0 0;font-size:13.5px;line-height:1.55}
+.rlbox{width:min(100%,640px);max-height:88vh;overflow:auto}
+@media(max-width:700px){.rhero{flex-direction:column;align-items:flex-start;gap:20px;padding:24px 22px}.rh-em{width:96px;height:96px;border-radius:26px}.rh-name{font-size:42px}}
+
+.seg.pill.ol-tabs{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:2px}
+.seg.pill.ol-tabs button{text-align:center}
+
+.rhero{margin:20px 0}
+.box.acct .rhero{margin:22px 0 0}
+.rhero .rh-mean{margin-top:20px}
+.rh-act .btn.ghost{margin-left:-2px}
+.me-top .chip{align-self:flex-start}
+@media(max-width:560px){.me-top .chip{margin-top:-4px}}
+.rlbox h3.plain{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:30px;margin:0}
+
+/* Rank card, second pass: flat, framed, ceremonious. No glow. */
+.rhero{position:relative;background:var(--panel2);border:1px solid rgba(var(--rk),.36);box-shadow:none;gap:36px;padding:34px 38px}
+.rhero::before{content:'';position:absolute;inset:6px;border-radius:17px;border:1px solid rgba(var(--rk),.14);pointer-events:none}
+.rh-medal{display:flex;flex-direction:column;align-items:center;gap:18px;flex:none;width:148px}
+.rh-em{width:132px;height:132px;border-radius:50%;background:rgba(var(--rk),.08);box-shadow:none;border:1px solid rgba(var(--rk),.5);position:relative;animation:rhin .7s var(--ease) backwards}
+.rh-em::after{content:'';position:absolute;inset:-9px;border-radius:50%;border:1px solid rgba(var(--rk),.2)}
+.rh-em svg{width:58%;height:58%}
+.rh-pips{display:flex;gap:12px;height:12px;align-items:center}
+.rh-pips i{width:9px;height:9px;transform:rotate(45deg);border:1px solid rgba(var(--rk),.6);box-sizing:border-box;animation:rhpip .4s var(--ease) backwards;animation-delay:calc(.45s + var(--d,0) * .1s)}
+.rh-pips i.on{background:rgb(var(--rk))}
+.rhero .eyebrow{color:rgb(var(--rk));opacity:.9}
+.rh-name{font-size:62px}
+.rh-prog .rkc-bar i{animation:rhfill .9s var(--ease) .3s backwards}
+.rhero.none .rh-em{border-style:dashed}
+@keyframes rhin{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+@keyframes rhpip{from{opacity:0;transform:rotate(45deg) scale(.4)}to{opacity:1;transform:rotate(45deg)}}
+@keyframes rhfill{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.rl-row.me{background:rgba(var(--rk),.08)}
+@media(max-width:700px){.rhero{padding:26px 22px;gap:22px}.rh-medal{width:auto;flex-direction:row;gap:18px}.rh-em{width:96px;height:96px}.rh-em::after{inset:-7px}.rh-name{font-size:44px}}
+@media(prefers-reduced-motion:reduce){.rh-em,.rh-pips i,.rh-prog .rkc-bar i{animation:none}}
 
 </style>
 </head>
@@ -4537,6 +4605,8 @@ function rankOf(r) {
   return { i: i, id: t.id, tier: t.name, sub: sub, label: label, rgb: t.rgb, pct: pct, next: nextLabel, to: to, rating: Math.round(r), solo: !!t.solo };
 }
 function rankLabel(r) { return rankOf(r).label; }
+/* name and number together, for plain text: Bishop II · 1342 */
+function rankText(r) { var k = rankOf(r); return k.label + ' · ' + k.rating; }
 function rankEmblem(r, size) {
   var k = rankOf(r);
   return '<span class="rnk-em" style="--rk:' + k.rgb + (size ? ';--s:' + size + 'px' : '') + '"><svg viewBox="0 0 512 512" aria-hidden="true">' + RANK_ICONS[k.id] + '</svg></span>';
@@ -4544,7 +4614,66 @@ function rankEmblem(r, size) {
 /* emblem and name together, small enough to sit in a row or a chip */
 function rankChip(r, o) {
   o = o || {}; var k = rankOf(r);
-  return h('span', { class: 'rnk' + (o.cls ? ' ' + o.cls : ''), title: o.exact === false ? '' : 'Rating ' + k.rating, html: rankEmblem(r, o.size) + '<b>' + k.label + '</b>' });
+  return h('span', { class: 'rnk' + (o.cls ? ' ' + o.cls : ''), html: rankEmblem(r, o.size) + '<b>' + k.label + '</b><span class="rnk-n">' + k.rating + '</span>' });
+}
+var RANK_INFO = {
+  pawn:   { gist: 'Learning the game', text: 'You are getting to know how the pieces move and what a threat looks like. Expect to leave a piece hanging now and then. Everyone starts here, and it goes fast.' },
+  knight: { gist: 'Knows the rules and the basics', text: 'You avoid most one-move blunders and spot simple forks and pins. Longer tactics still slip past, and openings are mostly by feel.' },
+  bishop: { gist: 'Solid club beginner', text: 'You see two-move tactics, follow opening principles and can win simple endgames. Most casual players are here. A new online account starts at Bishop I.' },
+  rook:   { gist: 'Strong club player', text: 'You plan ahead, find combinations three moves deep and rarely give away material. You know several openings properly and convert winning positions.' },
+  queen:  { gist: 'Tournament level', text: 'Sharp tactics, real positional understanding and good endgame technique. Winning games against other club players is routine.' },
+  king:   { gist: 'Expert', text: 'You calculate deeply and punish small inaccuracies. Very few players at a school or club can beat you.' },
+  gm:     { gist: 'Master strength', text: 'The top of the ladder. Playing at this level takes years of study, and the strongest bots in the Court sit around here.' }
+};
+function rankRange(i) { var t = RANKS[i]; return i === RANKS.length - 1 ? t.min + '+' : t.min + ' to ' + (RANKS[i + 1].min - 1); }
+/* the whole ladder: what each rank means, with your place marked */
+function rankLadder(r) {
+  var me = r == null ? -1 : rankOf(r).i, list = h('div', { class: 'rladder' });
+  for (var i = RANKS.length - 1; i >= 0; i--) {
+    (function (i) {
+      var t = RANKS[i], inf = RANK_INFO[t.id];
+      list.appendChild(h('div', { class: 'rl-row' + (i === me ? ' me' : '') + (i < me ? ' past' : ''), style: '--rk:' + t.rgb },
+        h('span', { class: 'rnk-em', style: '--s:44px', html: '<svg viewBox="0 0 512 512" aria-hidden="true">' + RANK_ICONS[t.id] + '</svg>' }),
+        h('div', { class: 'rl-t' },
+          h('div', { class: 'rl-h' }, h('b', { text: t.name }), h('span', { class: 'rl-r', text: rankRange(i) }), i === me ? h('span', { class: 'rl-you', text: 'You are here' }) : ''),
+          h('div', { class: 'rl-g', text: inf.gist }),
+          h('p', { class: 'muted', text: inf.text }))));
+    })(i);
+  }
+  return list;
+}
+function rankModal(r) {
+  var ov = h('div', { class: 'modal' });
+  var box = h('div', { class: 'mbox rlbox' }, h('h3', { class: 'plain', text: 'Ranks' }),
+    h('p', { class: 'muted', style: 'margin:4px 0 16px', text: 'Your rank is your rating, named. The number is the same Elo-style rating as always. Each rank has three divisions, I to III, and Grandmaster stands alone.' }),
+    rankLadder(r),
+    h('div', { class: 'row', style: 'margin-top:18px;justify-content:flex-end' }, h('button', { class: 'btn pri', text: 'Close', onclick: function () { ov.remove(); } })));
+  ov.appendChild(box); ov.addEventListener('click', function (e) { if (e.target === ov) ov.remove(); });
+  document.body.appendChild(ov);
+}
+/* the big one: emblem, name, rating, progress and what it means */
+function rankHero(r, o) {
+  o = o || {};
+  if (o.unrated) {
+    return h('div', { class: 'rhero none', style: '--rk:190,196,208' },
+      h('div', { class: 'rh-medal' }, h('div', { class: 'rh-em', html: '<svg viewBox="0 0 512 512" aria-hidden="true">' + RANK_ICONS.pawn + '</svg>' })),
+      h('div', { class: 'rh-t' }, h('span', { class: 'eyebrow', text: o.caption || 'Your rank' }), h('b', { class: 'rh-name', text: 'Not ranked yet' }),
+        h('p', { class: 'muted rh-mean', text: o.unrated }), h('div', { class: 'rh-act' }, h('button', { class: 'btn sm', text: 'See all ranks', onclick: function () { rankModal(null); } }))));
+  }
+  var k = rankOf(r), inf = RANK_INFO[k.id];
+  return h('div', { class: 'rhero', style: '--rk:' + k.rgb },
+    h('div', { class: 'rh-medal' },
+      h('div', { class: 'rh-em', html: '<svg viewBox="0 0 512 512" aria-hidden="true">' + RANK_ICONS[k.id] + '</svg>' }),
+      k.solo ? '' : h('div', { class: 'rh-pips', title: 'Division ' + ROMAN[k.sub] + ' of III' }, [0, 1, 2].map(function (n) { return h('i', { class: n <= k.sub ? 'on' : '', style: '--d:' + n }); }))),
+    h('div', { class: 'rh-t' },
+      h('span', { class: 'eyebrow', text: o.caption || 'Your rank' }),
+      h('div', { class: 'rh-line' }, h('b', { class: 'rh-name', text: k.label }), h('span', { class: 'rh-elo' }, h('b', { text: String(k.rating) }), h('span', { text: 'Elo' }))),
+      h('div', { class: 'rh-gist', text: inf.gist + (o.provisional ? ' · provisional' : '') }),
+      k.solo ? h('div', { class: 'muted', style: 'margin-top:12px', text: 'You are at the top of the ladder.' }) : h('div', { class: 'rh-prog' },
+        h('div', { class: 'rkc-bar' }, h('i', { style: 'width:' + Math.max(4, k.pct) + '%' })),
+        h('div', { class: 'rh-next' }, h('span', { text: k.to + ' points to ' + k.next }), h('span', { text: k.next }))),
+      h('p', { class: 'muted rh-mean', text: inf.text }),
+      h('div', { class: 'rh-act' }, h('button', { class: 'btn sm', text: 'See all ranks', onclick: function () { rankModal(r); } }), o.extra || '')));
 }
 /* a larger card: emblem, name and progress towards the next division */
 function rankCard(r, caption) {
@@ -5784,12 +5913,12 @@ var Bot = (function () {
     return ctx.botScore <= -150 || (ctx.ply >= 36 && ctx.botScore <= 35) || (ctx.ply >= 80 && ctx.botScore <= 70);
   }
   function describe(p) {
-    var bits = [typeof rankLabel === 'function' ? rankLabel(p.elo) : eloLabel(p.elo) + ' · ' + p.elo];
+    var bits = [typeof rankText === 'function' ? rankText(p.elo) : eloLabel(p.elo) + ' · ' + p.elo];
     if (p.style !== 'balanced' && STYLES[p.style]) bits.push(STYLES[p.style].name);
     var e = entryOf(p); if (e) bits.push(e.name);
     return bits.join(' · ');
   }
-  function label(p) { return (p.name || 'Computer') + ' (' + (p.eloShow || rankLabel(p.elo)) + ')'; }
+  function label(p) { return (p.name || 'Computer') + ' (' + (p.eloShow || rankText(p.elo)) + ')'; }
   function openingName(ucis, startFenStr) {
     if (startFenStr && startFenStr !== CT.START) return null;
     var pos = new C.Position(), keys = [pos.key()];
@@ -5830,7 +5959,7 @@ var COURT_ICONS = {
   wenceslas: '<path fill="currentColor" d="M256 68.02L169.7 240.7l14.8 44.5l-17 5.6l-15.2-45.6l-66.42-53l-12.18 60.9l12.62 12.6l-12.66 12.6l-15.21-15.2l-30.53-20.4l25.15 163.4l39.17-65.2l89.66 35.8l30.9 46.4h86.4l30.9-46.4l89.7-35.8l39.1 65.2l25.2-163.4l-30.6 20.4l-15.2 15.2l-12.6-12.6l12.6-12.6l-12.2-60.9l-66.4 53l-15.2 45.6l-17-5.6l14.8-44.5zm0 122.58l55.7 92.8l1.9 3.2l-17.5 70l-20.4 20.3h-39.4l-20.4-20.3l-17.5-70zm0 34.8l-38.4 64l14.5 58l11.6 11.7h24.6l11.6-11.7l14.5-58z"/>',
   nutcracker: '<path fill="currentColor" d="m256 23.57l-16.1 48.86h32.2zM73 90.43v15.97h366V90.43zm48 33.97V479l135-105l135 105V124.4zm87 37h96l-32 80l80-32v96l-80-32l32 80h-96l32-80l-80 32v-96l80 32zm48 235.4l-23 17.9v73.7h46v-73.7z"/>',
   frost: '<path fill="currentColor" d="M308.375 15.094L242.937 36.53l-14.156 67.376l38.814 34.78a115.7 115.7 0 0 0-37.063 2.783l12.157 37.093a77.2 77.2 0 0 0-17.75 5.843l-12.156-37.094a116.8 116.8 0 0 0-31.56 19.657L191.937 116l-51.25-45.938L75.25 91.47l-14.156 67.374l51.25 45.937l49.594-16.218c-6.804 9.87-12.145 20.955-15.688 32.97l38.25 8.062c-.99 2.92-1.85 5.905-2.5 9a78 78 0 0 0-1.375 9.28l-38.25-8.06a115.6 115.6 0 0 0 1.28 37.467L104.5 242.157l-65.438 21.438l-14.156 67.344l51.25 45.968l65.438-21.406l10.844-51.656a117 117 0 0 0 20.968 30.75L199.47 305.5a77.4 77.4 0 0 0 13.874 12.5l-26.03 29.063a115.5 115.5 0 0 0 32.374 17.343l-49.657 16.25l-14.155 67.375l51.25 45.97l65.438-21.438l14.156-67.343l-38.845-34.845a115.6 115.6 0 0 0 37-2.78L272.75 330.56a77.3 77.3 0 0 0 17.78-5.812l12.126 37.03a116.7 116.7 0 0 0 31.656-19.75l-10.75 51.064l51.282 45.937l65.406-21.405l14.156-67.375l-51.25-45.938l-49.72 16.282a115.5 115.5 0 0 0 15.783-33.063l-38.126-8.03c.99-2.92 1.85-5.938 2.5-9.03c.65-3.1 1.074-6.175 1.344-9.25l38.125 8.03a115.7 115.7 0 0 0-1.313-37.5l39.28 35.188L476.44 245.5l14.187-67.344l-51.28-45.97l-65.408 21.408l-10.875 51.687a116.8 116.8 0 0 0-21.03-30.81l-26 29.03a77.5 77.5 0 0 0-13.938-12.5l26.03-29.03a115.6 115.6 0 0 0-32.312-17.282l49.657-16.25l14.155-67.375zm-64 189.375l49.906 13.374l13.376 49.906l-36.53 36.53l-49.907-13.374L207.843 241l36.53-36.53z"/>',
-  scrooge: '<path fill="currentColor" d="M431.1 23.53c-9.5 17.34-25.4 23.34-49.6 14.15c17.9 10.24 28.5 24.99 24.6 48.64c12.4-21.29 29.2-24.49 49.4-14.11c-18.3-11.28-33.4-24.22-24.4-48.68M206 45.39c-3.4 27.17-10.8 51.2-46.9 52.1c27.4 3.11 44.3 19.11 46.9 52.21c2.3-26.1 14.6-45.7 46.8-52.21c-34.1-4.65-48-23.18-46.8-52.1M85.7 101.2c-5.5 22-19 32.5-43.2 27.8c20.4 12.6 24.5 30.3 20.4 50.6c9-24.3 24-32.3 43.4-28c-24.4-9.4-24.2-29.2-20.6-50.4m310.4.8c3.6 21.2 3.8 41-20.5 50.4c19.3-4.3 34.3 3.7 43.3 28c-4.1-20.2 0-38 20.4-50.6c-24.2 4.7-37.7-5.8-43.2-27.8m-139.4 52c-9.6 0-18.1 2.4-23.7 5.8c-5.5 3.4-7.3 6.7-7.3 9.3s1.8 5.9 7.3 9.3c5.6 3.3 14.1 5.7 23.7 5.7c3.9 0 7.7-.4 11.1-1.1c5.5-6.1 12.5-10.2 19.7-12.6c.6-4.9-4.7-9.1-7.1-10.6c-5.6-3.4-14.1-5.8-23.7-5.8m-45.1 28.2c-6.2.9-9.1 3.1-10.2 5.4c-1.9 12.5 13 22.2 22.1 26.5c8.7 3.9 17.5 5.2 23.9 4.5s9.4-3.1 10.5-5.4c1.1-2.4.8-6.1-2.6-11.1c-12-.2-22.8-3.1-31.5-8.3c-4.9-3-9.3-6.9-12.2-11.6m98.6 2.6c-9.6 0-18.1 2.4-23.7 5.7c-5.5 3.4-7.3 6.7-7.3 9.3s1.8 5.9 7.3 9.3c5.6 3.3 14.1 5.7 23.7 5.7s18.1-2.4 23.7-5.7c5.5-3.4 7.3-6.7 7.3-9.3s-1.8-5.9-7.3-9.3c-5.6-3.3-14.1-5.7-23.7-5.7m48.8 12.3c5.1 10.4-10.3 23.8-17.6 28.4c1.4.7 3.2 1.3 5.5 1.8c6.4 1.2 15.2.6 24.2-2.7c7.7-2.8 14.1-7 18.4-11.3c.4-5.7 1.2-11 4.7-15c-10.5-6.9-24.8-5.1-35.2-1.2m-202-1.5c-9.6 0-18.1 2.4-23.7 5.7c4.6 6.3 5.7 13.2 4.5 20.8c5.2 2.1 11.9 3.5 19.2 3.5c9.6 0 18.1-2.4 23.7-5.7c5.5-3.4 7.3-6.7 7.3-9.3s-1.8-5.9-7.3-9.3c-5.6-3.3-14.1-5.7-23.7-5.7m251.1 14.2c-2.7 12.2 11.8 23 20.5 27.7c8.5 4.4 17.1 6.2 23.6 5.9c6.4-.4 9.6-2.5 10.8-4.8s1.2-6.1-2.2-11.6s-9.8-11.6-18.3-16.1c-6.5-3.1-28.9-11.1-34.4-1.1m-302.5-.9c-5.9-.1-13.1 1.2-20.3 4.2c-8.8 3.7-15.7 9.2-19.5 14.4c-3.8 5.3-4.2 9-3.2 11.4s4 4.8 10.4 5.8c6.3.9 15.1-.2 24-4c8.9-3.7 15.8-9.2 19.6-14.4c3.8-5.3 4.2-9 3.2-11.4c-4.3-4.9-8.5-6-14.2-6m168 13.1c-3.1 5.8-8.3 9.8-14.4 12.1c6.4 3.9 11.5 9.7 13.1 17.2c2.2 10.5-3 20.4-10.7 27.5c-7.7 7.2-18.2 12.4-30.5 14.9c-12.2 2.6-24 2.1-33.9-1.3s-18.6-10.4-20.8-20.8c-2.2-10.5 2.9-20.4 10.6-27.5c7.1-6.6 16.7-11.6 27.7-14.3c-4.4-2-8.4-4.4-12-7.1c-2.9 5.2-7.5 9.4-12.8 12.6c-9 5.4-20.4 8.3-32.9 8.3c-9.9 0-19.1-1.8-27-5.3c-6.1 7.9-15.2 14.5-26 19c-10.5 4.4-21 6.3-30.6 5.5c-3.8 7.5-11.4 12.4-19.6 15c-10.1 3.1-21.9 3.2-34 .2c-.3-.1-.6-.1-.8-.2V324c2.8-1.5 5.9-2.6 9-3.3c3.4-.8 7-1.2 10.7-1.3v-.2c-2.9-10.3 1.7-20.5 8.9-28.1s17.4-13.5 29.5-16.8c11.56-3 23.1-3.7 33.9-.8c10.1 2.8 19.3 9.2 22.1 19.5c2.9 10.3-1.6 20.5-8.9 28.1c-7.2 7.6-17.4 13.4-29.5 16.8c-1.8.5-3.7.9-5.6 1.3c7.46 8.4 11.8 21.7 9.3 30.2c-3.3 10.1-12.7 16.1-22.9 18.5c-10.3 2.4-22 1.6-33.9-2.2c-8.7-2.8-16.4-6.9-22.6-12.1v113.9h77.2c-4-10.7 3.9-11.4-7.2-16.1c-11.6-4.7-21-11.8-27.3-20.2s-9.5-19.1-5.5-29c4.1-9.8 13.9-15.1 24.3-16.7c10.4-1.5 22.1.1 33.6 4.9c11.6 4.7 21 11.8 27.3 20.2c2.3 3.1 4.2 6.4 5.5 9.9c8.4-.6 16.4.4 23.5 2.8c9.9 3.4 18.6 10.4 20.8 20.8c1.8 8.6-1.3 16.8-6.7 23.4h256.1c-6.3-7.3-10-16.6-7.4-26.2c2.8-10.3 11.9-16.7 22-19.6s21.9-2.7 33.9.6c1.7.5 3.3 1 4.9 1.6V342.7c-11 1.8-21.6 1.1-30.6-2c-9.9-3.4-18.6-10.4-20.8-20.8c-2.2-10.5 2.9-20.4 10.6-27.5c13.2-10.1 25.8-15.4 40.8-16.3V275c-15 .2-35.9-5.5-44.9-13.6c-9.3-.2-19.2-2.9-28.9-8c-10.7-5.6-19.1-13.1-24.6-21.7c-5.3 4-11.5 7.3-18.3 9.8c-11.8 4.3-23.5 5.5-33.8 3.5c-8.6-1.7-16.7-5.9-21.3-13.1c-3.8.6-7.9.9-12 .9c-12.5 0-23.9-2.9-32.9-8.3c-1.3-.8-2.5-1.6-3.7-2.5m207 5.9c1.9 11.1.3 19.9-8 26.7c7.8 2.2 14.2 2.9 21.4 2.4v-29.6c-4.5-.3-9.3-.2-13.4.5M18 229.7v28.9c9.44 3.2 21.18 4.7 30.4 2c3.3-1 5.5-2.2 7-3.6c-7.21-5.3-11.24-12.3-11.3-20.7c-3.7-2-8-3.7-12.8-4.9c-4.6-1.1-9.2-1.7-13.3-1.7m203.2 17.1c-9.4 2-17.2 6.1-22 10.4c-4.7 4.5-5.7 8.1-5.2 10.7c.5 2.5 3 5.4 9.1 7.5s14.9 2.7 24.3.7s17.2-6.1 22-10.4c4.7-4.5 5.8-8.1 5.3-10.6c-.6-2.6-3-5.4-9.1-7.6c-8.3-2.4-16.6-2.4-24.4-.7M81.9 291.6c-9.3 2.6-16.9 7.2-21.3 11.8c-4.4 4.8-5.3 8.4-4.6 11c.7 2.5 3.3 5.1 9.6 7c6.1 1.7 15 1.7 24.3-.9c9.2-2.5 16.9-7.1 21.3-11.8s5.3-8.4 4.6-10.9s-3.4-5.2-9.6-7c-7.91-2-16.83-1.3-24.3.8m261 .1c6.5.1 12.6 1.1 18.2 3c10 3.5 18.7 10.4 20.9 20.9c1 4.9.4 9.8-1.4 14.3c9.9 3.4 18.3 8.6 24.6 15c7.2 7.6 11.8 17.8 9 28.1s-11.9 16.8-22 19.6c-10.1 2.9-21.8 2.7-33.9-.6c-12.1-3.2-22.3-9-29.6-16.6c-4.4-4.6-7.9-10.1-9.2-16.1c-4.4-.4-8.7-1.3-12.6-2.7c-9.9-3.4-18.6-10.3-20.8-20.8s3-20.3 10.7-27.5c7.6-7.1 18.2-12.3 30.4-14.9c5.4-1.1 10.6-1.7 15.7-1.7m151.1 2.4c-2.2.2-4.4.5-6.6 1c-9.4 2-17.2 6.1-22 10.4c-4.7 4.5-5.7 8.1-5.2 10.7c.5 2.5 3 5.4 9 7.5c6.2 2.1 15 2.7 24.4.7c.1 0 .3-.1.4-.1zM330.9 311c-9.3 2-17.2 6.1-22 10.5c-4.6 4.4-5.7 8-5.2 10.6c.5 2.5 3 5.4 9.1 7.6c6.1 2.1 14.9 2.7 24.3.7s17.3-6.1 22-10.5c4.7-4.5 5.8-8.1 5.3-10.6c-.6-2.5-3-5.4-9.1-7.6c-8.3-2.4-16.6-2.4-24.4-.7m-133.4 5.7c12.2 2.6 22.7 7.9 30.4 15.1c7.6 7.2 12.8 17.1 10.5 27.5c-2.3 10.5-11 17.4-21 20.8c-9.9 3.3-21.7 3.8-33.9 1.1c-12.2-2.6-22.7-7.9-30.4-15c-7.6-7.2-12.8-17.1-10.5-27.6s11-17.4 21-20.7c11.5-3.6 23-3.4 33.9-1.2m-28.2 18.2c-6.1 2.1-8.6 5-9.1 7.5c-.6 2.6.5 6.2 5.2 10.6c4.7 4.5 12.5 8.6 21.9 10.6c9.4 2.1 18.2 1.5 24.4-.5c6.1-2.2 8.5-5 9.1-7.6c.5-2.5-.5-6.1-5.2-10.6c-4.8-4.4-12.6-8.6-21.9-10.6c-8-1.5-16.7-1.8-24.4.6M32 338.2c-6.2 1.5-9 4.1-9.8 6.6s-.1 6.1 4.1 11.1c4.3 4.8 11.7 9.7 20.8 12.7c9.2 2.9 18 3.3 24.3 1.8s9-4.1 9.8-6.6c.8-2.4.1-6.1-4.1-11.1c-4.3-4.8-11.6-9.7-20.8-12.7c-8.27-2.3-16.36-3.4-24.3-1.8m336.9 7c-10.3 6.9-20.1 11.5-30.6 13.3c5.3 8.5 16.8 14 24.7 16.2c9.3 2.5 18.1 2.4 24.4.7c6.2-1.9 8.8-4.6 9.5-7.1c.6-2.5-.2-6.2-4.7-10.9c-7.7-6.2-15.2-10.4-23.3-12.2m-53.7 34.9c9.9 3.4 18.6 10.3 20.8 20.8s-3 20.4-10.7 27.5c-7.6 7.1-18.2 12.3-30.4 14.9c-12.3 2.6-24 2.1-33.9-1.3c-10-3.5-18.7-10.4-20.9-20.9c-2.2-10.4 3-20.3 10.7-27.5c7.7-7.1 18.2-12.3 30.4-14.9c11.1-2.3 23.6-2.2 34 1.4M285 396.3c-9.4 2-17.3 6.1-22 10.5c-4.7 4.5-5.8 8.1-5.3 10.6c.6 2.6 3 5.4 9.1 7.6c6.1 2.1 15 2.7 24.4.7c9.3-2 17.2-6.1 22-10.5c4.6-4.4 5.7-8 5.2-10.6c-.5-2.5-3-5.4-9.1-7.6c-8.1-2.3-16.3-2.3-24.3-.7m-201.8 27c-6.4 1-9.3 3.4-10.3 5.8s-.6 6.1 3.2 11.4c3.9 5.2 10.9 10.6 19.7 14.3c9 3.6 17.7 4.6 24.2 3.7c6.3-1 9.3-3.4 10.3-5.8c.9-2.4.5-6.1-3.3-11.4c-3.9-5.2-10.8-10.6-19.7-14.3c-8.15-2.8-16.13-4.7-24.1-3.7m387.9 34.5c-6.5.1-18.5 1-20.5 8.2c-.1 12.5 16 19.8 25.6 22.5H494v-25.3c-7.3-3.4-15.2-5.2-22.9-5.4m-323.8.8c-4.3 9.9-16.3 16.3-24.7 17.7c-3 .4-6.1.6-9.3.5c-1.9 6.1 5.6 10.3 9.7 11.7h25.2c8.6-2 15.7-6 20.1-10c4.7-4.5 5.9-8.1 5.3-10.6c-.5-2.6-3-5.4-9.1-7.6c-6.2-1.6-11.4-2.4-17.2-1.7"/>',
+  scrooge: '<path fill="currentColor" d="M203.594 58.188c-1.933-.01-3.824-.006-5.688.03c-22.398.437-39.932 4.19-51.812 9.688c-15.84 7.33-20.987 15.728-19.78 25.625c1.434 11.79 13.465 23.993 37.405 33.532c23.94 9.54 58.333 15.71 98.78 16.813c39.643 1.082 78.206-.902 103.563-7.625c12.678-3.362 21.815-8.05 26.062-12.5s5.273-7.606 2.47-15.22c-2.138-5.8-9.053-12.543-20.626-18.56c-11.575-6.02-27.22-11.233-44.564-15.47c-34.675-8.47-76.14-13.155-107.5-15.563h-.03a261 261 0 0 0-18.282-.75zm-72.313 72.718c5.676 41.283 10.312 83.897 5.94 129.03c.064 6.285 2.516 11.206 7.81 16.345c5.873 5.7 15.5 10.996 27.72 15.158c24.44 8.323 58.864 12.14 92.938 11.75c34.073-.39 67.996-4.942 91.406-12.22c11.704-3.638 20.75-8.09 25.47-12.03c2.653-2.217 3.885-3.58 4.31-4.813c-6.956-41.256-4.108-83.612 2.407-126.22c-5.526 2.566-11.706 4.63-18.405 6.407c-28.88 7.658-68.327 9.357-108.875 8.25c-42.035-1.147-78.177-7.392-105.188-18.156c-9.615-3.83-18.264-8.317-25.53-13.5zM117.657 266.78c-10.383 3.2-20.108 6.752-29.062 10.658c-42.218 18.415-66.15 43.515-67.938 68.812c-1.084 15.323 3.8 28.18 14.344 40.125c10.543 11.944 27.054 22.592 48.406 31.094c42.706 17.003 104.308 25.326 172.97 23.03c67.127-2.244 127.832-10.5 170.718-25.28c21.443-7.392 38.36-16.458 49.375-26.5c11.014-10.045 16.25-20.462 16.25-32.94c0-12.476-5.55-24.876-16.845-37.155c-11.296-12.28-28.275-24.05-49.688-34.156a280 280 0 0 0-19.968-8.47c2.088 11.05 4.905 21.955 8.655 32.688c4.382 12.54.81 25.65-7.438 35.03c-8.248 9.383-20.406 16.283-35.03 21.938c-29.25 11.31-68.99 17.358-108.97 18.22c-39.978.86-79.94-3.45-109.718-14.376c-14.89-5.463-27.414-12.538-35.907-22.563c-8.494-10.024-12.13-23.69-8.407-37.593c3.867-14.44 6.522-28.603 8.25-42.563zm15.22 23.69a329 329 0 0 1-5.407 23.717c-2.33 8.702-.7 14.412 4.593 20.657c5.29 6.245 15.052 12.34 28.093 17.125c26.083 9.57 64.56 14.043 102.875 13.217s76.716-6.937 102.658-16.968c12.97-5.017 22.683-11.086 27.718-16.814s6.182-9.87 3.844-16.562a242 242 0 0 1-5.813-19.188c-7.61 5.452-17.37 9.6-28.812 13.156c-26.114 8.118-61.16 12.657-96.72 13.063c-35.557.406-71.418-3.262-99.186-12.72c-13.456-4.58-25.092-10.516-33.845-18.686z"/>',
   krampus: '<path fill="currentColor" d="m273 459l7.79-20l6.21 20l5.79-23.33l-4.25-48c-7.76 7.94-17.54 17.85-29.74 30.27zm38.5-380.86a115 115 0 0 0-21.13-19.6c-17.315-11.88-35.418-18.913-55.08-22.14c-18.751-3.067-37.99-2.743-56.33.12A204 204 0 0 0 133 49.42a184 184 0 0 0-29.62 15.36c-12.304 8.597-10.431 6.828.95 1.82a179.6 179.6 0 0 1 30.9-10c50.427-4.832 98.41-7.579 134.17 27.17a80 80 0 0 1 12.28 16c4.714 8.06 7.805 16.877 9.66 25.59l45.69 2.84c-5.032-17.752-15.256-37.574-25.53-50.06m50.05 26.63c-8.531-13.217-18.495-25.428-29.66-34.88a78.2 78.2 0 0 0-15.79-10.38c2.67 2.68 5.22 5.45 7.61 8.32a138 138 0 0 1 9.13 12.11l.1.14l.09.14c9.772 15.14 17.164 33.862 20.78 49.15l22.19 1.3a254 254 0 0 0-14.43-25.91zm29.89 43l70 179.4l-11.82 28.37l-65.77-37.94l-8 13.86l67.56 39l-4.327 5.754L394.12 372l-65.33-31.47a42.4 42.4 0 0 0-9.29-1.43c-5.71 0-9.52 2.06-12.71 6.62c-2.53 3.61-78.5 80.52-147.64 150.28H16V243.73l92.85 3.85l96.61-33.26l10.13-11a214.7 214.7 0 0 1 38 24.27a18.57 18.57 0 0 0 11.61 3.93c13.792-1.574 22.025-9.12 32.83-17.83c-3.267-21.244-6.724-43.71-9.56-62.1q-9.694-3.232-19.39-6.46l4.39-4.78zm-37.25 65.02c-4.024-14.705-20.114-19.427-30.58-18.14c-3.073.432-6.167 1.427-8.77 2.68c.868 3.09 2.17 7.87 3.79 10.35c6.527 9.211 17.348 13.898 27.64 12.51c3.967-.672 8.94-3.676 7.92-7.4m61.63 105.47l19 20l11.6-11l-19-20zM475 172.99s-40.54-27.8-57-1.2l11.25 28.83zM294 382.05l13.4 22.28l-.4-35.64c-3.29 3.45-7.53 7.82-12.95 13.36zm-30.6-167c5.858 1.872 17.61-6.048 17.33-8.01l-6.67-43.33l-28-9.31c-17.65-2.861-58.224-4.989-67.27 9.28c39.596 39.732 39.526 16.87 84.61 51.37m127.08 172.89c-15.313-7.704-30.838-14.996-46.28-22.44c5.153 29.387 10.895 58.672 15.75 88.11l25.26 37.33l-2.6-34L400 469.61v-28.67l10.19-41.95l6.67-11.05z"/>',
   mouseking: '<path fill="currentColor" d="M433.5 31.6c-8.5 0-15.1 6.58-15.1 14.81s6.6 14.81 15.1 14.81s15.1-6.58 15.1-14.81S442 31.6 433.5 31.6M267 59.05c6.6 15.84 17.1 18.03 31.1 24.77c-11.2 20.98-23.2 51.08-43.5 59.28c-64.7 26.1-98.7 58.3-112.3 98.7c-13.1 39-7 87.2 13.3 145.4c61.8 4.9 127.3 9.2 159.4 2.8c-1.3-4.4-5.8-7.5-8.6-9c-28.5-9.8-45.2-10.9-71.5-12l1.1-9.6c2.2-19.6.4-44.3-7.7-61.3c-4.1-8.5-9.5-14.9-16.5-18.8s-15.8-5.7-28.4-3.3l-3.2-17.8c13.5-2.4 29.4-.6 40.4 5.4c10.9 6.1 18.7 15.8 23.9 26.7c9.1 18.9 11.1 41.6 9.9 61.8c10 .6 18.9 1.6 26.8 2.9c19.2-30.7 37-60.4 39.5-90.7c-13.8-4-32.4-10.7-34.3-24.4c-2.7-19.6 3.6-45 19.3-55.5c-1 27.8-4.3 43.9-2.3 49.7c5.8 10.9 30.3 15.2 40.1 17.4v.1c17.4 4.8 31.9 7 34.8 25.6c18.2-29.5-14.4-45-36.2-54.5l-.1-5.8c-.3-23.5 5.5-39.4 13.5-53.1c8-13.6 17.7-25 26.9-43.2v-.1c-9.4-1.3-19.4-.1-27.1 1.3c5.7-19.9 23.2-23.73 38.6-16.1c5.9-8.3 13.4-18.83 24.9-29.96c-12.7-9.39-19.9-20.4-18.1-33.92c-28-3.4-57.4-4.45-78.6 9.84l-4-3.72c-15.7-17.87-60.9-12.3-51.1 11.11m67.9-4.17c4 7.92 14.9 12.95 29.2 13.88c-8 6.49-20.7 11.42-30.3 5.24c-7.3-4.71-3.7-13.07 1.1-19.12M129.4 364.6c-14.6 3.2-38.77 7-49.63 16c-8.5 7.4-15.03 19.8-16.19 31.4c-1.17 11.6 1.99 21.6 12.85 28.8C120 469.7 165 466.4 205.4 454.9c40.4-11.6 75.4-32.6 119.4-22.8c8.4 2.5 15.7 6.5 14.5 15.9c-.4 2.8-1.5 4.8-2.7 6.5c-9.7 10.8-30.9 17.7-33.6 21.5c-6.4 9.2 34.2 2.8 45-7.6c4.2-4.2 8.1-13 8.9-21.3s-1.3-15.3-4.9-18.3c-11.2-9.6-24.1-15.1-39.8-15.1c-15.7-.1-34 1.7-53.5 6.5c-39.1 9.6-83.6 27.5-127.4 18.6c-17-3.4-27.4-6.8-33.77-14.9c-3.22-4-4.39-10.6-2.48-15.4c7.45-15.2 28.15-17.8 40.95-20.5c-2.4-7.2-4.6-16.4-6.6-23.4"/>',
   ozymandias: '<path fill="currentColor" d="M300.576 62.504c-5.143.025-10.986.545-17.709 1.453c-1.832 12.01-3.82 24.255-5.767 36.686c.12-.049.228-.097.35-.145l6.65 16.727c-12.89 5.124-20.793 10.216-24.383 13.992c-3.59 3.775-3.479 4.84-2.72 7.334c.757 2.493 3.97 6.938 9.976 11.744s14.46 9.992 24.338 15.228l-8.43 15.905c-5.362-2.843-10.407-5.699-15.063-8.612c-1.492 17.662-2.23 35.503-1.707 53.405c31.644 5.36 60.492 9.17 102.098-9.346c-.48.214.854-.617 2.07-3.428c1.217-2.81 2.302-7.088 2.868-11.84c1.13-9.494.108-21.038-2.4-27.77l-13.505-33.028l-1.87-24.323l-.005-.088c-.425-7.426-4.354-20.672-10.2-31.431c-5.844-10.759-13.971-18.371-18.183-19.281c-9.633-2.082-17.388-3.225-26.408-3.182m-36.12 2.402c-65.35 7.53-122.736 34.094-156.58 110.79c14.148 6.566 44.463 12.325 73.25 14.308c15.532 1.07 30.814 1.255 43.348.553c10.835-.607 19.917-2.218 24.168-3.565c.505-9.042 1.26-18 2.16-26.883c-5.114-4.772-9.099-9.972-11.03-16.324c-2.515-8.276.25-17.979 6.9-24.972c2.891-3.04 6.401-5.83 10.61-8.477c2.375-15.559 4.892-30.74 7.172-45.43zm74.25 51.82c4.875 14.575 2.858 18.95-4.585 33.524l-34.017-27.016l38.601-6.507zm-231.009 78.516c3.35 21.601 14.17 41.45 36.807 56.363c35.558 22.692 71.206 29.72 110.287 34.016c-5.52-26.83-7.306-53.507-6.855-79.68c-6.398 1.415-13.856 2.105-22.456 2.586c-13.514.757-29.4.55-45.591-.566c-26.352-1.816-52.968-5.472-72.192-12.719m159.418 49.299c1.32 16.453 3.823 32.92 7.932 49.307l3.1 12.365l-12.688-1.217c-40.783-3.908-80.133-9.74-119.176-31.39c-7.632 10.71-16.994 21.064-30.12 29.937l-2.284 1.543H23.883V343H352.77c-4.408-14.152-10.687-27.805-19.693-40.783c-8.612-12.412-15.316-25.337-16.392-39.844c-.347-4.666-.033-9.416.939-14.227c-17.998 1.137-34.396-.973-50.51-3.605zM23.883 361v30h337.752c-.902-10.159-2.238-20.177-4.26-30zm0 48v24.813c14.243-3.005 31.008-5.348 53.191-7.26c4.117-.355 7.992-.517 11.643-.49c10.953.08 19.888 1.86 27.273 5.24c9.847 4.506 16.44 12.031 20.324 19.967c5.85 11.953 7.063 24.81 8.706 34.523h342.859c1.198-12.979-1.829-25.945-15.858-36.398c-4.45-3.317-11.144-6.12-26.046-6.624c-14.903-.503-37.498 1.569-71.565 7.846l-10.42 1.922l-.209-10.596c-.217-11.062-.447-22.06-.965-32.943zm64.66 35.07c-3.01-.025-6.309.105-9.924.416c-23.802 2.052-40.63 4.434-54.736 7.606v33.701H126.4c-1.856-10.05-2.86-19.676-6.254-26.611c-2.495-5.098-5.628-8.758-11.646-11.512c-4.513-2.066-10.93-3.525-19.957-3.6"/>'
@@ -6304,7 +6433,7 @@ function yuleGarland(play) {
   function infoFor(i) { var c = YULE[i], on = courtBeaten(c.id); return { c: c, on: on }; }
   function showCap() {
     var f = infoFor(sel), c = f.c; cap.textContent = '';
-    cap.append(h('div', { class: 'gc-t' }, h('b', { text: c.name }), h('span', { text: c.title + '. ' + (c.eloShow || rankLabel(c.elo)) + (f.on ? '. Beaten' : '') })),
+    cap.append(h('div', { class: 'gc-t' }, h('b', { text: c.name }), h('span', { text: c.title + '. ' + (c.eloShow || rankText(c.elo)) + (f.on ? '. Beaten' : '') })),
       h('button', { class: 'btn sm pri', text: 'Play', onclick: function () { play(c); } }));
   }
   function build() {
@@ -6363,7 +6492,7 @@ function yuleGarland(play) {
       var ps = iconPaths(c.id), sc = (b.r * 1.15) / 512; ctx.save(); ctx.translate(b.x - 256 * sc, b.y - 256 * sc); ctx.scale(sc, sc); ctx.fillStyle = f.on ? '#0b0c0f' : 'rgba(' + rgb + ',.7)'; ps.forEach(function (pp) { ctx.fill(pp); }); ctx.restore();
       if (!narrow) {
         ctx.textAlign = 'center'; ctx.fillStyle = f.on ? '#eceae4' : 'rgba(236,234,228,.62)'; ctx.font = '600 12.5px Figtree,Segoe UI,system-ui,sans-serif'; ctx.fillText(YULE_SHORT[c.id], b.x, b.y + b.r + 20);
-        ctx.fillStyle = 'rgba(236,234,228,.38)'; ctx.font = '11.5px Figtree,Segoe UI,system-ui,sans-serif'; ctx.fillText(c.eloShow ? String(c.eloShow) : rankLabel(c.elo), b.x, b.y + b.r + 35);
+        ctx.fillStyle = 'rgba(236,234,228,.38)'; ctx.font = '11.5px Figtree,Segoe UI,system-ui,sans-serif'; ctx.fillText(c.eloShow ? String(c.eloShow) : rankText(c.elo), b.x, b.y + b.r + 35);
       }
     });
   }
@@ -6664,7 +6793,7 @@ function viewPlay(root, param) {
       renderColor(); renderCoachBox();
       var nameIn = h('input', { class: 'field', value: P.name, placeholder: 'Name your opponent', maxlength: 24 });
       nameIn.addEventListener('input', function () { P.name = nameIn.value || 'Custom opponent'; });
-      var eloLab = function (v) { return rankLabel(v); };
+      var eloLab = function (v) { return rankText(v); };
       var strBox = h('div', { class: 'box' }, h('h3', { text: 'Strength' }), h('div', { class: 'frow' }, h('span', { class: 'muted', text: 'Name' }), nameIn),
         slider('Rating', 400, 2400, 50, function () { return P.elo; }, function (v) { P.elo = v; }, eloLab, 'Approximate. It sets how deep the engine looks and how often it errs.'),
         slider('Blunder rate', 0, 30, 1, function () { return P.blunder; }, function (v) { P.blunder = v; }, function (v) { return v ? v + '% of moves' : 'Off'; }, 'Extra random slips on top of the rating. Handy for practising conversion.'));
@@ -7992,8 +8121,8 @@ function viewTournament(root, param) {
     });
     var tcSel = h('select', { class: 'field' }); TOUR_TC.forEach(function (t) { var o = h('option', { value: t[0], text: t[1] }); if (t[0] === cfg.tc) o.selected = true; tcSel.appendChild(o); });
     tcSel.addEventListener('change', function () { cfg.tc = tcSel.value; });
-    var eloVal = h('b', { text: rankLabel(cfg.elo) }), eloIn = h('input', { type: 'range', min: 500, max: 2200, step: 50, value: cfg.elo });
-    eloIn.addEventListener('input', function () { cfg.elo = +eloIn.value; eloVal.textContent = rankLabel(cfg.elo); });
+    var eloVal = h('b', { text: rankText(cfg.elo) }), eloIn = h('input', { type: 'range', min: 500, max: 2200, step: 50, value: cfg.elo });
+    eloIn.addEventListener('input', function () { cfg.elo = +eloIn.value; eloVal.textContent = rankText(cfg.elo); });
     var nm = h('input', { class: 'field', placeholder: 'Your name (optional)', value: cfg.name, maxlength: 20 });
     nm.addEventListener('input', function () { cfg.name = nm.value; });
     function tgl(label, desc, key) { var sw = h('button', { class: 'sw' + (cfg[key] ? ' on' : ''), 'aria-label': label, onclick: function () { cfg[key] = !cfg[key]; sw.classList.toggle('on', cfg[key]); } }); return h('div', { class: 'tog' }, h('div', null, h('b', { text: label }), h('div', { class: 'muted', text: desc })), sw); }
@@ -8044,7 +8173,7 @@ function viewTournament(root, param) {
       if (rep) { repTxt.push(['As White', we[rep.w].name]); repTxt.push(['As Black', rep.b.map(function (i) { return we[i].name; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).join(' or ')]); }
       var diff = opp.elo - T.myElo, hint = diff > 150 ? 'Higher rated than you. A draw would be a good result.' : diff < -150 ? 'Lower rated than you. Play solidly and do not rush.' : 'Evenly matched. Prepare well.';
       var card = h('div', { class: 'box prep' }, h('h3', { text: 'Your opponent' }),
-        h('div', { class: 'row', style: 'justify-content:space-between;align-items:flex-end' }, h('div', null, h('div', { class: 'opn', text: opp.name }), h('div', { class: 'muted', text: rankLabel(opp.elo) + ' · ' + STYLES[opp.style].name + ' · ' + STYLES[opp.style].desc })), h('span', { class: 'chip gold', text: 'You have ' + (myColor === 0 ? 'White' : 'Black') })),
+        h('div', { class: 'row', style: 'justify-content:space-between;align-items:flex-end' }, h('div', null, h('div', { class: 'opn', text: opp.name }), h('div', { class: 'muted', text: rankText(opp.elo) + ' · ' + STYLES[opp.style].name + ' · ' + STYLES[opp.style].desc })), h('span', { class: 'chip gold', text: 'You have ' + (myColor === 0 ? 'White' : 'Black') })),
         h('div', { class: 'muted', style: 'margin:10px 0 6px', text: hint }));
       repTxt.forEach(function (r) { card.appendChild(h('div', { class: 'sumrow' }, h('span', { class: 'muted', text: r[0] }), h('b', { text: r[1] }))); });
       card.appendChild(h('div', { class: 'row', style: 'margin-top:12px' }, ibtn('right', 'Start the game', 'btn pri', function () { playRound(g, myColor); }), h('button', { class: 'btn', text: 'Study openings', onclick: function () { go('openings'); } })));
@@ -8067,7 +8196,7 @@ function viewTournament(root, param) {
     var meRow = rows.filter(function (r) { return r.p.id === meId; })[0];
     var show = full ? rows : rows.slice(0, limit);
     if (!full && meRow && show.indexOf(meRow) < 0) show = show.concat([meRow]);
-    show.forEach(function (r, i) { tb.appendChild(h('div', { class: 'srow' + (r.p.id === meId ? ' me' : ''), style: '--i:' + Math.min(i, 14) }, h('span', { text: r.rank + '' }), h('span', { text: r.p.name }), h('span', { class: 'muted', text: rankLabel(r.p.elo) }), h('b', { text: fmtPts(r.pts) }), h('span', { class: 'muted', text: fmtPts(r.bh) }))); });
+    show.forEach(function (r, i) { tb.appendChild(h('div', { class: 'srow' + (r.p.id === meId ? ' me' : ''), style: '--i:' + Math.min(i, 14) }, h('span', { text: r.rank + '' }), h('span', { text: r.p.name }), h('span', { class: 'muted', text: rankText(r.p.elo) }), h('b', { text: fmtPts(r.pts) }), h('span', { class: 'muted', text: fmtPts(r.bh) }))); });
     box.appendChild(tb); return box;
   }
 
@@ -8331,7 +8460,7 @@ function viewBoss(root) {
     var page = h('div', { class: 'page' }, h('div', { class: 'page-h' }, h('div', null, h('span', { class: 'eyebrow', text: 'Daily boss' }), h('h1', { text: I.name }), h('p', { text: I.quirk }))));
     var box = h('div', { class: 'box bossbox' });
     var facts = h('div', { class: 'bfacts' });
-    [['Strength', rankLabel(B.elo)], ['You play', B.color ? 'Black' : 'White'], ['Clock', I.clock ? 'Blitz ' + I.clock : 'No clock'], ['Handicap', I.handicap ? { rook: 'Starts without a rook', queen: 'Starts without a queen', knight: 'Starts without a knight', pawn: 'Starts without its f-pawn' }[I.handicap] : 'None'], ['Reward', done ? '' : 'Win ' + B.xpWin + ' XP, draw 25, attempt 10']].forEach(function (f) {
+    [['Strength', rankText(B.elo)], ['You play', B.color ? 'Black' : 'White'], ['Clock', I.clock ? 'Blitz ' + I.clock : 'No clock'], ['Handicap', I.handicap ? { rook: 'Starts without a rook', queen: 'Starts without a queen', knight: 'Starts without a knight', pawn: 'Starts without its f-pawn' }[I.handicap] : 'None'], ['Reward', done ? '' : 'Win ' + B.xpWin + ' XP, draw 25, attempt 10']].forEach(function (f) {
       if (!f[1]) return; facts.appendChild(h('div', { class: 'bf' }, h('span', { class: 'muted', text: f[0] }), h('b', { text: f[1] })));
     });
     box.appendChild(facts);
@@ -9215,7 +9344,7 @@ function viewBoard(root, param) {
     if (i < 0) { coachBox.appendChild(h('p', { class: 'muted', text: 'Step through the game with the arrow keys, or click a moment on the graph.' })); return; }
     if (!r) { coachBox.appendChild(h('p', { class: 'muted', text: 'No analysis for this move.' })); return; }
     var G = K.GRADES[r.g], mine = isUserPly(i);
-    coachBox.appendChild(h('div', { class: 'row', style: 'margin-bottom:6px' }, h('span', { class: 'gchip ' + G.cls, text: G.label }), h('span', { class: 'muted', text: (mine ? 'your move ' : 'computer\'s move ') + st.line[i].san })));
+    coachBox.appendChild(h('div', { class: 'row', style: 'margin-bottom:6px' }, h('span', { class: 'gchip ' + G.cls, text: G.label }), h('span', { class: 'muted', text: whoMoved(mine) + st.line[i].san })));
     if (mine) {
       var holder = h('div'); coachBox.appendChild(holder);
       var ply = st.line[i];
@@ -9255,19 +9384,24 @@ function viewBoard(root, param) {
     function side(mine) { var ls = st.rv.filter(function (r, i) { return isUserPly(i) === mine; }).map(function (r) { return Math.min(400, r.loss); }); var avg = ls.length ? ls.reduce(function (a, b) { return a + b; }, 0) / ls.length : 0; return Math.round(100 * Math.exp(-avg / 200)); }
     function cnt(mine, k) { return st.rv.filter(function (r, i) { return isUserPly(i) === mine && r.g === k; }).length; }
     graphBox.appendChild(h('div', { class: 'accrow' },
-      h('div', null, h('div', { class: 'accv', text: side(true) }), h('div', { class: 'muted', text: 'Your accuracy' }), h('div', { class: 'muted sm', text: cnt(true, 'inacc') + ' inaccuracies · ' + cnt(true, 'mistake') + ' mistakes · ' + cnt(true, 'blunder') + ' blunders' })),
-      h('div', null, h('div', { class: 'accv dim', text: side(false) }), h('div', { class: 'muted', text: 'Computer' }), h('div', { class: 'muted sm', text: cnt(false, 'mistake') + cnt(false, 'blunder') + ' big errors' }))));
+      h('div', null, h('div', { class: 'accv', text: side(true) }), h('div', { class: 'muted', text: game && game.local ? (game.white || 'White') + ' accuracy' : 'Your accuracy' }), h('div', { class: 'muted sm', text: cnt(true, 'inacc') + ' inaccuracies · ' + cnt(true, 'mistake') + ' mistakes · ' + cnt(true, 'blunder') + ' blunders' })),
+      h('div', null, h('div', { class: 'accv dim', text: side(false) }), h('div', { class: 'muted', text: game && game.local ? (game.black || 'Black') + ' accuracy' : oppName() }), h('div', { class: 'muted sm', text: cnt(false, 'mistake') + cnt(false, 'blunder') + ' big errors' }))));
     var key = st.rv.map(function (r, i) { return { r: r, i: i }; }).filter(function (x) { return isUserPly(x.i) && (x.r.g === 'mistake' || x.r.g === 'blunder'); }).sort(function (a, b) { return b.r.loss - a.r.loss; }).slice(0, 5);
     if (key.length) {
       graphBox.appendChild(h('div', { class: 'muted', style: 'margin:12px 0 6px;font-size:13px', text: 'Key moments' }));
       key.forEach(function (x) { graphBox.appendChild(h('button', { class: 'eline', onclick: function () { showBetter(x.i, x.r.b); } }, h('b', { class: K.GRADES[x.r.g].cls, style: 'background:none', text: K.GRADES[x.r.g].sym }), h('span', { text: 'Move ' + (Math.floor(x.i / 2) + 1) + ': ' + st.line[x.i].san + ' (' + K.GRADES[x.r.g].label.toLowerCase() + ')' }))); });
     } else graphBox.appendChild(h('p', { class: 'muted', style: 'margin-top:10px', text: 'No big mistakes. Nicely played.' }));
   }
+  function oppName() { return game && game.opp ? game.opp : 'Computer'; }
+  function whoMoved(mine) {
+    if (game && game.local) return (mine ? (game.white || 'White') : (game.black || 'Black')) + '\'s move ';
+    return mine ? 'your move ' : oppName() + '\'s move ';
+  }
   function renderBanner() {
     banner.textContent = '';
     if (!game) return;
     var won = game.result !== 'd' && (game.result === 'w') === (game.color === 0), res = game.result === 'd' ? 'Draw' : won ? 'You won' : 'You lost';
-    banner.appendChild(h('div', { class: 'banner' }, h('div', { class: 'row', style: 'justify-content:space-between' }, h('div', null, h('span', { class: 'eyebrow', style: 'margin-bottom:2px', text: 'Game review' }), h('h3', { text: res + ' vs ' + (game.opp || (LEVELS[game.level] ? LEVELS[game.level].name : 'Computer')) })), h('button', { class: 'back', html: icon('left', 16) + '<span>Progress</span>', onclick: function () { go('progress'); } }))));
+    banner.appendChild(h('div', { class: 'banner' }, h('div', { class: 'row', style: 'justify-content:space-between' }, h('div', null, h('span', { class: 'eyebrow', style: 'margin-bottom:2px', text: 'Game review' }), h('h3', { text: game.local ? (game.result === 'd' ? 'Draw' : (game.result === 'w' ? game.white : game.black) + ' won') + ' · ' + (game.white || 'White') + ' vs ' + (game.black || 'Black') : res + ' vs ' + (game.opp || (LEVELS[game.level] ? LEVELS[game.level].name : 'Computer')) })), h('button', { class: 'back', html: icon('left', 16) + '<span>Progress</span>', onclick: function () { go('progress'); } }))));
   }
   function renderAll() { renderBanner(); renderEngine(); renderCoach(); renderGraph(); renderMoves(); renderTools(); }
 
@@ -9339,7 +9473,7 @@ function viewBoard(root, param) {
 }
 
 /* the version this build ships as; the release step bumps it with package.json */
-var KN_VERSION = '3.13.0';
+var KN_VERSION = '3.14.0';
 /* ---- Today, Progress, Train, Settings ---- */
 function miniBoard(fen, size) {
   var pos = new C.Position(fen), b = new BoardView({ orientation: pos.turn === 0 ? 'w' : 'b', coords: false });
@@ -9441,6 +9575,10 @@ function viewProgress(root) {
   var page = h('div', { class: 'page' });
   page.appendChild(h('div', { class: 'page-h' }, h('div', null, h('span', { class: 'eyebrow', text: 'Progress' }), h('h1', { text: 'Your progress' }), h('p', { text: 'Everything you have done, in one place.' }))));
   var lv = Stats.level(), gs = Games.list();
+  var rd = SKILLS.filter(function (S) { return Skill.ready(S.id); }).map(function (S) { return Skill.get(S.id).r; });
+  var overall = rd.length ? Math.round(rd.reduce(function (a, b) { return a + b; }, 0) / rd.length) : 0;
+  page.appendChild(rd.length ? rankHero(overall, { caption: 'Your skill rank', extra: h('span', { class: 'muted', style: 'align-self:center;font-size:12.5px', text: 'Average of ' + rd.length + ' skill estimate' + (rd.length === 1 ? '' : 's') + ' below' }) })
+    : rankHero(0, { caption: 'Your skill rank', unrated: 'Solve a few puzzles and play coached games. Once a skill has three results, Knightly estimates your rank from them.' }));
   var w = gs.filter(function (g) { return g.result !== 'd' && (g.result === 'w') === (g.color === 0); }).length, d = gs.filter(function (g) { return g.result === 'd'; }).length, l = gs.length - w - d;
   page.appendChild(h('div', { class: 'tiles six' },
     tile('star', 'Level', lv.lvl, lv.into + ' / ' + lv.need + ' XP', h('div', { class: 'bar thin' }, h('i', { style: 'width:' + Math.round(lv.into / lv.need * 100) + '%' }))),
@@ -9483,7 +9621,7 @@ function viewProgress(root) {
   page.appendChild(h('div', { class: 'box' }, h('h3', null, h('span', { text: 'Achievements' }), h('span', { class: 'muted', style: 'text-transform:none;letter-spacing:0;font-weight:500', text: got + ' / ' + ACH.length })), grid));
   // history
   var hist = h('div', { class: 'hist' });
-  if (!gs.length) hist.appendChild(h('p', { class: 'muted', text: 'No games yet. Finish a game against the computer and it will show up here, ready to review with the engine.' }));
+  if (!gs.length) hist.appendChild(h('p', { class: 'muted', text: 'No games yet. Finish a game and it will show up here, ready to review with the engine.' }));
   gs.forEach(function (g) {
     var won = g.result !== 'd' && (g.result === 'w') === (g.color === 0), res = g.result === 'd' ? 'Draw' : won ? 'Win' : 'Loss';
     var dt = ''; try { dt = new Date(g.ts).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }); } catch (e) { }
@@ -10549,14 +10687,13 @@ function viewOnline(root, param) {
       meBox.append(
         h('div', { class: 'me-top' },
           h('button', { class: 'me-av', title: 'Change profile picture', 'aria-label': 'Change profile picture', onclick: function () { avatarPicker(Acct.rec.av, function (av) { Acct.setAvatar(av); Net.publishPresence(); renderMe(); }); } },
-            Acct.rec.av ? avTile(Acct.rec.av, 64) : h('span', { class: 'rkc-em', style: '--rk:' + k.rgb, html: '<svg viewBox="0 0 512 512" aria-hidden="true">' + RANK_ICONS[k.id] + '</svg>' }),
-            Acct.rec.av ? h('span', { class: 'me-badge', html: rankEmblem(k.rating, 22) }) : null,
+            Acct.rec.av ? avTile(Acct.rec.av, 64) : h('span', { class: 'avt', style: '--s:64px;--rk:190,196,208', html: icon('user', 28) }),
             h('span', { class: 'me-edit', html: icon('sliders', 12) })),
           h('div', { class: 'me-id' },
             h('b', { class: 'big3', text: Acct.rec.handle + '#' + shortId(Acct.rec.id) }),
-            h('div', { class: 'muted', title: 'Rating ' + k.rating, text: k.label + (prov ? ' (provisional)' : '') + ' · ' + Acct.rec.n + ' online game' + (Acct.rec.n === 1 ? '' : 's') }),
-            k.solo ? '' : h('div', { class: 'rkc-bar', style: '--rk:' + k.rgb }, h('i', { style: 'width:' + Math.max(4, k.pct) + '%' }))),
+            h('div', { class: 'muted', text: Acct.rec.n + ' online game' + (Acct.rec.n === 1 ? '' : 's') + ' played' })),
           L.status),
+        rankHero(Acct.rec.rating, { caption: 'Your online rank', provisional: prov }),
         h('p', { class: 'muted me-warn', text: 'Your account lives on this device only. Back it up, or a cleared browser takes your rank and friends with it.' }),
         h('div', { class: 'row', style: 'margin-top:10px' },
           ibtn('download', 'Back up', 'btn sm', backupModal),
@@ -10589,7 +10726,7 @@ function viewOnline(root, param) {
       play: h('div', { class: 'ol-one olpane' }, qm, h('div', { class: 'ol-link' }, L.roomLink), L.roomWrap),
       friends: h('div', { class: 'ol-grid olpane' }, h('div', { class: 'col' }, L.friends), h('div', { class: 'col' }, L.players)),
       live: h('div', { class: 'ol-one olpane' }, L.live),
-      ranking: h('div', { class: 'ol-one olpane' }, L.lb)
+      ranking: h('div', { class: 'ol-one olpane' }, L.lb, h('div', { class: 'box' }, h('h3', { text: 'The ranks' }), rankLadder(Acct.rec.rating)))
     };
     var TABS = [['play', 'Play'], ['friends', 'Friends'], ['live', 'Live'], ['ranking', 'Ranking']];
     var tabBar = h('div', { class: 'seg pill ol-tabs' });
@@ -10637,7 +10774,7 @@ function viewOnline(root, param) {
       Net.inbox.forEach(function (ch) {
         var tcl = tcLabel(ch.tc);
         L.chals.appendChild(h('div', { class: 'box chal' }, h('span', { class: 'eyebrow', text: 'Challenge' }), h('h4', { text: nameOf(ch.handle, ch.id) }),
-          h('p', { class: 'muted', text: (ch.r ? rankLabel(ch.r) : 'Unrated') + ' · ' + tcl + (ch.rated ? ' · rated game' : ' · casual') + ' · you play ' + (ch.color === 0 ? 'White' : 'Black') + (Acct.isFriend(ch.id) ? ' · friend' : '') }),
+          h('p', { class: 'muted', text: (ch.r ? rankText(ch.r) : 'Unrated') + ' · ' + tcl + (ch.rated ? ' · rated game' : ' · casual') + ' · you play ' + (ch.color === 0 ? 'White' : 'Black') + (Acct.isFriend(ch.id) ? ' · friend' : '') }),
           h('div', { class: 'row' }, ibtn('check', 'Accept', 'btn pri sm', function () { Net.accept(ch); }), h('button', { class: 'btn sm', text: 'Decline', onclick: function () { Net.decline(ch); } }), h('button', { class: 'btn sm ghost', text: 'Block', onclick: function () { Acct.block(ch.id); Net.decline(ch); renderPlayers(); toast('Blocked'); } }))));
       });
     }
@@ -10660,7 +10797,7 @@ function viewOnline(root, param) {
           : ibtn('right', 'Challenge', 'btn sm', function () { if (Net.challenge({ id: id, handle: handle }, sel.tc, sel.col, sel.rated !== false)) toast('Challenge sent to ' + handle); });
         chBtn.disabled = !ready || st === 'busy';
         var watchBtn = p && st === 'busy' && p.g ? ibtn('eye', 'Watch', 'btn sm', function () { if (!Net.watch(id)) toast('Could not open that game.'); }) : null;
-        rows.appendChild(h('div', { class: 'prow' }, star, rowAv(p, rating), h('div', { class: 'pmeta' }, h('b', null, nameOf(handle, id), fav ? h('i', { class: 'cdot ' + (st === 'off' ? '' : st === 'busy' ? 'slow' : 'ok') }) : null), h('span', { class: 'muted', text: (rating ? rankLabel(rating) : 'Friend') + (fav && (function () { var r = Net.h2h(id); return r.w + r.l + r.d; })() ? ' · you ' + Net.h2h(id).w + '–' + Net.h2h(id).l + (Net.h2h(id).d ? '–' + Net.h2h(id).d : '') : '') + (st === 'seek' ? ' · wants ' + tcl + (p && p.ra === false ? ' casual' : '') : st === 'busy' ? ' · in a game' : st === 'open' ? ' · available' : ' · offline or hidden') })), watchBtn || chBtn));
+        rows.appendChild(h('div', { class: 'prow' }, star, rowAv(p, rating), h('div', { class: 'pmeta' }, h('b', null, nameOf(handle, id), fav ? h('i', { class: 'cdot ' + (st === 'off' ? '' : st === 'busy' ? 'slow' : 'ok') }) : null), h('span', { class: 'muted', text: (rating ? rankText(rating) : 'Friend') + (fav && (function () { var r = Net.h2h(id); return r.w + r.l + r.d; })() ? ' · you ' + Net.h2h(id).w + '–' + Net.h2h(id).l + (Net.h2h(id).d ? '–' + Net.h2h(id).d : '') : '') + (st === 'seek' ? ' · wants ' + tcl + (p && p.ra === false ? ' casual' : '') : st === 'busy' ? ' · in a game' : st === 'open' ? ' · available' : ' · offline or hidden') })), watchBtn || chBtn));
       }
 
     var STL = { open: 'available', seek: 'looking for a game', busy: 'in a game', off: 'offline' };
@@ -10700,7 +10837,7 @@ function viewOnline(root, param) {
       games.slice(0, 8).forEach(function (p) {
         var meta = (p.gt && p.gt !== '0' ? tcLabel(p.gt) : 'No clock') + (p.gr ? ' · rated' : ' · casual');
         var wb = ibtn('eye', 'Watch', 'btn sm', function () { if (!Net.watch(p.id)) toast('Could not open that game.'); }); wb.disabled = !free;
-        rows.appendChild(h('div', { class: 'prow' }, h('i', { class: 'cdot ok', style: 'margin:0' }), h('div', { class: 'pmeta' }, h('b', { text: nameOf(p.handle, p.id) }), h('span', { class: 'muted', text: rankLabel(p.r) + ' · ' + meta + (Acct.isFriend(p.id) ? ' · friend' : '') })), wb));
+        rows.appendChild(h('div', { class: 'prow' }, h('i', { class: 'cdot ok', style: 'margin:0' }), h('div', { class: 'pmeta' }, h('b', { text: nameOf(p.handle, p.id) }), h('span', { class: 'muted', text: rankText(p.r) + ' · ' + meta + (Acct.isFriend(p.id) ? ' · friend' : '') })), wb));
       });
       if (!games.length) rows.appendChild(h('p', { class: 'muted', text: Net.status === 'online' ? 'No public games right now. Games show here while players allow spectators.' : 'Connect to see games in progress.' }));
       box.appendChild(rows);
@@ -10804,7 +10941,7 @@ function viewOnline(root, param) {
         var mine = side === g.color, nm = mine ? Acct.name() : nameOf(g.opp.handle, g.opp.id), rt = mine ? Acct.rec.rating - (g.delta || 0) : g.opp.rating;
         var clk = g.timed ? h('span', { class: 'clk' }) : null; clockEls[side] = clk;
         var dot = mine ? null : h('span', { class: 'cdot', title: 'Opponent connection' }); if (dot) connDot = dot;
-        el.append(h('div', { class: 'who' }, h('span', { class: 'av', html: pieceSvg((side === 0 ? 'w' : 'b') + 'k') }), h('span', { text: nm }), h('span', { class: 'muted', style: 'font-weight:500;font-size:12.5px', text: rt ? rankLabel(rt) : '' }), dot), capEl, clk);
+        el.append(h('div', { class: 'who' }, h('span', { class: 'av', html: pieceSvg((side === 0 ? 'w' : 'b') + 'k') }), h('span', { text: nm }), h('span', { class: 'muted', style: 'font-weight:500;font-size:12.5px', text: rt ? rankText(rt) : '' }), dot), capEl, clk);
       });
       renderClocks();
     }
@@ -10831,7 +10968,7 @@ function viewOnline(root, param) {
         var text = aborted ? 'Game aborted' : e.result === 'd' ? 'Draw' : you ? 'You win!' : 'You lose';
         var why = { checkmate: 'by checkmate', stalemate: 'by stalemate', insufficient: 'by insufficient material', fifty: 'by the 50-move rule', repetition: 'by repetition', resign: you ? 'the opponent resigned' : 'you resigned', timeout: you ? 'the opponent ran out of time' : 'you ran out of time', agreed: 'by agreement', abandon: you ? 'the opponent left' : 'you left', aborted: 'before it began' }[e.reason] || '';
         var b = h('div', { class: 'banner' }, h('h3', { text: text }), h('p', { class: 'muted', text: why.charAt(0).toUpperCase() + why.slice(1) + '.' }));
-        if (g.delta !== undefined) b.appendChild(h('div', { class: 'row', style: 'margin:6px 0' }, h('span', { class: 'chip gold', text: rankLabel(Acct.rec.rating) + ' (' + (g.delta >= 0 ? '+' : '') + g.delta + ')' }), g.verified ? h('span', { class: 'chip', text: 'Result confirmed by both players' }) : null));
+        if (g.delta !== undefined) b.appendChild(h('div', { class: 'row', style: 'margin:6px 0' }, h('span', { class: 'chip gold', text: rankText(Acct.rec.rating) + ' (' + (g.delta >= 0 ? '+' : '') + g.delta + ')' }), g.verified ? h('span', { class: 'chip', text: 'Result confirmed by both players' }) : null));
         var row = h('div', { class: 'row', style: 'margin-top:10px' });
         if (!aborted) row.appendChild(h('button', { class: 'btn pri sm', text: 'Rematch', onclick: function () { var o = g.opp, tc = g.tc, col = g.color === 0 ? 'b' : 'w'; Net.leaveGame(); Net.challenge({ id: o.id, handle: o.handle }, tc, col, g.rated); } }));
         if (g.gameId) row.appendChild(ibtn('eye', 'Full review', 'btn sm', function () { go('board', g.gameId); }));
@@ -10969,7 +11106,7 @@ function viewOnline(root, param) {
         var caps = side === 0 ? mi.capByW : mi.capByB, adv = side === 0 ? mi.diff : -mi.diff, capEl = h('div', { class: 'cap' });
         caps.forEach(function (t) { capEl.appendChild(h('span', { html: pieceSvg((side === 0 ? 'b' : 'w') + 'pnbrqk'[t - 1]) })); });
         if (adv > 0) capEl.appendChild(h('b', { text: '+' + adv }));
-        el.append(h('div', { class: 'who' }, h('span', { class: 'av', html: pieceSvg((side === 0 ? 'w' : 'b') + 'k') }), h('span', { text: sg.name(side) }), h('span', { class: 'muted', style: 'font-weight:500;font-size:12.5px', text: sg.rating(side) ? rankLabel(sg.rating(side)) : '' })), capEl);
+        el.append(h('div', { class: 'who' }, h('span', { class: 'av', html: pieceSvg((side === 0 ? 'w' : 'b') + 'k') }), h('span', { text: sg.name(side) }), h('span', { class: 'muted', style: 'font-weight:500;font-size:12.5px', text: sg.rating(side) ? rankText(sg.rating(side)) : '' })), capEl);
       });
     }
     function renderBoard(anim) {
