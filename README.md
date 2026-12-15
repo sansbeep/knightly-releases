@@ -46,6 +46,10 @@ Update later with `brew upgrade --cask knightly`. If Homebrew says the tap is no
 2. Make it executable: `chmod +x Knightly-*.AppImage`
 3. Run it: `./Knightly-*.AppImage` (or double-click it in your file manager).
 
+## What's new in 3.17
+
+- The coach has learned to spot a very rare kind of move. It is hidden, it is hard to get, and it will not tell you what it is until you find one. Play well and play strangely.
+
 ## What's new in 3.16
 
 - **Online is built around playing.** The Play tab opens with one Play now button that joins an open game or posts yours, with filters, a rating range and an optional note under More options. Open games from everyone show below, then live games to watch and your recent games.

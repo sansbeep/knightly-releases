@@ -1714,6 +1714,19 @@ button.evh b{flex:1}
   .evinv{padding:10px 12px}
 }
 
+.g-blorne{background:rgba(212,75,242,.16);color:#e98bff}
+.blv-box{position:relative;width:min(400px,100%);padding:38px 30px 28px;border-radius:24px;border:1px solid rgba(212,75,242,.5);background:var(--panel);text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;animation:rupbox .6s var(--ease) backwards}
+.blv-box::before{content:'';position:absolute;inset:8px;border-radius:17px;border:1px solid rgba(212,75,242,.18);pointer-events:none}
+.blv-med{position:relative;width:84px;height:84px;margin-bottom:12px;animation:pop .6s var(--ease) .15s backwards}
+.blv-med svg{width:100%;height:100%;display:block}
+.blv-med::after{content:'';position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(212,75,242,.7);opacity:0;animation:blvring 1.1s var(--ease) .45s 1 forwards}
+@keyframes blvring{0%{opacity:.9;transform:scale(.9)}100%{opacity:0;transform:scale(1.55)}}
+.blv-name{font-size:30px;font-weight:800;letter-spacing:.01em;color:#e98bff;animation:rise .5s var(--ease) .3s backwards}
+.blv-d{font-size:14.5px;line-height:1.55;color:var(--mut);max-width:300px;animation:rise .5s var(--ease) .4s backwards}
+.blv-move{margin-top:10px;padding:6px 13px;border-radius:10px;background:var(--panel2);font-weight:700;font-size:14px;animation:rise .5s var(--ease) .5s backwards}
+.blv-go{margin-top:18px;animation:rise .5s var(--ease) .6s backwards}
+@media (prefers-reduced-motion:reduce){.blv-med::after{animation:none}}
+
 </style>
 </head>
 <body>
@@ -3447,6 +3460,7 @@ var Coach = (function (C) {
   }
 
   var GRADES = {
+    blorne: { label: 'Blorne', sym: '\u00bf\u00a1', cls: 'g-blorne' },
     brilliant: { label: 'Brilliant', sym: '!!', cls: 'g-brill' },
     great: { label: 'Great move', sym: '!', cls: 'g-great' },
     best: { label: 'Best move', sym: '!', cls: 'g-best' },
@@ -3456,7 +3470,7 @@ var Coach = (function (C) {
     mistake: { label: 'Mistake', sym: '?', cls: 'g-mistake' },
     blunder: { label: 'Blunder', sym: '??', cls: 'g-blunder' }
   };
-  var GRADE_ORDER = ['brilliant', 'great', 'best', 'book', 'good', 'inacc', 'mistake', 'blunder'];
+  var GRADE_ORDER = ['blorne', 'brilliant', 'great', 'best', 'book', 'good', 'inacc', 'mistake', 'blunder'];
 
   /* win probability (0..100) from a centipawn score, and per-move accuracy from the drop in it */
   function winPct(cp) { cp = clamp(cp); return 50 + 50 * (2 / (1 + Math.exp(-0.00368 * cp)) - 1); }
@@ -3493,6 +3507,7 @@ var Coach = (function (C) {
   function hashStr(t) { var h = 2166136261; for (var i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
   function pick(list, seed) { return list[hashStr(String(seed)) % list.length]; }
   var VOICE = {
+    blorne: ['That makes no sense. ', 'Nobody plays that. ', 'What was that? '],
     brilliant: ['A sacrifice, and a sound one. ', 'That is a bold stroke, and it holds up. ', 'Fearless, and correct. '],
     great: ['Well found. ', 'Sharp eyes. That was the move the position asked for. ', 'You saw it. '],
     best: ['Exactly right. ', 'Clean. ', 'That is the move I would have chosen. '],
@@ -3542,7 +3557,7 @@ var Coach = (function (C) {
   /* observations across the game so far. entries: your graded moves, oldest first. */
   function remark(entries) {
     var n = entries.length; if (!n) return '';
-    var last = entries[n - 1], isGood = function (g) { return g === 'best' || g === 'good' || g === 'great' || g === 'brilliant' || g === 'book'; };
+    var last = entries[n - 1], isGood = function (g) { return g === 'best' || g === 'good' || g === 'great' || g === 'brilliant' || g === 'blorne' || g === 'book'; };
     var bad = function (g) { return g === 'mistake' || g === 'blunder'; };
     var run = 0; for (var i = n - 1; i >= 0 && isGood(entries[i].grade); i--) run++;
     var hung = entries.filter(function (e) { return e.tags && e.tags.indexOf('hung') >= 0; }).length;
@@ -3558,6 +3573,48 @@ var Coach = (function (C) {
     var side = color === 0 ? 'White' : 'Black';
     if (opening) return 'We study the ' + opening + ' today. I will keep to the side and speak when a move deserves comment.';
     return pick(['Take your time. I will watch from the side and speak when it matters.', 'You have ' + side + '. Play what you see, and I will tell you what I see.', 'The board is set. Your move, whenever you are ready.'], side + (opening || ''));
+  }
+
+
+  /* ---------- Blorne ----------
+     A quiet move that looks pointless at a glance and is still the engine's best, after which the
+     reply anyone would play quietly loses. Four things must all be true, so it almost never happens:
+       1. a quick look rates the move clearly worse than the move a quick look prefers
+       2. a deep look says it is the best move, and the quick favourite is clearly worse
+       3. it is quiet: no capture, check, promotion or castling
+       4. the quick-look reply for the opponent is a real mistake that a deep look punishes */
+  var BLORNE = { shallow: 2, deep: 5, glance: 70, nat: 80, drop: 120, win: 80 };
+  function safeSan(pos, uci) { try { var mv = pos.moveFromUci(uci); return mv ? pos.san(mv) : ''; } catch (e) { return ''; } }
+  function blorneCandidate(fenBefore, uci, sBest) {
+    try {
+      var pos = new C.Position(fenBefore), m = pos.moveFromUci(uci); if (!m) return false;
+      if (pos.full < 7 || sBest === undefined || sBest === null) return false;
+      if (sBest < -300 || sBest > 700) return false;
+      var san = pos.san(m); if (/[x+#=]/.test(san) || san.indexOf('O') === 0) return false;
+      /* a Blorne has no visible point: no fork, no threat, no rescue */
+      var info = describeMove(pos, m, 'you'); return !(info.phrases || []).some(function (t) { return /fork|threatens|out of danger|protects|king in check/.test(t); });
+    } catch (e) { return false; }
+  }
+  /* analyze(fen, opts) -> Promise of an engine result. best/rm come from a deep look at fenBefore. */
+  async function blorneProbe(analyze, fenBefore, uci, best, rm) {
+    try {
+      if (!blorneCandidate(fenBefore, uci, best.score) || best.move !== uci || !rm || rm.length < 3) return null;
+      var S = await analyze(fenBefore, { depth: BLORNE.shallow, exactRoot: true }), srm = S.rootMoves || [];
+      var mine = srm.filter(function (x) { return x.move === uci; })[0]; if (!mine) return null;
+      var nat = S.move; if (!nat || nat === uci) return null;
+      var sTop = Math.max.apply(null, srm.map(function (x) { return x.score; }));
+      if (sTop - mine.score < BLORNE.glance) return null;                       /* it must look wrong at a glance */
+      var natDeep = rm.filter(function (x) { return x.move === nat; })[0]; if (!natDeep) return null;
+      if (clamp(best.score) - clamp(natDeep.score) < BLORNE.nat) return null;    /* and the obvious move must really be worse */
+      var pos = new C.Position(fenBefore), m = pos.moveFromUci(uci); pos.make(m);
+      var fenAfter = pos.fen(); if (pos.status().over) return null;
+      var O = await analyze(fenAfter, { depth: BLORNE.shallow, exactRoot: true }), opp = O.move; if (!opp) return null;
+      var D = await analyze(fenAfter, { depth: BLORNE.deep, exactRoot: true }), drm = D.rootMoves || [];
+      var oNat = drm.filter(function (x) { return x.move === opp; })[0]; if (!oNat || D.move === opp) return null;
+      var drop = clamp(D.score) - clamp(oNat.score), after = -clamp(oNat.score);
+      if (drop < BLORNE.drop || after < BLORNE.win) return null;                  /* their natural reply must really hurt */
+      return { nat: nat, opp: opp, drop: Math.round(drop), after: Math.round(after), score: best.score };
+    } catch (e) { return null; }
   }
 
   /* bestRes / playedRes: engine results from the mover's point of view. */
@@ -3583,6 +3640,7 @@ var Coach = (function (C) {
       if (worst <= -3 && endSw <= -2 && sP >= -40 && sP < MATE - 100) { key = 'brilliant'; special = 'sac'; }
     }
     if (key === 'best' && same && extra.second !== undefined && extra.second !== null && sB < MATE - 100 && clamp(sB) - clamp(extra.second) >= 160 && clamp(sB) > -300) { key = 'great'; special = 'only'; }
+    if (extra.blorne && (key === 'best' || key === 'brilliant' || key === 'great' || key === 'good') && loss <= 40) { key = 'blorne'; special = 'blorne'; }
     if ((key === 'best' || key === 'good') && extra.book) key = 'book';
     var g = GRADES[key];
     var mine = describeMove(pos, m, 'you');
@@ -3593,13 +3651,21 @@ var Coach = (function (C) {
     var replyUci = played.pv && played.pv[1] ? played.pv[1] : null, replyInfo = null;
     if (replyUci) { var rm = q.moveFromUci(replyUci); if (rm) replyInfo = describeMove(q, rm, 'opp'); }
 
-    if (key === 'best' || key === 'good' || key === 'brilliant' || key === 'great' || key === 'book') {
+    if (key === 'best' || key === 'good' || key === 'brilliant' || key === 'great' || key === 'book' || key === 'blorne') {
       var d = joinPhrases(mine.phrases, 2);
       var opener = pick(VOICE[key === 'best' && !same ? 'excellent' : key], fenBefore + uci);
       var phaseNow = pos.full <= 10 ? 'opening' : (function () { var c = 0; for (var z = 0; z < 128; z++) { if (z & 0x88) { z += 7; continue; } if (pos.b[z]) c++; } return c <= 14 ? 'endgame' : 'middlegame'; })();
       lines.push(opener + mine.plain.replace(/\.$/, '') + mine.sanNote + '.');
       var tm = thisMove(mine.phrases, 2); lines.push(tm || 'It keeps your position healthy.');
       if (special === 'sac') lines.push('You give up material on purpose here, but what you get back is worth more. That is called a sacrifice, and finding one is rare.');
+      if (special === 'blorne') {
+        var bl = extra.blorne, q = new C.Position(fenBefore); q.make(q.moveFromUci(uci));
+        var nSan = bl.nat ? safeSan(pos, bl.nat) : '', oSan = bl.opp ? safeSan(q, bl.opp) : '';
+        lines.push('It looks like it does nothing' + (nSan ? ', and ' + nSan + ' looks much better at a glance' : '') + '. It is not, and it is not even close.');
+        if (oSan) lines.push('The reply anyone would play is ' + oSan + ', and that quietly ' + (bl.drop >= 800 ? 'loses the game' : 'loses about ' + Math.max(1, Math.round(bl.drop / 100)) + ' pawns of value') + '. They will not see why until it is too late.');
+        else lines.push('The reply anyone would play quietly loses ground, and they will not see why until it is too late.');
+        lines.push('That is a Blorne: a move that makes no sense, with consequences nobody can see coming.');
+      }
       if (special === 'only') lines.push('This was the only good move here. Almost anything else would have hurt you, so well spotted.');
       if (key === 'book' && extra.openingName) lines.push('This is a standard move in the ' + extra.openingName + '. Strong players have played it for a long time.');
       if ((key === 'good' || key === 'book') && !same && bestInfo.san) lines.push('Another good option was ' + bestInfo.short + bestInfo.sanNote + '.');
@@ -3787,10 +3853,10 @@ var Coach = (function (C) {
     var ph = { opening: [], middlegame: [], endgame: [] };
     mine.forEach(function (e) { if (e.scoreBest !== undefined) ph[e.phase || 'middlegame'].push(e); });
     var phaseAcc = {}; Object.keys(ph).forEach(function (k) { phaseAcc[k] = ph[k].length ? accuracy(ph[k]) : null; });
-    var key = mine.filter(function (e) { return e.grade === 'blunder' || e.grade === 'mistake' || e.grade === 'brilliant' || e.grade === 'great'; });
+    var key = mine.filter(function (e) { return e.grade === 'blunder' || e.grade === 'mistake' || e.grade === 'brilliant' || e.grade === 'great' || e.grade === 'blorne'; });
     key.sort(function (x, y) { return (y.loss || 0) - (x.loss || 0) || x.ply - y.ply; });
     var worst = key.filter(function (e) { return e.grade === 'blunder' || e.grade === 'mistake'; }).slice(0, 3).sort(function (a2, b2) { return a2.ply - b2.ply; });
-    var best = key.filter(function (e) { return e.grade === 'brilliant' || e.grade === 'great'; }).slice(0, 2);
+    var best = key.filter(function (e) { return e.grade === 'blorne' || e.grade === 'brilliant' || e.grade === 'great'; }).slice(0, 2);
     var acc = accuracy(mine), todo = [];
     var tagN = {}; mine.forEach(function (e) { (e.tags || []).forEach(function (t) { tagN[t] = (tagN[t] || 0) + 1; }); });
     if ((tagN.hung || 0) >= 2) todo.push({ text: 'You left pieces hanging ' + tagN.hung + ' times. Before every move, ask: what does my move attack, and what does it leave undefended?', go: ['puzzles'] });
@@ -3841,7 +3907,7 @@ var Coach = (function (C) {
   return {
     insight: insight, report: report, summary: summary, words: words, winPct: winPct, moveAccuracy: moveAccuracy, accuracy: accuracy, GRADE_ORDER: GRADE_ORDER,
     NAME: NAME, PTS: PTS, seeSq: seeSq, hangingFor: hangingFor, hangText: hangText, describeMove: describeMove,
-    joinPhrases: joinPhrases, positionSafety: positionSafety, gradeMove: gradeMove, hintFor: hintFor, nullFen: nullFen,
+    joinPhrases: joinPhrases, positionSafety: positionSafety, gradeMove: gradeMove, blorneProbe: blorneProbe, blorneCandidate: blorneCandidate, hintFor: hintFor, nullFen: nullFen,
     scoreText: scoreText, GRADES: GRADES, cap: cap, a: a, PERSONA: PERSONA, remark: remark, greet: greet, standing: standing
   };
 })(typeof Chess !== 'undefined' ? Chess : require('./engine.js'));
@@ -4573,7 +4639,7 @@ BP.shake = function () { var el = this.el; el.classList.remove('shake'); void el
 
 /* Chess.com style move-rating badge on the corner of the destination square */
 var BADGES = {
-  brilliant: { c: '#1baca6', g: '!!' }, great: { c: '#5c8bb0', g: '!' }, best: { c: '#81b64c', g: 'star' },
+  blorne: { c: '#d44bf2', g: 'flip' }, brilliant: { c: '#1baca6', g: '!!' }, great: { c: '#5c8bb0', g: '!' }, best: { c: '#81b64c', g: 'star' },
   good: { c: '#95b776', g: 'check' }, book: { c: '#a88865', g: 'book' },
   inacc: { c: '#f0c030', g: '?!' }, mistake: { c: '#e58f2a', g: '?' }, blunder: { c: '#ca3431', g: '??' }
 };
@@ -4581,6 +4647,7 @@ function badgeSvg(key) {
   var b = BADGES[key]; if (!b) return '';
   var glyph;
   if (b.g === 'star') glyph = '<path d="M12 5.4l1.9 4.2 4.5.5-3.4 3.1.9 4.5L12 15.4l-3.9 2.3.9-4.5-3.4-3.1 4.5-.5z" fill="#fff"/>';
+  else if (b.g === 'flip') glyph = '<text x="12" y="17" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-weight="800" font-size="13" fill="#fff" transform="rotate(180 12 12)">!?</text>';
   else if (b.g === 'check') glyph = '<path d="M7.4 12.4l3 3 6.2-6.6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>';
   else if (b.g === 'book') glyph = '<path d="M6.2 7.4h4.6c.8 0 1.2.4 1.2 1v8.4c-.4-.5-.9-.7-1.5-.7H6.2zM17.8 7.4h-4.6c-.8 0-1.2.4-1.2 1v8.4c.4-.5.9-.7 1.5-.7h4.3z" fill="#fff"/>';
   else glyph = '<text x="12" y="' + (b.g.length > 1 ? 16.9 : 17) + '" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-weight="800" font-size="' + (b.g.length > 1 ? 13 : 15.5) + '" fill="#fff">' + b.g + '</text>';
@@ -5134,7 +5201,24 @@ var Games = {
   update: function (id, patch) { var l = Games.list(); l.forEach(function (g) { if (g.id === id) for (var k in patch) g[k] = patch[k]; }); store.set('games', l); }
 };
 
+/* The first Blorne is announced once, with a card. */
+function blorneReveal(san) {
+  var ov = h('div', { class: 'modal' }), reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function close() { ov.classList.add('out'); setTimeout(function () { ov.remove(); }, reduced ? 0 : 260); }
+  ov.appendChild(h('div', { class: 'blv-box' },
+    h('div', { class: 'blv-med', html: badgeSvg('blorne') }),
+    h('span', { class: 'eyebrow', text: 'Secret move found' }),
+    h('div', { class: 'blv-name', text: 'Blorne' }),
+    h('div', { class: 'blv-d', text: 'A move that made no sense, and was right. Nobody will see the consequences coming.' }),
+    san ? h('div', { class: 'blv-move', text: san }) : '',
+    h('button', { class: 'btn pri blv-go', text: 'Continue', onclick: close })));
+  ov.addEventListener('click', function (e) { if (e.target === ov) close(); });
+  document.body.appendChild(ov); sfx('good'); return ov;
+}
+
 var ACH = [
+  { id: 'blorne', t: 'Blorne', d: 'Play a move that made no sense, and was right.', i: 'star', secret: true, quiet: true, f: function () { return (ST.c.blorne || 0) >= 1; } },
+  { id: 'blorne_3', t: 'Unreadable', d: 'Play three Blorne moves.', i: 'star', secret: true, f: function () { return (ST.c.blorne || 0) >= 3; } },
   { id: 'court_first', t: 'Admitted to court', d: 'Beat any historical opponent from The Court.', i: 'shield', f: function () { return courtCount('all') + courtCount('yule') >= 1; } },
   { id: 'court_dukes', t: 'Fit to be a duke', d: 'Beat every Duke and Count in The Court.', i: 'crown', f: function () { return courtCount('dukes') >= courtTotal('dukes') && courtTotal('dukes') > 0; } },
   { id: 'court_all', t: 'Master of the Court', d: 'Beat all fifteen historical opponents.', i: 'trophy', f: function () { return courtCount('all') >= courtTotal('all') && courtTotal('all') > 0; } },
@@ -5210,10 +5294,18 @@ var Stats = {
   },
   bump: function (k, n) { ST.c[k] = (ST.c[k] || 0) + (n === undefined ? 1 : n); Stats.check(); saveStats(); },
   max: function (k, v) { if (v > (ST.c[k] || 0)) { ST.c[k] = v; Stats.check(); saveStats(); return true; } return false; },
+  /* A Blorne move was played. key is the position plus move, so the same one is never counted twice. */
+  blorne: function (key, san) {
+    ST.bl = ST.bl || {}; if (ST.bl[key]) return false; ST.bl[key] = 1;
+    var first = !ST.ach.blorne; Stats.bump('blorne');
+    if (first) setTimeout(function () { blorneReveal(san); }, 700);
+    else setTimeout(function () { toast('Blorne'); }, 500);
+    return true;
+  },
   check: function () {
     if (typeof Skins !== 'undefined') Skins.check();
     ACH.forEach(function (a) {
-      if (!ST.ach[a.id] && a.f()) { ST.ach[a.id] = Date.now(); setTimeout(function () { toast('Achievement unlocked · ' + a.t); sfx('good'); }, 600); }
+      if (!ST.ach[a.id] && a.f()) { ST.ach[a.id] = Date.now(); if (!a.quiet) setTimeout(function () { toast('Achievement unlocked · ' + a.t); sfx('good'); }, 600); }
     });
   },
   dailyPuzzle: function () {
@@ -7892,8 +7984,23 @@ function playScreen(root, cfg) {
     ply.evalW = white ? played.score : -played.score;
     st.evalW = ply.evalW; st.hasEval = true;
     if (g.grade === 'blunder' || g.grade === 'mistake') sfx('bad'); else if (g.grade === 'best' || g.grade === 'brilliant' || g.grade === 'great') sfx('good');
+    if (g.grade === 'blorne' && ply.by === 'u') Stats.blorne(ply.fenBefore.split(' ').slice(0, 4).join(' ') + ' ' + ply.uci, ply.san);
     renderEval(); renderCoach(); renderMoves(); renderBanner(); renderBadge(st.view === null ? st.plies.length : st.view);
+    if (ply.by === 'u' && !isBook && !tc.base) blorneLater(ply);
     return g;
+  }
+  /* A Blorne looks wrong at a shallow look, so the normal grade comes first and this second look may upgrade it. */
+  async function blorneLater(ply) {
+    try {
+      if (!K.blorneCandidate(ply.fenBefore, ply.uci, ply.grade && ply.grade.scoreBest)) return;
+      var J3 = await judge(ply, 5, 0); if (st.dead || !J3 || !J3.rm.length || J3.best.move !== ply.uci) return;
+      if (!K.blorneCandidate(ply.fenBefore, ply.uci, J3.best.score)) return;
+      var bl = await K.blorneProbe(engine.analyze, ply.fenBefore, ply.uci, J3.best, J3.rm); if (st.dead || !bl) return;
+      var g2 = K.gradeMove(ply.fenBefore, ply.uci, J3.best, J3.best, { second: J3.rm.length > 1 ? J3.rm[1].score : null, blorne: bl });
+      g2.ok = [ply.uci]; ply.grade = g2; ply.blorne = bl; ply.pv = J3.best.pv || ply.pv;
+      sfx('good'); renderCoach(); renderMoves(); renderBanner(); renderBadge(st.view === null ? st.plies.length : st.view);
+      Stats.blorne(ply.fenBefore.split(' ').slice(0, 4).join(' ') + ' ' + ply.uci, ply.san);
+    } catch (e) { console.error(e); }
   }
   async function analyzeAll() {
     if (st.analyzing) return;
@@ -9794,9 +9901,11 @@ function viewBoard(root, param) {
       engine.analyze(ply.fenBefore, { depth: 3, exactRoot: true }).then(function (res) {
         if (dead || st.cur - 1 !== i) return;
         var pl = res.rootMoves.filter(function (x) { return x.move === ply.uci; })[0] || { score: res.score };
-        var g = K.gradeMove(ply.fenBefore, ply.uci, res, { move: ply.uci, score: pl.score, pv: [] });
+        var g;
+        if (r.g === 'blorne' && r.bl) { var bs = { move: ply.uci, score: r.bl.score === undefined ? pl.score : r.bl.score, pv: [] }; g = K.gradeMove(ply.fenBefore, ply.uci, bs, bs, { blorne: r.bl }); }
+        else g = K.gradeMove(ply.fenBefore, ply.uci, res, { move: ply.uci, score: pl.score, pv: [] });
         g.lines.forEach(function (l) { holder.appendChild(h('div', { class: 'coachline' + (/^Tip:/.test(l) ? ' tip' : ''), text: l })); });
-        if (g.grade !== 'best' && g.bestUci !== ply.uci) holder.appendChild(h('div', { class: 'row', style: 'margin-top:6px' }, h('button', { class: 'btn sm', text: 'Show better move', onclick: function () { showBetter(i, g.bestUci); } })));
+        if (g.grade !== 'best' && g.grade !== 'blorne' && g.bestUci !== ply.uci) holder.appendChild(h('div', { class: 'row', style: 'margin-top:6px' }, h('button', { class: 'btn sm', text: 'Show better move', onclick: function () { showBetter(i, g.bestUci); } })));
       });
     }
   }
@@ -10031,20 +10140,28 @@ function viewBoard(root, param) {
       var pl = r.rootMoves.filter(function (x) { return x.move === ply.uci; })[0], ps = pl ? pl.score : r.score, sB = r.score, loss = clampCp(sB) - clampCp(ps);
       if (sB >= 700 && ps >= 700) loss = Math.min(loss, 20); if (sB <= -700 && ps <= -700) loss = 0; if (loss < 0) loss = 0;
       var white = ply.fenBefore.split(' ')[1] === 'w';
-      rv.push({ loss: loss, g: gradeKey(loss), e: white ? ps : -ps, b: r.move });
+      var ent = { loss: loss, g: gradeKey(loss), e: white ? ps : -ps, b: r.move };
+      if (isUserPly(i) && K.blorneCandidate(ply.fenBefore, ply.uci, r.score)) {
+        var bd = await engine.analyze(ply.fenBefore, { depth: 5, exactRoot: true }); if (dead) return;
+        if (bd.move === ply.uci) {
+          var bl = await K.blorneProbe(engine.analyze, ply.fenBefore, ply.uci, { move: bd.move, score: bd.score }, bd.rootMoves || []); if (dead) return;
+          if (bl) { ent.g = 'blorne'; ent.bl = bl; ent.loss = 0; Stats.blorne(ply.fenBefore.split(' ').slice(0, 4).join(' ') + ' ' + ply.uci, ply.san); }
+        }
+      }
+      rv.push(ent);
       st.prog = ' (' + (i + 1) + '/' + st.line.length + ')'; st.progPct = Math.round((i + 1) / st.line.length * 100);
       if (i % 3 === 0) { renderGraph(); renderCoach(); }
     }
     if (dead) return;
     st.rv = rv; st.running = false;
-    Games.update(game.id, { rv: rv.map(function (r) { return [Math.round(r.loss), r.g, Math.round(r.e), r.b]; }) });
+    Games.update(game.id, { rv: rv.map(function (r) { return r.bl ? [Math.round(r.loss), r.g, Math.round(r.e), r.b, r.bl] : [Math.round(r.loss), r.g, Math.round(r.e), r.b]; }) });
     renderAll();
   }
 
   if (game) {
     if (game.fen) startFen = game.fen;
     loadLine(game.sans); st.cur = st.line.length; board.setOrientation(game.color === 0 ? 'w' : 'b');
-    if (game.rv && game.rv.length === st.line.length) st.rv = game.rv.map(function (a) { return { loss: a[0], g: a[1], e: a[2], b: a[3] }; });
+    if (game.rv && game.rv.length === st.line.length) st.rv = game.rv.map(function (a) { return { loss: a[0], g: a[1], e: a[2], b: a[3], bl: a[4] }; });
   }
   drawBoard(); renderAll(); analyze();
   if (game && !st.rv) runReview();
@@ -10052,7 +10169,7 @@ function viewBoard(root, param) {
 }
 
 /* the version this build ships as; the release step bumps it with package.json */
-var KN_VERSION = '3.16.0';
+var KN_VERSION = '3.17.0';
 /* ---- Today, Progress, Train, Settings ---- */
 function miniBoard(fen, size) {
   var pos = new C.Position(fen), b = new BoardView({ orientation: pos.turn === 0 ? 'w' : 'b', coords: false });
@@ -10190,14 +10307,14 @@ function viewProgress(root) {
   svg += '</svg>';
   page.appendChild(h('div', { class: 'box' }, h('h3', null, h('span', { text: 'Activity' }), h('span', { class: 'muted', style: 'text-transform:none;letter-spacing:0;font-weight:500', text: 'Last ' + weeks + ' weeks' })), h('div', { class: 'heatwrap', html: svg })));
   // achievements
-  var got = ACH.filter(function (a) { return ST.ach[a.id]; }).length;
+  var shown = ACH.filter(function (a) { return !a.secret || ST.ach[a.id]; }), got = ACH.filter(function (a) { return ST.ach[a.id]; }).length;
   var grid = h('div', { class: 'ach-grid' });
-  ACH.forEach(function (a, i) {
+  shown.forEach(function (a, i) {
     var on = !!ST.ach[a.id];
     grid.appendChild(h('div', { class: 'ach' + (on ? ' on' : ''), style: 'animation-delay:' + i * 30 + 'ms' },
       h('div', { class: 'badge', html: icon(on ? a.i : 'lock', 20) }), h('div', null, h('b', { text: a.t }), h('div', { class: 'muted', text: a.d }))));
   });
-  page.appendChild(h('div', { class: 'box' }, h('h3', null, h('span', { text: 'Achievements' }), h('span', { class: 'muted', style: 'text-transform:none;letter-spacing:0;font-weight:500', text: got + ' / ' + ACH.length })), grid));
+  page.appendChild(h('div', { class: 'box' }, h('h3', null, h('span', { text: 'Achievements' }), h('span', { class: 'muted', style: 'text-transform:none;letter-spacing:0;font-weight:500', text: got + ' / ' + shown.length })), grid));
   // history
   var hist = h('div', { class: 'hist' });
   if (!gs.length) hist.appendChild(h('p', { class: 'muted', text: 'No games yet. Finish a game and it will show up here, ready to review with the engine.' }));
