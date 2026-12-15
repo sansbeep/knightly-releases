@@ -9831,7 +9831,7 @@ function viewBoard(root, param) {
 }
 
 /* the version this build ships as; the release step bumps it with package.json */
-var KN_VERSION = '3.15.0';
+var KN_VERSION = '3.15.1';
 /* ---- Today, Progress, Train, Settings ---- */
 function miniBoard(fen, size) {
   var pos = new C.Position(fen), b = new BoardView({ orientation: pos.turn === 0 ? 'w' : 'b', coords: false });
@@ -10237,12 +10237,12 @@ function viewSettings(root) {
     var traySw = sSwitch('Keep running in tray', true, function (on) { prefs.tray = on; N.setPrefs(prefs); });
     var launchSw = sSwitch('Launch at login', false, function (on) { prefs.launch = on; N.setPrefs(prefs); });
     Promise.resolve(N.getPrefs()).then(function (p) { prefs = p || prefs; launchSw.classList.toggle('on', !!prefs.launch); traySw.classList.toggle('on', !!prefs.tray); });
-    var upStatus = h('span'), upBtn = h('button', { class: 'btn sm' }), isMac = /Mac/i.test(navigator.platform || navigator.userAgent || '') && !/iPhone|iPad/i.test(navigator.userAgent || '');
+    var upStatus = h('span'), upBtn = h('button', { class: 'btn sm' }), upLink = h('a', { class: 'btn sm ghost', href: 'https://github.com/sansbeep/knightly-releases/releases/latest', target: '_blank', rel: 'noopener', text: 'Get installer' }), isMac = /Mac/i.test(navigator.platform || navigator.userAgent || '') && !/iPhone|iPad/i.test(navigator.userAgent || '');
     function paintUp() {
-      var u = UPD.s || {}; upBtn.onclick = null;
+      var u = UPD.s || {}; upBtn.onclick = null; upLink.style.display = u.state === 'error' || u.state === 'downloading' ? '' : 'none';
       if (u.state === 'ready') { upStatus.textContent = 'Knightly ' + u.version + ' is ready to install.'; upBtn.textContent = 'Restart now'; upBtn.className = 'btn pri sm'; upBtn.onclick = function () { N.installUpdate(); }; }
       else {
-        upStatus.textContent = u.state === 'checking' ? 'Checking for updates…' : u.state === 'downloading' ? 'Downloading ' + (u.version || 'the update') + '…' : u.state === 'error' ? (u.msg || 'Could not check.') : u.state === 'current' ? 'You are on the latest version.' : 'Knightly checks for updates each time it starts.';
+        upStatus.textContent = u.state === 'checking' ? 'Checking for updates…' : u.state === 'downloading' ? 'Downloading ' + (u.version || 'the update') + (u.pct ? ' · ' + u.pct + '%' : '…') : u.state === 'error' ? (u.msg || 'Could not check.') : u.state === 'current' ? 'You are on the latest version.' : 'Knightly checks for updates each time it starts.';
         upBtn.textContent = 'Check for updates'; upBtn.className = 'btn sm'; upBtn.onclick = function () { N.checkUpdate(); };
       }
     }
@@ -10250,7 +10250,7 @@ function viewSettings(root) {
     sects.push(['desktop', 'Desktop', sSect('desktop', 'Desktop app', 'Tray, start-up and updates for the installed app.', [
       sRow('Keep running in the tray', 'Closing the window keeps Knightly alive so reminders still arrive.', traySw),
       sRow('Launch at login', 'Start quietly in the tray when you sign in.', launchSw),
-      isMac ? h('div', { class: 'setrow macrow' }, h('div', { class: 'st' }, h('b', { text: 'Updating on Mac' })), macUpdatePanel()) : h('div', { class: 'setrow' }, h('div', { class: 'st' }, h('b', { text: 'Updates' }), upStatus), h('div', { class: 'sc' }, upBtn))
+      isMac ? h('div', { class: 'setrow macrow' }, h('div', { class: 'st' }, h('b', { text: 'Updating on Mac' })), macUpdatePanel()) : h('div', { class: 'setrow' }, h('div', { class: 'st' }, h('b', { text: 'Updates' }), upStatus), h('div', { class: 'sc' }, upBtn, upLink))
     ])]);
   } else {
     sects.push(['desktop', 'Desktop', sSect('desktop', 'Desktop app', null, [sRow('Get the desktop app', 'The downloadable version works offline, lives in your system tray and sends real notifications even when the window is closed. You are using the web version.', null)])]);
@@ -13159,7 +13159,7 @@ function setupUpdateBanner(N) {
     var u = UPD.s; el.textContent = '';
     el.classList.toggle('show', u.state === 'ready' || u.state === 'downloading');
     if (u.state === 'ready') el.append(h('div', null, h('b', { text: 'Knightly ' + u.version + ' is ready' }), h('span', { text: 'Restart to finish updating. Your progress is kept.' })), h('button', { class: 'btn pri sm', text: 'Restart now', onclick: function () { N.installUpdate(); } }));
-    else if (u.state === 'downloading') el.append(h('div', null, h('b', { text: 'Downloading Knightly ' + (u.version || '') }), h('span', { text: 'It will ask you to restart when it is ready.' })));
+    else if (u.state === 'downloading') el.append(h('div', null, h('b', { text: 'Downloading Knightly ' + (u.version || '') + (u.pct ? ' · ' + u.pct + '%' : '') }), h('span', { text: 'It will ask you to restart when it is ready.' })));
     UPD.subs.forEach(function (f) { try { f(); } catch (e) { } });
   }
   UPD.paint = paint;

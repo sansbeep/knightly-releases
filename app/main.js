@@ -27,21 +27,35 @@ function installUpdate() {
     } catch (e) { app.exit(0); }
   }, 6000);
 }
-function checkNow() { if (!updater) { pushUpdate({ state: 'none', msg: 'Updates are managed by your system.' }); return; } try { pushUpdate({ state: 'checking', msg: '' }); updater.checkForUpdates().catch((e) => { logUpdate('check failed: ' + (e && e.message)); pushUpdate({ state: 'error', msg: 'Could not check for updates.' }); }); } catch (e) { } }
+/* a download that goes quiet for two minutes is reported instead of sitting on "Downloading" forever */
+let dlTimer = null;
+function armWatch() { clearTimeout(dlTimer); dlTimer = setTimeout(() => { if (upd.state === 'downloading') { logUpdate('download stalled'); pushUpdate({ state: 'error', msg: 'The download stalled. Press Check for updates to retry, or get the installer from the releases page.' }); } }, 120000); }
+function runCheck() {
+  return updater.checkForUpdates().then((r) => {
+    if (!r) { if (upd.state === 'checking') pushUpdate({ state: 'current', msg: 'You are on the latest version.' }); return; }
+    const v = r.updateInfo && r.updateInfo.version;
+    if (!v || v === app.getVersion()) { if (upd.state === 'checking') pushUpdate({ state: 'current', msg: 'You are on the latest version.' }); return; }
+    if (r.downloadPromise) r.downloadPromise.then(() => { clearTimeout(dlTimer); if (upd.state !== 'ready') { logUpdate('download finished ' + v); updateVersion = v; pushUpdate({ state: 'ready', version: v, pct: 0, msg: '' }); } }).catch((e) => { clearTimeout(dlTimer); logUpdate('download failed: ' + (e && e.message)); pushUpdate({ state: 'error', msg: 'The download failed. Press Check for updates to retry, or get the installer from the releases page.' }); });
+  });
+}
+function checkNow() { if (!updater) { pushUpdate({ state: 'none', msg: 'Updates are managed by your system.' }); return; } try { pushUpdate({ state: 'checking', msg: '' }); runCheck().catch((e) => { logUpdate('check failed: ' + (e && e.message)); pushUpdate({ state: 'error', msg: 'Could not check for updates.' }); }); } catch (e) { } }
 function setupUpdates() {
   if (!app.isPackaged || process.platform === 'darwin') return; /* Mac auto-update needs a signed app */
   try { updater = require('electron-updater').autoUpdater; } catch (e) { return; }
   updater.autoDownload = true;
   updater.autoInstallOnAppQuit = true;
+  updater.disableDifferentialDownload = true; /* one plain download is more reliable than ranged requests against GitHub */
+  updater.logger = { info: (m) => logUpdate('i ' + m), warn: (m) => logUpdate('w ' + m), error: (m) => logUpdate('e ' + m), debug: () => { } };
   updater.on('error', (e) => { logUpdate('error: ' + (e && e.message)); pushUpdate({ state: 'error', msg: 'The update hit a problem. It will try again.' }); });
-  updater.on('update-available', (info) => { logUpdate('available ' + info.version); pushUpdate({ state: 'downloading', version: info.version, msg: '' }); });
+  updater.on('update-available', (info) => { logUpdate('available ' + info.version); pushUpdate({ state: 'downloading', version: info.version, pct: 0, msg: '' }); armWatch(); });
+  updater.on('download-progress', (p) => { pushUpdate({ state: 'downloading', pct: Math.round(p.percent || 0), msg: '' }); armWatch(); });
   updater.on('update-not-available', () => { if (upd.state === 'checking') pushUpdate({ state: 'current', msg: 'You are on the latest version.' }); });
   updater.on('update-downloaded', (info) => {
     logUpdate('downloaded ' + info.version);
-    updateVersion = info.version; pushUpdate({ state: 'ready', version: info.version, msg: '' });
+    clearTimeout(dlTimer); updateVersion = info.version; pushUpdate({ state: 'ready', version: info.version, pct: 0, msg: '' });
     notify('Knightly ' + info.version + ' is ready', 'Open Knightly and press Restart now to finish updating. Your progress is kept.', 'update');
   });
-  const check = () => { try { updater.checkForUpdates().catch(() => { }); } catch (e) { } };
+  const check = () => { if (upd.state === 'downloading' || upd.state === 'ready') return; try { runCheck().catch(() => { }); } catch (e) { } };
   setTimeout(check, 4000);
   setInterval(check, 6 * 60 * 60 * 1000);
 }

@@ -46,6 +46,10 @@ Update later with `brew upgrade --cask knightly`. If Homebrew says the tap is no
 2. Make it executable: `chmod +x Knightly-*.AppImage`
 3. Run it: `./Knightly-*.AppImage` (or double-click it in your file manager).
 
+## What's new in 3.15.1
+
+- **Updates no longer sit on "Downloading" with no way out.** The download now shows a percentage, reports if it stalls or fails, and a Get installer button opens the releases page. Updates use one plain download instead of partial ones, which is more reliable on GitHub.
+
 ## What's new in 3.15
 
 - **Cleaner premoves.** Set one move while it is your opponent's turn. It shows as two tinted squares and plays the moment it is yours, if it is still legal. Click the square or press Esc to cancel.
