@@ -46,6 +46,18 @@ Update later with `brew upgrade --cask knightly`. If Homebrew says the tap is no
 2. Make it executable: `chmod +x Knightly-*.AppImage`
 3. Run it: `./Knightly-*.AppImage` (or double-click it in your file manager).
 
+## What's new in 3.16
+
+- **Online is built around playing.** The Play tab opens with one Play now button that joins an open game or posts yours, with filters, a rating range and an optional note under More options. Open games from everyone show below, then live games to watch and your recent games.
+- **Presence.** Set yourself Available, Away or Do not disturb, with a short status message. Friends see it next to your name.
+- **Real rematches.** Rematch is one click, and if both players press it at once they get one game.
+- **Events.** Run a friends tournament with a shared standings table, or make a club to see who is around, post club-only games and chat.
+- **Friends.** A weekly friends board, an activity feed with friends' results and invites, and a shared game link or code that opens any game in Board.
+- **Spectator chat** on live games, readable by the players.
+- **More openings.** 36 more lines and a short note for every opening, now 133 in all.
+- **A simpler rank card** with a progress ring and animated name and Elo.
+- **Mac updates are one click.** Knightly downloads the new version, swaps itself in and relaunches. If your copy sits somewhere it cannot write, it shows you the new one to drag in. The Homebrew steps are still there under "Update by hand".
+
 ## What's new in 3.15.1
 
 - **Updates no longer sit on "Downloading" with no way out.** The download now shows a percentage, reports if it stalls or fails, and a Get installer button opens the releases page. Updates use one plain download instead of partial ones, which is more reliable on GitHub.

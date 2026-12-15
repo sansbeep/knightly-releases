@@ -1,5 +1,6 @@
 'use strict';
-const { app, BrowserWindow, Tray, Menu, Notification, ipcMain, nativeImage, shell } = require('electron');
+const { app, BrowserWindow, Tray, Menu, Notification, ipcMain, nativeImage, shell, net } = require('electron');
+const { spawn, execFile } = require('child_process');
 const path = require('path');
 const fs = require('fs');
 
@@ -12,6 +13,7 @@ let updater = null, updateVersion = null, upd = { state: 'idle', version: null, 
 function logUpdate(m) { try { fs.appendFileSync(path.join(app.getPath('userData'), 'update.log'), new Date().toISOString() + ' ' + m + '\n'); } catch (e) { } }
 function pushUpdate(p) { upd = Object.assign(upd, p); refreshTray(); try { if (win && !win.isDestroyed()) win.webContents.send('update', upd); } catch (e) { } }
 function installUpdate() {
+  if (process.platform === 'darwin') return macInstall();
   if (!updater || !updateVersion) return;
   logUpdate('install requested for ' + updateVersion);
   quitting = true;
@@ -27,6 +29,66 @@ function installUpdate() {
     } catch (e) { app.exit(0); }
   }, 6000);
 }
+
+/* ---- Mac: the app is unsigned, so Squirrel cannot update it. Do the same job by hand: fetch the zip from the latest GitHub release
+   (a download made by the app itself carries no quarantine flag), unpack it, then swap the bundle after Knightly quits and reopen it. ---- */
+let macNew = null;
+const cmpV = (a, b) => { a = String(a).split('.').map(Number); b = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) { const d = (a[i] || 0) - (b[i] || 0); if (d) return d; } return 0; };
+const appBundle = () => path.resolve(app.getPath('exe'), '..', '..', '..');
+function macWritable() { try { fs.accessSync(path.dirname(appBundle()), fs.constants.W_OK); return !/AppTranslocation|^\/Volumes\//.test(appBundle()); } catch (e) { return false; } }
+async function macCheck(silent) {
+  if (upd.state === 'downloading' || upd.state === 'ready') return;
+  try {
+    if (!silent) pushUpdate({ state: 'checking', msg: '' });
+    const r = await net.fetch('https://api.github.com/repos/sansbeep/knightly-releases/releases/latest', { headers: { Accept: 'application/vnd.github+json' } });
+    if (!r.ok) throw new Error('github ' + r.status);
+    const j = await r.json(), ver = String(j.tag_name || '').replace(/^v/, '');
+    if (!/^\d+\.\d+\.\d+$/.test(ver)) throw new Error('bad tag ' + j.tag_name);
+    if (cmpV(ver, app.getVersion()) <= 0) { if (!silent) pushUpdate({ state: 'current', msg: 'You are on the latest version.' }); return; }
+    const arm = process.arch === 'arm64', assets = j.assets || [];
+    const a = assets.find((x) => arm ? /arm64-mac\.zip$/.test(x.name) : /-mac\.zip$/.test(x.name) && !/arm64/.test(x.name));
+    if (!a) throw new Error('no zip for ' + process.arch);
+    logUpdate('mac update ' + ver + ' ' + a.name);
+    await macDownload(ver, a);
+  } catch (e) { logUpdate('mac check failed: ' + (e && e.message)); if (!silent || upd.state === 'downloading') pushUpdate({ state: 'error', msg: 'Could not update just now. Press Check for updates to retry, or get the installer from the releases page.' }); }
+}
+async function macDownload(ver, asset) {
+  const dir = path.join(app.getPath('userData'), 'mac-update'); fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
+  const zip = path.join(dir, 'k.zip');
+  pushUpdate({ state: 'downloading', version: ver, pct: 0, msg: '' }); armWatch();
+  const r = await net.fetch(asset.browser_download_url);
+  if (!r.ok || !r.body) throw new Error('download ' + r.status);
+  const total = Number(asset.size) || Number(r.headers.get('content-length')) || 0;
+  let got = 0; const out = fs.createWriteStream(zip), reader = r.body.getReader();
+  for (;;) {
+    const { done, value } = await reader.read(); if (done) break;
+    got += value.length; if (!out.write(Buffer.from(value))) await new Promise((ok) => out.once('drain', ok));
+    if (total) pushUpdate({ state: 'downloading', pct: Math.min(99, Math.round(got / total * 100)), msg: '' }); armWatch();
+  }
+  await new Promise((ok, no) => { out.end(); out.on('finish', ok); out.on('error', no); });
+  logUpdate('mac downloaded ' + got + ' bytes');
+  await new Promise((ok, no) => execFile('/usr/bin/ditto', ['-x', '-k', zip, path.join(dir, 'x')], (e) => e ? no(e) : ok()));
+  const found = fs.readdirSync(path.join(dir, 'x')).find((n) => /\.app$/.test(n)); if (!found) throw new Error('no app in zip');
+  macNew = path.join(dir, 'x', found); updateVersion = ver; clearTimeout(dlTimer);
+  pushUpdate({ state: 'ready', version: ver, pct: 0, msg: '' });
+  notify('Knightly ' + ver + ' is ready', 'Open Knightly and press Restart now to finish updating. Your progress is kept.', 'update');
+}
+function macInstall() {
+  if (!macNew || !fs.existsSync(macNew)) { pushUpdate({ state: 'error', msg: 'The update file is missing. Press Check for updates to fetch it again.' }); return; }
+  const dest = appBundle();
+  if (!macWritable()) { logUpdate('mac install: not writable, showing in Finder'); shell.showItemInFolder(macNew); pushUpdate({ state: 'error', msg: 'Knightly cannot replace itself from here. Drag the new Knightly onto Applications.' }); return; }
+  const sh = path.join(path.dirname(macNew), 'swap.sh');
+  fs.writeFileSync(sh, ['#!/bin/bash', 'APP="$1"; NEW="$2"; PID="$3"',
+    'for i in $(seq 1 100); do kill -0 "$PID" 2>/dev/null || break; sleep 0.2; done',
+    'rm -rf "$APP.old"', 'if mv "$APP" "$APP.old"; then',
+    '  if mv "$NEW" "$APP"; then rm -rf "$APP.old"; else mv "$APP.old" "$APP"; fi',
+    'fi', 'xattr -cr "$APP" 2>/dev/null', 'codesign --force --deep --sign - "$APP" >/dev/null 2>&1', 'open "$APP"', ''].join('\n'), { mode: 0o755 });
+  logUpdate('mac install: swapping ' + dest);
+  quitting = true;
+  try { spawn('/bin/bash', [sh, dest, macNew, String(process.pid)], { detached: true, stdio: 'ignore' }).unref(); } catch (e) { logUpdate('spawn failed ' + e.message); quitting = false; return; }
+  try { if (tray) { tray.destroy(); tray = null; } } catch (e) { }
+  app.quit();
+}
 /* a download that goes quiet for two minutes is reported instead of sitting on "Downloading" forever */
 let dlTimer = null;
 function armWatch() { clearTimeout(dlTimer); dlTimer = setTimeout(() => { if (upd.state === 'downloading') { logUpdate('download stalled'); pushUpdate({ state: 'error', msg: 'The download stalled. Press Check for updates to retry, or get the installer from the releases page.' }); } }, 120000); }
@@ -38,9 +100,10 @@ function runCheck() {
     if (r.downloadPromise) r.downloadPromise.then(() => { clearTimeout(dlTimer); if (upd.state !== 'ready') { logUpdate('download finished ' + v); updateVersion = v; pushUpdate({ state: 'ready', version: v, pct: 0, msg: '' }); } }).catch((e) => { clearTimeout(dlTimer); logUpdate('download failed: ' + (e && e.message)); pushUpdate({ state: 'error', msg: 'The download failed. Press Check for updates to retry, or get the installer from the releases page.' }); });
   });
 }
-function checkNow() { if (!updater) { pushUpdate({ state: 'none', msg: 'Updates are managed by your system.' }); return; } try { pushUpdate({ state: 'checking', msg: '' }); runCheck().catch((e) => { logUpdate('check failed: ' + (e && e.message)); pushUpdate({ state: 'error', msg: 'Could not check for updates.' }); }); } catch (e) { } }
+function checkNow() { if (process.platform === 'darwin') { if (app.isPackaged) macCheck(false); else pushUpdate({ state: 'none', msg: 'Updates are managed by your system.' }); return; } if (!updater) { pushUpdate({ state: 'none', msg: 'Updates are managed by your system.' }); return; } try { pushUpdate({ state: 'checking', msg: '' }); runCheck().catch((e) => { logUpdate('check failed: ' + (e && e.message)); pushUpdate({ state: 'error', msg: 'Could not check for updates.' }); }); } catch (e) { } }
 function setupUpdates() {
-  if (!app.isPackaged || process.platform === 'darwin') return; /* Mac auto-update needs a signed app */
+  if (process.platform === 'darwin') { if (app.isPackaged) { setTimeout(() => macCheck(true), 4000); setInterval(() => macCheck(true), 6 * 60 * 60 * 1000); } return; }
+  if (!app.isPackaged) return;
   try { updater = require('electron-updater').autoUpdater; } catch (e) { return; }
   updater.autoDownload = true;
   updater.autoInstallOnAppQuit = true;

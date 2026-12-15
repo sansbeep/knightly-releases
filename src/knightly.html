@@ -1316,6 +1316,11 @@ main .setup.tabfx>*{animation:tabin .36s var(--ease) backwards;animation-delay:c
 @media (prefers-reduced-motion:reduce){.seg.pill.slide::before,main .setup.tabfx>*{animation:none}}
 /* Mac update panel in Settings */
 .setrow.macrow{display:block}
+.macmore>summary{cursor:pointer;font-size:13px;color:var(--muted);list-style:none;padding:2px 0}
+.macmore>summary::-webkit-details-marker{display:none}
+.macmore>summary::after{content:'  +'}
+.macmore[open]>summary::after{content:'  -'}
+.macmore[open]>summary{margin-bottom:14px}
 .macup{display:flex;flex-direction:column;gap:18px}
 .macstep{display:flex;flex-direction:column;gap:8px}
 .macstep b{font-size:14px}
@@ -1601,6 +1606,113 @@ a.btn{text-decoration:none}
 .edsb em{font-style:normal;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgb(126,224,181);font-weight:700}
 .edsave{display:flex;gap:8px;margin-top:12px;align-items:center}
 .edsave .field{flex:1;min-width:0}
+
+/* Rank hero, third pass: simpler, progress ring around the emblem, staggered entrance */
+.rhero::before{display:none}
+.rhero{gap:34px;padding:30px 36px}
+.rh-medal{width:auto;gap:16px}
+.rh-em{width:150px;height:150px;border:0;background:none;border-radius:0;display:grid;place-items:center;animation:none;cursor:pointer}
+.rh-em::after{display:none}
+.rh-ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.rh-ring circle{fill:none;stroke-width:3}
+.rg-t{stroke:rgba(var(--rk),.16)}
+.rg-p{stroke:rgb(var(--rk));stroke-linecap:round;stroke-dasharray:var(--c);stroke-dashoffset:var(--c)}
+.rhero.go .rg-p{animation:rgdraw 1.3s cubic-bezier(.2,.7,.2,1) .15s forwards}
+.rh-sv{width:50%;height:50%;fill:rgb(var(--rk));opacity:0}
+.rhero.go .rh-sv{animation:rgem .7s var(--ease) .1s forwards,rgfloat 6s ease-in-out 1s infinite}
+.rh-name{display:inline-flex;font-size:58px}
+.rh-ch{display:inline-block;opacity:0}
+.rhero.go .rh-ch{animation:rgch .55s var(--ease) calc(.12s + var(--i,0) * 40ms) forwards}
+.rhero .eyebrow,.rhero .rh-gist,.rhero .rh-next,.rhero .rh-act,.rhero .rh-elo{opacity:0}
+.rhero.go .eyebrow,.rhero.go .rh-gist,.rhero.go .rh-next,.rhero.go .rh-act,.rhero.go .rh-elo{animation:rgup .5s var(--ease) forwards}
+.rhero.go .rh-elo{animation-delay:.3s}.rhero.go .rh-gist{animation-delay:.4s}.rhero.go .rh-next{animation-delay:.5s}.rhero.go .rh-act{animation-delay:.6s}
+.rhero .rh-pips i{animation:none;opacity:0}
+.rhero.go .rh-pips i{animation:rhpip .4s var(--ease) forwards;animation-delay:calc(.7s + var(--d,0) * .12s)}
+.rh-next{margin-top:12px;font-size:14px;color:var(--dim)}
+.rh-next b{color:var(--text);font-weight:600;font-variant-numeric:tabular-nums}
+.rh-gist{margin-top:10px}
+@keyframes rgdraw{to{stroke-dashoffset:var(--off)}}
+@keyframes rgem{from{opacity:0;transform:scale(.7) rotate(-8deg)}to{opacity:1;transform:none}}
+@keyframes rgfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes rgch{from{opacity:0;transform:translateY(.4em)}to{opacity:1;transform:none}}
+@keyframes rgup{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.rhero.none .rh-em{border:1px dashed rgba(var(--rk),.5);border-radius:50%;width:132px;height:132px}
+.rhero.none .rh-ring{display:none}
+@media(max-width:700px){.rhero{padding:24px 22px;gap:20px}.rh-em{width:104px;height:104px}.rh-name{font-size:42px}}
+@media(prefers-reduced-motion:reduce){.rhero .rg-p{stroke-dashoffset:var(--off)!important;animation:none!important}.rh-sv,.rh-ch,.rhero .eyebrow,.rhero .rh-gist,.rhero .rh-next,.rhero .rh-act,.rhero .rh-elo,.rhero .rh-pips i{opacity:1!important;animation:none!important}}
+.rh-em .rh-ring{width:100%;height:100%}
+.rh-em .rh-sv{width:48%;height:48%}
+
+/* 3.16 Online: play first, presence, events */
+.presrow{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:flex-end;margin:16px 0 2px}
+.presrow .grow{flex:1;min-width:200px}
+.plab{display:block;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.lbl2{font-size:12px;font-weight:600;color:var(--dim);margin-bottom:7px}
+.presrow .field{padding:9px 12px}
+.accdet{margin-top:14px;border-top:1px solid var(--line)}
+.accdet>summary{list-style:none;cursor:pointer;padding:12px 0 8px;color:var(--dim);font-size:13.5px;display:flex;align-items:center;justify-content:space-between;transition:color .2s}
+.accdet>summary::-webkit-details-marker{display:none}
+.accdet>summary::after{content:"+";font-size:16px;line-height:1;color:var(--dim)}
+.accdet[open]>summary{color:var(--text)}
+.accdet[open]>summary::after{content:"\2212"}
+.accdet>summary:hover{color:var(--text)}
+.accdet>.box{border:0;background:none;padding:0;margin-top:4px}
+.accdet .plist{margin-top:6px}
+.moreopt{margin-top:14px}
+.qplay .btn.big{padding:13px 26px;font-size:15.5px;border-radius:14px}
+.searching .seksec{font-variant-numeric:tabular-nums}
+.seekf{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 12px}
+.seknote,.chalnote{font-size:12.5px;color:var(--muted);font-style:italic;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chalnote{margin:6px 0 12px;font-size:14px;white-space:normal}
+.gres{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none;background:var(--panel3);color:var(--muted)}
+.gres.w{background:rgba(126,224,181,.14);color:var(--good)}
+.gres.l{background:rgba(224,120,110,.14);color:var(--bad)}
+.cdot.dnd{background:var(--bad);animation:none}
+.feedl{display:flex;flex-direction:column;gap:2px}
+.frow{display:flex;justify-content:space-between;gap:12px;padding:8px 10px;border-radius:10px;font-size:13.5px}
+.frow:nth-child(odd){background:var(--panel2)}
+.frow .muted{flex:none;font-size:12px}
+.gn{font-variant-numeric:tabular-nums;font-weight:600;color:var(--dim)}
+.gn.up{color:var(--good)}.gn.dn{color:var(--bad)}
+.lbrow{grid-template-columns:30px minmax(0,1fr) auto auto auto}
+.lbrow .rt{font-variant-numeric:tabular-nums;color:var(--muted)}
+.evcard{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:12px;background:var(--panel2)}
+.evh{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%}
+button.evh{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0;text-align:left}
+button.evh b{flex:1}
+.evh .chev{width:18px;text-align:center;color:var(--dim);font-size:16px}
+.evm{margin:4px 0 12px;font-size:12.5px}
+.evinv{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 14px;border:1px solid rgba(217,179,106,.4);border-radius:12px;margin-top:12px}
+.evinv>div:first-child{display:flex;flex-direction:column;min-width:0}
+.evcard .clist{max-height:170px;min-height:48px;overflow:auto;display:flex;flex-direction:column;gap:5px;background:var(--panel);border-radius:12px;padding:10px}
+.cmsg.res span{background:none;padding:2px 0;color:var(--dim);font-size:12.5px;max-width:100%}
+.mrk{width:22px;flex:none;color:var(--dim);font-variant-numeric:tabular-nums;font-size:13px;text-align:center}
+.ol-tabs button{position:relative}
+.tbn{display:inline-flex;align-items:center;justify-content:center;min-width:17px;height:17px;padding:0 5px;margin-left:7px;border-radius:99px;background:var(--accent);color:var(--accent-ink);font-family:inherit;font-size:11px;font-weight:700;line-height:1;font-style:normal;position:relative;top:-1px;animation:pop .3s var(--ease)}
+.tbn.sub{background:var(--panel3);color:var(--muted)}
+.chat .quick{display:flex;gap:6px;flex-wrap:wrap}
+.chat .quick .btn{padding:5px 11px;font-size:12.5px}
+.lbseg{margin:2px 0 10px}
+.others{margin-top:0;border-top:0}
+.others>summary{padding:2px 0}
+.ol-link{padding:2px 4px}
+.box .row:has(>.field)>.btn{min-width:92px;justify-content:center}
+.ol-one>.box,.ol-one>div>.box,.ol-grid .col>.box{margin:0!important}
+.ol-grid .col>div>.box{margin:0}
+.searching .pulse{margin-left:6px}
+.ol-tabs button{white-space:nowrap}
+.searching{flex-wrap:wrap}
+.searching b{flex:1 1 170px}
+.qplay .btn,.presrow .seg button{white-space:nowrap}
+@media(max-width:560px){
+  .ol-tabs button{padding-left:6px;padding-right:6px}
+  .tbn{margin-left:4px;padding:0 4px;min-width:16px;height:16px}
+  .presrow>div:first-child{width:100%}
+  .presrow .seg{display:flex}
+  .presrow .seg button{flex:1;padding-left:6px;padding-right:6px}
+  .evcard{padding:12px 12px}
+  .evinv{padding:10px 12px}
+}
 
 </style>
 </head>
@@ -4798,25 +4910,29 @@ function rankModal(r) {
 function rankHero(r, o) {
   o = o || {};
   if (o.unrated) {
-    return h('div', { class: 'rhero none', style: '--rk:190,196,208' },
+    return h('div', { class: 'rhero none go', style: '--rk:190,196,208' },
       h('div', { class: 'rh-medal' }, h('div', { class: 'rh-em', html: '<svg viewBox="0 0 512 512" aria-hidden="true">' + RANK_ICONS.pawn + '</svg>' })),
       h('div', { class: 'rh-t' }, h('span', { class: 'eyebrow', text: o.caption || 'Your rank' }), h('b', { class: 'rh-name', text: 'Not ranked yet' }),
         h('p', { class: 'muted rh-mean', text: o.unrated }), h('div', { class: 'rh-act' }, h('button', { class: 'btn sm', text: 'See all ranks', onclick: function () { rankModal(null); } }))));
   }
-  var k = rankOf(r), inf = RANK_INFO[k.id];
-  return h('div', { class: 'rhero', style: '--rk:' + k.rgb },
-    h('div', { class: 'rh-medal' },
-      h('div', { class: 'rh-em', html: '<svg viewBox="0 0 512 512" aria-hidden="true">' + RANK_ICONS[k.id] + '</svg>' }),
+  var k = rankOf(r), inf = RANK_INFO[k.id], C = 2 * Math.PI * 74, pct = k.solo ? 100 : Math.max(3, k.pct);
+  var eloB = h('b', { text: String(k.rating) });
+  var ring = '<svg class="rh-ring" viewBox="0 0 160 160" aria-hidden="true"><circle class="rg-t" cx="80" cy="80" r="74"/><circle class="rg-p" cx="80" cy="80" r="74" style="--c:' + C.toFixed(1) + ';--off:' + (C * (1 - pct / 100)).toFixed(1) + '"/></svg>';
+  var root = h('div', { class: 'rhero', style: '--rk:' + k.rgb },
+    h('div', { class: 'rh-medal', title: 'Play the animation again' },
+      h('div', { class: 'rh-em', html: ring + '<svg class="rh-sv" viewBox="0 0 512 512" aria-hidden="true">' + RANK_ICONS[k.id] + '</svg>' }),
       k.solo ? '' : h('div', { class: 'rh-pips', title: 'Division ' + ROMAN[k.sub] + ' of III' }, [0, 1, 2].map(function (n) { return h('i', { class: n <= k.sub ? 'on' : '', style: '--d:' + n }); }))),
     h('div', { class: 'rh-t' },
       h('span', { class: 'eyebrow', text: o.caption || 'Your rank' }),
-      h('div', { class: 'rh-line' }, h('b', { class: 'rh-name', text: k.label }), h('span', { class: 'rh-elo' }, h('b', { text: String(k.rating) }), h('span', { text: 'Elo' }))),
+      h('div', { class: 'rh-line' }, h('b', { class: 'rh-name' }, k.label.split('').map(function (ch, n) { return h('span', { class: 'rh-ch', style: '--i:' + n, text: ch === ' ' ? ' ' : ch }); })), h('span', { class: 'rh-elo' }, eloB, h('span', { text: 'Elo' }))),
       h('div', { class: 'rh-gist', text: inf.gist + (o.provisional ? ' · provisional' : '') }),
-      k.solo ? h('div', { class: 'muted', style: 'margin-top:12px', text: 'You are at the top of the ladder.' }) : h('div', { class: 'rh-prog' },
-        h('div', { class: 'rkc-bar' }, h('i', { style: 'width:' + Math.max(4, k.pct) + '%' })),
-        h('div', { class: 'rh-next' }, h('span', { text: k.to + ' points to ' + k.next }), h('span', { text: k.next }))),
-      h('p', { class: 'muted rh-mean', text: inf.text }),
+      h('div', { class: 'rh-next' }, k.solo ? h('span', { text: 'The top of the ladder' }) : h('span', null, h('b', { text: String(k.to) }), ' to ' + k.next)),
       h('div', { class: 'rh-act' }, h('button', { class: 'btn sm', text: 'See all ranks', onclick: function () { rankModal(r); } }), o.extra || '')));
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function play() { root.classList.remove('go'); void root.offsetWidth; root.classList.add('go'); if (!calm) countTo(eloB, Math.round(k.rating * 0.55), k.rating, 1100); }
+  root.firstChild.addEventListener('click', play);
+  setTimeout(function () { if (root.isConnected) play(); }, 30);
+  return root;
 }
 /* a larger card: emblem, name and progress towards the next division */
 function rankCard(r, caption) {
@@ -5863,7 +5979,44 @@ var BOOK_DATA = [
   'A00|Polish Opening|w|b4/ e5 Bb2 Bxb4 Bxe5 Nf6 Nf3 O-O e3 d6 Bb2 Nc6',
   'A00|Grob Opening|w|g4/ d5 Bg2 Bxg4 c4 c6 cxd5 cxd5 Qb3 Bxe2 Nxe2 Nc6',
   'A06|Zukertort Opening|w|Nf3 d5/ g3 c5 Bg2 Nc6 O-O e5 d3 Nf6 Nbd2 Be7',
-  'A20|English Opening: Reversed Sicilian|w|c4 e5/ Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6 e4 Nge7 Nge2 O-O'
+  'A20|English Opening: Reversed Sicilian|w|c4 e5/ Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6 e4 Nge7 Nge2 O-O',
+  // --- more lines: traps, gambits and main-line systems ---
+  'D00|Jobava London System|w|d4 d5 Nc3 Nf6 Bf4/ e6 Nf3 Bd6 Bg3 O-O',
+  'D00|Stonewall Attack|w|d4 d5 e3 Nf6 Bd3 e6/ f4 c5 c3 Nc6 Nd2 Bd6',
+  'A46|Torre Attack|w|d4 Nf6 Nf3 e6 Bg5 c5/ e3 Be7 Nbd2 b6 Bd3 Bb7',
+  'C45|Scotch Game: Mieses Variation|w|e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6/ Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4 Ba6',
+  'B41|Sicilian Defense: Kan Variation|b|e4 c5 Nf3 e6 d4 cxd4/ Nxd4 a6 Bd3 Nf6 O-O Qc7',
+  'B45|Sicilian Defense: Four Knights Variation|b|e4 c5 Nf3 Nc6 d4 cxd4/ Nxd4 Nf6 Nc3 e6 Ndb5 Bb4',
+  'B23|Sicilian Defense: Grand Prix Attack|w|e4 c5 Nc3 Nc6 f4 g6/ Nf3 Bg7 Bc4 e6 f5 Nge7',
+  'B51|Sicilian Defense: Moscow Variation|w|e4 c5 Nf3 d6 Bb5+/ Bd7 Bxd7+ Qxd7 c4 Nc6',
+  'B20|Sicilian Defense: Wing Gambit|w|e4 c5 b4 cxb4 a3/ d5 exd5 Qxd5 Nf3 e5',
+  'B17|Caro-Kann Defense: Karpov Variation|b|e4 c6 d4 d5 Nc3 dxe4/ Nxe4 Nd7 Nf3 Ngf6 Nxf6+ Nxf6',
+  'B10|Caro-Kann Defense: Two Knights Attack|w|e4 c6 Nc3 d5 Nf3 Bg4/ h3 Bxf3 Qxf3 e6 d3 Nf6',
+  'B09|Pirc Defense: Austrian Attack|w|e4 d6 d4 Nf6 Nc3 g6/ f4 Bg7 Nf3 O-O Bd3 Na6',
+  'B01|Scandinavian Defense: Modern Variation|b|e4 d5 exd5 Nf6 d4 Nxd5/ Nf3 g6 Be2 Bg7 O-O O-O',
+  'B03|Alekhine\'s Defense: Four Pawns Attack|w|e4 Nf6 e5 Nd5 d4 d6/ c4 Nb6 f4 dxe5 fxe5 Nc6',
+  'B00|Owen\'s Defense|b|e4 b6 d4 Bb7 Bd3/ Nf6 Qe2 e6 Nf3 c5',
+  'B00|St. George Defense|b|e4 a6 d4 b5 Nf3/ Bb7 Bd3 Nf6 Qe2 e6',
+  'B00|Nimzowitsch Defense|b|e4 Nc6 Nf3 d6 d4/ Nf6 Nc3 Bg4 Be2 e6',
+  'C11|French Defense: Rubinstein Variation|b|e4 e6 d4 d5 Nc3 dxe4/ Nxe4 Nd7 Nf3 Ngf6 Nxf6+ Nxf6',
+  'D35|Queen\'s Gambit Declined: Exchange Variation|w|d4 d5 c4 e6 Nc3 Nf6/ cxd5 exd5 Bg5 Be7 e3 O-O',
+  'D58|Queen\'s Gambit Declined: Tartakower Variation|b|d4 d5 c4 e6 Nc3 Nf6 Bg5/ Be7 e3 O-O Nf3 h6 Bh4 b6',
+  'D07|Chigorin Defense|b|d4 d5 c4 Nc6 Nc3/ Nf6 Bg5 dxc4 e3 e5',
+  'E40|Nimzo-Indian Defense: Rubinstein Variation|b|d4 Nf6 c4 e6 Nc3 Bb4/ e3 O-O Bd3 d5 Nf3 c5',
+  'E32|Nimzo-Indian Defense: Classical Variation|b|d4 Nf6 c4 e6 Nc3 Bb4/ Qc2 O-O a3 Bxc3+ Qxc3 b6',
+  'E92|King\'s Indian Defense: Classical Variation|b|d4 Nf6 c4 g6 Nc3 Bg7/ e4 d6 Nf3 O-O Be2 e5',
+  'D85|Grunfeld Defense: Exchange Variation|b|d4 Nf6 c4 g6 Nc3 d5/ cxd5 Nxd5 e4 Nxc3 bxc3 Bg7',
+  'A87|Dutch Defense: Leningrad Variation|b|d4 f5 g3 Nf6 Bg2 g6/ Nf3 Bg7 O-O O-O c4 d6',
+  'A53|Old Indian Defense|b|d4 Nf6 c4 d6 Nc3 Nbd7/ e4 e5 Nf3 Be7 Be2 O-O',
+  'C29|Vienna Gambit|w|e4 e5 Nc3 Nf6 f4 d5/ fxe5 Nxe4 Nf3 Be7 d4 O-O',
+  'C89|Ruy Lopez: Marshall Attack|b|e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6/ O-O Be7 Re1 b5 Bb3 O-O c3 d5',
+  'C63|Ruy Lopez: Schliemann Defense|b|e4 e5 Nf3 Nc6 Bb5 f5/ Nc3 fxe4 Nxe4 d5 Nxe5 dxe4',
+  'C62|Ruy Lopez: Steinitz Defense|b|e4 e5 Nf3 Nc6 Bb5 d6/ d4 Bd7 Nc3 Nf6 O-O Be7',
+  'C54|Italian Game: Moller Attack|w|e4 e5 Nf3 Nc6 Bc4 Bc5 c3/ Nf6 d4 exd4 cxd4 Bb4+ Nc3 Nxe4',
+  'C55|Italian Game: Max Lange Attack|w|e4 e5 Nf3 Nc6 Bc4 Nf6 d4 exd4/ O-O Bc5 e5 d5 exf6 dxc4 Re1+ Be6',
+  'C44|Goring Gambit|w|e4 e5 Nf3 Nc6 d4 exd4/ c3 dxc3 Nxc3 Nf6 Bc4 Bb4',
+  'A00|Dunst Opening|w|Nc3 d5 e4 d4/ Nce2 e5 Ng3 g6',
+  'A00|Orangutan Opening|w|b4 e5 Bb2 Bxb4/ Bxe5 Nf6 Nf3 O-O',
 ];
 
 var Book = (function () {
@@ -8783,7 +8936,75 @@ var OPEN_META = {
   'King\'s Indian Attack': { level: 'Beginner', blurb: 'A setup you can play against almost anything: Nf3, g3, Bg2, O-O, d3.', ideas: ['Play the same setup against many defences', 'Castle early', 'Break with e4 at the right moment'], notes: { 3: 'Fianchetto with g3, ready for the bishop on g2.' } },
   'Bird Opening': { level: 'Intermediate', blurb: 'Take control of e5 with f4 and aim for a kingside attack.', ideas: ['f4 takes control of e5', 'Develop Nf3, e3 and Be2', 'Avoid weakening the king'], notes: { 1: 'The Bird: take e5 with the f-pawn.' } },
   'Nimzo-Larsen Attack': { level: 'Intermediate', blurb: 'The bishop goes to b2 and pressures the center from a distance.', ideas: ['Fianchetto with b3 and Bb2', 'Pressure e5 from afar', 'Take Black out of known theory'], notes: { 1: 'b3 prepares the long diagonal for the bishop.' } },
-  'Grob Opening': { level: 'Intermediate', tag: 'trap', blurb: 'Meet with surprise: g4! can lead to tricks if Black is careless.', ideas: ['g4 grabs space on the kingside', 'The bishop on g2 targets b7', 'Risky: it only works with careful play'], notes: { 1: 'The Grob: a surprising flank pawn move.' } }
+  'Grob Opening': { level: 'Intermediate', tag: 'trap', blurb: 'Meet with surprise: g4! can lead to tricks if Black is careless.', ideas: ['g4 grabs space on the kingside', 'The bishop on g2 targets b7', 'Risky: it only works with careful play'], notes: { 1: 'The Grob: a surprising flank pawn move.' } },
+  /* added in 3.16 */
+  'Italian Game': { level: 'Beginner', blurb: 'The oldest way to open: bishop to c4, aim at f7, build a big center.', ideas: ['Bc4 points at f7, Black\'s weakest square', 'Play c3 and d4 to take the center', 'Castle early, then attack'] },
+  'Italian Game: Giuoco Pianissimo': { level: 'Beginner', blurb: 'The "very quiet game": slow, solid and full of long-term plans.', ideas: ['Play d3 instead of rushing d4', 'Bring the knight to f1, then g3', 'Keep tension and wait for the right break'] },
+  'Italian Game: Two Knights Defense': { level: 'Intermediate', blurb: 'Black counterattacks at once with ...Nf6 instead of defending.', ideas: ['Develop with threats', 'Watch for Ng5 ideas against f7', 'Be ready for sharp play'] },
+  'Two Knights: Traxler-safe Na5 line': { level: 'Intermediate', blurb: 'A safer reply to Ng5: kick the bishop and keep your extra center pawn.', ideas: ['Play ...Na5 to chase the bishop', 'Return the pawn if needed for safe development', 'Avoid the wild Traxler lines'] },
+  'Ruy Lopez': { level: 'Intermediate', blurb: 'The "Spanish": pressure the knight that guards e5 and play for a long game.', ideas: ['Bb5 pressures Nc6, which guards e5', 'Build with c3 and d4', 'Slow plans beat quick tricks here'] },
+  'King\'s Gambit Declined: Classical': { level: 'Intermediate', blurb: 'Decline the pawn with ...Bc5 and hit back in the center.', ideas: ['Develop the bishop to c5, eyeing f2', 'Play ...Nf6 and ...d6 solidly', 'Counterpunch when White overreaches'] },
+  'Center Game': { level: 'Beginner', blurb: 'Open the center immediately and bring the queen out.', ideas: ['Trade pawns in the center with d4', 'Qxd4 centralizes the queen', 'Black gains time with Nc6, so be careful'] },
+  'Bishop\'s Opening': { level: 'Beginner', blurb: 'Bishop first. It keeps options open and avoids heavy theory.', ideas: ['Bc4 aims at f7 right away', 'Delay the knight move', 'Transpose into familiar structures'] },
+  'Latvian Gambit': { level: 'Advanced', tag: 'gambit', blurb: 'A wild Black gambit: defend nothing and attack everything.', ideas: ['...f5 strikes at once', 'Accept messy positions', 'Know the theory or you will get hurt'] },
+  'Elephant Gambit': { level: 'Intermediate', tag: 'gambit', blurb: 'Black offers the e-pawn with ...d5 for quick activity.', ideas: ['Hit the center immediately', 'Develop quickly to make up the pawn', 'Beware of simple tactics against it'] },
+  'Wayward Queen Attack': { level: 'Beginner', tag: 'trap', blurb: 'A quick queen trip. Easy to meet if you develop calmly.', ideas: ['Qh5 eyes f7 and e5', 'Develop with tempo against the queen', 'Do not panic, just play ...g6 and ...Nf6'] },
+  'Najdorf: Bg5 main line': { level: 'Advanced', blurb: 'The sharpest Najdorf line, loaded with theory.', ideas: ['Bg5 pins the knight to the queen', 'Play ...e6 and ...Be7 to hold', 'Rich tactics for both sides'] },
+  'Najdorf: Be2 Opocensky': { level: 'Advanced', blurb: 'A calm Najdorf setup where White keeps things flexible.', ideas: ['Be2 and O-O are simple', 'Black pushes ...e5 for space', 'Aim for a long maneuvering game'] },
+  'Sicilian Defense: Classical Variation': { level: 'Intermediate', blurb: 'A flexible Sicilian where Black develops naturally.', ideas: ['...Nc6 and ...d6 are easy to play', 'Castle and then break with ...d5', 'Good if you like quiet counterplay'] },
+  'Sicilian Defense: Scheveningen': { level: 'Advanced', blurb: 'A compact Black setup. Solid on the surface, sharp underneath.', ideas: ['Pawns on d6 and e6 shield the center', 'Keep pieces flexible', 'Watch for the Keres Attack with g4'] },
+  'French Defense: Classical Variation': { level: 'Intermediate', blurb: 'Develop with ...Nf6 and fight for the center the traditional way.', ideas: ['...Nf6 hits e4 straight away', 'Meet e5 by retreating the knight', 'Strike back with ...c5'] },
+  'French Defense: Tarrasch Variation': { level: 'Intermediate', blurb: 'Nd2 avoids the Winawer pin and keeps a solid center.', ideas: ['Nd2 protects e4 without blocking c3', 'Often leads to isolated pawns', 'Know the pawn structure'] },
+  'French Defense: Exchange Variation': { level: 'Beginner', blurb: 'Symmetrical and simple. Good for avoiding theory.', ideas: ['Trade the center pawns', 'Develop pieces and look for small edges', 'Great for learning pawn structure'] },
+  'Caro-Kann Defense: Classical Variation': { level: 'Intermediate', blurb: 'Get the bishop out before ...e6. Very solid.', ideas: ['...Bf5 comes out before the pawn chain closes', 'Play ...e6 and ...Nf6 to finish development', 'Counter in the center with ...c5 later'] },
+  'Semi-Slav Defense': { level: 'Advanced', blurb: 'A rich, double-edged system: solid but full of tactics.', ideas: ['...c6 and ...e6 build a tough center', 'Break with ...dxc4 and ...b5', 'The Meran and Botvinnik lines are sharp'] },
+  'Tarrasch Defense': { level: 'Intermediate', blurb: 'Accept an isolated pawn in return for active pieces.', ideas: ['...c5 hits the center at once', 'Use the open lines for piece play', 'Isolated d-pawn can be strong or weak'] },
+  'Albin Countergambit': { level: 'Intermediate', tag: 'gambit', blurb: 'Black sacrifices a pawn for a space-grabbing d4 pawn.', ideas: ['...e5 strikes at the queen\'s gambit', 'The d4 pawn cramps White', 'Watch for the Lasker trap with ...Nge7'] },
+  'London System': { level: 'Beginner', blurb: 'A simple setup you can play against almost anything.', ideas: ['Bf4 comes out before e3', 'Build with Nf3, e3, Bd3 and c3', 'Castle and then play on the kingside or center'] },
+  'King\'s Indian: Samisch Variation': { level: 'Advanced', blurb: 'White plays f3 to build a huge center and attack.', ideas: ['f3 supports e4 and prepares Be3', 'Often heads for opposite-side attacks', 'Black replies with ...c5 or ...e5'] },
+  'Bogo-Indian Defense': { level: 'Intermediate', blurb: 'A calm cousin of the Nimzo that avoids the pin on c3.', ideas: ['...Bb4+ checks the king', 'Trade bishops for a solid game', 'A good fit if you like safety'] },
+  'Benoni Defense': { level: 'Advanced', blurb: 'Sharp play: Black trades pawn structure for activity.', ideas: ['...c5 hits d4', 'Use the half-open e- and g-files', 'Expect very different pawn islands'] },
+  'Englund Gambit': { level: 'Beginner', tag: 'trap', blurb: 'A cheeky early gambit with plenty of traps.', ideas: ['...e5 offers a pawn at once', 'Get a lead in development', 'Know the Englund queen trap'] },
+  'English Opening: Symmetrical Variation': { level: 'Intermediate', blurb: 'Copy White\'s flank pawn and keep the game balanced.', ideas: ['Mirror the c-pawn push', 'Develop quickly and control d4/d5', 'Look for small structural edges'] },
+  'Polish Opening': { level: 'Beginner', blurb: 'The Sokolsky: b4 grabs space on the flank.', ideas: ['b4 builds space on the queenside', 'Bishop on b2 aims at the long diagonal', 'Fun and unusual'] },
+  'Zukertort Opening': { level: 'Beginner', blurb: 'Knight first. Flexible, safe and easy to understand.', ideas: ['Nf3 keeps every plan open', 'Often transposes to Reti or Queen\'s Pawn games', 'Castle and then pick a plan'] },
+  'English Opening: Reversed Sicilian': { level: 'Intermediate', blurb: 'White plays a Sicilian with an extra tempo.', ideas: ['Meet ...e5 with Nc3 and g3', 'Fianchetto the king bishop', 'Play on the queenside with b4 and Rb1'] },
+  'Jobava London System': { level: 'Intermediate', blurb: 'The sharper London: Nc3 and Bf4 aim at a quick attack.', ideas: ['Nb5 can threaten the c7 pawn', 'Build with e3 and Nf3', 'Good against ...d5 setups'] },
+  'Stonewall Attack': { level: 'Beginner', blurb: 'A solid pawn wall on d4, c3, e3 and f4, with a kingside attack.', ideas: ['Place pawns on c3, d4, e3, f4', 'Aim the bishop at h7', 'Look for Ne5 outposts'] },
+  'Torre Attack': { level: 'Intermediate', blurb: 'Bg5 against the Indian setups. Simple and flexible.', ideas: ['Pin the knight early', 'Play e3, Nbd2 and c3', 'Keep a solid pawn structure'] },
+  'Scotch Game: Mieses Variation': { level: 'Intermediate', blurb: 'Seize space with e5 and chase the knight.', ideas: ['e5 gains central space', 'Qe2 and c4 add pressure', 'Black can aim at the weak pawns'] },
+  'Sicilian Defense: Kan Variation': { level: 'Intermediate', blurb: 'Hold back the d-pawn and keep a flexible Sicilian setup.', ideas: ['...a6 stops Nb5', '...Qc7 builds the structure', 'Plan ...Nc6 and ...b5'] },
+  'Sicilian Defense: Four Knights Variation': { level: 'Intermediate', blurb: 'All four knights out, with plenty of tension.', ideas: ['Both sides develop quickly', 'Ndb5 can threaten d6', 'Black pins on b4'] },
+  'Sicilian Defense: Grand Prix Attack': { level: 'Intermediate', blurb: 'Attack with f4 and Bc4 right from the start.', ideas: ['Play f4 early', 'Develop with Nf3 and Bc4', 'Aim for a quick kingside attack'] },
+  'Sicilian Defense: Moscow Variation': { level: 'Beginner', blurb: 'Trade bishops and reach a calm Sicilian.', ideas: ['Check on b5 and trade', 'Play c4 for a Maroczy bind', 'Slow and sound'] },
+  'Sicilian Defense: Wing Gambit': { level: 'Intermediate', tag: 'gambit', blurb: 'Give a pawn on the wing to grab the center.', ideas: ['b4 deflects the c-pawn', 'Play a3 and e5 after', 'Quick development matters most'] },
+  'Caro-Kann Defense: Karpov Variation': { level: 'Intermediate', blurb: 'A sturdy way to meet the classical lines.', ideas: ['...Nd7 develops without blocking', 'Trade knights and aim for a safe position', 'Good for solid play'] },
+  'Caro-Kann Defense: Two Knights Attack': { level: 'Beginner', blurb: 'White develops quickly and avoids the main lines.', ideas: ['Play Nc3 and Nf3 quickly', 'Meet ...Bg4 with h3', 'Aim for a simple, solid position'] },
+  'Pirc Defense: Austrian Attack': { level: 'Advanced', blurb: 'White grabs space with f4. Sharp and ambitious.', ideas: ['f4 builds a huge center', 'Black strikes with ...c5 or ...e5', 'Know the tactics'] },
+  'Scandinavian Defense: Modern Variation': { level: 'Beginner', blurb: 'Recapture with the knight and keep the queen safe.', ideas: ['...Nf6 hits d5 and gains time', 'Fianchetto with ...g6 and ...Bg7', 'Castle and play solidly'] },
+  'Alekhine\'s Defense: Four Pawns Attack': { level: 'Advanced', blurb: 'White grabs the center with four pawns in a row.', ideas: ['e4, d4, c4 and f4 take space', 'Black attacks the center from behind', 'Sharp and double-edged'] },
+  'Owen\'s Defense': { level: 'Beginner', blurb: 'An offbeat fianchetto defense. Easy to understand.', ideas: ['...b6 and ...Bb7 hit the center', 'Keep the pawns flexible', 'Good for surprising your opponent'] },
+  'St. George Defense': { level: 'Beginner', blurb: 'A quirky queenside defense with ...a6 and ...b5.', ideas: ['...a6 and ...b5 gain space', 'The bishop aims at e4', 'Avoid being overextended'] },
+  'Nimzowitsch Defense': { level: 'Intermediate', blurb: 'Knight to c6: pressure the center from the side.', ideas: ['Play ...Nc6 and ...d6', 'Keep options open', 'Challenge e4 later'] },
+  'French Defense: Rubinstein Variation': { level: 'Intermediate', blurb: 'Trade in the center and keep solid.', ideas: ['...dxe4 trades the center pawn', 'Play ...Nd7 and ...Ngf6', 'Get a safe but flexible position'] },
+  'Queen\'s Gambit Declined: Exchange Variation': { level: 'Beginner', blurb: 'Trade the c-pawn for d-pawn and play for a minority attack.', ideas: ['cxd5 changes the structure', 'Bishop to g5 pins the knight', 'Plan b4 and b5 against Black\'s pawns'] },
+  'Queen\'s Gambit Declined: Tartakower Variation': { level: 'Advanced', blurb: 'A flexible defense where Black plays ...b6.', ideas: ['...h6 asks the bishop a question', '...b6 solves the c8 bishop', 'Aim for ...c5 and ...Bb7'] },
+  'Chigorin Defense': { level: 'Intermediate', blurb: 'Develop the knight on c6 and fight for the center with pieces.', ideas: ['...Nc6 hits d4', 'Often trades pawns for activity', 'Expect unorthodox play'] },
+  'Nimzo-Indian Defense: Rubinstein Variation': { level: 'Advanced', blurb: 'e3 for a solid structure and flexible development.', ideas: ['...d5 and ...c5 hit back', 'Keep bishops active', 'Standard in master play'] },
+  'Nimzo-Indian Defense: Classical Variation': { level: 'Advanced', blurb: 'Qc2 avoids doubled pawns on c3 but gives up time.', ideas: ['Qc2 and a3 hit the bishop', 'Black trades on c3', 'Keep pieces active'] },
+  'King\'s Indian Defense: Classical Variation': { level: 'Advanced', blurb: 'The main line of the King\'s Indian: Black attacks later.', ideas: ['Play ...e5 to strike the center', 'Build for ...Nc6 and ...Nd7', 'Attack the white king with ...f5'] },
+  'Grunfeld Defense: Exchange Variation': { level: 'Advanced', blurb: 'Black allows a big center, then attacks it.', ideas: ['...Nxd5 and ...Nxc3 give White the center', 'The bishop on g7 hits d4', 'Black strikes with ...c5'] },
+  'Dutch Defense: Leningrad Variation': { level: 'Advanced', blurb: 'Fianchetto with ...g6 and an aggressive kingside plan.', ideas: ['...f5 grabs e4', 'The bishop on g7 is strong', 'Plan ...c6 and ...Qe8'] },
+  'Old Indian Defense': { level: 'Intermediate', blurb: 'A solid but flexible way to meet d4.', ideas: ['...d6 and ...Nbd7 build quietly', '...e5 fights the center', 'Keep a compact structure'] },
+  'Vienna Gambit': { level: 'Intermediate', tag: 'gambit', blurb: 'Offer the f-pawn after developing the knight.', ideas: ['f4 breaks open the center', 'Accept the pawn if Black takes', 'Play Nf3 and d4 afterwards'] },
+  'Ruy Lopez: Marshall Attack': { level: 'Advanced', tag: 'gambit', blurb: 'Black gives a pawn for a ferocious attack.', ideas: ['...d5 breaks the center', 'Aim pieces at White\'s king', 'Know the main lines well'] },
+  'Ruy Lopez: Schliemann Defense': { level: 'Advanced', tag: 'gambit', blurb: 'An early counterattack with ...f5. Very sharp.', ideas: ['...f5 hits e4 at once', 'Accept messy positions', 'Prepare by studying tactics'] },
+  'Ruy Lopez: Steinitz Defense': { level: 'Beginner', blurb: 'Defend e5 with ...d6. Old-fashioned but solid.', ideas: ['Play ...d6 and ...Nf6', 'Get the bishop to e7', 'Castle and play ...exd4 later'] },
+  'Italian Game: Moller Attack': { level: 'Advanced', tag: 'trap', blurb: 'White opens the center at once for a swift attack.', ideas: ['d4 and cxd4 break open the center', 'Watch for ...Nxe4 sacrifices', 'Know the tactics after Nc3'] },
+  'Italian Game: Max Lange Attack': { level: 'Advanced', tag: 'gambit', blurb: 'A thrilling tactical melee with both kings exposed.', ideas: ['Castle and then push e5', 'Black counterattacks with ...d5', 'Both sides can fall for tricks'] },
+  'Goring Gambit': { level: 'Intermediate', tag: 'gambit', blurb: 'Offer a pawn or two for a strong lead in development.', ideas: ['c3 invites ...dxc3', 'Develop with Nxc3 and Bc4', 'Aim at f7'] },
+  'Dunst Opening': { level: 'Intermediate', blurb: 'A quirky Nc3 start. Easy to play, hard to prepare for.', ideas: ['Nc3 and e4 take the center', 'Play Nce2 if needed', 'Keep the position flexible'] },
+  'Orangutan Opening': { level: 'Beginner', tag: 'gambit', blurb: 'A fun b4 gambit with the bishop on the long diagonal.', ideas: ['b4 is a pawn gambit', 'Bishop takes e5 if Black allows', 'Develop with Nf3 and castle'] },
 };
 
 var OPEN_CATS = [
@@ -9831,7 +10052,7 @@ function viewBoard(root, param) {
 }
 
 /* the version this build ships as; the release step bumps it with package.json */
-var KN_VERSION = '3.15.1';
+var KN_VERSION = '3.16.0';
 /* ---- Today, Progress, Train, Settings ---- */
 function miniBoard(fen, size) {
   var pos = new C.Position(fen), b = new BoardView({ orientation: pos.turn === 0 ? 'w' : 'b', coords: false });
@@ -10250,7 +10471,8 @@ function viewSettings(root) {
     sects.push(['desktop', 'Desktop', sSect('desktop', 'Desktop app', 'Tray, start-up and updates for the installed app.', [
       sRow('Keep running in the tray', 'Closing the window keeps Knightly alive so reminders still arrive.', traySw),
       sRow('Launch at login', 'Start quietly in the tray when you sign in.', launchSw),
-      isMac ? h('div', { class: 'setrow macrow' }, h('div', { class: 'st' }, h('b', { text: 'Updating on Mac' })), macUpdatePanel()) : h('div', { class: 'setrow' }, h('div', { class: 'st' }, h('b', { text: 'Updates' }), upStatus), h('div', { class: 'sc' }, upBtn, upLink))
+      h('div', { class: 'setrow' }, h('div', { class: 'st' }, h('b', { text: 'Updates' }), upStatus), h('div', { class: 'sc' }, upBtn, upLink)),
+      isMac ? h('details', { class: 'setrow macrow macmore' }, h('summary', { text: 'Update by hand instead' }), macUpdatePanel()) : h('span', { style: 'display:none' })
     ])]);
   } else {
     sects.push(['desktop', 'Desktop', sSect('desktop', 'Desktop app', null, [sRow('Get the desktop app', 'The downloadable version works offline, lives in your system tray and sends real notifications even when the window is closed. You are using the web version.', null)])]);
@@ -10481,7 +10703,8 @@ var BROKERS = {
   mosquitto: { name: 'Mosquitto public', url: 'wss://test.mosquitto.org:8081' },
   custom: { name: 'Your own broker', url: '' }
 };
-var NCFG = store.get('net', { broker: 'hivemq', url: '', user: '', pass: '', friendsOnly: false, hidden: false, auto: false, spectate: true });
+var NCFG = store.get('net', { broker: 'hivemq', url: '', user: '', pass: '', friendsOnly: false, hidden: false, auto: false, spectate: true, pm: 'online', sm: '', shareRes: true });
+if (NCFG.shareRes === undefined) NCFG.shareRes = true; if (!NCFG.pm) NCFG.pm = 'online';
 function saveNet() { store.set('net', NCFG); }
 var TCS = [{ id: '1+0', label: '1 min' }, { id: '3+0', label: '3 min' }, { id: '3+2', label: '3 + 2' }, { id: '5+0', label: '5 min' }, { id: '5+3', label: '5 + 3' }, { id: '10+0', label: '10 min' }, { id: '15+10', label: '15 + 10' }, { id: '30+0', label: '30 min' }, { id: '0', label: 'No clock' }];
 function tcLabel(id) { var f = TCS.filter(function (t) { return t.id === id; })[0]; if (f) return f.label; var m = /^(\d+)\+(\d+)$/.exec(id || ''); return m ? (+m[2] ? m[1] + ' + ' + m[2] : m[1] + ' min') : 'No clock'; }
@@ -10498,7 +10721,7 @@ function OG(init) {
   this.clocks = [t.base, t.base]; this.turnT = Date.now(); this.startTs = Date.now();
   this.over = false; this.end = null; this.lastSeen = Date.now(); this.lastSent = Date.now();
   this.drawOut = -1; this.drawIn = -1; this.verified = false; this.recorded = false;
-  this.rated = init.rated !== false; this.chat = []; this.muted = false; this.chatAt = 0; this.unread = 0; this.tbOut = -1; this.tbIn = -1; this.tbK = 0; this.tbDenied = false;
+  this.rated = init.rated !== false; this.ev = init.ev || ''; this.chat = []; this.muted = false; this.chatAt = 0; this.unread = 0; this.tbOut = -1; this.tbIn = -1; this.tbK = 0; this.tbDenied = false;
 }
 OG.prototype.sideName = function (side) { return side === this.color ? Acct.name() : nameOf(this.opp.handle, this.opp.id); };
 OG.prototype.myTurn = function () { return !this.over && this.pos.turn === this.color; };
@@ -10740,6 +10963,7 @@ var Net = {
     Net.c.subscribe([Net.T('lobby/+')], { qos: 0 });
     Net.c.subscribe(Net.T('inbox/' + id), { qos: 1 });
     Net.resume();
+    if (typeof Soc !== 'undefined') Soc.resub();
     Object.keys(Net.sent).forEach(function (g) { Net.c.subscribe(Net.T('game/' + g), { qos: 1 }); });
     Net.publishPresence();
     clearInterval(Net.timers.hb); clearInterval(Net.timers.tick);
@@ -10764,6 +10988,10 @@ var Net = {
     if (NCFG.hidden) { try { Net.c.publish(Net.T('lobby/' + Acct.id()), '', { qos: 0, retain: true }); } catch (e) { } return Promise.resolve(); }
     var st = Net.active && !Net.active.over ? 'busy' : Net.seek ? 'seek' : 'open';
     var pr = { t: 'pres', pub: Acct.rec.pub, h: Acct.rec.handle, r: Acct.rec.rating, st: st, tc: Net.seek, ra: Net.seekRated ? 1 : 0 };
+    var pmode = NCFG.pm === 'dnd' ? 'dnd' : (NCFG.pm === 'away' || Net.autoAway) ? 'away' : ''; if (pmode) pr.pm = pmode;
+    if (NCFG.sm) pr.sm = String(NCFG.sm).slice(0, 30);
+    if (Net.seek) { if (Net.seekNote) pr.nt = Net.seekNote; if (Net.seekBand) pr.rb = Net.seekBand; if (Net.seekClub) pr.sc = Net.seekClub; }
+    if (typeof Soc !== 'undefined') { var cl = Soc.clubCodes(); if (cl.length) pr.cl = cl; }
     var avk = typeof avKey === 'function' ? avKey(Acct.rec.av) : ''; if (avk) pr.av = avk;
     if (st === 'busy' && NCFG.spectate !== false && !Net.active.priv) { pr.g = Net.active.gid; pr.gc = Net.active.color; pr.gt = Net.active.tc; pr.gr = Net.active.rated ? 1 : 0; }
     return Net.pub(Net.T('lobby/' + Acct.id()), pr, { qos: 0, retain: true });
@@ -10809,19 +11037,26 @@ var Net = {
       var wasSeen = Net.players[m.from] && (Date.now() - Net.players[m.from].seen < 150000);
       Net.players[m.from] = { id: m.from, pub: pub, handle: cleanHandle(m.h), r: Math.max(100, Math.min(3500, +m.r || 1200)), st: ['open', 'seek', 'busy'].indexOf(m.st) >= 0 ? m.st : 'open', tc: String(m.tc || ''), ra: m.ra !== 0, av: (typeof avParse === 'function' && avParse(m.av)) ? String(m.av) : '', seen: Date.now() - Math.max(0, age) };
       var pl = Net.players[m.from]; pl.g = /^[0-9a-f]{16}$/.test(m.g || '') ? m.g : ''; pl.gc = m.gc === 1 ? 1 : 0; pl.gt = String(m.gt || '').slice(0, 8); pl.gr = m.gr !== 0;
-      Net.noteRating(pl);
-      if (!wasSeen && Acct.isFriend(m.from) && age < 60000 && Date.now() - (Net.connectedAt || 0) > 6000 && !Net.friendPing[m.from]) { Net.friendPing[m.from] = 1; setTimeout(function () { delete Net.friendPing[m.from]; }, 600000); Net.emit('toast', pl.handle + ' is online'); Net.alert(pl.handle + ' is online', 'Your friend is on Knightly. Open the lobby to challenge them.'); }
+      pl.pm = m.pm === 'away' || m.pm === 'dnd' ? m.pm : ''; pl.sm = String(m.sm || '').replace(/[\u0000-\u001f\u007f<>]/g, ' ').slice(0, 30); pl.nt = cleanChat(m.nt).slice(0, 40); pl.rb = Math.max(0, Math.min(2000, +m.rb || 0));
+      pl.sc = /^[0-9a-f]{8}$/.test(m.sc || '') ? m.sc : ''; pl.cl = Array.isArray(m.cl) ? m.cl.filter(function (c) { return /^[0-9a-f]{8}$/.test(c); }).slice(0, 4) : [];
+      Net.noteRating(pl); if (typeof Soc !== 'undefined') Soc.noteClubs(pl);
+      if (!wasSeen && Acct.isFriend(m.from) && age < 60000 && Date.now() - (Net.connectedAt || 0) > 6000 && !Net.friendPing[m.from]) { Net.friendPing[m.from] = 1; setTimeout(function () { delete Net.friendPing[m.from]; }, 600000); Net.emit('toast', pl.handle + ' is online'); if (typeof Soc !== 'undefined') Soc.feed(pl.handle + ' is online', 'on', m.from); Net.alert(pl.handle + ' is online', 'Your friend is on Knightly. Open the lobby to challenge them.'); }
       Net.emit('players'); Net.matchmake();
     } else if (kind === 'inbox') {
       if (Acct.isBlocked(m.from)) return;
       if (m.t === 'chal') Net.onChallenge(m, pub, age);
-      else if (m.t === 'dec') { if (Net.sent[m.gid]) { var h2 = Net.sent[m.gid].handle; Net.dropSent(m.gid); Net.emit('toast', (h2 || 'Your opponent') + ' ' + (m.why === 'busy' ? 'is in another game.' : 'declined.')); } }
+      else if (m.t === 'dec') { if (Net.sent[m.gid]) { var h2 = Net.sent[m.gid].handle; Net.dropSent(m.gid); Net.emit('toast', (h2 || 'Your opponent') + ' ' + (m.why === 'busy' ? 'is in another game.' : m.why === 'dnd' ? 'is not taking challenges right now.' : 'declined.')); } }
       else if (m.t === 'fr') {
         if (age > 600000) return;
-        if (Acct.isFriend(m.from)) { var was = Acct.rec.friends[m.from].m; Acct.setMutual(m.from); if (!was) { Net.friendReq(m.from); Net.emit('toast', nameOf(m.h, m.from) + ' and you are now friends.'); } Net.emit('friends'); }
-        else { var fi = Net.frIn(); if (Object.keys(fi).length > 30) return; fi[m.from] = { h: cleanHandle(m.h), ts: Date.now() }; store.set('frin', fi); Net.emit('frreq', { id: m.from, handle: cleanHandle(m.h) }); Net.emit('friends'); }
+        if (Acct.isFriend(m.from)) { var was = Acct.rec.friends[m.from].m; Acct.setMutual(m.from); if (!was) { Net.friendReq(m.from); Net.emit('toast', nameOf(m.h, m.from) + ' and you are now friends.'); if (typeof Soc !== 'undefined') Soc.feed(nameOf(m.h, m.from) + ' and you are now friends', 'fr', m.from); } Net.emit('friends'); }
+        else { var fi = Net.frIn(); if (Object.keys(fi).length > 30) return; fi[m.from] = { h: cleanHandle(m.h), ts: Date.now() }; store.set('frin', fi); if (typeof Soc !== 'undefined') Soc.feed(cleanHandle(m.h) + ' sent you a friend request', 'frq', m.from); Net.emit('frreq', { id: m.from, handle: cleanHandle(m.h) }); Net.emit('friends'); }
       }
       else if (m.t === 'can') { Net.inbox = Net.inbox.filter(function (x) { return x.gid !== m.gid; }); Net.emit('chal'); }
+      else if (typeof Soc !== 'undefined' && (m.t === 'fres' || m.t === 'tinv' || m.t === 'cinv')) Soc.onInbox(m, age);
+    } else if (kind === 'ev' || kind === 'club') {
+      if (typeof Soc !== 'undefined' && /^[0-9a-f]{8}$/.test(key || '') && !Acct.isBlocked(m.from)) Soc.onTopic(kind, key, parts[4] || '', m, pub, age);
+    } else if (kind === 'chat') {
+      if (typeof Soc !== 'undefined' && /^[0-9a-f]{16}$/.test(key || '')) Soc.onSpecChat(key, m, pub, age);
     } else if (kind === 'vt') {
       if (/^[0-9a-f]{10}$/.test(key) && !Acct.isBlocked(m.from)) Net.emit('vt', { code: key, m: m, age: age, pub: pub });
     } else if (kind === 'game') {
@@ -10839,25 +11074,34 @@ var Net = {
     if (NCFG.friendsOnly && !Acct.isFriend(m.from)) return;
     if (Net.inbox.some(function (x) { return x.gid === m.gid; })) return;
     if (Net.active && !Net.active.over) { Net.pub(Net.T('inbox/' + m.from), { t: 'dec', gid: m.gid, why: 'busy' }); return; }
-    var ch = { gid: m.gid, id: m.from, pub: pub, handle: cleanHandle(m.h), r: Math.max(100, Math.min(3500, +m.r || 1200)), tc: tc, color: 1 - m.c, rated: m.rt !== 0, t: Date.now() };
-    if (Net.seek && Net.seek === tc && ch.rated === Net.seekRated) { Net.accept(ch); return; }
-    Net.alert('Challenge', ch.handle + ' challenged you to ' + tcLabel(tc));
+    if (NCFG.pm === 'dnd' && !Acct.isFriend(m.from)) { Net.pub(Net.T('inbox/' + m.from), { t: 'dec', gid: m.gid, why: 'dnd' }); return; }
+    var ch = { gid: m.gid, id: m.from, pub: pub, handle: cleanHandle(m.h), r: Math.max(100, Math.min(3500, +m.r || 1200)), tc: tc, color: 1 - m.c, rated: m.rt !== 0, t: Date.now(), note: cleanChat(m.nt).slice(0, 60), rm: m.rm === 1 };
+    if (/^[0-9a-f]{8}$/.test(m.ev || '') && typeof Soc !== 'undefined' && Soc.canPlayEvent(m.ev, m.from)) ch.ev = m.ev;
+    /* both of you pressed Rematch: the lower id accepts the other's challenge and drops its own, so only one game starts */
+    if (ch.rm && Net.rmWant[m.from] && Date.now() - Net.rmWant[m.from] < 90000) {
+      if (Acct.id() < m.from) { Object.keys(Net.sent).forEach(function (g) { if (Net.sent[g].to === m.from) Net.cancelSent(g); }); Net.accept(ch); }
+      return;
+    }
+    if (Net.seek && Net.seek === tc && ch.rated === Net.seekRated && !ch.ev) { Net.accept(ch); return; }
+    Net.alert(ch.rm ? 'Rematch' : 'Challenge', ch.handle + (ch.rm ? ' wants a rematch' : ' challenged you to ' + tcLabel(tc)));
     Net.inbox.push(ch); Net.emit('chal', ch);
   },
   onAccept: function (m, pub) {
     var s = Net.sent[m.gid]; if (!s || (!s.room && s.to !== m.from) || Net.active && !Net.active.over) return;
     if (s.room && (NCFG.friendsOnly && !Acct.isFriend(m.from) || Acct.isBlocked(m.from))) return;
-    Net.start({ gid: m.gid, priv: !!s.room, opp: { id: m.from, pub: pub, handle: cleanHandle(m.h), rating: Math.max(100, Math.min(3500, +m.r || 1200)) }, color: s.color, tc: s.tc, rated: s.rated });
+    Net.start({ gid: m.gid, priv: !!s.room, opp: { id: m.from, pub: pub, handle: cleanHandle(m.h), rating: Math.max(100, Math.min(3500, +m.r || 1200)) }, color: s.color, tc: s.tc, rated: s.rated, ev: s.ev });
     clearTimeout(s.timer); delete Net.sent[m.gid];
   },
   /* ---------- outgoing ---------- */
-  challenge: function (target, tc, pref, rated) {
+  rmWant: {},
+  challenge: function (target, tc, pref, rated, o) {
+    o = o || {};
     if (!Net.c || !Net.c.connected) return false;
     if (Net.active && !Net.active.over) return false;
     var gid = Cry.rndHex(8), color = pref === 'w' ? 0 : pref === 'b' ? 1 : randInt(2);
-    var s = Net.sent[gid] = { gid: gid, to: target.id, handle: target.handle, tc: tc, color: color, rated: rated !== false, t: Date.now() };
+    var s = Net.sent[gid] = { gid: gid, to: target.id, handle: target.handle, tc: tc, color: color, rated: rated !== false, t: Date.now(), ev: o.ev || '' };
     Net.c.subscribe(Net.T('game/' + gid), { qos: 1 });
-    Net.pub(Net.T('inbox/' + target.id), { t: 'chal', gid: gid, tc: tc, c: color, rt: rated === false ? 0 : 1, pub: Acct.rec.pub, h: Acct.rec.handle, r: Acct.rec.rating });
+    Net.pub(Net.T('inbox/' + target.id), { t: 'chal', gid: gid, tc: tc, c: color, rt: rated === false ? 0 : 1, pub: Acct.rec.pub, h: Acct.rec.handle, r: Acct.rec.rating, nt: o.note ? cleanChat(o.note).slice(0, 60) : undefined, rm: o.rm ? 1 : undefined, ev: o.ev || undefined });
     s.timer = setTimeout(function () { if (Net.sent[gid]) { Net.pub(Net.T('inbox/' + target.id), { t: 'can', gid: gid }); Net.dropSent(gid); Net.emit('toast', (target.handle || 'Your opponent') + ' did not respond.'); } }, 60000);
     Net.emit('sent'); return true;
   },
@@ -10868,22 +11112,50 @@ var Net = {
     Net.inbox = Net.inbox.filter(function (x) { return x.gid !== ch.gid; });
     if (!Net.c || (Net.active && !Net.active.over)) return;
     Net.c.subscribe(Net.T('game/' + ch.gid), { qos: 1 });
-    Net.start({ gid: ch.gid, opp: { id: ch.id, pub: ch.pub, handle: ch.handle, rating: ch.r }, color: ch.color, tc: ch.tc, rated: ch.rated });
+    Net.start({ gid: ch.gid, opp: { id: ch.id, pub: ch.pub, handle: ch.handle, rating: ch.r }, color: ch.color, tc: ch.tc, rated: ch.rated, ev: ch.ev });
     Net.pub(Net.T('game/' + ch.gid), { t: 'acc', gid: ch.gid, pub: Acct.rec.pub, h: Acct.rec.handle, r: Acct.rec.rating }, { qos: 1, retain: true });
   },
   decline: function (ch) { Net.inbox = Net.inbox.filter(function (x) { return x.gid !== ch.gid; }); Net.pub(Net.T('inbox/' + ch.id), { t: 'dec', gid: ch.gid }); Net.emit('chal'); },
   start: function (init) {
-    Net.seek = ''; var g = new OG(init); g.priv = !!init.priv; Net.active = g; Net.pubs[init.opp.id] = init.opp.pub;
+    Net.seek = ''; Net.seekNote = ''; Net.seekBand = 0; Net.seekClub = '';
+    var old = Net.active; if (old && old.over) { try { Net.c.unsubscribe(Net.T('game/' + old.gid)); Net.c.unsubscribe(Net.T('chat/' + old.gid)); } catch (e) { } }
+    var g = new OG(init); g.priv = !!init.priv; Net.active = g; Net.pubs[init.opp.id] = init.opp.pub; Net.rmWant = {};
+    if (!g.priv && NCFG.spectate !== false) { try { Net.c.subscribe(Net.T('chat/' + g.gid), { qos: 0 }); } catch (e) { } }
     Net.persist(); Net.publishPresence(); Net.emit('game', g);
   },
-  alert: function (title, body) { try { if (typeof document !== 'undefined' && (document.hidden || !document.hasFocus()) && Notify.permission() === 'granted') Notify.show(title, body); } catch (e) { } },
-  setSeek: function (tc, rated) { if (rated !== undefined) Net.seekRated = !!rated; Net.seek = tc || ''; Net.publishPresence(); Net.emit('seek'); Net.matchmake(); },
+  alert: function (title, body) { try { if (NCFG.pm === 'dnd') return; if (typeof document !== 'undefined' && (document.hidden || !document.hasFocus()) && Notify.permission() === 'granted') Notify.show(title, body); } catch (e) { } },
+  setSeek: function (tc, rated, o) { o = o || {}; if (rated !== undefined) Net.seekRated = !!rated; Net.seek = tc || ''; Net.seekNote = tc ? cleanChat(o.note).slice(0, 40) : ''; Net.seekBand = tc ? Math.max(0, Math.min(2000, o.band | 0)) : 0; Net.seekClub = tc && /^[0-9a-f]{8}$/.test(o.club || '') ? o.club : ''; Net.seekAt = Date.now(); Net.publishPresence(); Net.emit('seek'); Net.matchmake(); },
+  /* a seek can limit the rating gap and be kept inside one club; both sides' limits must be met */
+  fits: function (p) {
+    var d = Math.abs(p.r - Acct.rec.rating);
+    if (Net.seekBand && d > Net.seekBand) return false; if (p.rb && d > p.rb) return false;
+    if ((Net.seekClub || '') !== (p.sc || '')) return false;
+    return p.pm !== 'dnd' || Acct.isFriend(p.id);
+  },
+  /* one press: join the best open game that fits, otherwise post a seek and wait */
+  quickPair: function (tc, rated, o) {
+    o = o || {}; var me = Acct.rec.rating, ra = rated !== false;
+    var pool = Net.list().filter(function (p) {
+      var d = Math.abs(p.r - me);
+      return p.st === 'seek' && p.tc && p.ra === ra && !p.sc && (!o.band || d <= o.band) && !(p.rb && d > p.rb) && p.pm !== 'dnd' && !(NCFG.friendsOnly && !Acct.isFriend(p.id));
+    });
+    var same = pool.filter(function (p) { return p.tc === tc; }); pool = same.length ? same : pool;
+    pool.sort(function (a, b) { return Math.abs(a.r - me) - Math.abs(b.r - me); });
+    if (pool[0] && !(Net.active && !Net.active.over)) { var p = pool[0]; if (Net.challenge(p, p.tc, 'r', ra, { note: o.note })) return 'joined:' + p.handle; }
+    Net.setSeek(tc, ra, o); return 'seeking';
+  },
+  rematch: function (opp, tc, pref, rated) {
+    var incoming = Net.inbox.filter(function (x) { return x.id === opp.id; })[0];
+    if (incoming) { Net.accept(incoming); return 'accepted'; }
+    Net.rmWant[opp.id] = Date.now();
+    return Net.challenge(opp, tc, pref, rated, { rm: true }) ? 'sent' : 'failed';
+  },
   matchmake: function () {
     if (!Net.seek || !Net.c || !Net.c.connected || (Net.active && !Net.active.over)) return;
     if (Object.keys(Net.sent).length) return;
     var me = Acct.id();
     Net.list().some(function (p) {
-      if (p.st === 'seek' && p.tc === Net.seek && p.ra === Net.seekRated && me < p.id && !(NCFG.friendsOnly && !Acct.isFriend(p.id))) { Net.challenge(p, Net.seek, 'r', Net.seekRated); return true; }
+      if (p.st === 'seek' && p.tc === Net.seek && p.ra === Net.seekRated && me < p.id && !(NCFG.friendsOnly && !Acct.isFriend(p.id)) && Net.fits(p)) { Net.challenge(p, Net.seek, 'r', Net.seekRated); return true; }
       return false;
     });
   },
@@ -10891,17 +11163,18 @@ var Net = {
   persist: function () {
     var g = Net.active;
     if (!g || g.over) { store.set('onlinegame', null); return; }
-    store.set('onlinegame', { gid: g.gid, priv: !!g.priv, opp: g.opp, color: g.color, tc: g.tc, rated: g.rated, moves: g.uciList(), clocks: g.clocks, turnT: g.turnT, startTs: g.startTs });
+    store.set('onlinegame', { gid: g.gid, priv: !!g.priv, opp: g.opp, color: g.color, tc: g.tc, rated: g.rated, ev: g.ev || '', moves: g.uciList(), clocks: g.clocks, turnT: g.turnT, startTs: g.startTs });
   },
   resume: function () {
     if (Net.active) { Net.c.subscribe(Net.T('game/' + Net.active.gid), { qos: 1 }); return; }
     var d = store.get('onlinegame', null);
     if (!d || !d.gid || Date.now() - (d.startTs || 0) > 4 * 3600 * 1000) { store.set('onlinegame', null); return; }
-    var g = new OG({ gid: d.gid, opp: d.opp, color: d.color, tc: d.tc, rated: d.rated }); g.priv = !!d.priv;
+    var g = new OG({ gid: d.gid, opp: d.opp, color: d.color, tc: d.tc, rated: d.rated, ev: d.ev }); g.priv = !!d.priv;
     for (var i = 0; i < d.moves.length; i++) { if (!g.apply(d.moves[i], i % 2 === d.color ? 'me' : 'opp')) break; }
     g.clocks = d.clocks || g.clocks; g.turnT = d.turnT || Date.now(); g.startTs = d.startTs;
     Net.pubs[d.opp.id] = d.opp.pub; Net.active = g;
     Net.c.subscribe(Net.T('game/' + g.gid), { qos: 1 });
+    if (!g.priv && NCFG.spectate !== false) Net.c.subscribe(Net.T('chat/' + g.gid), { qos: 0 });
     if (!g.checkEnd()) Net.emit('game', g);
   },
   finalize: function (g) {
@@ -10912,12 +11185,12 @@ var Net = {
     g.delta = g.rated ? Acct.applyResult(g.opp.rating, score) : undefined;
     var id = 'o' + Date.now().toString(36);
     Games.add({ id: id, ts: Date.now(), color: g.color, level: -1, opp: nameOf(g.opp.handle, g.opp.id), oppId: g.opp.id, online: true, rated: g.rated, tc: g.tc, result: res, reason: g.end.reason, sans: g.plies.map(function (p) { return p.san; }) });
-    g.gameId = id; Net.noteH2h(g.opp.id, score); Net.noteRecent(g.opp);
+    g.gameId = id; Net.noteH2h(g.opp.id, score); Net.noteRecent(g.opp); try { if (typeof Soc !== 'undefined') Soc.afterGame(g, score); } catch (e) { }
     ST.c.online = (ST.c.online || 0) + 1; if (score === 1) ST.c.onlineWins = (ST.c.onlineWins || 0) + 1;
     Stats.award(20 + (score === 1 ? 20 : score === 0.5 ? 10 : 0) + Math.min(10, Math.floor(g.plies.length / 8)), score === 1 ? 'online win' : 'online game');
     setTimeout(function () { try { if (Net.c && Net.c.connected) Net.c.publish(Net.T('game/' + g.gid), '', { qos: 0, retain: true }); } catch (e) { } }, 20000);
   },
-  leaveGame: function () { var g = Net.active; if (!g || !g.over) return; try { Net.c && Net.c.unsubscribe(Net.T('game/' + g.gid)); } catch (e) { } Net.active = null; Net.publishPresence(); Net.emit('game', null); },
+  leaveGame: function () { var g = Net.active; if (!g || !g.over) return; try { Net.c && Net.c.unsubscribe(Net.T('game/' + g.gid)); Net.c && Net.c.unsubscribe(Net.T('chat/' + g.gid)); } catch (e) { } Net.active = null; Net.publishPresence(); Net.emit('game', null); },
 
   /* ---------- private rooms: a code you hand to a friend; the room is never listed ---------- */
   roomCode: function (gid) { return gid.replace(/(.{4})(?=.)/g, '$1-').toUpperCase(); },
@@ -10956,12 +11229,12 @@ var Net = {
     var p = Net.players[playerId]; if (!p || !p.g || !Net.c || !Net.c.connected) return false;
     if (Net.active && !Net.active.over) return false;
     Net.unwatch(true);
-    Net.spec = new SG(p); Net.c.subscribe(Net.T('game/' + p.g), { qos: 1 });
+    Net.spec = new SG(p); Net.c.subscribe(Net.T('game/' + p.g), { qos: 1 }); Net.c.subscribe(Net.T('chat/' + p.g), { qos: 0 });
     Net.emit('spec'); return true;
   },
   unwatch: function (quiet) {
     var sg = Net.spec; if (!sg) return; Net.spec = null;
-    try { Net.c && Net.c.unsubscribe(Net.T('game/' + sg.gid)); } catch (e) { }
+    try { Net.c && Net.c.unsubscribe(Net.T('game/' + sg.gid)); Net.c && Net.c.unsubscribe(Net.T('chat/' + sg.gid)); } catch (e) { }
     if (!quiet) Net.emit('spec');
   },
   /* ---------- leaderboard: ratings are what each player announces, so it is a friendly board, not a ranking authority ---------- */
@@ -10990,6 +11263,337 @@ var Net = {
   },
   autoStart: function () { if (NCFG.auto && Acct.exists() && Cry.ok()) Net.connect(); }
 };
+
+/* ---- Social layer on top of Net: presence helpers, clubs, friends tournaments, the activity feed, spectator chat and shared games ----
+   Topics (under knightly/v1/):
+     club/<code>/info     retained: the club's name, from whoever made it
+     club/<code>/chat     club chat and result lines (not retained)
+     ev/<code>            retained: a friends tournament (name, clock, start, length)
+     ev/<code>/<id>       retained: one player's entry and the results they report
+     chat/<gid>           spectator chat for one public game (not retained)
+     inbox/<id>           gains 'fres' (a friend's result), 'tinv' and 'cinv' (invites)
+   Everything is signed by Net.pub like the rest. Results in a tournament are as the players report them: a game that only one side
+   reported counts, a game the two sides disagree about does not. It is a friendly event, not a tournament authority. */
+var Soc = (function () {
+  var HEX8 = /^[0-9a-f]{8}$/, HEX16 = /^[0-9a-f]{16}$/;
+  var S = { clubChat: {}, specChat: {}, tn: {}, unread: {}, lastClub: 0, lastSpec: 0, seen: null };
+  function cc(t, n) { return cleanChat(t).slice(0, n || 140); }
+  function ready() { return !!(Net.c && Net.c.connected && Acct.key); }
+  function sub(topic, q) { try { if (Net.c && Net.c.connected) Net.c.subscribe(Net.T(topic), { qos: q === undefined ? 1 : q }); } catch (e) { } }
+  function unsub(topic) { try { if (Net.c) Net.c.unsubscribe(Net.T(topic)); } catch (e) { } }
+  function when(ts) {
+    var d = Math.max(0, Date.now() - ts), m = Math.round(d / 60000);
+    return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : Math.round(m / 1440) + ' d ago';
+  }
+  function mins(ms) { var m = Math.max(0, Math.ceil(ms / 60000)); return m >= 60 ? Math.floor(m / 60) + ' h ' + (m % 60) + ' min' : m + ' min'; }
+
+  /* ---------- presence ---------- */
+  var PM = [['online', 'Available'], ['away', 'Away'], ['dnd', 'Do not disturb']];
+  function pmode() { return NCFG.pm === 'dnd' ? 'dnd' : NCFG.pm === 'away' ? 'away' : 'online'; }
+  function setPm(v) { NCFG.pm = v; saveNet(); Net.publishPresence(); Net.emit('pm'); }
+  function setStatusText(t) { NCFG.sm = cc(t, 30); saveNet(); Net.publishPresence(); }
+  /* what to show for someone in the lobby: a dot class and a short phrase */
+  function look(p) {
+    if (!p) return { cls: '', text: 'offline' };
+    if (p.pm === 'dnd') return { cls: 'dnd', text: 'do not disturb' };
+    if (p.st === 'busy') return { cls: 'slow', text: 'in a game' };
+    if (p.pm === 'away') return { cls: 'slow', text: 'away' };
+    if (p.st === 'seek') return { cls: 'ok', text: 'looking for a game' };
+    return { cls: 'ok', text: 'available' };
+  }
+  var awayT = 0;
+  if (typeof document !== 'undefined') document.addEventListener('visibilitychange', function () {
+    clearTimeout(awayT);
+    if (document.hidden) awayT = setTimeout(function () { Net.autoAway = true; Net.publishPresence(); Net.emit('pm'); }, 300000);
+    else if (Net.autoAway) { Net.autoAway = false; Net.publishPresence(); Net.emit('pm'); }
+  });
+
+  /* ---------- activity feed ---------- */
+  function feed(text, k, id) {
+    var f = store.get('feed', []);
+    if (id && f.some(function (x) { return x.id === id && x.k === k && Date.now() - x.ts < 1800000; })) return;
+    f.unshift({ ts: Date.now(), k: k, text: String(text).slice(0, 120), id: id || '' });
+    store.set('feed', f.slice(0, 40)); Net.emit('feed');
+  }
+
+  /* ---------- clubs ---------- */
+  function clubs() { return store.get('clubs', []); }
+  function clubCodes() { return clubs().map(function (c) { return c.code; }).slice(0, 4); }
+  function clubOf(code) { return clubs().filter(function (c) { return c.code === code; })[0]; }
+  function fmtCode(code) { return code.slice(0, 4).toUpperCase() + '-' + code.slice(4).toUpperCase(); }
+  function parseCode(t) { var c = String(t || '').toLowerCase().replace(/[^0-9a-f]/g, ''); return HEX8.test(c) ? c : ''; }
+  function pubInfo(code, name) { return Net.pub(Net.T('club/' + code + '/info'), { t: 'ci', code: code, nm: name, pub: Acct.rec.pub, h: Acct.rec.handle }, { qos: 1, retain: true }); }
+  function subClub(code) { sub('club/' + code + '/#', 1); }
+  function newClub(name) {
+    if (clubs().length >= 4) return '';
+    name = cc(name, 24) || 'My club'; var code = Cry.rndHex(4), list = clubs();
+    list.push({ code: code, name: name, own: true, ownId: Acct.id(), ts: Date.now() }); store.set('clubs', list);
+    subClub(code); pubInfo(code, name); Net.publishPresence(); Net.emit('club'); return code;
+  }
+  function joinClub(text) {
+    var code = parseCode(text); if (!code) return 'A club code is 8 letters and digits.';
+    if (clubs().length >= 4) return 'You can be in up to 4 clubs.';
+    if (clubOf(code)) return 'You are already in that club.';
+    if (!ready()) return 'Connect first.';
+    var list = clubs(); list.push({ code: code, name: 'Club ' + code.slice(0, 4).toUpperCase(), ts: Date.now(), ownId: '' }); store.set('clubs', list);
+    subClub(code); Net.publishPresence(); Net.emit('club'); return '';
+  }
+  function leaveClub(code) {
+    store.set('clubs', clubs().filter(function (c) { return c.code !== code; })); unsub('club/' + code + '/#');
+    delete S.clubChat[code]; if (Net.seekClub === code) Net.setSeek(''); Net.publishPresence(); Net.emit('club');
+  }
+  function pushChat(code, line) { var a = S.clubChat[code] || (S.clubChat[code] = []); a.push(line); if (a.length > 60) a.shift(); }
+  function clubSay(code, text, kind) {
+    text = cc(text, 140); if (!text || !clubOf(code) || !ready()) return false;
+    var now = Date.now(); if (now - S.lastClub < 900) return false; S.lastClub = now;
+    pushChat(code, { me: true, h: Acct.rec.handle, id: Acct.id(), x: text, k: kind === 'res' ? 'res' : 'chat', ts: now });
+    Net.pub(Net.T('club/' + code + '/chat'), { t: 'cc', k: kind === 'res' ? 'res' : 'chat', x: text, h: Acct.rec.handle, pub: Acct.rec.pub }, { qos: 0 });
+    Net.emit('club', { code: code, chat: true }); return true;
+  }
+  /* people seen in a club (online now, or seen lately), so the club board is not empty between sessions */
+  function seenMap() { if (!S.seen) S.seen = store.get('clubseen', {}); return S.seen; }
+  function noteClubs(pl) {
+    if (!pl.cl || !pl.cl.length) return;
+    var mine = clubCodes(), m = seenMap(), dirty = false;
+    pl.cl.forEach(function (c) { if (mine.indexOf(c) < 0) return; var t = m[c] || (m[c] = {}); var e = t[pl.id]; if (!e || e.r !== pl.r || e.h !== pl.handle || Date.now() - e.t > 300000) { t[pl.id] = { h: pl.handle, r: pl.r, t: Date.now() }; dirty = true; } });
+    if (dirty) { clearTimeout(S.seenT); S.seenT = setTimeout(function () { store.set('clubseen', seenMap()); }, 4000); }
+  }
+  function members(code) {
+    var m = (seenMap()[code] || {}), out = {}, now = Date.now();
+    Object.keys(m).forEach(function (id) { if (!Acct.isBlocked(id) && now - m[id].t < 14 * 86400000) out[id] = { id: id, h: m[id].h, r: m[id].r, t: m[id].t, p: null }; });
+    Net.list().forEach(function (p) { if (p.cl && p.cl.indexOf(code) >= 0) out[p.id] = { id: p.id, h: p.handle, r: p.r, t: Date.now(), p: p }; });
+    var rows = Object.keys(out).map(function (k) { return out[k]; });
+    rows.push({ id: Acct.id(), h: Acct.rec.handle, r: Acct.rec.rating, t: Date.now(), p: null, me: true });
+    rows.sort(function (a, b) { return b.r - a.r; });
+    return rows;
+  }
+  function inviteClub(code) {
+    var c = clubOf(code); if (!c) return 0; var ids = Object.keys(Acct.rec.friends || {}).slice(0, 16);
+    ids.forEach(function (id) { Net.pub(Net.T('inbox/' + id), { t: 'cinv', code: code, nm: c.name, h: Acct.rec.handle, pub: Acct.rec.pub }); }); return ids.length;
+  }
+
+  /* ---------- friends tournaments ---------- */
+  function tns() { return store.get('tourns', []); }
+  function tOf(code) { return tns().filter(function (t) { return t.code === code; })[0]; }
+  function joined(code) { var t = tOf(code); return !!(t && t.joined); }
+  function tstate(code) { var tn = S.tn[code]; return tn || (S.tn[code] = { def: null, ent: {} }); }
+  function subTourn(code) { sub('ev/' + code + '/#', 1); }
+  function myRes(code) { return (store.get('tres', {})[code] || []); }
+  function setMyRes(code, arr) { var t = store.get('tres', {}); t[code] = arr.slice(-40); store.set('tres', t); }
+  function publishEntry(code) {
+    return Net.pub(Net.T('ev/' + code + '/' + Acct.id()), { t: 'te', code: code, h: Acct.rec.handle, r: Acct.rec.rating, rs: myRes(code).slice(-30), pub: Acct.rec.pub }, { qos: 1, retain: true });
+  }
+  function newTourn(o) {
+    var code = Cry.rndHex(4), now = Date.now();
+    var def = { t: 'tn', code: code, nm: cc(o.name, 28) || 'Friends tournament', tc: o.tc, ra: o.rated === false ? 0 : 1, st: now + Math.max(0, o.startIn | 0) * 60000, du: Math.max(10, Math.min(180, o.du | 0 || 30)), own: Acct.rec.handle, pub: Acct.rec.pub };
+    var list = tns(); list.unshift({ code: code, own: true, joined: true, ts: now }); store.set('tourns', list.slice(0, 12));
+    tstate(code).def = def; subTourn(code);
+    Net.pub(Net.T('ev/' + code), def, { qos: 1, retain: true });
+    publishEntry(code);
+    var n = 0; if (o.invite) { Object.keys(Acct.rec.friends || {}).slice(0, 16).forEach(function (id) { Net.pub(Net.T('inbox/' + id), { t: 'tinv', code: code, nm: def.nm, st: def.st, du: def.du, tc: def.tc, h: Acct.rec.handle, pub: Acct.rec.pub }); n++; }); }
+    Net.emit('tourn'); return { code: code, invited: n };
+  }
+  function joinTourn(text, silent) {
+    var code = parseCode(text); if (!code) return 'A tournament code is 8 letters and digits.';
+    if (!ready()) return 'Connect first.';
+    var list = tns(), t = list.filter(function (x) { return x.code === code; })[0];
+    if (t && t.joined) return 'You have already joined that one.';
+    if (!t) { t = { code: code, ts: Date.now() }; list.unshift(t); }
+    t.joined = true; store.set('tourns', list.slice(0, 12));
+    store.set('tinv', store.get('tinv', []).filter(function (x) { return x.code !== code; }));
+    tstate(code); subTourn(code); publishEntry(code); Net.emit('tourn'); return '';
+  }
+  function leaveTourn(code) {
+    store.set('tourns', tns().filter(function (t) { return t.code !== code; })); unsub('ev/' + code + '/#'); delete S.tn[code];
+    try { if (ready()) Net.c.publish(Net.T('ev/' + code + '/' + Acct.id()), '', { qos: 0, retain: true }); } catch (e) { }
+    Net.emit('tourn');
+  }
+  function phase(def) { var n = Date.now(); return n < def.st ? 'upcoming' : n < def.st + def.du * 60000 ? 'live' : 'ended'; }
+  function standings(code) {
+    var tn = S.tn[code]; if (!tn || !tn.def) return [];
+    var def = tn.def, ents = {}, end = def.st + def.du * 60000 + 180000;
+    Object.keys(tn.ent).forEach(function (k) { ents[k] = tn.ent[k]; });
+    if (joined(code)) ents[Acct.id()] = { id: Acct.id(), h: Acct.rec.handle, r: Acct.rec.rating, rs: myRes(code) };
+    var rows = Object.keys(ents).map(function (id) {
+      var e = ents[id], pts = 0, n = 0, w = 0;
+      (e.rs || []).forEach(function (x) {
+        if (x.ts < def.st - 5000 || x.ts > end) return;
+        var o = ents[x.o], theirs = o && (o.rs || []).filter(function (y) { return y.g === x.g; })[0];
+        if (theirs && Math.abs(theirs.s + x.s - 1) > 0.01) return;      // the two reports disagree, so neither counts
+        pts += x.s; n++; if (x.s === 1) w++;
+      });
+      return { id: id, h: e.h, r: e.r, pts: pts, n: n, w: w, me: id === Acct.id() };
+    });
+    rows.sort(function (a, b) { return b.pts - a.pts || a.n - b.n || b.w - a.w || a.r - b.r; });
+    return rows;
+  }
+  function pickOpp(code) {
+    var tn = S.tn[code]; if (!tn) return null; var played = {}, me = Acct.rec.rating;
+    myRes(code).forEach(function (x) { played[x.o] = (played[x.o] || 0) + 1; });
+    var c = Net.list().filter(function (p) { return tn.ent[p.id] && (p.st === 'open' || p.st === 'seek') && p.pm !== 'dnd' && !p.sc; });
+    c.sort(function (a, b) { return (played[a.id] || 0) - (played[b.id] || 0) || Math.abs(a.r - me) - Math.abs(b.r - me); });
+    return c[0] || null;
+  }
+  function playNext(code) {
+    var tn = S.tn[code]; if (!tn || !tn.def) return 'That tournament has not loaded yet.';
+    if (phase(tn.def) !== 'live') return phase(tn.def) === 'upcoming' ? 'It has not started yet.' : 'That tournament has ended.';
+    if (!ready()) return 'Connect first.'; if (Net.active && !Net.active.over) return 'Finish your current game first.';
+    var p = pickOpp(code); if (!p) return 'Nobody from this tournament is free right now. Open this tab and wait, or ask them to.';
+    return Net.challenge(p, tn.def.tc, 'r', !!tn.def.ra, { ev: code }) ? ('Challenge sent to ' + p.handle) : 'Could not send it.';
+  }
+  /* a challenge may carry a tournament code; only honour it when we joined and the tournament is live */
+  function canPlayEvent(code, fromId) {
+    var tn = S.tn[code]; if (!joined(code) || !tn || !tn.def || phase(tn.def) !== 'live') return false;
+    return !!tn.ent[fromId];
+  }
+  setInterval(function () {
+    var noted = store.get('tnoted', {}), dirty = false;
+    tns().forEach(function (t) {
+      var tn = S.tn[t.code]; if (!t.joined || !tn || !tn.def || noted[t.code]) return;
+      if (phase(tn.def) === 'live') { noted[t.code] = 1; dirty = true; Net.emit('toast', tn.def.nm + ' has started. Open Online, then Events, and press Play next.'); Net.alert(tn.def.nm + ' has started', 'Your friends tournament is live now.'); feed(tn.def.nm + ' started', 'tn', t.code); }
+    });
+    if (dirty) store.set('tnoted', noted);
+    var live = tns().some(function (t) { var tn = S.tn[t.code]; return tn && tn.def; }); if (live) Net.emit('tourn', { tick: 1 });
+  }, 10000);
+
+  /* ---------- topics and inbox ---------- */
+  function onTopic(kind, code, sub2, m, pub, age) {
+    if (kind === 'club') {
+      var c = clubOf(code); if (!c) return;
+      if (sub2 === 'info' && m.t === 'ci') {
+        var nm = cc(m.nm, 24); if (!nm) return;
+        if (c.ownId && c.ownId !== m.from) return;                     // only the club's first announcer may rename it
+        var list = clubs(); list.forEach(function (x) { if (x.code === code) { x.name = nm; x.ownId = m.from; } }); store.set('clubs', list); Net.emit('club');
+      } else if (sub2 === 'chat' && m.t === 'cc') {
+        if (age > 90000) return;
+        var line = { me: false, h: cleanHandle(m.h), id: m.from, x: cc(m.x, 140), k: m.k === 'res' ? 'res' : 'chat', ts: Date.now() }; if (!line.x) return;
+        pushChat(code, line); S.unread[code] = (S.unread[code] || 0) + 1; Net.emit('club', { code: code, chat: true });
+      }
+    } else if (kind === 'ev') {
+      if (!joined(code) && !store.get('tinv', []).some(function (x) { return x.code === code; })) return;
+      var tn = tstate(code);
+      if (!sub2 && m.t === 'tn') {
+        var tc = String(m.tc || '0'); if (tc !== '0' && !/^\d{1,2}\+\d{1,2}$/.test(tc)) return;
+        if (tn.def && tn.def.own && tn.def.ownId && tn.def.ownId !== m.from) return;
+        tn.def = { code: code, nm: cc(m.nm, 28) || 'Tournament', tc: tc, ra: m.ra === 0 ? 0 : 1, st: +m.st || 0, du: Math.max(10, Math.min(180, +m.du || 30)), own: cleanHandle(m.own), ownId: m.from };
+        Net.emit('tourn');
+      } else if (sub2 === m.from && m.t === 'te') {
+        var rs = Array.isArray(m.rs) ? m.rs.slice(0, 40).filter(function (x) { return x && HEX16.test(x.g || '') && HEX16.test(x.o || '') && [0, 0.5, 1].indexOf(x.s) >= 0 && typeof x.ts === 'number'; }) : [];
+        tn.ent[m.from] = { id: m.from, h: cleanHandle(m.h), r: Math.max(100, Math.min(3500, +m.r || 1200)), rs: rs };
+        Net.emit('tourn');
+      }
+    }
+  }
+  function onInbox(m, age) {
+    if (age > 600000 || !Acct.isFriend(m.from) || Acct.isBlocked(m.from)) return;
+    var hh = cleanHandle(m.h);
+    if (m.t === 'fres') {
+      var s = +m.s, o = cleanHandle(m.o); if ([0, 0.5, 1].indexOf(s) < 0) return;
+      var tc = String(m.tc || '').slice(0, 8), txt = s === 1 ? hh + ' beat ' + o : s === 0 ? o + ' beat ' + hh : hh + ' drew with ' + o;
+      feed(txt + ' · ' + (tc && tc !== '0' ? tcLabel(tc) : 'no clock') + (m.ra ? ', rated' : ''), 'res', m.from + ':' + Math.floor(m.ts / 60000));
+    } else if (m.t === 'tinv') {
+      if (!HEX8.test(m.code || '')) return;
+      var inv = store.get('tinv', []).filter(function (x) { return x.code !== m.code; });
+      inv.unshift({ code: m.code, nm: cc(m.nm, 28) || 'Tournament', st: +m.st || 0, du: +m.du || 30, tc: String(m.tc || '0').slice(0, 8), h: hh, ts: Date.now() }); store.set('tinv', inv.slice(0, 8));
+      subTourn(m.code); Net.emit('toast', hh + ' invited you to ' + (cc(m.nm, 28) || 'a tournament')); feed(hh + ' invited you to ' + (cc(m.nm, 28) || 'a tournament'), 'inv', m.code); Net.emit('tourn');
+    } else if (m.t === 'cinv') {
+      if (!HEX8.test(m.code || '') || clubOf(m.code)) return;
+      var ci = store.get('cinv', []).filter(function (x) { return x.code !== m.code; }); ci.unshift({ code: m.code, nm: cc(m.nm, 24) || 'Club', h: hh, ts: Date.now() }); store.set('cinv', ci.slice(0, 6));
+      Net.emit('toast', hh + ' invited you to the club ' + (cc(m.nm, 24) || '')); Net.emit('club');
+    }
+  }
+  function resub() {
+    clubs().forEach(function (c) { subClub(c.code); });
+    tns().forEach(function (t) { subTourn(t.code); });
+    store.get('tinv', []).forEach(function (t) { subTourn(t.code); });
+    clubs().forEach(function (c) { pubInfo && c.own && pubInfo(c.code, c.name); });
+    tns().forEach(function (t) { if (t.joined && S.tn[t.code]) publishEntry(t.code); });
+  }
+
+  /* ---------- spectator chat ---------- */
+  function specLines(gid) { return S.specChat[gid] || (S.specChat[gid] = []); }
+  function specSay(gid, text) {
+    text = cc(text, 120); if (!text || !ready()) return false;
+    var now = Date.now(); if (now - S.lastSpec < 1200) return false; S.lastSpec = now;
+    var a = specLines(gid); a.push({ me: true, h: Acct.rec.handle, x: text, ts: now }); if (a.length > 50) a.shift();
+    Net.pub(Net.T('chat/' + gid), { t: 'sc', x: text, h: Acct.rec.handle, pub: Acct.rec.pub }, { qos: 0 });
+    Net.emit('specchat', { gid: gid }); return true;
+  }
+  function onSpecChat(gid, m, pub, age) {
+    if (m.t !== 'sc' || age > 60000 || Acct.isBlocked(m.from)) return;
+    var watching = Net.spec && Net.spec.gid === gid, playing = Net.active && Net.active.gid === gid;
+    if (!watching && !playing) return;
+    if (playing && Net.active.muteSpec) return;
+    var tx = cc(m.x, 120); if (!tx) return;
+    var a = specLines(gid); a.push({ me: false, h: cleanHandle(m.h), x: tx, ts: Date.now() }); if (a.length > 50) a.shift();
+    if (playing) Net.active.specUnread = (Net.active.specUnread || 0) + 1;
+    Net.emit('specchat', { gid: gid });
+  }
+
+  /* ---------- after a game ---------- */
+  function afterGame(g, score) {
+    var ra = g.rated ? 1 : 0;
+    if (NCFG.shareRes !== false && !NCFG.hidden && !g.priv) {
+      Object.keys(Acct.rec.friends || {}).slice(0, 12).forEach(function (id) { Net.pub(Net.T('inbox/' + id), { t: 'fres', h: Acct.rec.handle, o: g.opp.handle, s: score, tc: g.tc, ra: ra, pub: Acct.rec.pub }); });
+    }
+    if (g.ev && joined(g.ev) && S.tn[g.ev] && S.tn[g.ev].def) {
+      var arr = myRes(g.ev).filter(function (x) { return x.g !== g.gid; }); arr.push({ g: g.gid, o: g.opp.id, s: score, ts: Date.now() });
+      setMyRes(g.ev, arr); publishEntry(g.ev); Net.emit('tourn');
+    }
+    var theirs = (Net.players[g.opp.id] && Net.players[g.opp.id].cl) || [], shared = clubCodes().filter(function (c) { return theirs.indexOf(c) >= 0; });
+    if (shared.length && (score === 1 || (score === 0.5 && Acct.id() < g.opp.id))) {
+      var line = (score === 1 ? Acct.rec.handle + ' beat ' + g.opp.handle : Acct.rec.handle + ' drew with ' + g.opp.handle) + ' · ' + (g.tc && g.tc !== '0' ? tcLabel(g.tc) : 'no clock') + (g.rated ? ', rated' : '');
+      shared.forEach(function (c) { S.lastClub = 0; clubSay(c, line, 'res'); });
+    }
+  }
+
+  /* ---------- shared games: a link or a code that carries the moves ---------- */
+  function b64u(s) { return btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+  function unb64u(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return decodeURIComponent(escape(atob(s))); }
+  function gameCode(rec) {
+    var me = rec.online || rec.level === -1 ? Acct.name() : 'You', opp = rec.opp || 'Opponent';
+    var o = { w: rec.color === 0 ? me : opp, b: rec.color === 1 ? me : opp, r: rec.result, t: rec.tc || '', s: (rec.sans || []).join(' ') };
+    return 'kg1.' + b64u(JSON.stringify(o));
+  }
+  function parseGameCode(t) {
+    var m = /(kg1\.[A-Za-z0-9_-]+)/.exec(String(t || '')); if (!m) return null;
+    try {
+      var o = JSON.parse(unb64u(m[1].slice(4))), sans = String(o.s || '').split(' ').filter(Boolean); if (!sans.length || sans.length > 600) return null;
+      var pos = new C.Position(), out = [];
+      for (var i = 0; i < sans.length; i++) { var mv = pos.moveFromSan(sans[i]); if (!mv) return null; out.push(pos.san(mv)); pos.make(mv); }
+      return { w: cleanChat(o.w).slice(0, 30) || 'White', b: cleanChat(o.b).slice(0, 30) || 'Black', r: ['w', 'b', 'd'].indexOf(o.r) >= 0 ? o.r : 'd', t: String(o.t || '').slice(0, 8), sans: out };
+    } catch (e) { return null; }
+  }
+  function openShared(text) {
+    var o = parseGameCode(text); if (!o) return false;
+    var id = 's' + Date.now().toString(36);
+    Games.add({ id: id, ts: Date.now(), color: 0, level: -1, opp: o.w + ' vs ' + o.b, result: o.r, reason: 'imported', imported: true, shared: true, tc: o.t, sans: o.sans });
+    go('board', id); return true;
+  }
+  function shareBase() { try { if (window.self !== window.top) return ''; if (!/^https?:$/.test(location.protocol)) return ''; return location.origin + location.pathname; } catch (e) { return ''; } }
+  function shareText(rec) { var c = gameCode(rec), b = shareBase(); return b ? b + '#game=' + c : c; }
+  window.openSharedGame = openShared;
+
+  /* ---------- small builders used by the lobby ---------- */
+  function avFor(p, rating, size) {
+    size = size || 32; var av = p && p.av ? avParse(p.av) : null;
+    return av ? avTile(av, size) : h('span', { class: 'avt', style: '--s:' + size + 'px;--rk:' + rankOf(rating || 1200).rgb, html: '<svg viewBox="0 0 512 512" aria-hidden="true">' + RANK_ICONS[rankOf(rating || 1200).id] + '</svg>' });
+  }
+  function dot(p) { var l = look(p); return h('i', { class: 'cdot ' + l.cls, title: l.text }); }
+
+  return {
+    pmode: pmode, setPm: setPm, setStatusText: setStatusText, look: look, PM: PM,
+    feed: feed, feedList: function () { return store.get('feed', []); },
+    clubs: clubs, clubCodes: clubCodes, clubOf: clubOf, fmtCode: fmtCode, newClub: newClub, joinClub: joinClub, leaveClub: leaveClub, clubSay: clubSay, chatOf: function (c) { return S.clubChat[c] || []; },
+    members: members, inviteClub: inviteClub, noteClubs: noteClubs, unread: S.unread, clubInvites: function () { return store.get('cinv', []); }, dropClubInvite: function (c) { store.set('cinv', store.get('cinv', []).filter(function (x) { return x.code !== c; })); Net.emit('club'); },
+    tourns: tns, tstate: tstate, newTourn: newTourn, joinTourn: joinTourn, leaveTourn: leaveTourn, phase: phase, standings: standings, playNext: playNext, canPlayEvent: canPlayEvent, joined: joined, myRes: myRes,
+    invites: function () { return store.get('tinv', []); }, dropInvite: function (c) { store.set('tinv', store.get('tinv', []).filter(function (x) { return x.code !== c; })); Net.emit('tourn'); },
+    onTopic: onTopic, onInbox: onInbox, resub: resub, afterGame: afterGame,
+    specLines: specLines, specSay: specSay, onSpecChat: onSpecChat,
+    gameCode: gameCode, parseGameCode: parseGameCode, openShared: openShared, shareText: shareText, shareBase: shareBase,
+    avFor: avFor, dot: dot, when: when, mins: mins, cc: cc, parseCode: parseCode
+  };
+})();
 
 /* ---- Online screens: account, lobby, live game ---- */
 function viewOnline(root, param) {
@@ -11071,15 +11675,25 @@ function viewOnline(root, param) {
 
   /* ---------- lobby ---------- */
   var olTab = store.get('oltab', 'play'), lbMode = store.get('lbmode', 'all');
+  if (['play', 'friends', 'events', 'ranking'].indexOf(olTab) < 0) olTab = 'play';
+  var seekF = store.get('seekf', { tc: 'all', ra: 'all' });
+  var BANDS = [[0, 'Any rating'], [200, '± 200'], [400, '± 400']];
+  var openClub = store.get('openclub', '');
   function lobby() {
     var L = {};
     var page = h('div', { class: 'page' });
-    page.appendChild(h('div', { class: 'page-h' }, h('div', null, h('span', { class: 'eyebrow', text: 'Online' }), h('h1', { text: 'Play people' }), h('p', { text: 'Challenge friends, or find someone at your level. Games are untimed or on a clock, with no coach, so it is just you and the board.' }))));
+    page.appendChild(h('div', { class: 'page-h' }, h('div', null, h('span', { class: 'eyebrow', text: 'Online' }), h('h1', { text: 'Play people' }), h('p', { text: 'Find a game in one tap, challenge friends, or join an event. No coach here, so it is just you and the board.' }))));
     L.status = h('span', { class: 'chip' }); L.btnConn = h('button', { class: 'btn sm' });
-    var meBox = h('div', { class: 'box acct' });
+    if (sel.club && !Soc.clubOf(sel.club)) sel.club = '';
+    sel.band = sel.band | 0; sel.note = sel.note || '';
+    var meBox = h('div', { class: 'box acct' }), conn = connectionBox();
+    var stIn = h('input', { class: 'field stin', placeholder: 'What are you up to? (optional)', maxlength: 30, value: NCFG.sm || '', 'aria-label': 'Status message' });
+    stIn.addEventListener('keydown', function (e) { e.stopPropagation(); if (e.key === 'Enter') stIn.blur(); });
+    stIn.addEventListener('change', function () { Soc.setStatusText(stIn.value); });
+    L.pmSeg = seg(Soc.PM, Soc.pmode(), function (v) { Soc.setPm(v); });
+    function syncPm() { var cur = Soc.pmode(); Array.prototype.forEach.call(L.pmSeg.children, function (b, i) { b.classList.toggle('on', Soc.PM[i][0] === cur); }); }
     function renderMe() {
       meBox.textContent = '';
-      var k = rankOf(Acct.rec.rating), prov = Acct.rec.n < 20;
       meBox.append(
         h('div', { class: 'me-top' },
           h('button', { class: 'me-av', title: 'Change profile picture', 'aria-label': 'Change profile picture', onclick: function () { avatarPicker(Acct.rec.av, function (av) { Acct.setAvatar(av); Net.publishPresence(); renderMe(); }); } },
@@ -11090,33 +11704,154 @@ function viewOnline(root, param) {
             h('div', { class: 'muted', text: Acct.rec.n + ' online game' + (Acct.rec.n === 1 ? '' : 's') + ' played' })),
           L.status),
         rankStrip(Acct.rec.rating, Acct.rec.n, function () { showTab('ranking', true); }),
-        h('p', { class: 'muted me-warn', text: 'Your account lives on this device only. Back it up, or a cleared browser takes your rank and friends with it.' }),
-        h('div', { class: 'row', style: 'margin-top:10px' },
-          ibtn('download', 'Back up', 'btn sm', backupModal),
-          ibtn('copy', 'Friend code', 'btn sm ghost', function () { copyText(Acct.shortCode()); toast('Copied ' + Acct.shortCode()); }),
-          ibtn('chart', 'History', 'btn sm ghost', function () { go('progress'); }),
-          h('span', { class: 'sp' }),
-          L.btnConn,
-          ibtn('sliders', 'Connection', 'btn sm ghost', function () { connOpen = !connOpen; conn.style.display = connOpen ? '' : 'none'; })));
+        h('div', { class: 'presrow' }, h('div', null, h('span', { class: 'plab', text: 'Status' }), L.pmSeg), h('div', { class: 'grow' }, h('span', { class: 'plab', text: 'Message' }), stIn)),
+        h('details', { class: 'accdet' }, h('summary', { text: 'Account and connection' }),
+          h('p', { class: 'muted me-warn', text: 'Your account lives on this device only. Back it up, or a cleared browser takes your rank and friends with it.' }),
+          h('div', { class: 'row', style: 'margin:10px 0 14px' },
+            ibtn('download', 'Back up', 'btn sm', backupModal),
+            ibtn('copy', 'Friend code', 'btn sm ghost', function () { copyText(Acct.shortCode()); toast('Copied ' + Acct.shortCode()); }),
+            ibtn('chart', 'History', 'btn sm ghost', function () { go('progress'); }),
+            h('span', { class: 'sp' }), L.btnConn),
+          conn));
     }
-    // find a game: the one main action
-    L.find = h('div');
-    var qm = h('div', { class: 'box' }, h('h3', { text: 'Find a game' }),
-      h('div', { class: 'muted', style: 'margin-bottom:8px', text: 'Time control' }), tcPicker(),
-      h('div', { class: 'ol-opts' },
-        h('div', null, h('div', { class: 'muted', style: 'margin-bottom:8px', text: 'Game type' }), seg([[true, 'Rated'], [false, 'Casual']], sel.rated !== false, function (v) { sel.rated = v; persistSel(); })),
-        h('div', null, h('div', { class: 'muted', style: 'margin-bottom:8px', text: 'Colour when you challenge' }), seg([['w', 'White'], ['r', 'Random'], ['b', 'Black']], sel.col, function (v) { sel.col = v; persistSel(); }))),
-      h('div', { class: 'muted', style: 'font-size:12.5px;margin-top:8px', text: 'Casual games do not change your rank and allow takeback requests.' }),
-      L.find);
-    var connOpen = false, roomOpen = false;
-    var conn = connectionBox(); conn.style.display = 'none';
-    L.chals = h('div'); L.sent = h('div'); L.friends = h('div', { class: 'box' }); L.live = h('div', { class: 'box' }); L.players = h('div', { class: 'box' }); L.room = h('div', { class: 'box' }); L.lb = h('div', { class: 'box' });
+    var roomOpen = false;
+    L.chals = h('div'); L.sent = h('div');
+    L.find = h('div'); L.seeks = h('div', { class: 'box' }); L.live = h('div', { class: 'box' }); L.games = h('div', { class: 'box' }); L.room = h('div', { class: 'box' });
+    L.friends = h('div', { class: 'box' }); L.reqs = h('div'); L.feed = h('div', { class: 'box' }); L.week = h('div', { class: 'box' }); L.recent = h('div', { class: 'box' }); L.players = h('div', { class: 'box' });
+    L.tourn = h('div', { class: 'box' }); L.clubs = h('div', { class: 'box' });
+    L.rankBox = h('div', { class: 'rankwrap' }); L.lb = h('div', { class: 'box' }); L.ladder = h('div');
     L.roomWrap = h('div', { style: 'display:none' }, L.room);
-    L.rankBox = h('div', { class: 'box' }); L.ladder = h('div'); L.reqs = h('div'); L.recent = h('div', { class: 'box' });
-    function renderRank() {
-      var k = rankOf(Acct.rec.rating);
-      L.rankBox.textContent = ''; L.rankBox.append(rankHero(Acct.rec.rating, { caption: 'Your online rank', provisional: Acct.rec.n < PLACEMENT }), h('h4', { class: 'rsp-h', text: 'Rating history' }), rankSpark(Acct.rec.hist, k.rgb));
-      L.ladder.textContent = ''; L.ladder.appendChild(rankLadder(Acct.rec.rating));
+
+    /* ----- Play: one big action, then open games ----- */
+    var clubSel = h('div'), optsDet;
+    function renderClubSel() {
+      clubSel.textContent = '';
+      var cl = Soc.clubs(); if (sel.club && !Soc.clubOf(sel.club)) sel.club = '';
+      if (!cl.length) { clubSel.style.display = 'none'; return; } clubSel.style.display = '';
+      var items = [['', 'Everyone']].concat(cl.map(function (c) { return [c.code, c.name]; }));
+      clubSel.append(h('div', { class: 'muted lbl2', style: 'margin-top:12px', text: 'Show my game to' }), seg(items, sel.club || '', function (v) { sel.club = v; persistSel(); }));
+    }
+    var noteIn = h('input', { class: 'field', placeholder: 'Add a note (optional), like "casual, chatty"', maxlength: 40, value: sel.note || '', 'aria-label': 'Note for your game' });
+    noteIn.addEventListener('keydown', function (e) { e.stopPropagation(); });
+    noteIn.addEventListener('input', function () { sel.note = noteIn.value.slice(0, 40); persistSel(); });
+    optsDet = h('details', { class: 'accdet moreopt' }, h('summary', { text: 'More options' }),
+      h('div', { class: 'ol-opts' },
+        h('div', null, h('div', { class: 'muted lbl2', text: 'Game type' }), seg([[true, 'Rated'], [false, 'Casual']], sel.rated !== false, function (v) { sel.rated = v; persistSel(); })),
+        h('div', null, h('div', { class: 'muted lbl2', text: 'Rating range' }), seg(BANDS, sel.band, function (v) { sel.band = v; persistSel(); })),
+        h('div', null, h('div', { class: 'muted lbl2', text: 'Colour when you challenge' }), seg([['w', 'White'], ['r', 'Random'], ['b', 'Black']], sel.col, function (v) { sel.col = v; persistSel(); }))),
+      clubSel, h('div', { class: 'muted lbl2', style: 'margin-top:12px', text: 'Note' }), noteIn,
+      h('p', { class: 'muted', style: 'font-size:12.5px;margin:10px 0 0', text: 'Casual games do not change your rank and allow takeback requests.' }));
+    var qm = h('div', { class: 'box qplay' }, h('h3', { text: 'Play now' }), tcPicker(), L.find, optsDet);
+    var tickT = null;
+    function renderFind() {
+      L.find.textContent = ''; clearInterval(tickT);
+      var on = Net.status === 'online', active = Net.active && !Net.active.over;
+      if (Net.seek) {
+        var cl = Net.seekClub && Soc.clubOf(Net.seekClub), secEl = h('span', { class: 'muted seksec' }), more = h('div', { class: 'row seknone', style: 'display:none;margin-top:10px' }, h('span', { class: 'muted', text: 'Nobody yet.' }), h('button', { class: 'linkbtn', text: 'Play the computer while you wait', onclick: function () { go('play'); } }));
+        L.find.appendChild(h('div', { class: 'searching' }, h('span', { class: 'pulse' }), h('b', { text: 'Searching for a ' + tcLabel(Net.seek) + (Net.seekRated ? ' rated' : ' casual') + ' game' + (cl ? ' in ' + cl.name : '') }), secEl, h('button', { class: 'btn sm', text: 'Cancel', onclick: function () { Net.setSeek(''); } })), more);
+        var tick = function () { var s = Math.max(0, Math.round((Date.now() - (Net.seekAt || Date.now())) / 1000)); secEl.textContent = Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); more.style.display = s >= 25 ? '' : 'none'; };
+        tick(); tickT = setInterval(function () { if (dead || !secEl.isConnected) { clearInterval(tickT); return; } tick(); }, 1000);
+      } else {
+        var b = on ? ibtn('right', 'Play now', 'btn pri big', function () {
+          var o = { band: sel.band | 0, note: sel.note || '', club: sel.club || '' }, r;
+          if (sel.club && Soc.clubOf(sel.club)) { Net.setSeek(sel.tc, sel.rated !== false, o); r = 'club'; } else r = Net.quickPair(sel.tc, sel.rated !== false, o);
+          if (r.indexOf('joined:') === 0) toast('Joining ' + r.slice(7) + '…'); else if (r === 'club') toast('Posted to ' + Soc.clubOf(sel.club).name);
+        }) : ibtn('right', 'Connect', 'btn pri big', function () { NCFG.auto = true; saveNet(); Net.connect(); });
+        b.disabled = !!active || Net.status === 'connecting';
+        L.find.appendChild(h('div', { class: 'row', style: 'margin-top:16px' }, b, h('span', { class: 'muted', style: 'font-size:13px', text: on ? 'Joins an open game that fits, or posts yours and waits.' : Net.status === 'connecting' ? 'Connecting…' : 'Not connected yet.' })));
+      }
+    }
+    function renderStatus() {
+      var s = Net.status, t = { online: 'Connected', connecting: 'Connecting…', error: 'Offline', offline: 'Offline', locked: 'Locked' }[s] || s;
+      L.status.className = 'chip' + (s === 'online' ? ' gold' : ''); L.status.textContent = t;
+      L.btnConn.textContent = s === 'offline' || s === 'error' ? 'Connect' : 'Disconnect';
+      L.btnConn.onclick = function () { if (Net.c) { NCFG.auto = false; saveNet(); Net.disconnect(); } else { NCFG.auto = true; saveNet(); Net.connect(); } };
+      L.msgEl && err(L.msgEl, s === 'error' ? (Net.err || 'Could not reach the broker.') + ' If this is the web version, the browser may block this connection. The desktop app connects reliably.' : '');
+      renderFind();
+    }
+    function renderChals() {
+      L.chals.textContent = '';
+      Net.inbox.forEach(function (ch) {
+        var tcl = tcLabel(ch.tc);
+        L.chals.appendChild(h('div', { class: 'box chal' }, h('span', { class: 'eyebrow', text: ch.rm ? 'Rematch' : ch.ev ? 'Tournament game' : 'Challenge' }), h('h4', { text: nameOf(ch.handle, ch.id) }),
+          h('p', { class: 'muted', text: (ch.r ? rankText(ch.r) : 'Unrated') + ' · ' + tcl + (ch.rated ? ' · rated game' : ' · casual') + ' · you play ' + (ch.color === 0 ? 'White' : 'Black') + (Acct.isFriend(ch.id) ? ' · friend' : '') }),
+          ch.note ? h('p', { class: 'chalnote', text: '“' + ch.note + '”' }) : '',
+          h('div', { class: 'row' }, ibtn('check', 'Accept', 'btn pri sm', function () { Net.accept(ch); }), h('button', { class: 'btn sm', text: 'Decline', onclick: function () { Net.decline(ch); } }), h('button', { class: 'btn sm ghost', text: 'Block', onclick: function () { Acct.block(ch.id); Net.decline(ch); toast(ch.handle + ' blocked'); } }))));
+      });
+      badges();
+    }
+    function renderSent() {
+      L.sent.textContent = '';
+      Object.keys(Net.sent).forEach(function (gid) {
+        var s = Net.sent[gid]; if (s.room) return;
+        L.sent.appendChild(h('div', { class: 'box chal' }, h('div', { class: 'searching' }, h('span', { class: 'pulse' }), h('b', { text: 'Waiting for ' + (s.handle || 'opponent') + ' to accept…' }), h('button', { class: 'btn sm', text: 'Cancel', onclick: function () { Net.cancelSent(gid); } }))));
+      });
+    }
+    function befriend(id, handle) { if (Net.befriend(id, handle)) { toast(nameOf(handle, id) + ' added'); } refreshAll(); }
+    function addBtn(id, handle, label) {
+      var b = ibtn('plus', label || 'Add', 'btn sm addf', function () { befriend(id, handle); }); b.title = 'Add ' + handle + ' as a friend'; b.setAttribute('aria-label', 'Add ' + handle + ' as a friend'); return b;
+    }
+    function ready() { return Net.status === 'online' && !(Net.active && !Net.active.over); }
+    function tcShort(tc) { return tc && tc !== '0' ? tcLabel(tc) : 'No clock'; }
+
+    function renderSeeks() {
+      var box = L.seeks; box.textContent = '';
+      var codes = Soc.clubCodes(), all = Net.list().filter(function (p) { return p.st === 'seek' && p.tc && (!p.sc || codes.indexOf(p.sc) >= 0); }), me = Acct.rec.rating;
+      var tcs = []; all.forEach(function (p) { if (tcs.indexOf(p.tc) < 0) tcs.push(p.tc); });
+      if (seekF.tc !== 'all' && tcs.indexOf(seekF.tc) < 0) seekF.tc = 'all';
+      var rows = all.filter(function (p) { return (seekF.tc === 'all' || p.tc === seekF.tc) && (seekF.ra === 'all' || (seekF.ra === 'r') === (p.ra !== false)); });
+      rows.sort(function (a, b) { return (Acct.isFriend(b.id) - Acct.isFriend(a.id)) || Math.abs(a.r - me) - Math.abs(b.r - me); });
+      box.appendChild(h('h3', null, h('span', { text: 'Open games' }), h('span', { class: 'muted', style: 'text-transform:none;letter-spacing:0;font-weight:500', text: all.length ? String(all.length) : '' })));
+      if (all.length > 1) {
+        var fr = h('div', { class: 'seekf' });
+        fr.appendChild(seg([['all', 'All']].concat(tcs.map(function (t) { return [t, tcShort(t)]; })), seekF.tc, function (v) { seekF.tc = v; store.set('seekf', seekF); renderSeeks(); }));
+        fr.appendChild(seg([['all', 'Any'], ['r', 'Rated'], ['c', 'Casual']], seekF.ra, function (v) { seekF.ra = v; store.set('seekf', seekF); renderSeeks(); }));
+        box.appendChild(fr);
+      }
+      var list = h('div', { class: 'plist' });
+      rows.forEach(function (p) {
+        var far = p.rb && Math.abs(p.r - me) > p.rb, club = p.sc && Soc.clubOf(p.sc), fav = Acct.isFriend(p.id);
+        var meta = rankText(p.r) + ' · ' + tcShort(p.tc) + (p.ra === false ? ' · casual' : ' · rated') + (p.rb ? ' · within ' + p.rb : '') + (club ? ' · ' + club.name : '');
+        var jb = ibtn('right', far ? 'Out of range' : 'Join', 'btn sm pri', function () { if (Net.challenge(p, p.tc, 'r', p.ra !== false, { note: sel.note })) toast('Joining ' + p.handle + '…'); });
+        jb.disabled = !ready() || !!far;
+        list.appendChild(h('div', { class: 'prow seekrow' }, fav ? h('span', { class: 'ibtn on', html: icon('star', 14), title: 'Friend' }) : null, Soc.avFor(p, p.r), h('div', { class: 'pmeta' }, h('b', null, nameOf(p.handle, p.id), Soc.dot(p)), h('span', { class: 'muted', text: meta }), p.nt ? h('span', { class: 'seknote', text: '“' + p.nt + '”' }) : ''), jb));
+      });
+      if (!rows.length) list.appendChild(h('p', { class: 'muted', text: Net.status !== 'online' ? 'Connect to see open games.' : all.length ? 'Nothing matches those filters.' : 'No open games right now. Press Play now and you will appear here for others to join.' }));
+      box.appendChild(list); badges();
+    }
+    function renderLive() {
+      var box = L.live; box.textContent = '';
+      var seen = {}, games = [];
+      Net.list().forEach(function (p) { if (p.st === 'busy' && p.g && !seen[p.g]) { seen[p.g] = 1; games.push(p); } });
+      games.sort(function (a, b) { return Acct.isFriend(b.id) - Acct.isFriend(a.id) || b.r - a.r; });
+      box.appendChild(h('h3', null, h('span', { text: 'Watch live' }), h('span', { class: 'muted', style: 'text-transform:none;letter-spacing:0;font-weight:500', text: games.length ? String(games.length) : '' })));
+      var rows = h('div', { class: 'plist' });
+      games.slice(0, 6).forEach(function (p) {
+        var meta = tcShort(p.gt) + (p.gr ? ' · rated' : ' · casual');
+        var wb = ibtn('eye', 'Watch', 'btn sm', function () { if (!Net.watch(p.id)) toast('Could not open that game.'); }); wb.disabled = !ready();
+        rows.appendChild(h('div', { class: 'prow' }, h('i', { class: 'cdot ok', style: 'margin:0' }), h('div', { class: 'pmeta' }, h('b', { text: nameOf(p.handle, p.id) }), h('span', { class: 'muted', text: rankText(p.r) + ' · ' + meta + (Acct.isFriend(p.id) ? ' · friend' : '') })), wb));
+      });
+      if (!games.length) rows.appendChild(h('p', { class: 'muted', text: Net.status === 'online' ? 'No public games right now. Games show here while players allow spectators.' : 'Connect to see games in progress.' }));
+      box.appendChild(rows);
+    }
+    function renderGames() {
+      var box = L.games; box.textContent = '';
+      var list = Games.list().filter(function (g) { return g.online; }).slice(0, 5);
+      box.appendChild(h('h3', null, h('span', { text: 'Your recent games' })));
+      var rows = h('div', { class: 'plist' });
+      list.forEach(function (g) {
+        var me = g.color === 0 ? 'w' : 'b', sc = g.result === 'd' ? 'D' : g.result === me ? 'W' : g.result === 'a' ? '-' : 'L';
+        var on = g.oppId && Net.players[g.oppId] && Date.now() - Net.players[g.oppId].seen < 150000 && Net.players[g.oppId].st !== 'busy';
+        var again = ibtn('right', 'Again', 'btn sm', function () { var p = Net.players[g.oppId]; if (p && Net.challenge(p, g.tc || sel.tc, g.color === 0 ? 'b' : 'w', g.rated !== false, { rm: true })) toast('Challenge sent to ' + p.handle); }); again.disabled = !on || !ready();
+        rows.appendChild(h('div', { class: 'prow' }, h('span', { class: 'gres ' + sc.toLowerCase(), text: sc }), h('div', { class: 'pmeta' }, h('b', { text: g.opp }), h('span', { class: 'muted', text: tcShort(g.tc) + (g.rated ? ' · rated' : ' · casual') + ' · ' + Soc.when(g.ts) })),
+          ibtn('eye', 'Review', 'btn sm', function () { go('board', g.id); }), g.oppId ? again : '', h('button', { class: 'btn sm ghost icon', title: 'Copy a link to this game', 'aria-label': 'Share this game', html: icon('copy', 15), onclick: function () { copyText(Soc.shareText(g)); toast(Soc.shareBase() ? 'Link copied' : 'Game code copied'); } })));
+      });
+      if (!list.length) rows.appendChild(h('p', { class: 'muted', text: 'Games you play online appear here, ready to review or share.' }));
+      box.appendChild(rows);
+      var inp = h('input', { class: 'field', placeholder: 'Open a shared game: paste a link or code', spellcheck: 'false', autocomplete: 'off', 'aria-label': 'Shared game link or code' }), msg = h('p', { class: 'fb no', style: 'display:none' });
+      function open() { if (!inp.value.trim()) return; if (!Soc.openShared(inp.value)) err(msg, 'That does not look like a Knightly game link or code.'); }
+      inp.addEventListener('keydown', function (ev) { ev.stopPropagation(); if (ev.key === 'Enter') open(); });
+      box.appendChild(h('div', { class: 'row', style: 'margin-top:12px;flex-wrap:nowrap' }, inp, ibtn('right', 'Open', 'btn sm', open)), msg);
     }
     L.roomLink = h('button', { class: 'linkbtn', text: 'Play a friend by code', onclick: function () { roomOpen = !roomOpen; syncRoom(); } });
     function syncRoom() {
@@ -11124,176 +11859,9 @@ function viewOnline(root, param) {
       L.roomWrap.style.display = roomOpen || mine ? '' : 'none';
       L.roomLink.textContent = roomOpen || mine ? 'Hide private room' : 'Play a friend by code';
     }
-    var panes = {
-      play: h('div', { class: 'ol-one olpane' }, qm, h('div', { class: 'ol-link' }, L.roomLink), L.roomWrap),
-      friends: h('div', { class: 'ol-grid olpane' }, h('div', { class: 'col' }, L.reqs, L.friends), h('div', { class: 'col' }, L.players, L.recent)),
-      live: h('div', { class: 'ol-one olpane' }, L.live),
-      ranking: h('div', { class: 'ol-one olpane' }, L.rankBox, L.lb, h('div', { class: 'box' }, h('h3', { text: 'The ranks' }), L.ladder))
-    };
-    var TABS = [['play', 'Play'], ['friends', 'Friends'], ['live', 'Live'], ['ranking', 'Ranking']];
-    var tabBar = h('div', { class: 'seg pill ol-tabs' });
-    tabBar.style.setProperty('--n', TABS.length);
-    function showTab(id, animate) {
-      var ids = TABS.map(function (t) { return t[0]; }), from = ids.indexOf(olTab), to = ids.indexOf(id);
-      olTab = id; store.set('oltab', id);
-      page.classList.toggle('on-rank', id === 'ranking');
-      tabBar.style.setProperty('--to', to);
-      if (animate && from !== to) { tabBar.style.setProperty('--from', from); tabBar.classList.remove('slide'); void tabBar.offsetWidth; tabBar.classList.add('slide'); }
-      Array.prototype.forEach.call(tabBar.children, function (b) { b.classList.toggle('on', b.getAttribute('data-t') === id); });
-      Object.keys(panes).forEach(function (k) {
-        var on = k === id; panes[k].style.display = on ? '' : 'none';
-        if (on && animate) { panes[k].classList.remove('tabfx'); void panes[k].offsetWidth; panes[k].classList.add('tabfx'); Array.prototype.forEach.call(panes[k].children, function (c, j) { c.style.setProperty('--j', j); }); }
-      });
-    }
-    TABS.forEach(function (t) { tabBar.appendChild(h('button', { 'data-t': t[0], text: t[1], onclick: function () { showTab(t[0], true); } })); });
-    renderMe(); renderRank();
-    page.appendChild(meBox); page.appendChild(conn); page.appendChild(L.chals); page.appendChild(L.sent); page.appendChild(tabBar);
-    Object.keys(panes).forEach(function (k) { page.appendChild(panes[k]); });
-    root.appendChild(page); showTab(olTab, false);
-
-    function renderStatus() {
-      var s = Net.status, t = { online: 'Connected', connecting: 'Connecting…', error: 'Offline', offline: 'Offline', locked: 'Locked' }[s] || s;
-      L.status.className = 'chip' + (s === 'online' ? ' gold' : ''); L.status.textContent = t;
-      L.btnConn.textContent = s === 'offline' || s === 'error' ? 'Connect' : 'Disconnect';
-      L.btnConn.onclick = function () { if (Net.c) { Net.disconnect(); } else { Net.connect(); } if (NCFG.auto !== !!Net.c) { } };
-      L.btnConn.onclick = function () { if (Net.c) { NCFG.auto = false; saveNet(); Net.disconnect(); } else { NCFG.auto = true; saveNet(); Net.connect(); } };
-      L.msgEl && err(L.msgEl, s === 'error' ? (Net.err || 'Could not reach the broker.') + ' If this is the web version, the browser may block this connection. The desktop app connects reliably.' : '');
-      renderFind();
-    }
-    function renderFind() {
-      L.find.textContent = '';
-      var on = Net.status === 'online', active = Net.active && !Net.active.over;
-      if (Net.seek) {
-        L.find.appendChild(h('div', { class: 'searching' }, h('span', { class: 'pulse' }), h('b', { text: 'Searching for a ' + tcLabel(Net.seek) + (Net.seekRated ? ' rated' : ' casual') + ' game' }),
-          h('button', { class: 'btn sm', text: 'Cancel', onclick: function () { Net.setSeek(''); } })));
-      } else {
-        var b = ibtn('right', 'Find an opponent', 'btn pri', function () { Net.setSeek(sel.tc, sel.rated !== false); }); b.disabled = !on || active;
-        L.find.appendChild(h('div', { class: 'row', style: 'margin-top:16px' }, b));
-        if (!on) L.find.appendChild(h('p', { class: 'muted', style: 'font-size:12.5px;margin-top:8px', text: 'Connect first.' }));
-      }
-    }
-    function renderChals() {
-      L.chals.textContent = '';
-      Net.inbox.forEach(function (ch) {
-        var tcl = tcLabel(ch.tc);
-        L.chals.appendChild(h('div', { class: 'box chal' }, h('span', { class: 'eyebrow', text: 'Challenge' }), h('h4', { text: nameOf(ch.handle, ch.id) }),
-          h('p', { class: 'muted', text: (ch.r ? rankText(ch.r) : 'Unrated') + ' · ' + tcl + (ch.rated ? ' · rated game' : ' · casual') + ' · you play ' + (ch.color === 0 ? 'White' : 'Black') + (Acct.isFriend(ch.id) ? ' · friend' : '') }),
-          h('div', { class: 'row' }, ibtn('check', 'Accept', 'btn pri sm', function () { Net.accept(ch); }), h('button', { class: 'btn sm', text: 'Decline', onclick: function () { Net.decline(ch); } }), h('button', { class: 'btn sm ghost', text: 'Block', onclick: function () { Acct.block(ch.id); Net.decline(ch); renderPlayers(); toast('Blocked'); } }))));
-      });
-    }
-    function renderSent() {
-      L.sent.textContent = '';
-      Object.keys(Net.sent).forEach(function (gid) {
-        var s = Net.sent[gid];
-        L.sent.appendChild(h('div', { class: 'box chal' }, h('div', { class: 'searching' }, h('span', { class: 'pulse' }), h('b', { text: 'Waiting for ' + (s.handle || 'opponent') + ' to accept…' }), h('button', { class: 'btn sm', text: 'Cancel', onclick: function () { Net.cancelSent(gid); } }))));
-      });
-    }
-    function refreshAll() { renderFriends(); renderPlayers(); renderLive(); renderLb(); }
-    function befriend(id, handle) { if (Net.befriend(id, handle)) { toast(nameOf(handle, id) + ' added'); } refreshAll(); }
-    function addBtn(id, handle, label) {
-      var b = ibtn('plus', label || 'Add', 'btn sm addf', function () { befriend(id, handle); }); b.title = 'Add ' + handle + ' as a friend'; b.setAttribute('aria-label', 'Add ' + handle + ' as a friend'); return b;
-    }
-    function rowAv(p, rating) {
-      var av = p && p.av ? avParse(p.av) : null;
-      return av ? avTile(av, 32) : h('span', { class: 'avt', style: '--s:32px;--rk:' + rankOf(rating || 1200).rgb, html: RANK_ICONS ? '<svg viewBox="0 0 512 512" aria-hidden="true">' + RANK_ICONS[rankOf(rating || 1200).id] + '</svg>' : '' });
-    }
-    function mkRow(rows, ready, id, handle, rating, st, tcl, p) {
-        var fav = Acct.isFriend(id);
-        var star = fav ? h('button', { class: 'ibtn on', title: 'Remove friend', 'aria-label': 'Remove friend', html: icon('star', 16), onclick: function () { Acct.removeFriend(id); refreshAll(); } }) : h('span', { class: 'ibtn-sp' });
-        var join = p && st === 'seek' && p.tc;
-        var chBtn = join ? ibtn('right', 'Join ' + tcl, 'btn sm pri', function () { if (Net.challenge({ id: id, handle: handle }, p.tc, 'r', p.ra !== false)) toast('Challenge sent to ' + handle); })
-          : ibtn('right', 'Challenge', 'btn sm', function () { if (Net.challenge({ id: id, handle: handle }, sel.tc, sel.col, sel.rated !== false)) toast('Challenge sent to ' + handle); });
-        chBtn.disabled = !ready || st === 'busy';
-        var watchBtn = p && st === 'busy' && p.g ? ibtn('eye', 'Watch', 'btn sm', function () { if (!Net.watch(id)) toast('Could not open that game.'); }) : null;
-        rows.appendChild(h('div', { class: 'prow' }, star, rowAv(p, rating), h('div', { class: 'pmeta' }, h('b', null, nameOf(handle, id), fav ? h('i', { class: 'cdot ' + (st === 'off' ? '' : st === 'busy' ? 'slow' : 'ok') }) : null), h('span', { class: 'muted', text: (rating ? rankText(rating) : 'Friend') + (fav && (function () { var r = Net.h2h(id); return r.w + r.l + r.d; })() ? ' · you ' + Net.h2h(id).w + '–' + Net.h2h(id).l + (Net.h2h(id).d ? '–' + Net.h2h(id).d : '') : '') + (st === 'seek' ? ' · wants ' + tcl + (p && p.ra === false ? ' casual' : '') : st === 'busy' ? ' · in a game' : st === 'open' ? ' · available' : ' · offline or hidden') })), fav ? '' : addBtn(id, handle), watchBtn || chBtn));
-      }
-
-    var STL = { open: 'available', seek: 'looking for a game', busy: 'in a game', off: 'offline' };
-    function renderReqs() {
-      var box = L.reqs; box.textContent = ''; var fi = Net.frIn(), ids = Object.keys(fi).filter(function (id) { return !Acct.isFriend(id) && !Acct.isBlocked(id); });
-      if (!ids.length) return;
-      var b = h('div', { class: 'box freq' }, h('h3', null, h('span', { text: 'Friend requests' }), h('span', { class: 'muted', style: 'text-transform:none;letter-spacing:0;font-weight:500', text: String(ids.length) })));
-      ids.forEach(function (id) {
-        b.appendChild(h('div', { class: 'prow' }, h('span', { class: 'ibtn-sp' }), rowAv(Net.players[id], Net.players[id] && Net.players[id].r), h('div', { class: 'pmeta' }, h('b', { text: nameOf(fi[id].h, id) }), h('span', { class: 'muted', text: 'added you' })),
-          ibtn('check', 'Add back', 'btn sm pri addf', function () { befriend(id, fi[id].h); }), h('button', { class: 'btn sm ghost', text: 'Ignore', onclick: function () { Net.dismissReq(id); } })));
-      });
-      box.appendChild(b);
-    }
-    function renderRecent() {
-      var box = L.recent; box.textContent = '';
-      var list = Net.recents().filter(function (x) { return !Acct.isFriend(x.id) && !Acct.isBlocked(x.id) && x.id !== Acct.id(); });
-      box.style.display = list.length ? '' : 'none'; if (!list.length) return;
-      box.appendChild(h('h3', null, h('span', { text: 'Recent opponents' })));
-      var rows = h('div', { class: 'plist' });
-      list.slice(0, 6).forEach(function (x) {
-        rows.appendChild(h('div', { class: 'prow' }, h('span', { class: 'ibtn-sp' }), rowAv(Net.players[x.id], x.r), h('div', { class: 'pmeta' }, h('b', { text: nameOf(x.h, x.id) }), h('span', { class: 'muted', text: (x.r ? rankText(x.r) : 'Played you') })), addBtn(x.id, x.h)));
-      });
-      box.appendChild(rows);
-    }
-    function renderFriends() {
-      renderReqs(); renderRecent();
-      var box = L.friends; box.textContent = '';
-      var online = {}; Net.list().forEach(function (p) { online[p.id] = p; });
-      var ids = Object.keys(Acct.rec.friends).sort(function (x, y) { return (!!online[y] - !!online[x]) || Acct.rec.friends[x].h.localeCompare(Acct.rec.friends[y].h); });
-      var ready = Net.status === 'online' && !(Net.active && !Net.active.over);
-      var nOn = ids.filter(function (id) { return online[id]; }).length;
-      box.appendChild(h('h3', null, h('span', { text: 'Friends' }), h('span', { class: 'muted', style: 'text-transform:none;letter-spacing:0;font-weight:500', text: ids.length ? nOn + ' of ' + ids.length + ' online' : '' })));
-      var rows = h('div', { class: 'plist fl' });
-      ids.forEach(function (id) {
-        var p = online[id], f = Acct.rec.friends[id];
-        mkRow(rows, ready, id, f.h, p ? p.r : 0, p ? p.st : 'off', p && p.tc ? tcLabel(p.tc) : '', p);
-      });
-      if (!ids.length) rows.appendChild(h('p', { class: 'muted', text: 'No friends yet. Send your friend code to someone, or paste theirs below. You will see when they are online and can challenge them in one tap.' }));
-      box.appendChild(rows);
-      var code = h('input', { class: 'field', placeholder: 'Paste a friend code (name~a1b2c3)', spellcheck: 'false', autocomplete: 'off', 'aria-label': 'Friend code' }), cmsg = h('p', { class: 'fb no', style: 'display:none' });
-      function add() {
-        var f = Acct.parseFriendCode(code.value), sc = !f && Acct.parseShort(code.value);
-        if (sc) {
-          var hit = Net.list().concat(Net.recents().map(function (x) { return { id: x.id, handle: x.h }; })).filter(function (p) { return p.id.indexOf(sc.short) === 0 && String(p.handle).toLowerCase() === sc.handle.toLowerCase(); })[0];
-          if (!hit) { err(cmsg, 'Could not find ' + sc.handle + '. A short code works while you are both online. Otherwise ask for their full code.'); return; }
-          f = { handle: hit.handle, id: hit.id };
-        }
-        if (!f) { err(cmsg, 'That code should look like name~a1b2c3 or name~0123456789abcdef.'); return; }
-        if (f.id === Acct.id()) { err(cmsg, 'That is your own code.'); return; }
-        if (Acct.isFriend(f.id)) { err(cmsg, f.handle + ' is already a friend.'); return; }
-        cmsg.style.display = 'none'; code.value = ''; befriend(f.id, f.handle);
-      }
-      code.addEventListener('keydown', function (ev) { ev.stopPropagation(); if (ev.key === 'Enter') add(); });
-      box.appendChild(h('div', { class: 'row', style: 'margin-top:14px;flex-wrap:nowrap' }, code, ibtn('plus', 'Add', 'btn sm', add)), cmsg);
-      var shareRow = h('div', { class: 'row', style: 'margin-top:10px' }, ibtn('copy', 'Copy my code', 'btn sm ghost', function () { copyText(Acct.shortCode()); toast('Copied ' + Acct.shortCode()); }), h('button', { class: 'btn sm ghost', text: 'Full code', title: 'The long code works even when they are offline', onclick: function () { copyText(Acct.friendCode()); toast('Full friend code copied'); } }));
-      if (inviteBase()) shareRow.appendChild(ibtn('right', 'Invite link', 'btn sm ghost', function () { copyText(inviteBase() + '#friend=' + encodeURIComponent(Acct.friendCode())); toast('Invite link copied'); }));
-      box.appendChild(h('p', { class: 'muted', style: 'font-size:12.5px;margin:12px 0 0', html: 'Your code is <b>' + Acct.shortCode() + '</b>. Share it, and add theirs above.' }));
-      box.appendChild(shareRow);
-    }
-    function renderLive() {
-      var box = L.live; box.textContent = '';
-      var seen = {}, games = [];
-      Net.list().forEach(function (p) { if (p.st === 'busy' && p.g && !seen[p.g]) { seen[p.g] = 1; games.push(p); } });
-      games.sort(function (a, b) { return Acct.isFriend(b.id) - Acct.isFriend(a.id) || b.r - a.r; });
-      box.appendChild(h('h3', null, h('span', { text: 'Live games' }), h('span', { class: 'muted', style: 'text-transform:none;letter-spacing:0;font-weight:500', text: games.length ? String(games.length) : '' })));
-      var rows = h('div', { class: 'plist' });
-      var free = Net.status === 'online' && !(Net.active && !Net.active.over);
-      games.slice(0, 8).forEach(function (p) {
-        var meta = (p.gt && p.gt !== '0' ? tcLabel(p.gt) : 'No clock') + (p.gr ? ' · rated' : ' · casual');
-        var wb = ibtn('eye', 'Watch', 'btn sm', function () { if (!Net.watch(p.id)) toast('Could not open that game.'); }); wb.disabled = !free;
-        rows.appendChild(h('div', { class: 'prow' }, h('i', { class: 'cdot ok', style: 'margin:0' }), h('div', { class: 'pmeta' }, h('b', { text: nameOf(p.handle, p.id) }), h('span', { class: 'muted', text: rankText(p.r) + ' · ' + meta + (Acct.isFriend(p.id) ? ' · friend' : '') })), Acct.isFriend(p.id) ? '' : addBtn(p.id, p.handle), wb));
-      });
-      if (!games.length) rows.appendChild(h('p', { class: 'muted', text: Net.status === 'online' ? 'No public games right now. Games show here while players allow spectators.' : 'Connect to see games in progress.' }));
-      box.appendChild(rows);
-    }
-    function renderPlayers() {
-      var box = L.players; box.textContent = '';
-      var list = Net.list().filter(function (p) { return !Acct.isFriend(p.id); });
-      box.appendChild(h('h3', null, h('span', { text: 'Others online' }), h('span', { class: 'muted', style: 'text-transform:none;letter-spacing:0;font-weight:500', text: list.length + (NCFG.hidden ? ' · you are hidden' : '') })));
-      var rows = h('div', { class: 'plist' });
-      var ready = Net.status === 'online' && !(Net.active && !Net.active.over);
-      list.forEach(function (p) { mkRow(rows, ready, p.id, p.handle, p.r, p.st, p.tc ? tcLabel(p.tc) : '', p); });
-      if (!list.length) rows.appendChild(h('p', { class: 'muted', text: Net.status === 'online' ? 'Nobody else is online right now. Press Find an opponent and wait, or challenge a friend above.' : 'Connect to see who is online.' }));
-      box.appendChild(rows);
-    }
     function renderRoom() {
       var box = L.room; box.textContent = ''; syncRoom();
-      var on = Net.status === 'online' && !(Net.active && !Net.active.over);
+      var on = ready();
       box.appendChild(h('h3', { text: 'Private room' }));
       var mine = Object.keys(Net.sent).map(function (g) { return Net.sent[g]; }).filter(function (x) { return x.room; })[0];
       if (mine) {
@@ -11312,6 +11880,216 @@ function viewOnline(root, param) {
         box.appendChild(h('div', { class: 'row', style: 'margin-top:10px;flex-wrap:nowrap' }, jin, jb)); box.appendChild(jmsg);
       }
     }
+
+    /* ----- Friends ----- */
+    function rowAv(p, rating) { return Soc.avFor(p, rating, 32); }
+    function mkRow(rows, id, handle, rating, p) {
+      var fav = Acct.isFriend(id), lk = Soc.look(p), st = p ? p.st : 'off', rd = ready();
+      var star = fav ? h('button', { class: 'ibtn on', title: 'Remove friend', 'aria-label': 'Remove friend', html: icon('star', 16), onclick: function () { Acct.removeFriend(id); refreshAll(); } }) : null;
+      var join = p && st === 'seek' && p.tc, tcl = p && p.tc ? tcShort(p.tc) : '';
+      var chBtn = join ? ibtn('right', 'Join ' + tcl, 'btn sm pri', function () { if (Net.challenge({ id: id, handle: handle }, p.tc, 'r', p.ra !== false, { note: sel.note })) toast('Challenge sent to ' + handle); })
+        : ibtn('right', 'Challenge', 'btn sm', function () { if (Net.challenge({ id: id, handle: handle }, sel.tc, sel.col, sel.rated !== false, { note: sel.note })) toast('Challenge sent to ' + handle); });
+      chBtn.disabled = !rd || st === 'busy' || (p && p.pm === 'dnd' && !fav);
+      var watchBtn = p && st === 'busy' && p.g ? ibtn('eye', 'Watch', 'btn sm', function () { if (!Net.watch(id)) toast('Could not open that game.'); }) : null;
+      var rec = fav ? Net.h2h(id) : null, h2 = rec && rec.w + rec.l + rec.d ? ' · you ' + rec.w + '–' + rec.l + (rec.d ? '–' + rec.d : '') : '';
+      var sub = (rating ? rankText(rating) : 'Friend') + h2 + (st === 'seek' ? ' · wants ' + tcl + (p && p.ra === false ? ' casual' : '') : st === 'off' ? ' · offline or hidden' : ' · ' + lk.text);
+      rows.appendChild(h('div', { class: 'prow' }, star, rowAv(p, rating), h('div', { class: 'pmeta' }, h('b', null, nameOf(handle, id), fav || p ? h('i', { class: 'cdot ' + (st === 'off' ? '' : lk.cls), title: lk.text }) : null), h('span', { class: 'muted', text: sub }), p && p.sm ? h('span', { class: 'seknote', text: p.sm }) : ''), fav ? '' : addBtn(id, handle), watchBtn || chBtn));
+    }
+    function renderReqs() {
+      var box = L.reqs; box.textContent = ''; var fi = Net.frIn(), ids = Object.keys(fi).filter(function (id) { return !Acct.isFriend(id) && !Acct.isBlocked(id); });
+      if (!ids.length) { badges(); return; }
+      var b = h('div', { class: 'box freq' }, h('h3', null, h('span', { text: 'Friend requests' }), h('span', { class: 'muted', style: 'text-transform:none;letter-spacing:0;font-weight:500', text: String(ids.length) })));
+      ids.forEach(function (id) {
+        b.appendChild(h('div', { class: 'prow' }, rowAv(Net.players[id], Net.players[id] && Net.players[id].r), h('div', { class: 'pmeta' }, h('b', { text: nameOf(fi[id].h, id) }), h('span', { class: 'muted', text: 'added you' })),
+          ibtn('check', 'Add back', 'btn sm pri addf', function () { befriend(id, fi[id].h); }), h('button', { class: 'btn sm ghost', text: 'Ignore', onclick: function () { Net.dismissReq(id); } })));
+      });
+      box.appendChild(b); badges();
+    }
+    function renderRecent() {
+      var box = L.recent; box.textContent = '';
+      var list = Net.recents().filter(function (x) { return !Acct.isFriend(x.id) && !Acct.isBlocked(x.id) && x.id !== Acct.id(); });
+      box.style.display = list.length ? '' : 'none'; if (!list.length) return;
+      box.appendChild(h('h3', null, h('span', { text: 'Recent opponents' })));
+      var rows = h('div', { class: 'plist' });
+      list.slice(0, 6).forEach(function (x) {
+        rows.appendChild(h('div', { class: 'prow' }, rowAv(Net.players[x.id], x.r), h('div', { class: 'pmeta' }, h('b', { text: nameOf(x.h, x.id) }), h('span', { class: 'muted', text: (x.r ? rankText(x.r) : 'Played you') + ' · ' + Soc.when(x.ts) })), addBtn(x.id, x.h)));
+      });
+      box.appendChild(rows);
+    }
+    function renderFriends() {
+      renderReqs(); renderRecent();
+      var box = L.friends; box.textContent = '';
+      var online = {}; Net.list().forEach(function (p) { online[p.id] = p; });
+      var ids = Object.keys(Acct.rec.friends).sort(function (x, y) { return (!!online[y] - !!online[x]) || Acct.rec.friends[x].h.localeCompare(Acct.rec.friends[y].h); });
+      var nOn = ids.filter(function (id) { return online[id]; }).length;
+      box.appendChild(h('h3', null, h('span', { text: 'Friends' }), h('span', { class: 'muted', style: 'text-transform:none;letter-spacing:0;font-weight:500', text: ids.length ? nOn + ' of ' + ids.length + ' online' : '' })));
+      var rows = h('div', { class: 'plist fl' });
+      ids.forEach(function (id) { var p = online[id], f = Acct.rec.friends[id]; mkRow(rows, id, f.h, p ? p.r : 0, p); });
+      if (!ids.length) rows.appendChild(h('p', { class: 'muted', text: 'No friends yet. Send your friend code to someone, or paste theirs below. You will see when they are online and can challenge them in one tap.' }));
+      box.appendChild(rows);
+      var code = h('input', { class: 'field', placeholder: 'Paste a friend code (name~a1b2c3)', spellcheck: 'false', autocomplete: 'off', 'aria-label': 'Friend code' }), cmsg = h('p', { class: 'fb no', style: 'display:none' });
+      function add() {
+        var f = Acct.parseFriendCode(code.value), sc = !f && Acct.parseShort(code.value);
+        if (sc) {
+          var hit = Net.list().concat(Net.recents().map(function (x) { return { id: x.id, handle: x.h }; })).filter(function (p) { return p.id.indexOf(sc.short) === 0 && String(p.handle).toLowerCase() === sc.handle.toLowerCase(); })[0];
+          if (!hit) { err(cmsg, 'Could not find ' + sc.handle + '. A short code works while you are both online. Otherwise ask for their full code.'); return; }
+          f = { handle: hit.handle, id: hit.id };
+        }
+        if (!f) { err(cmsg, 'That code should look like name~a1b2c3 or name~0123456789abcdef.'); return; }
+        if (f.id === Acct.id()) { err(cmsg, 'That is your own code.'); return; }
+        if (Acct.isFriend(f.id)) { err(cmsg, f.handle + ' is already a friend.'); return; }
+        cmsg.style.display = 'none'; code.value = ''; befriend(f.id, f.handle);
+      }
+      code.addEventListener('keydown', function (ev) { ev.stopPropagation(); if (ev.key === 'Enter') add(); });
+      box.appendChild(h('div', { class: 'row', style: 'margin-top:14px;flex-wrap:nowrap' }, code, ibtn('plus', 'Add', 'btn sm', add)), cmsg);
+      var shareRow = h('div', { class: 'row', style: 'margin-top:10px' }, ibtn('copy', 'Copy my code', 'btn sm ghost', function () { copyText(Acct.shortCode()); toast('Copied ' + Acct.shortCode()); }), h('button', { class: 'btn sm ghost', text: 'Full code', onclick: function () { copyText(Acct.friendCode()); toast('Full code copied'); } }));
+      if (inviteBase()) shareRow.appendChild(ibtn('right', 'Invite link', 'btn sm ghost', function () { copyText(inviteBase() + '#friend=' + encodeURIComponent(Acct.friendCode())); toast('Invite link copied'); }));
+      box.appendChild(h('p', { class: 'muted', style: 'font-size:12.5px;margin:12px 0 0', html: 'Your code is <b>' + Acct.shortCode() + '</b>. Share it, and add theirs above.' }));
+      box.appendChild(shareRow); badges();
+    }
+    function renderFeed() {
+      var box = L.feed; box.textContent = ''; var f = Soc.feedList().slice(0, 8);
+      box.appendChild(h('h3', null, h('span', { text: 'Activity' }), f.length ? h('button', { class: 'linkbtn', text: 'Clear', onclick: function () { store.set('feed', []); renderFeed(); } }) : ''));
+      var rows = h('div', { class: 'feedl' });
+      f.forEach(function (x) { rows.appendChild(h('div', { class: 'frow ' + x.k }, h('span', { text: x.text }), h('span', { class: 'muted', text: Soc.when(x.ts) }))); });
+      if (!f.length) rows.appendChild(h('p', { class: 'muted', text: 'Your friends\' results, invites and requests show up here.' }));
+      box.appendChild(rows);
+    }
+    function renderWeek() {
+      var box = L.week; box.textContent = '';
+      var rows = Net.board().filter(function (x) { return x.me || Acct.isFriend(x.id); }).sort(function (a, b) { return b.g - a.g || b.r - a.r; });
+      box.style.display = rows.length > 1 ? '' : 'none'; if (rows.length < 2) return;
+      box.appendChild(h('h3', null, h('span', { text: 'Friends this week' }), h('span', { class: 'muted', style: 'text-transform:none;letter-spacing:0;font-weight:500', text: 'last 7 days' })));
+      var list = h('div', { class: 'lbl' });
+      rows.slice(0, 6).forEach(function (x, i) {
+        list.appendChild(h('div', { class: 'lbrow' + (x.me ? ' me' : '') }, h('span', { class: 'rk', text: i + 1 }), h('span', { class: 'nm' }, h('b', { text: x.me ? Acct.name() : nameOf(x.h, x.id) })), h('span', { class: 'rt', text: String(x.r) }), h('span', { class: 'gn ' + (x.g > 0 ? 'up' : x.g < 0 ? 'dn' : ''), text: (x.g > 0 ? '+' : '') + x.g })));
+      });
+      box.appendChild(list);
+    }
+    function renderPlayers() {
+      var box = L.players; box.textContent = '';
+      var list = Net.list().filter(function (p) { return !Acct.isFriend(p.id); });
+      var det = h('details', { class: 'accdet others' }, h('summary', { text: 'Others online (' + list.length + ')' + (NCFG.hidden ? ' · you are hidden' : '') }));
+      var rows = h('div', { class: 'plist' });
+      list.forEach(function (p) { mkRow(rows, p.id, p.handle, p.r, p); });
+      if (!list.length) rows.appendChild(h('p', { class: 'muted', text: Net.status === 'online' ? 'Nobody else is online right now.' : 'Connect to see who is online.' }));
+      det.appendChild(rows); box.appendChild(det);
+      if (L.othersOpen) det.open = true; det.addEventListener('toggle', function () { L.othersOpen = det.open; });
+    }
+    function refreshAll() { renderFriends(); renderPlayers(); renderLive(); renderSeeks(); renderLb(); renderWeek(); }
+
+    /* ----- Events: friends tournaments and clubs ----- */
+    var tnForm = { name: '', start: 0, du: 30, invite: true, rated: true, tc: '5+0' }, tnOpen = false;
+    function renderTourn() {
+      var box = L.tourn; box.textContent = '';
+      box.appendChild(h('h3', null, h('span', { text: 'Friends tournaments' })));
+      var invs = Soc.invites().filter(function (x) { return !Soc.joined(x.code); });
+      invs.forEach(function (v) {
+        box.appendChild(h('div', { class: 'evinv' }, h('div', null, h('b', { text: v.nm }), h('span', { class: 'muted', text: 'from ' + v.h + ' · ' + tcShort(v.tc) + ' · ' + (v.st > Date.now() ? 'starts in ' + Soc.mins(v.st - Date.now()) : 'running now') })),
+          h('div', { class: 'row' }, ibtn('check', 'Join', 'btn pri sm', function () { var e = Soc.joinTourn(v.code); if (e) toast(e); }), h('button', { class: 'btn sm ghost', text: 'Dismiss', onclick: function () { Soc.dropInvite(v.code); } }))));
+      });
+      var mine = Soc.tourns().filter(function (t) { return t.joined; });
+      mine.forEach(function (t) { box.appendChild(tournCard(t)); });
+      if (!mine.length && !invs.length) box.appendChild(h('p', { class: 'muted', text: 'Run a small event for your friends. Everyone plays whoever is free during the window, and the standings are shared. No setup beyond a name and a time.' }));
+      var nameIn = h('input', { class: 'field', placeholder: 'Name, like "Friday blitz"', maxlength: 28, value: tnForm.name, 'aria-label': 'Tournament name' });
+      nameIn.addEventListener('keydown', function (e) { e.stopPropagation(); }); nameIn.addEventListener('input', function () { tnForm.name = nameIn.value; });
+      var cmsg = h('p', { class: 'fb no', style: 'display:none' });
+      var create = h('details', { class: 'accdet' }, h('summary', { text: 'Create a tournament' }),
+        nameIn,
+        h('div', { class: 'muted lbl2', style: 'margin-top:12px', text: 'Time control' }), seg(TCS.slice(0, 7).map(function (t) { return [t.id, t.label]; }), tnForm.tc, function (v) { tnForm.tc = v; }),
+        h('div', { class: 'ol-opts', style: 'margin-top:12px' },
+          h('div', null, h('div', { class: 'muted lbl2', text: 'Starts' }), seg([[0, 'Now'], [5, '5 min'], [15, '15 min'], [30, '30 min']], tnForm.start, function (v) { tnForm.start = v; })),
+          h('div', null, h('div', { class: 'muted lbl2', text: 'Runs for' }), seg([[20, '20 min'], [30, '30 min'], [45, '45 min'], [60, '60 min']], tnForm.du, function (v) { tnForm.du = v; })),
+          h('div', null, h('div', { class: 'muted lbl2', text: 'Game type' }), seg([[true, 'Rated'], [false, 'Casual']], tnForm.rated, function (v) { tnForm.rated = v; }))),
+        h('div', { class: 'row', style: 'margin-top:14px' }, ibtn('plus', 'Create and invite friends', 'btn pri sm', function () {
+          if (Net.status !== 'online') { err(cmsg, 'Connect first.'); return; }
+          var r = Soc.newTourn({ name: tnForm.name, tc: tnForm.tc, rated: tnForm.rated, startIn: tnForm.start, du: tnForm.du, invite: tnForm.invite });
+          tnForm.name = ''; toast('Tournament created' + (r.invited ? ' · ' + r.invited + ' friend' + (r.invited === 1 ? '' : 's') + ' invited' : ''));
+        })), cmsg);
+      create.open = tnOpen; create.addEventListener('toggle', function () { tnOpen = create.open; });
+      var codeIn = h('input', { class: 'field', placeholder: 'Join with a code', spellcheck: 'false', autocomplete: 'off', 'aria-label': 'Tournament code' }), jmsg = h('p', { class: 'fb no', style: 'display:none' });
+      function doJoin() { var e = Soc.joinTourn(codeIn.value); err(jmsg, e); if (!e) { codeIn.value = ''; toast('Joined'); } }
+      codeIn.addEventListener('keydown', function (ev) { ev.stopPropagation(); if (ev.key === 'Enter') doJoin(); });
+      box.appendChild(create); box.appendChild(h('div', { class: 'row', style: 'margin-top:20px;flex-wrap:nowrap' }, codeIn, ibtn('right', 'Join', 'btn sm', doJoin)), jmsg); badges();
+    }
+    function tournCard(t) {
+      var tn = Soc.tstate(t.code), def = tn.def, card = h('div', { class: 'evcard' });
+      var leave = h('button', { class: 'btn sm ghost', text: 'Leave', onclick: function () { Soc.leaveTourn(t.code); } }), copy = ibtn('copy', 'Code', 'btn sm ghost', function () { copyText(Soc.fmtCode(t.code)); toast('Tournament code copied'); });
+      if (!def) { card.append(h('div', { class: 'evh' }, h('b', { text: 'Tournament ' + t.code.slice(0, 4).toUpperCase() }), h('span', { class: 'muted', text: 'Loading details…' })), h('div', { class: 'row' }, copy, leave)); return card; }
+      var ph = Soc.phase(def), left = ph === 'upcoming' ? 'Starts in ' + Soc.mins(def.st - Date.now()) : ph === 'live' ? Soc.mins(def.st + def.du * 60000 - Date.now()) + ' left' : 'Finished';
+      var rows = Soc.standings(t.code), list = h('div', { class: 'lbl' });
+      rows.slice(0, 6).forEach(function (x, i) { list.appendChild(h('div', { class: 'lbrow' + (x.me ? ' me' : '') }, h('span', { class: 'rk', text: i + 1 }), h('span', { class: 'nm' }, h('b', { text: x.me ? Acct.name() : nameOf(x.h, x.id) })), h('span', { class: 'rt', text: x.n + (x.n === 1 ? ' game' : ' games') }), h('span', { class: 'gn up', text: String(x.pts) }))); });
+      if (!rows.length) list.appendChild(h('p', { class: 'muted', text: 'Waiting for players.' }));
+      var pn = ibtn('right', 'Play next', 'btn pri sm', function () { var m = Soc.playNext(t.code); if (m) toast(m); }); pn.disabled = ph !== 'live' || !ready();
+      card.append(h('div', { class: 'evh' }, h('b', { text: def.nm }), h('span', { class: 'chip' + (ph === 'live' ? ' gold' : ''), text: ph === 'live' ? 'Live' : ph === 'upcoming' ? 'Soon' : 'Done' })),
+        h('p', { class: 'muted evm', text: tcShort(def.tc) + (def.ra ? ' · rated' : ' · casual') + ' · ' + def.du + ' min · ' + left + (def.own ? ' · by ' + def.own : '') }), list,
+        h('div', { class: 'row', style: 'margin-top:12px' }, ph === 'ended' ? '' : pn, copy, leave));
+      return card;
+    }
+    var clubRefs = {};
+    function clubChatLines(c, el) {
+      el.textContent = ''; var lines = Soc.chatOf(c.code).slice(-40);
+      lines.forEach(function (x) { el.appendChild(h('div', { class: 'cmsg' + (x.me ? ' me' : '') + (x.k === 'res' ? ' res' : '') }, x.k === 'res' ? h('span', { text: x.x }) : h('span', null, h('b', { text: x.me ? 'You' : x.h }), ' ' + x.x))); });
+      if (!lines.length) el.appendChild(h('div', { class: 'muted', style: 'font-size:12.5px', text: 'No messages yet. Results between club members appear here too.' }));
+      el.scrollTop = el.scrollHeight;
+    }
+    function clubMembersRows(c, el) {
+      el.textContent = ''; var rows = Soc.members(c.code);
+      rows.slice(0, 10).forEach(function (m, i) {
+        var p = m.p || (m.me ? null : Net.players[m.id]), on = m.me || (p && Date.now() - p.seen < 150000), lk = m.me ? { cls: 'ok', text: 'you' } : on ? Soc.look(p) : { cls: '', text: 'last seen ' + Soc.when(m.t) };
+        var act = '';
+        if (!m.me && on && p) { var cb = p.st === 'seek' && p.tc ? ibtn('right', 'Join ' + tcShort(p.tc), 'btn sm pri', function () { Net.challenge(p, p.tc, 'r', p.ra !== false, {}); toast('Joining ' + p.handle + '…'); }) : ibtn('right', 'Challenge', 'btn sm', function () { Net.challenge(p, sel.tc, sel.col, sel.rated !== false, {}); toast('Challenge sent to ' + p.handle); }); cb.disabled = !ready() || p.st === 'busy' || p.pm === 'dnd'; act = cb; }
+        el.appendChild(h('div', { class: 'prow' }, h('span', { class: 'rk mrk', text: i + 1 }), h('div', { class: 'pmeta' }, h('b', null, m.me ? Acct.name() : nameOf(m.h, m.id), h('i', { class: 'cdot ' + lk.cls })), h('span', { class: 'muted', text: rankText(m.r) + ' · ' + lk.text })), act));
+      });
+    }
+    function clubCard(c) {
+      var open = openClub === c.code, card = h('div', { class: 'evcard' + (open ? ' open' : '') });
+      var un = Soc.unread[c.code] || 0, on = Soc.members(c.code).filter(function (m) { return m.p; }).length;
+      card.appendChild(h('button', { class: 'evh clubh', onclick: function () { openClub = open ? '' : c.code; store.set('openclub', openClub); if (!open) Soc.unread[c.code] = 0; renderClubs(); } },
+        h('b', { text: c.name }), h('span', { class: 'muted', text: on + ' online' + (un && !open ? ' · ' + un + ' new' : '') }), h('span', { class: 'chev', text: open ? '−' : '+' })));
+      if (!open) return card;
+      var memEl = h('div', { class: 'plist' }), chatEl = h('div', { class: 'clist' }), inp = h('input', { class: 'field', placeholder: 'Say something to the club…', maxlength: 140, 'aria-label': 'Club message' });
+      function send() { if (Soc.clubSay(c.code, inp.value)) inp.value = ''; }
+      inp.addEventListener('keydown', function (e) { e.stopPropagation(); if (e.key === 'Enter') send(); });
+      clubRefs[c.code] = { mem: memEl, chat: chatEl, c: c };
+      var posting = Net.seek && Net.seekClub === c.code;
+      var post = posting ? h('button', { class: 'btn sm', text: 'Stop posting', onclick: function () { Net.setSeek(''); renderClubs(); } }) : ibtn('right', 'Post a club game', 'btn sm pri', function () { if (Net.status !== 'online') { toast('Connect first.'); return; } Net.setSeek(sel.tc, sel.rated !== false, { club: c.code, note: sel.note, band: sel.band }); toast('Posted to ' + c.name + '. Members see it under Open games.'); renderClubs(); });
+      card.append(
+        h('div', { class: 'row', style: 'margin:4px 0 12px' }, h('span', { class: 'chip', text: 'Code ' + Soc.fmtCode(c.code) }), ibtn('copy', 'Copy', 'btn sm ghost', function () { copyText(Soc.fmtCode(c.code)); toast('Club code copied'); }), ibtn('plus', 'Invite friends', 'btn sm ghost', function () { var n = Soc.inviteClub(c.code); toast(n ? 'Invited ' + n + ' friend' + (n === 1 ? '' : 's') : 'Add friends first.'); })),
+        h('div', { class: 'muted lbl2', text: 'Members' }), memEl, h('div', { class: 'row', style: 'margin:12px 0' }, post),
+        h('div', { class: 'muted lbl2', text: 'Chat and results' }), chatEl, h('div', { class: 'row', style: 'flex-wrap:nowrap;gap:8px;margin-top:8px' }, inp, ibtn('right', 'Send', 'btn sm', send)),
+        h('div', { class: 'row', style: 'margin-top:14px' }, h('button', { class: 'btn sm ghost', text: 'Leave club', onclick: function () { Soc.leaveClub(c.code); } })));
+      clubMembersRows(c, memEl); clubChatLines(c, chatEl);
+      return card;
+    }
+    function renderClubs() {
+      var box = L.clubs; box.textContent = ''; clubRefs = {};
+      box.appendChild(h('h3', null, h('span', { text: 'Clubs' })));
+      Soc.clubInvites().forEach(function (v) {
+        if (Soc.clubOf(v.code)) return;
+        box.appendChild(h('div', { class: 'evinv' }, h('div', null, h('b', { text: v.nm }), h('span', { class: 'muted', text: 'invited by ' + v.h })),
+          h('div', { class: 'row' }, ibtn('check', 'Join', 'btn pri sm', function () { var e = Soc.joinClub(v.code); if (e) toast(e); else Soc.dropClubInvite(v.code); }), h('button', { class: 'btn sm ghost', text: 'Dismiss', onclick: function () { Soc.dropClubInvite(v.code); } }))));
+      });
+      var cl = Soc.clubs(); cl.forEach(function (c) { box.appendChild(clubCard(c)); });
+      if (!cl.length) box.appendChild(h('p', { class: 'muted', text: 'A club is a room for a group of friends: see who is around, post games only members can join, chat, and keep results together.' }));
+      var nameIn = h('input', { class: 'field', placeholder: 'Club name', maxlength: 24, 'aria-label': 'Club name' }), codeIn = h('input', { class: 'field', placeholder: 'Join with a code', spellcheck: 'false', autocomplete: 'off', 'aria-label': 'Club code' }), msg = h('p', { class: 'fb no', style: 'display:none' });
+      [nameIn, codeIn].forEach(function (i) { i.addEventListener('keydown', function (e) { e.stopPropagation(); }); });
+      function mk() { if (Net.status !== 'online') { err(msg, 'Connect first.'); return; } if (cl.length >= 4) { err(msg, 'You can be in up to 4 clubs.'); return; } var code = Soc.newClub(nameIn.value); if (code) { openClub = code; store.set('openclub', code); renderClubs(); } }
+      function jn() { var e = Soc.joinClub(codeIn.value); err(msg, e); if (!e) { codeIn.value = ''; } }
+      codeIn.addEventListener('keydown', function (e) { if (e.key === 'Enter') jn(); }); nameIn.addEventListener('keydown', function (e) { if (e.key === 'Enter') mk(); });
+      box.appendChild(h('div', { class: 'row', style: 'margin-top:12px;flex-wrap:nowrap' }, nameIn, ibtn('plus', 'Create', 'btn sm', mk)));
+      box.appendChild(h('div', { class: 'row', style: 'margin-top:8px;flex-wrap:nowrap' }, codeIn, ibtn('right', 'Join', 'btn sm', jn)), msg); renderClubSel(); badges();
+    }
+    function updClubs(d) {
+      Object.keys(clubRefs).forEach(function (k) { var r = clubRefs[k]; if (!r.mem.isConnected) return; clubMembersRows(r.c, r.mem); if (d && d.chat && d.code === k) { clubChatLines(r.c, r.chat); Soc.unread[k] = 0; } });
+    }
+
+    /* ----- Ranking ----- */
+    function renderRank() {
+      var k = rankOf(Acct.rec.rating);
+      L.rankBox.textContent = ''; L.rankBox.append(rankHero(Acct.rec.rating, { caption: 'Your online rank', provisional: Acct.rec.n < PLACEMENT }), h('h4', { class: 'rsp-h', text: 'Rating history' }), rankSpark(Acct.rec.hist, k.rgb));
+      L.ladder.textContent = ''; L.ladder.appendChild(rankLadder(Acct.rec.rating));
+    }
     function renderLb() {
       var box = L.lb; box.textContent = '';
       var rows = Net.board();
@@ -11322,16 +12100,65 @@ function viewOnline(root, param) {
       box.appendChild(h('h3', null, h('span', { text: 'Leaderboard' }), h('span', { class: 'muted', style: 'text-transform:none;letter-spacing:0;font-weight:500', text: rows.length + (lbMode === 'friends' ? ' friends' : ' seen') })));
       var sg = h('div', { class: 'seg lbseg' }); [['all', 'Everyone'], ['friends', 'Friends'], ['week', 'This week']].forEach(function (t) { sg.appendChild(h('button', { class: lbMode === t[0] ? 'on' : '', text: t[1], onclick: function () { lbMode = t[0]; store.set('lbmode', lbMode); renderLb(); } })); });
       box.appendChild(sg);
-      box.appendChild(h('p', { class: 'muted', style: 'font-size:12.5px', text: lbMode === 'week' ? 'Rating change over the last seven days, as this device has seen it. It starts counting the first time it sees someone.' : lbMode === 'friends' ? 'You and the friends you have added, by announced rating.' : 'Players this device has seen in the last 45 days, by the rating each one announces. Ratings are self-reported, so treat it as a friendly board.' }));
+      box.appendChild(h('p', { class: 'muted', style: 'font-size:12.5px', text: lbMode === 'week' ? 'Rating change over the last seven days, as this device has seen it. It starts counting the first time it sees someone.' : lbMode === 'friends' ? 'You and your friends, ranked by rating.' : 'Ratings are what each player announces, so this is a friendly board. It shows players this device has seen lately.' }));
       var list = h('div', { class: 'lbl' });
       top.forEach(function (x) {
-        var rank = rows.indexOf(x) + 1;
-        list.appendChild(h('div', { class: 'lbrow' + (x.me ? ' me' : '') }, h('span', { class: 'rk', text: rank }), h('span', { class: 'nm' }, h('b', { text: x.me ? Acct.name() : nameOf(x.h, x.id) }), x.on && !x.me ? h('i', { class: 'cdot ok', title: 'Online now' }) : null, Acct.isFriend(x.id) ? h('span', { class: 'muted', text: ' friend' }) : null), h('span', { class: 'rt' }, lbMode === 'week' ? h('span', { class: 'lb-g ' + (x.g >= 0 ? 'pos' : 'neg'), text: (x.g >= 0 ? '+' : '') + x.g }) : rankChip(x.r)), x.me || Acct.isFriend(x.id) ? h('span', { class: 'lb-sp' }) : addBtn(x.id, x.h)));
+        var rank = rows.indexOf(x) + 1, fr = !x.me && !Acct.isFriend(x.id);
+        list.appendChild(h('div', { class: 'lbrow' + (x.me ? ' me' : '') }, h('span', { class: 'rk', text: rank }), h('span', { class: 'nm' }, h('b', { text: x.me ? Acct.name() : nameOf(x.h, x.id) }), x.on && !x.me ? h('i', { class: 'cdot ok', title: 'Online now' }) : null), h('span', { class: 'rt', text: String(x.r) }), lbMode === 'week' ? h('span', { class: 'gn ' + (x.g > 0 ? 'up' : x.g < 0 ? 'dn' : ''), text: (x.g > 0 ? '+' : '') + x.g }) : '', fr ? addBtn(x.id, x.h, '') : ''));
       });
       box.appendChild(list);
     }
-    L.render = { status: function () { renderStatus(); renderRoom(); renderFriends(); renderLive(); renderPlayers(); }, friends: function () { renderFriends(); renderPlayers(); renderLive(); renderLb(); }, chals: renderChals, sent: function () { renderSent(); renderRoom(); }, players: function () { renderFriends(); renderLive(); renderPlayers(); renderLb(); } };
-    renderStatus(); renderChals(); renderSent(); renderFriends(); renderLive(); renderPlayers(); renderRoom(); renderLb();
+
+    /* ----- layout: Play first, because that is why people come ----- */
+    var panes = {
+      play: h('div', { class: 'ol-one olpane' }, qm, L.seeks, L.live, L.games, h('div', { class: 'ol-link' }, L.roomLink), L.roomWrap),
+      friends: h('div', { class: 'ol-grid olpane' }, h('div', { class: 'col' }, L.reqs, L.friends, L.feed), h('div', { class: 'col' }, L.week, L.recent, L.players)),
+      events: h('div', { class: 'ol-one olpane' }, L.tourn, L.clubs),
+      ranking: h('div', { class: 'ol-one olpane' }, L.rankBox, L.lb, h('div', { class: 'box' }, h('h3', { text: 'The ranks' }), L.ladder))
+    };
+    var TABS = [['play', 'Play'], ['friends', 'Friends'], ['events', 'Events'], ['ranking', 'Ranking']];
+    var tabBar = h('div', { class: 'seg pill ol-tabs' });
+    tabBar.style.setProperty('--n', TABS.length);
+    function badges() {
+      var nReq = Object.keys(Net.frIn()).filter(function (id) { return !Acct.isFriend(id) && !Acct.isBlocked(id); }).length;
+      var nEv = Soc.invites().filter(function (x) { return !Soc.joined(x.code); }).length + Soc.clubInvites().filter(function (x) { return !Soc.clubOf(x.code); }).length + Object.keys(Soc.unread).reduce(function (a, k) { return a + (Soc.unread[k] && openClub !== k ? 1 : 0); }, 0);
+      var seeks = Net.list().filter(function (p) { return p.st === 'seek' && p.tc && !p.sc; }).length;
+      var m = { play: seeks, friends: nReq, events: nEv };
+      Array.prototype.forEach.call(tabBar.children, function (b) {
+        var t = b.getAttribute('data-t'), n = m[t] || 0, e = b.querySelector('.tbn');
+        if (!n) { if (e) e.remove(); return; }
+        if (!e) { e = h('i', { class: 'tbn' }); b.appendChild(e); }
+        e.textContent = n > 9 ? '9+' : String(n); e.classList.toggle('sub', t === 'play');
+      });
+    }
+    function showTab(id, animate) {
+      var ids = TABS.map(function (t) { return t[0]; }), from = ids.indexOf(olTab), to = ids.indexOf(id);
+      olTab = id; store.set('oltab', id);
+      page.classList.toggle('on-rank', id === 'ranking');
+      tabBar.style.setProperty('--to', to);
+      if (animate && from !== to) { tabBar.style.setProperty('--from', from); tabBar.classList.remove('slide'); void tabBar.offsetWidth; tabBar.classList.add('slide'); }
+      Array.prototype.forEach.call(tabBar.children, function (b) { b.classList.toggle('on', b.getAttribute('data-t') === id); });
+      Object.keys(panes).forEach(function (k) {
+        var on = k === id; panes[k].style.display = on ? '' : 'none';
+        if (on && animate) { panes[k].classList.remove('tabfx'); void panes[k].offsetWidth; panes[k].classList.add('tabfx'); Array.prototype.forEach.call(panes[k].children, function (c, j) { c.style.setProperty('--j', j); }); }
+      });
+      if (id === 'events') { Object.keys(Soc.unread).forEach(function (k) { if (k === openClub) Soc.unread[k] = 0; }); updClubs({ chat: true, code: openClub }); }
+    }
+    TABS.forEach(function (t) { tabBar.appendChild(h('button', { 'data-t': t[0], text: t[1], onclick: function () { showTab(t[0], true); } })); });
+    renderMe(); renderRank(); renderClubSel();
+    page.appendChild(meBox); page.appendChild(L.chals); page.appendChild(L.sent); page.appendChild(tabBar);
+    Object.keys(panes).forEach(function (k) { page.appendChild(panes[k]); });
+    root.appendChild(page); showTab(olTab, false);
+    L.render = {
+      status: function () { renderStatus(); renderRoom(); renderFriends(); renderLive(); renderPlayers(); renderSeeks(); },
+      friends: function () { renderFriends(); renderPlayers(); renderLive(); renderLb(); renderWeek(); },
+      chals: renderChals, sent: function () { renderSent(); renderRoom(); },
+      players: function () { renderFriends(); renderLive(); renderPlayers(); renderLb(); renderSeeks(); renderWeek(); updClubs(); },
+      feed: renderFeed, pm: syncPm,
+      tourn: function (d) { if (d && d.tick && L.tourn.contains(document.activeElement)) return; renderTourn(); }, club: function (d) { if (d && d.chat) { updClubs(d); badges(); } else renderClubs(); },
+      games: renderGames
+    };
+    renderStatus(); renderChals(); renderSent(); renderFriends(); renderLive(); renderPlayers(); renderRoom(); renderLb(); renderSeeks(); renderGames(); renderFeed(); renderWeek(); renderTourn(); renderClubs(); badges();
     return L;
   }
 
@@ -11353,6 +12180,7 @@ function viewOnline(root, param) {
     box.appendChild(sw('Stay available', 'Keep you reachable for challenges while you use Knightly.', 'auto'));
     box.appendChild(sw('Only friends can challenge me', 'Ignore challenges from anyone not on your friends list.', 'friendsOnly'));
     box.appendChild(sw('Let others watch my games', 'Public games show in the player list with a Watch button. Private rooms are never listed.', 'spectate', function () { Net.publishPresence(); }));
+    box.appendChild(sw('Share my results with friends', 'Friends see your finished games in their activity feed.', 'shareRes'));
     box.appendChild(sw('Appear offline', 'Hide from the player list. Friends with your code can still challenge you.', 'hidden', function () { Net.publishPresence(); }));
     return box;
   }
@@ -11365,7 +12193,8 @@ function viewOnline(root, param) {
     var topBar = h('div', { class: 'pbar' }), botBar = h('div', { class: 'pbar' });
     S.col.textContent = ''; S.col.append(topBar, h('div', { class: 'board-row' }, h('div', { class: 'evalbar', style: 'visibility:hidden' }), board.root), botBar);
     var banner = h('div'), statusBox = h('div', { class: 'box' }), movesBox = h('div', { class: 'box' }), ctlBox = h('div', { class: 'box' }), chatBox = h('div', { class: 'box chat' });
-    S.panel.append(banner, statusBox, movesBox, chatBox, ctlBox);
+    var specBox = h('div', { class: 'box chat', style: 'display:none' });
+    S.panel.append(banner, statusBox, movesBox, chatBox, specBox, ctlBox);
     root.appendChild(h('div', { class: 'page' }, S.stage));
     var clockEls = {}, connDot = null;
     function updDot() { if (!connDot) return; var q = g.silent(); connDot.className = 'cdot ' + (g.over ? 'off' : q < 25000 ? 'ok' : q < 50000 ? 'slow' : 'bad'); connDot.title = g.over ? '' : q < 25000 ? 'Opponent connected' : 'No signal from opponent for ' + Math.round(q / 1000) + 's'; }
@@ -11419,8 +12248,17 @@ function viewOnline(root, param) {
           if (first && rankStepKey(Acct.rec.rating) > rankStepKey(rb) && Acct.rec.n >= PLACEMENT) setTimeout(function () { rankUp(rb, Acct.rec.rating); }, 1500);
         }
         var row = h('div', { class: 'row', style: 'margin-top:10px' });
-        if (!aborted) row.appendChild(h('button', { class: 'btn pri sm', text: 'Rematch', onclick: function () { var o = g.opp, tc = g.tc, col = g.color === 0 ? 'b' : 'w'; Net.leaveGame(); Net.challenge({ id: o.id, handle: o.handle }, tc, col, g.rated); } }));
+        if (!aborted) {
+          var rmFresh = Net.rmWant[g.opp.id] && Date.now() - Net.rmWant[g.opp.id] < 90000, rmIn = Net.inbox.filter(function (x) { return x.id === g.opp.id; })[0];
+          var rmB = h('button', { class: 'btn pri sm', text: rmIn ? 'Accept rematch' : rmFresh ? 'Rematch sent' : 'Rematch', onclick: function () {
+            var r = Net.rematch({ id: g.opp.id, handle: g.opp.handle }, g.tc, g.color === 0 ? 'b' : 'w', g.rated);
+            if (r === 'sent') { rmB.textContent = 'Rematch sent'; rmB.disabled = true; toast('Rematch sent to ' + g.opp.handle); } else if (r === 'failed') toast('Could not send that. Check your connection.');
+          } });
+          if (rmFresh && !rmIn) rmB.disabled = true;
+          row.appendChild(rmB);
+        }
         if (g.gameId) row.appendChild(ibtn('eye', 'Full review', 'btn sm', function () { go('board', g.gameId); }));
+        if (g.gameId && Games.get(g.gameId)) row.appendChild(ibtn('copy', 'Share', 'btn sm', function () { copyText(Soc.shareText(Games.get(g.gameId))); toast(Soc.shareBase() ? 'Game link copied' : 'Game code copied'); }));
         if (!Acct.isFriend(g.opp.id) && !aborted) { var addB = ibtn('plus', 'Add ' + g.opp.handle, 'btn sm', function () { Net.befriend(g.opp.id, g.opp.handle); addB.textContent = 'Friend added'; addB.disabled = true; toast(g.opp.handle + ' added'); }); row.appendChild(addB); }
         row.appendChild(h('button', { class: 'btn sm', text: 'Back to lobby', onclick: function () { Net.leaveGame(); } }));
         var rem = Net.inbox.filter(function (x) { return x.id === g.opp.id; })[0];
@@ -11474,6 +12312,15 @@ function viewOnline(root, param) {
       ctlBox.appendChild(row);
     }
     var chatList = h('div', { class: 'clist' }), chatIn = h('input', { class: 'field', placeholder: 'Say something…', maxlength: 140, 'aria-label': 'Chat message' }), chatBadge = h('span', { class: 'ndot', style: 'display:none' });
+    function renderSpecBox() {
+      var lines = Soc.specLines(g.gid).slice(-12); g.specUnread = 0;
+      specBox.style.display = lines.length || g.muteSpec ? '' : 'none'; specBox.textContent = '';
+      var mb = h('button', { class: 'btn sm ghost', text: g.muteSpec ? 'Show' : 'Mute', onclick: function () { g.muteSpec = !g.muteSpec; renderSpecBox(); } });
+      specBox.appendChild(h('h3', null, h('span', { text: 'Spectators' }), mb));
+      var list = h('div', { class: 'clist' });
+      if (!g.muteSpec) lines.forEach(function (x) { list.appendChild(h('div', { class: 'cmsg' }, h('span', null, h('b', { text: x.h }), ' ' + x.x))); });
+      specBox.appendChild(list); list.scrollTop = list.scrollHeight;
+    }
     function renderChatList() {
       chatList.textContent = '';
       g.chat.slice(-40).forEach(function (c) { chatList.appendChild(h('div', { class: 'cmsg' + (c.me ? ' me' : '') }, h('span', { text: c.text }))); });
@@ -11510,7 +12357,8 @@ function viewOnline(root, param) {
       }
     });
     var unsub = Net.on(function (ev, d) {
-      if (ev === 'chal' && g.over) { renderStatus(); return; }
+      if ((ev === 'chal' || ev === 'sent') && g.over) { renderStatus(); return; }
+      if (ev === 'specchat') { renderSpecBox(); return; }
       if (ev !== 'gameupd' || d.g !== g) return;
       if (d.kind === 'clock') { renderClocks(); if (g.silent() > 45000 || st.quietShown) { st.quietShown = g.silent() > 45000; renderStatus(); } return; }
       if (d.kind === 'move') { var ply = d.ply; if (ply.by === 'opp') { sfxFor(ply.info); st.view = null; renderAll(board.animFor(new C.Position(ply.fenBefore), ply.m)); pm.later(); } return; }
@@ -11519,7 +12367,7 @@ function viewOnline(root, param) {
       if (d.kind === 'end') { pm.cancel(); sfx('end'); st.view = null; renderAll(); return; }
       renderStatus(); renderControls();
     });
-    renderAll();
+    renderAll(); renderSpecBox();
     return function () { unsub(); pm.dispose(); };
   }
 
@@ -11543,8 +12391,21 @@ function viewOnline(root, param) {
     }
     var topBar = h('div', { class: 'pbar' }), botBar = h('div', { class: 'pbar' });
     S.col.textContent = ''; S.col.append(topBar, h('div', { class: 'board-row' }, evalBar, board.root), botBar);
-    var banner = h('div'), infoBox = h('div', { class: 'box' }), movesBox = h('div', { class: 'box' }), ctlBox = h('div', { class: 'box' });
-    S.panel.append(banner, infoBox, movesBox, ctlBox);
+    var banner = h('div'), infoBox = h('div', { class: 'box' }), movesBox = h('div', { class: 'box' }), ctlBox = h('div', { class: 'box' }), scBox = h('div', { class: 'box chat' });
+    S.panel.append(banner, infoBox, movesBox, scBox, ctlBox);
+    var scList = h('div', { class: 'clist' }), scIn = h('input', { class: 'field', placeholder: 'Say something to the players…', maxlength: 120, 'aria-label': 'Spectator chat' });
+    function scLines() {
+      scList.textContent = '';
+      Soc.specLines(sg.gid).slice(-30).forEach(function (x) { scList.appendChild(h('div', { class: 'cmsg' + (x.me ? ' me' : '') }, h('span', null, h('b', { text: x.me ? 'You' : x.h }), ' ' + x.x))); });
+      if (!scList.firstChild) scList.appendChild(h('div', { class: 'muted', style: 'font-size:12.5px', text: 'No messages yet. Players can read this while they play.' }));
+      scList.scrollTop = scList.scrollHeight;
+    }
+    function scSend(t) { if (Soc.specSay(sg.gid, t || scIn.value)) scIn.value = ''; }
+    scIn.addEventListener('keydown', function (e) { e.stopPropagation(); if (e.key === 'Enter') scSend(); });
+    scBox.append(h('h3', { text: 'Spectator chat' }), scList,
+      h('div', { class: 'quick' }, ['Nice move', 'Wow', 'Good luck'].map(function (t) { return h('button', { class: 'btn sm ghost', text: t, onclick: function () { scSend(t); } }); })),
+      h('div', { class: 'row', style: 'flex-wrap:nowrap;gap:8px;margin-top:8px' }, scIn, h('button', { class: 'btn sm', text: 'Send', onclick: function () { scSend(); } })));
+    scLines(); var unsubSc = Net.on(function (ev, d) { if (ev === 'specchat' && d && d.gid === sg.gid) scLines(); });
     root.appendChild(h('div', { class: 'page' }, S.stage));
     board.locked = true; board.mode = null;
     function viewFen() { return st.view === null ? sg.pos.fen() : st.view === 0 ? CT.START : sg.plies[st.view - 1].fenAfter; }
@@ -11614,7 +12475,7 @@ function viewOnline(root, param) {
       all();
     });
     var life = setInterval(function () { if (!sg.over && sg.seen && Date.now() - sg.seen > 20 * 60000) { sg.over = true; sg.end = { result: 'a', reason: '' }; all(); } }, 30000);
-    return function () { unsub(); clearInterval(life); };
+    return function () { unsub(); unsubSc(); clearInterval(life); };
   }
 
   /* ---------- router ---------- */
@@ -11635,7 +12496,7 @@ function viewOnline(root, param) {
     if (ev === 'game' || ev === 'spec') { render(); return; }
     if (ev === 'toast') { toast(d); return; }
     if (!L) return;
-    if (ev === 'status') L.render.status(); else if (ev === 'players') L.render.players(); else if (ev === 'chal') L.render.chals(); else if (ev === 'sent') { L.render.sent(); L.render.players(); } else if (ev === 'seek') L.render.status(); else if (ev === 'friends') L.render.friends(); else if (ev === 'frreq') { toast(nameOf(d.handle, d.id) + ' added you as a friend.'); }
+    if (ev === 'status') L.render.status(); else if (ev === 'players') L.render.players(); else if (ev === 'chal') L.render.chals(); else if (ev === 'sent') { L.render.sent(); L.render.players(); } else if (ev === 'seek') L.render.status(); else if (ev === 'friends') L.render.friends(); else if (ev === 'frreq') { toast(nameOf(d.handle, d.id) + ' added you as a friend.'); } else if (ev === 'feed') L.render.feed(); else if (ev === 'pm') L.render.pm(); else if (ev === 'tourn') L.render.tourn(d); else if (ev === 'club') L.render.club(d);
   });
   var tick = setInterval(function () { if (L && !dead) L.render.players(); }, 20000);
   render();
@@ -13084,6 +13945,8 @@ function init() {
 
   var hash = (location.hash || '').replace('#', ''), m = /^([a-z]+)(?:-(.+))?$/.exec(hash), inv = /^friend=(.+)$/.exec(hash);
   if (inv) { try { var invCode = decodeURIComponent(inv[1]); setTimeout(function () { friendInvite(invCode); }, 600); } catch (e) { } m = null; ST.onboarded && (location.hash = ''); }
+  var gm = /^game=(.+)$/.exec(hash);
+  if (gm) { m = null; try { var gCode = decodeURIComponent(gm[1]); setTimeout(function () { if (!Soc.openShared(gCode)) toast('That game link could not be opened.'); location.hash = ''; }, 500); } catch (e) { } }
   if (m && VIEWS[m[1]] && !(m[1] === 'lesson' && !m[2])) go(m[1], m[2], true); else go(ST.onboarded ? 'today' : 'learn', null, true);
   if (!ST.onboarded) onboarding();
   Notify.init();
@@ -13094,6 +13957,7 @@ function init() {
   window.addEventListener('resize', moveIndicator);
   window.addEventListener('hashchange', function () {
     var hh = (location.hash || '').replace('#', ''), mm = /^([a-z]+)(?:-(.+))?$/.exec(hh);
+    var g2 = /^game=(.+)$/.exec(hh); if (g2) { try { if (Soc.openShared(decodeURIComponent(g2[1]))) location.hash = ''; } catch (e) { } return; }
     if (mm && VIEWS[mm[1]] && (mm[1] !== curView || (mm[2] || null) !== curParam) && !(mm[1] === 'lesson' && !mm[2])) go(mm[1], mm[2], true);
   });
 }
