@@ -46,6 +46,19 @@ Update later with `brew upgrade --cask knightly`. If Homebrew says the tap is no
 2. Make it executable: `chmod +x Knightly-*.AppImage`
 3. Run it: `./Knightly-*.AppImage` (or double-click it in your file manager).
 
+## What's new in 3.15
+
+- **Cleaner premoves.** Set one move while it is your opponent's turn. It shows as two tinted squares and plays the moment it is yours, if it is still legal. Click the square or press Esc to cancel.
+- **Rank up moments.** Finish a rated game and a card shows your Elo counting up or down with the bar filling. Reach a new division or rank and a framed promotion screen names it.
+- **Rank on Online, done lighter.** The Play tab has a slim rank strip. The big rank card, a rating history line and the full ladder live on Ranking. New accounts show "Placement n of 10" until ten rated games are played.
+- **Easier friending.** Every player, leaderboard row, live game and result screen has an Add button. Short codes (name~a1b2c3) work while you are both online, and the full code still works any time. Adding someone sends them a request, and when you have both added each other it just becomes mutual. Recent opponents are listed for one-tap adding.
+- **Leaderboard filters.** Everyone, Friends, or This week's rating change.
+- **Board sandbox.** Edit position on the Board: place or remove any piece, move pieces freely, set the side to move and castling, undo and redo, save your own scenarios, start from a built-in one, then play on from there or against the computer.
+- **PGN import.** Paste a game or just the moves, load it on the board, or review it with the coach.
+- **More quick chat lines**, including "Rematch?".
+- **Removed:** the opponent move preview (click any piece to see its moves) and its Settings switch.
+- The Play tab bar is now equal width on phones too.
+
 ## What's new in 3.14
 
 - **A bigger rank.** Your rank now has its own card on Online and Progress: a large emblem, the rank name, your Elo beside it, three diamond pips for your division, a progress bar to the next division, and a plain description of what the rank means. "See all ranks" opens the whole ladder.
