@@ -46,6 +46,14 @@ Update later with `brew upgrade --cask knightly`. If Homebrew says the tap is no
 2. Make it executable: `chmod +x Knightly-*.AppImage`
 3. Run it: `./Knightly-*.AppImage` (or double-click it in your file manager).
 
+## What's new in 3.19
+
+- The Court tab is gone: Play now has the Campaign only, with Ozymandias and the Midwinter event reachable from its page.
+- Opponents' quips are bigger and always in view when a game starts.
+- Bots think more like people: quick in known theory and on recaptures, slower when the position turns, with the odd snap move or long think.
+- Premoves can be chained up to five deep, shown as faint pieces with numbers.
+- Fixed the move list pairing moves wrongly while the opponent was thinking.
+
 ## What's new in 3.18
 
 - The Campaign is now its own tab in Play: six chapters of four stages, each one training a skill, with goals that boost that skill when you meet them.

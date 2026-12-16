@@ -1198,18 +1198,25 @@ button.vrchip.on{background:rgba(126,224,181,.14);border-color:rgba(126,224,181,
 @keyframes snowfall{from{transform:translate3d(0,0,0);opacity:0}10%{opacity:1}90%{opacity:.8}to{transform:translate3d(14px,260px,0);opacity:0}}
 .courtcard .n .chip{margin-left:auto}
 /* the opponent's voice above the board */
-.stage.court{--bs:min(calc(100vh - 252px),calc(100vw - 742px),680px)}
-.speech{display:flex;align-items:center;width:var(--bs);margin:2px 0 4px 32px;min-height:48px;padding:8px 14px;border-radius:12px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line),inset 3px 0 0 rgb(var(--hue))}
+.stage.court{--bs:min(calc(100vh - 284px),calc(100vw - 742px),680px)}
+.speech{display:flex;align-items:center;gap:14px;width:var(--bs);margin:4px 0 8px 32px;min-height:76px;padding:12px 18px 12px 14px;border-radius:16px;background:var(--panel);box-shadow:inset 0 0 0 1px rgba(var(--hue),.38),inset 4px 0 0 rgb(var(--hue));animation:sayflash 2.6s var(--ease)}
+.speech .crest{--cs:48px;border-radius:13px}
+.speech .crest svg{width:30px;height:30px}
+.say-b{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.say-n{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgb(var(--hue))}
+@keyframes sayflash{0%{background:rgba(var(--hue),.2)}100%{background:var(--panel)}}
 .pbar .crest{--cs:40px;border-radius:11px}
 .pbar .crest svg{width:26px;height:26px}
 .sp-b{display:flex;flex-direction:column;min-width:0;gap:1px}
 .sp-n{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
-.say{font-family:var(--font-d);font-size:17px;line-height:1.25;color:var(--text);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;animation:fbin .45s var(--ease)}
-@media (max-width:1180px){.stage.court{--bs:min(calc(100vh - 252px),calc(100vw - 712px),620px)}}
+.say{font-family:var(--font-d);font-size:21px;line-height:1.25;color:var(--text);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;animation:fbin .45s var(--ease)}
+@media (max-width:1180px){.stage.court{--bs:min(calc(100vh - 284px),calc(100vw - 712px),620px)}}
 @media (max-width:760px){
   .stage.court{--bs:min(calc(100vw - 32px - 40px),560px)}
-  .speech{min-height:46px}
-  .say{font-size:16px}
+  .speech{min-height:70px;margin-left:0;gap:12px;padding:10px 14px 10px 12px}
+  .speech .crest{--cs:42px}
+  .speech .crest svg{width:26px;height:26px}
+  .say{font-size:18px}
   .courtgrid{grid-template-columns:1fr}
 }
 .setup .cc-sec{margin:12px 0 -4px}
@@ -1788,6 +1795,12 @@ button.evh b{flex:1}
   .camp-tile .btn{grid-column:1 / -1}
   .camp-tile.lock .camp-goals,.camp-tile.lock .btn{display:none}
 }
+
+/* premove chain: faint copies where the pieces will stand, numbered */
+.piece.ghost{opacity:.5;pointer-events:none;z-index:2}
+.piece.pre-gone{opacity:.35}
+.pre-layer .piece.pnum{pointer-events:none;z-index:3;display:block}
+.pnum span{position:absolute;top:4%;right:4%;width:22px;height:22px;box-sizing:border-box;border-radius:50%;background:var(--panel,#16140f);box-shadow:0 0 0 2px #f0a53c;color:#f6c477;font:700 12px/22px var(--font-b,inherit);text-align:center}
 
 </style>
 </head>
@@ -4878,7 +4891,7 @@ new MutationObserver(function (ms) { ms.forEach(function (m) { m.addedNodes.forE
 
 /* ---- Premoves: set one move while it is the opponent's turn; it plays the moment it is yours, if still legal ---- */
 function Premove(board, api) {
-  var self = this, MAX = 1; this.q = []; this.base = null; this.ghosts = {};
+  var self = this, MAX = 5; this.q = []; this.base = null; this.ghosts = {};
   function mine(p) { return p && (p >> 3) === api.color; }
   function uciOf(m) { return C.sqName(m.from) + C.sqName(m.to) + (m.promo || ''); }
   /* the position after the first n queued moves, with me to move, assuming the opponent passes */
@@ -4911,7 +4924,7 @@ function Premove(board, api) {
   this.set = function (from, to, promo) {
     if (self.q.length >= MAX) return;
     self.q.push({ from: from, to: to, promo: promo || null }); self.paint();
-    if (!settings.preTip) { settings.preTip = 1; saveSettings(); toast('Premove set. Click the square or press Esc to cancel.'); }
+    if (!settings.preTip) { settings.preTip = 1; saveSettings(); toast('Premove set. You can queue up to five. Click a square or press Esc to cancel.'); }
   };
   /* drop the queued move that touches this square, and every move after it, since they hang on it */
   this.cancelAt = function (sq) {
@@ -4919,11 +4932,27 @@ function Premove(board, api) {
     self.paint();
   };
   this.cancel = function () { if (!self.q.length) { self.paint(); return; } self.q = []; self.paint(); };
-  /* one premove, shown as two tinted squares and nothing else */
+  /* queued moves: tinted squares, a faint copy of each moved piece where it will stand, and a small number when there is more than one */
   this.paint = function () {
-    var marks = {}; self.ghosts = {}; board.preArrows = [];
+    var marks = {}, n = self.q.length; self.ghosts = {}; board.preArrows = [];
     if (board.preLayer) board.preLayer.textContent = '';
+    Object.keys(board.pieces || {}).forEach(function (k) { board.pieces[k].classList.remove('pre-gone'); });
     self.q.forEach(function (m) { marks[m.from] = ['premove']; marks[m.to] = ['premove']; });
+    if (n && board.preLayer) {
+      var hp = self.hp(), real = api.pos();
+      if (hp) for (var s = 0; s < 128; s++) {
+        if (s & 0x88) { s += 7; continue; }
+        var now = real.b[s], then = hp.b[s];
+        if (now && mine(now) && now !== then && board.pieces && board.pieces[s]) board.pieces[s].classList.add('pre-gone');
+        if (then && mine(then) && then !== now) {
+          var pid = pieceId(then), el = h('div', { class: 'piece ghost', html: pieceSvg(pid, board.sideSkin[pid.charAt(0)]) });
+          board.place(el, s); board.preLayer.appendChild(el); self.ghosts[s] = el;
+        }
+      }
+      if (n > 1) self.q.forEach(function (m, i) {
+        var tag = h('div', { class: 'piece pnum' }, h('span', { text: String(i + 1) })); board.place(tag, m.to); board.preLayer.appendChild(tag);
+      });
+    }
     board.setMarks('pre', marks); board.renderArrows();
   };
   this.run = function () {
@@ -4939,6 +4968,8 @@ function Premove(board, api) {
   function key(e) { if (e.key === 'Escape' && self.q.length) self.cancel(); }
   function down(e) {
     if (!self.q.length) return; var sq = board.eventSq(e); if (sq < 0) return;
+    /* with a piece selected, a click on one of its targets is the next move of the chain, even if that square is tinted already */
+    if (board.selected >= 0 && board.selected !== sq) { var hp0 = self.hp(); if (hp0 && legalTargets(hp0, board.selected).some(function (t) { return t.to === sq; })) return; }
     var hit = self.q.some(function (m) { return m.from === sq || m.to === sq; });
     /* a click on a ghost that could still start a new premove should select it, not cancel it: only the last ghost's start square and any non-last squares cancel */
     if (hit && !(self.ghosts[sq] && e.button === 0 && self.q.length < MAX && self.q[self.q.length - 1].to === sq)) { self.cancelAt(sq); e.stopPropagation(); e.preventDefault(); }
@@ -5281,8 +5312,8 @@ function blorneReveal(san) {
 var ACH = [
   { id: 'blorne', t: 'Blorne', d: 'Play a move that made no sense, and was right.', i: 'star', secret: true, quiet: true, f: function () { return (ST.c.blorne || 0) >= 1; } },
   { id: 'blorne_3', t: 'Unreadable', d: 'Play three Blorne moves.', i: 'star', secret: true, f: function () { return (ST.c.blorne || 0) >= 3; } },
-  { id: 'court_first', t: 'Admitted to court', d: 'Beat any historical opponent from The Court.', i: 'shield', f: function () { return courtCount('all') + courtCount('yule') >= 1; } },
-  { id: 'court_dukes', t: 'Fit to be a duke', d: 'Beat every Duke and Count in The Court.', i: 'crown', f: function () { return courtCount('dukes') >= courtTotal('dukes') && courtTotal('dukes') > 0; } },
+  { id: 'court_first', t: 'Admitted to court', d: 'Beat any historical opponent in the Campaign.', i: 'shield', f: function () { return courtCount('all') + courtCount('yule') >= 1; } },
+  { id: 'court_dukes', t: 'Fit to be a duke', d: 'Beat every Duke and Count in the Campaign.', i: 'crown', f: function () { return courtCount('dukes') >= courtTotal('dukes') && courtTotal('dukes') > 0; } },
   { id: 'court_all', t: 'Master of the Court', d: 'Beat all fifteen historical opponents.', i: 'trophy', f: function () { return courtCount('all') >= courtTotal('all') && courtTotal('all') > 0; } },
   { id: 'yule_all', t: 'Midwinter revels', d: 'Beat all seven Midwinter opponents and light the tree.', i: 'star', f: function () { return courtCount('yule') >= courtTotal('yule') && courtTotal('yule') > 0; } },
   { id: 'yule_quests', t: 'Midwinter champion', d: 'Claim every Midwinter quest.', i: 'trophy', f: function () { return typeof yuleQuestCount === 'function' && typeof YQ !== 'undefined' && yuleQuestCount() >= YQ.length; } },
@@ -6423,12 +6454,35 @@ var Bot = (function () {
   }
 
   /* ---------- pacing and decisions ---------- */
+  /* How long a person would sit on this move. Not a flat random wait: quick where a person is quick (theory, recaptures,
+     only moves), slow where the position turned on them, with the odd snap move, the odd long think, and some memory of the
+     last move's pace. The result is right-skewed, like real thinking times. */
+  function gauss() { var u = 0; while (!u) u = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(6.2832 * Math.random()); }
   function delay(p, ctx, res) {
     var pc = PACES[p.pace] || PACES.natural; if (!pc.r[1]) return 0;
-    var d = pc.r[0] + Math.random() * (pc.r[1] - pc.r[0]), pos = new C.Position(ctx.fen), nl = pos.legalMoves().length;
-    if (res && res.book) d *= 0.55; if (res && res.forced) d = Math.min(d, 650); if (res && res.mate) d *= 0.7;
-    if (nl > 34) d *= 1.2; else if (nl < 12) d *= 0.8;
-    if (ctx.lastCapture || ctx.inCheck) d *= 1.15;
+    res = res || {};
+    var lo = pc.r[0], hi = pc.r[1], med = Math.sqrt(lo * hi), pos = new C.Position(ctx.fen), nl = pos.legalMoves().length, ply = ctx.ply || 0;
+    if (res.forced || nl === 1) return Math.round(260 + Math.random() * 420);                  /* nothing to decide: a beat, then play it */
+    var mv = res.uci ? pos.moveFromUci(res.uci) : null, san = mv ? pos.san(mv) : '', f = 1, critical = false;
+    var capt = san.indexOf('x') >= 0, gives = /[+#]/.test(san);
+    var np = 0; for (var s = 0; s < 128; s++) { if (s & 0x88) { s += 7; continue; } if (pos.b[s]) np++; }
+    if (res.book) f *= ply < 10 ? 0.34 : 0.5;                                                  /* known theory comes out fast */
+    else if (ply < 12) f *= 0.8;
+    if (capt && ctx.lastTo && san.indexOf(ctx.lastTo) >= 0) f *= 0.45;                         /* a recapture is automatic */
+    if (res.mate) f *= 0.6; else if (gives) f *= 0.9;
+    if (nl > 34) f *= 1.2; else if (nl < 12) f *= 0.8;
+    if (np <= 8) f *= 0.85;
+    if (ctx.lastCapture || ctx.inCheck) f *= 1.1;
+    if (res.score !== undefined && ctx.prevScore !== undefined && !res.book) {                 /* the position just changed under them */
+      var sw = Math.min(600, Math.abs(res.score - ctx.prevScore));
+      if (sw >= 300) { f *= 1.9; critical = true; } else if (sw >= 150) { f *= 1.45; critical = true; }
+    }
+    if (ctx.userMs > 9000) f *= 1.1; else if (ctx.userMs && ctx.userMs < 500) f *= 0.85;       /* a snap reply gets a quick answer */
+    var sigma = critical ? 0.5 : 0.4, d = med * f * Math.exp(sigma * gauss());
+    if (!res.book && ply >= 10 && !critical && Math.random() < 0.07) d *= 1.8 + Math.random() * 1.7;    /* the odd long think */
+    else if (!critical && Math.random() < 0.09) d *= 0.4;                                      /* and the odd snap move */
+    if (ctx.prevMs > 0) d = Math.pow(d, 0.8) * Math.pow(Math.min(ctx.prevMs, hi * 2.5), 0.2);  /* streaks: fast moves follow fast moves */
+    d = Math.max(d, lo * 0.4, 220 + Math.random() * 140); d = Math.min(d, hi * 3.6, 11000);
     if (ctx.clockMs) d = Math.min(d, Math.max(250, ctx.clockMs * 0.07 + (ctx.incMs || 0) * 0.6));
     return Math.round(d);
   }
@@ -6939,8 +6993,8 @@ function courtVoice(id) {
     /* ply is the number of half-moves played so far; big events can interrupt the cooldown */
     say: function (ev, ply, big) {
       var gap = ply - lastAt;
-      if (!big && gap < 3) return '';
-      if (!big && ev === lastEv && gap < 8) return '';
+      if (!big && gap < 2) return '';
+      if (!big && ev === lastEv && gap < 5) return '';
       var t = pick(ev); if (!t) return '';
       lastAt = ply; lastEv = ev; return t;
     },
@@ -7021,7 +7075,7 @@ function courtOzyBanner(onPlay) {
       h('em', { text: courtNote() })),
     h('div', { class: 'pl-a' },
       h('div', { class: 'pl-sand' }, h('b', { text: String(r.l) }), h('span', { text: 'sand' })),
-      h('button', { class: 'btn pri', text: 'Challenge', onclick: function () { onPlay(OZY); } })),
+      h('button', { class: 'btn pri', text: 'Challenge', onclick: function () { onPlay(OZY, { free: true }); } })),
     r.w || r.d ? h('span', { class: 'chip gold pl-m', text: r.w ? 'Toppled' : 'Held' }) : null);
 }
 var YULE_SHORT = { nicholas: 'Nicholas', wenceslas: 'Wenceslas', nutcracker: 'Nutcracker', frost: 'Jack Frost', scrooge: 'Scrooge', krampus: 'Krampus', mouseking: 'Mouse King' };
@@ -7149,17 +7203,6 @@ function yuleGarland(play) {
   return root;
 }
 /* the Court tab: the historical roster, with the sealed seat as its own banner */
-function courtPage(content, onPlay, opts) {
-  var total = courtCount('all'), tiers = ['Squires', 'Knights', 'Dukes and Counts'];
-  content.appendChild(courtOzyBanner(onPlay));
-  if (yuleOn()) content.appendChild(h('div', { class: 'mwlink' }, h('div', null, h('b', { text: 'Midwinter is on' }), h('span', { text: courtCount('yule') + ' of ' + YULE.length + ' baubles hung. Quests and seven festive opponents have their own page.' })), ibtn('right', 'Open', 'btn sm', function () { go('midwinter'); })));
-  content.appendChild(h('div', { class: 'muted', text: 'Real knights, counts and dukes out of history, each with their own strength, habits and opinions. They talk while they play. ' + total + ' of ' + COURT.length + ' beaten.' }));
-  if (opts) content.appendChild(opts);
-  tiers.forEach(function (t) {
-    content.appendChild(h('h3', { class: 'cc-sec', text: t }));
-    var g = h('div', { class: 'courtgrid' }); COURT.filter(function (c) { return c.tier === t; }).forEach(function (c) { g.appendChild(courtCard(c, onPlay)); }); content.appendChild(g);
-  });
-}
 /* ---------- the Midwinter page ---------- */
 /* Snow drifting behind the hero. A few dozen flakes on one canvas; it stops when the page is left and draws a single still frame when the system asks for reduced motion. */
 function mwSnow(host) {
@@ -7232,7 +7275,7 @@ function courtTodayCard() {
   var on = yuleOn(), n = courtCount('yule');
   return h('div', { class: 'card tcard courtcard' },
     h('div', { class: 'tc-body full' },
-      h('div', { class: 'n' }, h('span', { class: 'eyebrow', text: on ? 'Midwinter event' : 'The Court' }), on ? h('span', { class: 'chip gold', text: n + ' of ' + YULE.length }) : null),
+      h('div', { class: 'n' }, h('span', { class: 'eyebrow', text: on ? 'Midwinter event' : 'Midwinter' }), on ? h('span', { class: 'chip gold', text: n + ' of ' + YULE.length }) : null),
       h('h4', { text: on ? 'Midwinter at court' : 'Ozymandias is waiting' }),
       h('p', { text: on ? (yuleQuestCount() >= YQ.length ? 'Every quest claimed. A happy new year.' : 'Nine quests and seven festive opponents, until 6 January.') : courtNote() }),
       ibtn('right', on ? 'Open the event' : 'Enter the Court', 'btn sm', function () { if (on) go('midwinter'); else go('play', { tab: 'court' }); })));
@@ -7321,6 +7364,7 @@ function campaignPage(content, onPlay, opts) {
     bar,
     h('div', { class: 'camp-cap' }, h('b', { text: won + ' of ' + total + ' stages won' }), h('span', { class: 'muted', text: 'The coach is on for every campaign game. Each goal boosts its skill once.' })),
     boosts));
+  if (yuleOn()) content.appendChild(h('div', { class: 'mwlink' }, h('div', null, h('b', { text: 'Midwinter is on' }), h('span', { text: courtCount('yule') + ' of ' + YULE.length + ' baubles hung. Quests and seven festive opponents have their own page.' })), ibtn('right', 'Open', 'btn sm', function () { go('midwinter'); })));
   if (opts) content.appendChild(h('div', { class: 'courtopts' }, opts));
   var wrap = h('div', { class: 'camp' });
   CAMP.forEach(function (ch, ci) {
@@ -7348,6 +7392,8 @@ function campaignPage(content, onPlay, opts) {
       grid));
   });
   content.appendChild(wrap);
+  content.appendChild(h('h3', { class: 'cc-sec', text: 'Beyond the road' }));
+  content.appendChild(courtOzyBanner(onPlay));
 }
 
 /* ---- Play vs computer: custom opponents, clocks, opening trainer, live coach ---- */
@@ -7398,7 +7444,7 @@ function viewPlay(root, param) {
   var cleanup = null;
   var last = store.get('opp', null);
   var P = Bot.merge(last || { name: 'Club', elo: 1400 });
-  var tab = (last && last.__tab) || 'quick', swapFrom = null;
+  var tab = (last && last.__tab === 'court' ? 'campaign' : last && last.__tab) || 'quick', swapFrom = null;
   if (param && param.profile) { P = Bot.merge(param.profile); tab = 'custom'; }
   if (param && param.tab) tab = param.tab;
   function leave() { if (cleanup) { cleanup(); cleanup = null; } }
@@ -7479,8 +7525,8 @@ function viewPlay(root, param) {
     /* ---- Quick tab ---- */
     var left = h('div', { class: 'setup' });
     var tabs = h('div', { class: 'seg wide' });
-    var TAB_IDS = ['quick', 'custom', 'partners', 'campaign', 'court', 'local'];
-    [['quick', 'Quick'], ['custom', 'Custom'], ['partners', 'Partners'], ['campaign', 'Campaign'], ['court', 'The Court'], ['local', 'Two players']].forEach(function (t) {
+    var TAB_IDS = ['quick', 'custom', 'partners', 'campaign', 'local'];
+    [['quick', 'Quick'], ['custom', 'Custom'], ['partners', 'Partners'], ['campaign', 'Campaign'], ['local', 'Two players']].forEach(function (t) {
       tabs.appendChild(h('button', { class: tab === t[0] ? 'on' : '', html: t[0] === 'local' ? '<span class="lg">Two players</span><span class="sm">2 players</span>' : '', text: t[0] === 'local' ? undefined : t[1], onclick: function () { if (tab === t[0]) return; swapFrom = tab; tab = t[0]; setup(); } }));
     });
     tabs.classList.add('pill'); tabs.style.setProperty('--to', TAB_IDS.indexOf(tab)); tabs.style.setProperty('--n', TAB_IDS.length);
@@ -7617,23 +7663,12 @@ function viewPlay(root, param) {
       });
     }
 
-    /* ---- The Court ---- */
-    else if (tab === 'court') {
-      coachBox = h('div', { class: 'box' }); renderColor(); renderCoachBox();
-      courtSide = true;
-      courtPage(content, function (c) {
-        campState().pending = null;
-        var prof = courtProfile(c, { color: P.color, coach: P.coach, hints: P.hints, takeback: P.takeback, clock: P.clock });
-        var cc = Bot.forcedColor(prof); if (cc === null) cc = prof.color === 'b' ? 1 : prof.color === 'w' ? 0 : randInt(2);
-        store.set('opp', Object.assign({}, P, { __tab: 'court' })); launch(prof, cc);
-      }, h('div', { class: 'courtopts' }, colorBox, coachBox));
-    }
-
     /* ---- The Campaign ---- */
     else if (tab === 'campaign') {
       renderColor(); courtSide = true;
-      campaignPage(content, function (c) {
-        var prof = courtProfile(c, { color: P.color, coach: true, hints: P.hints, takeback: P.takeback, clock: '0' });
+      campaignPage(content, function (c, o) {
+        var free = !!(o && o.free); if (free) campState().pending = null;
+        var prof = courtProfile(c, { color: P.color, coach: free ? P.coach : true, hints: P.hints, takeback: P.takeback, clock: free ? P.clock : '0' });
         var cc = Bot.forcedColor(prof); if (cc === null) cc = prof.color === 'b' ? 1 : prof.color === 'w' ? 0 : randInt(2);
         store.set('opp', Object.assign({}, P, { __tab: 'campaign' })); launch(prof, cc);
       }, colorBox);
@@ -7676,6 +7711,7 @@ function viewPlay(root, param) {
     var p = Bot.merge(JSON.parse(JSON.stringify(prof)));
     var fen0 = Bot.startFen(p, color);
     var tc = tcInfo(p.clock);
+    root.scrollTop = 0;
     cleanup = playScreen(root, {
       P: p, color: color, startFen: fen0, bookStart: Bot.usesBookStart(p), clock: tc,
       rules: { coach: p.coach, hints: p.hints, takeback: p.takeback && !tc.base, touch: p.touch, draw: true },
@@ -7692,7 +7728,7 @@ function viewPlay(root, param) {
 function playScreen(root, cfg) {
   var P = cfg.P, color = cfg.color, botColor = color ^ 1, tc = cfg.clock || { base: 0, inc: 0 };
   var rules = Object.assign({ coach: true, hints: true, takeback: true, touch: false, draw: true }, cfg.rules || {});
-  var fen0 = cfg.startFen || CT.START, pos0 = new C.Position(fen0);
+  var fen0 = cfg.startFen || CT.START, pos0 = new C.Position(fen0), turn0 = pos0.turn;
   var base = cfg.bookStart ? Bot.entryOf(P).ucis.slice(0, P.opening.startPly) : [];
   var st = { pos: pos0, plies: [], keys: [pos0.key()], color: color, coach: rules.coach, over: false, end: null, busy: false, thinking: false, view: null, hintStage: 0, hintData: null, evalW: 0, hasEval: false, dots: true, rings: rules.coach, dead: false, analyzing: null,
     clock: [tc.base * 1000, tc.base * 1000], last: Date.now(), botScore: 0, badStreak: 0, drawAt: -99, insight: false, dev: null, guard: !!rules.takeback && !tc.base, botResign: !settings.noResign, premove: !settings.noPremove, threat: !!settings.threatCheck && !!rules.coach, help: null, hold: null, holdRes: null, stuck: false, idleT: 0, turnTok: 0, cache: {}, openName: null, prac: !!(Bot.entryOf(P) && (P.opening.mode === 'play' || P.opening.mode === 'face')) };
@@ -7705,15 +7741,16 @@ function playScreen(root, cfg) {
   var boardRow = h('div', { class: 'board-row' }, evalBar, board.root);
   S.col.textContent = ''; S.col.append(topBar, boardRow, botBar);
   /* historical opponents talk: a quiet strip above the board, with its height reserved so nothing jumps */
-  var voice = P.persona ? courtVoice(P.persona) : null, sayEl = null;
+  var voice = P.persona ? courtVoice(P.persona) : null, sayEl = null, speechEl = null;
   function showSay(t) {
     if (!sayEl || !t) return;
-    sayEl.style.animation = 'none'; void sayEl.offsetWidth; sayEl.style.animation = ''; sayEl.textContent = t;
+    sayEl.style.animation = 'none'; speechEl.style.animation = 'none'; void sayEl.offsetWidth; sayEl.style.animation = ''; speechEl.style.animation = ''; sayEl.textContent = t;
   }
   function speak(ev, big) { if (voice && !st.dead) showSay(voice.say(ev, st.plies.length, big)); }
   if (voice) {
     sayEl = h('div', { class: 'say' });
-    S.col.insertBefore(h('div', { class: 'speech', style: '--hue:' + voice.c.hue }, sayEl), boardRow);
+    speechEl = h('div', { class: 'speech', style: '--hue:' + voice.c.hue }, courtCrest(voice.c), h('div', { class: 'say-b' }, h('span', { class: 'say-n', text: voice.c.name }), sayEl));
+    S.col.insertBefore(speechEl, boardRow);
     S.stage.classList.add('court'); showSay(voice.force('hi', 0));
   }
   var banner = h('div'), openBox = h('div', { class: 'box opbox' }), coachBox = h('div', { class: 'box' }), insightBox = h('div', { class: 'box' }), safetyBox = h('div', { class: 'box' }), movesBox = h('div', { class: 'box' }), ctlBox = h('div', { class: 'box' });
@@ -8006,7 +8043,7 @@ function playScreen(root, cfg) {
       h('button', { class: 'btn sm icon', html: icon('next', 15), title: 'Forward', 'aria-label': 'Forward', onclick: function () { var c = st.view === null ? st.plies.length : st.view; setView(c + 1); } }),
       h('button', { class: 'btn sm icon', html: icon('last', 15), title: 'Latest', 'aria-label': 'Latest', onclick: function () { setView(st.plies.length); } }));
     movesBox.appendChild(h('h3', null, h('span', { text: 'Moves' }), nav));
-    var grid = h('div', { class: 'moves' }), off = pos0.turn === 1 ? 1 : 0;
+    var grid = h('div', { class: 'moves' }), off = turn0 === 1 ? 1 : 0;
     var rows = []; var idx0 = 0;
     if (off) { rows.push([null, 0]); idx0 = 1; }
     for (var k = idx0; k < st.plies.length; k += 2) rows.push([k, k + 1]);
@@ -8135,15 +8172,15 @@ function playScreen(root, cfg) {
     var ply = { m: m, uci: info.uci, san: info.san, fenBefore: fenBefore, fenAfter: pos.fen(), by: by, desc: info.plain.replace(/\.$/, '') + info.sanNote + '.' + (phr ? ' This move ' + phr + '.' : ''), ucisBefore: ucisBefore, book: !!(meta && meta.book), capture: !!info.capture };
     var np = 0; for (var s = 0; s < 128; s++) { if (s & 0x88) { s += 7; continue; } if (pos.b[s]) np++; }
     ply.phase = st.plies.length < 20 ? 'opening' : np <= 14 ? 'endgame' : 'middlegame';
-    st.plies.push(ply); sfxFor(info);
+    st.plies.push(ply); sfxFor(info); if (by === 'c') st.turnAt = Date.now();
     if (tc.base) { if (st.plies.length > 2) st.clock[mover] += tc.inc * 1000; st.last = Date.now(); }
     st.hintStage = 0; st.hintData = null; st.view = null; st.help = null; st.askNote = null; st.stuck = false; clearTimeout(st.idleT); board.setArrows([]);
     renderBoard(anim); renderOpen(); renderMoves(); renderBanner(); renderInsight();
     if (voice) {
       var big = (info.capture || 0) >= 2, chk = st.pos.inCheck();
-      if (chk) speak('chk', true);
+      if (chk && by === 'c') speak('chk', true);
       else if (ply.capture) speak(by === 'c' ? 'cap' : 'lost', big);
-      else if (by === 'c' && voice.since(st.plies.length) >= 8) speak('idle');
+      else if (by === 'c' && voice.since(st.plies.length) >= 6) speak('idle');
     }
     return ply;
   }
@@ -8253,6 +8290,7 @@ function playScreen(root, cfg) {
     g.ok = okList(J); if (g.bestUci && g.ok.indexOf(g.bestUci) < 0) g.ok.unshift(g.bestUci);
     var best = J.best, played = J.played;
     ply.grade = g; ply.pv = played.pv || [];
+    if (voice && ply.by === 'u' && (g.grade === 'brilliant' || g.grade === 'great')) speak('lost', true);
     var white = ply.fenBefore.split(' ')[1] === 'w';
     ply.evalW = white ? played.score : -played.score;
     st.evalW = ply.evalW; st.hasEval = true;
@@ -8283,7 +8321,7 @@ function playScreen(root, cfg) {
   }
   async function pause(ms) { var t0 = Date.now(); while (Date.now() - t0 < ms) { if (st.dead || st.over) return; await sleep(Math.min(80, ms - (Date.now() - t0) + 1)); } }
   async function computerMove(gate) {
-    var fen = st.pos.fen(), t0 = Date.now(), lastP = st.plies[st.plies.length - 1];
+    var fen = st.pos.fen(), t0 = Date.now(), lastP = st.plies[st.plies.length - 1], prevScore = st.botScore;
     setThinking(true);
     var ctx = { fen: fen, ucis: allUcis(), fens: st.plies.map(function (p) { return p.fenBefore; }).slice(-40), clockMs: tc.base ? st.clock[botColor] : 0, incMs: tc.inc * 1000 };
     var res = await Bot.pick(P, ctx);
@@ -8299,8 +8337,9 @@ function playScreen(root, cfg) {
     if (!cfg.tour || cfg.tourBotResigns) {
       if (!settings.noResign && Bot.shouldResign(P, { ply: st.plies.length, badStreak: st.badStreak, score: st.botScore })) { await pause(900); if (st.dead || st.over) return; setThinking(false); endGame({ over: true, result: color === 0 ? 'w' : 'b', reason: 'resign' }); return; }
     }
-    var wait = Bot.delay(P, { fen: fen, clockMs: ctx.clockMs, incMs: ctx.incMs, lastCapture: !!(lastP && lastP.capture), inCheck: st.pos.inCheck() }, res) - (Date.now() - t0);
+    var wait = Bot.delay(P, { fen: fen, clockMs: ctx.clockMs, incMs: ctx.incMs, lastCapture: !!(lastP && lastP.capture), inCheck: st.pos.inCheck(), lastTo: lastP ? lastP.uci.slice(2, 4) : '', ply: st.plies.length, userMs: st.lastUserMs || 0, prevMs: st.lastBotMs || 0, prevScore: prevScore }, res) - (Date.now() - t0);
     if (wait > 0) await pause(wait);
+    st.lastBotMs = Date.now() - t0;
     if (gate) { var go = await gate; if (!go) { setThinking(false); return; } }
     if (st.dead || st.over || st.pos.fen() !== fen) { setThinking(false); return; }
     var m = st.pos.moveFromUci(res.uci);
@@ -8463,7 +8502,7 @@ function playScreen(root, cfg) {
 
   function canSelect(sq) { return st.view === null && !st.busy && !st.over && st.pos.turn === color && st.pos.b[sq] && (st.pos.b[sq] >> 3) === color; }
   function playUser(m) {
-    st.busy = true;
+    st.busy = true; st.lastUserMs = st.turnAt ? Date.now() - st.turnAt : 0;
     var uci = st.pos.uci(m), before = st.prac && !st.dev ? Bot.userBookMoves(P, { ucis: allUcis() }, st.pos.fen()) : [];
     var ply = applyMove(m, 'u');
     if (st.prac && !st.dev && before.length && !before.some(function (x) { return x.uci === uci; })) st.dev = { ply: st.plies.length - 1, expected: before.map(function (x) { return x.san; }) };
@@ -10445,7 +10484,7 @@ function viewBoard(root, param) {
 }
 
 /* the version this build ships as; the release step bumps it with package.json */
-var KN_VERSION = '3.18.0';
+var KN_VERSION = '3.19.0';
 /* ---- Today, Progress, Train, Settings ---- */
 function miniBoard(fen, size) {
   var pos = new C.Position(fen), b = new BoardView({ orientation: pos.turn === 0 ? 'w' : 'b', coords: false });
