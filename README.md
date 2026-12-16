@@ -46,6 +46,12 @@ Update later with `brew upgrade --cask knightly`. If Homebrew says the tap is no
 2. Make it executable: `chmod +x Knightly-*.AppImage`
 3. Run it: `./Knightly-*.AppImage` (or double-click it in your file manager).
 
+## What's new in 3.18
+
+- The Campaign is now its own tab in Play: six chapters of four stages, each one training a skill, with goals that boost that skill when you meet them.
+- Nine new historical opponents join the road, ending with a final boss.
+- Fixed pasting a FEN into the Board import box.
+
 ## What's new in 3.17
 
 - The coach has learned to spot a very rare kind of move. It is hidden, it is hard to get, and it will not tell you what it is until you find one. Play well and play strangely.
