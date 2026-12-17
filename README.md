@@ -46,6 +46,16 @@ Update later with `brew upgrade --cask knightly`. If Homebrew says the tap is no
 2. Make it executable: `chmod +x Knightly-*.AppImage`
 3. Run it: `./Knightly-*.AppImage` (or double-click it in your file manager).
 
+## What's new in 3.20
+
+- The Campaign is now its own tab in the sidebar, rebuilt around eight roads: the Royal Road, Thieves' Quarter (tactics), Watchtower (calculation), Barrow (endgames), Gate (openings), Siege (playing material down), Crown (odds) and Hour (clock pressure).
+- 84 new opponents, 27 bosses, three stars per stage, and a rank that climbs from Recruit to Sovereign.
+- The Spire: an endless climb on three lives, with a twist on many floors.
+- A daily bounty with a streak, and a Hall of Bosses with your record against everyone.
+- A debrief after every Campaign game showing goals hit, points and what the stage trains. Skill boosts from the Campaign stop at +300 per skill.
+- Midwinter: the tree is gone and the garland no longer gets cut when pulled up.
+- Fixed duplicate opponent icons (Richard and Marshal, Napoleon and du Guesclin, Joan and the Nutcracker).
+
 ## What's new in 3.19
 
 - The Court tab is gone: Play now has the Campaign only, with Ozymandias and the Midwinter event reachable from its page.
