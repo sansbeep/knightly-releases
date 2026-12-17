@@ -226,6 +226,20 @@ ipcMain.handle('netGet', async (e, url) => {
     return { ok: r.ok, status: r.status, text: text.slice(0, 8000000) };
   } catch (err) { return { ok: false, status: 0, text: String(err && err.message || err) }; }
 });
+/* live broadcast streams: Lichess pushes each move as it happens. Only the round-PGN stream may be opened, and only one per window at a time. */
+const { startStream } = require('./netstream');
+const streams = new Map();
+ipcMain.handle('netStreamStart', (e, id, url) => {
+  url = String(url); id = Number(id);
+  if (!/^https:\/\/lichess\.org\/api\/stream\/broadcast\/round\/[\w-]+\.pgn$/.test(url) || !isFinite(id)) return { ok: false };
+  const wc = e.sender;
+  for (const [k, v] of streams) { if (v.wc === wc) { v.stop(); streams.delete(k); } }
+  const send = (ch, ...a) => { try { if (!wc.isDestroyed()) wc.send(ch, id, ...a); } catch (x) { } };
+  const stop = startStream(net.fetch.bind(net), url, { Accept: 'application/x-chess-pgn', 'User-Agent': 'Knightly' }, (t) => send('netStreamData', t), (err) => { streams.delete(id); send('netStreamEnd', err); });
+  streams.set(id, { wc, stop });
+  return { ok: true };
+});
+ipcMain.on('netStreamStop', (e, id) => { const v = streams.get(Number(id)); if (v) { v.stop(); streams.delete(Number(id)); } });
 ipcMain.handle('getPrefs', () => S.prefs);
 ipcMain.on('setPrefs', (e, p) => { S.prefs = { tray: !!(p && p.tray), launch: !!(p && p.launch) }; save(); applyPrefs(); });
 

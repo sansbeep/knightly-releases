@@ -46,6 +46,11 @@ Update later with `brew upgrade --cask knightly`. If Homebrew says the tap is no
 2. Make it executable: `chmod +x Knightly-*.AppImage`
 3. Run it: `./Knightly-*.AppImage` (or double-click it in your file manager).
 
+## What's new in 3.25
+
+- **Live games in real time.** Watch now keeps a live connection to Lichess while a round is open, so each move appears the moment it is played. A quick check every few seconds runs alongside it as a backup, and a game never goes backwards if the backup answers late. This needs the desktop app.
+- If the live connection drops, Watch reconnects by itself and falls back to checking every 2 seconds in the meantime (it was every 6).
+
 ## What's new in 3.24
 
 - **Watch shows what is live.** Tournaments are split into Live now, Starting soon and Finished, with a live count at the top. The biggest live event gets a large featured card.

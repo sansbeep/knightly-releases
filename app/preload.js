@@ -5,6 +5,15 @@ contextBridge.exposeInMainWorld('knightlyNative', {
   notify: (title, body) => ipcRenderer.send('notify', String(title), String(body)),
   sync: (state) => ipcRenderer.send('sync', state),
   netGet: (url) => ipcRenderer.invoke('netGet', String(url)),
+  netStream: (url, onData, onEnd) => {
+    const id = Date.now() * 1000 + Math.floor(Math.random() * 1000);
+    const d = (e, i, t) => { if (i === id) onData(t); };
+    const en = (e, i, err) => { if (i === id) { clean(); onEnd(err); } };
+    const clean = () => { ipcRenderer.removeListener('netStreamData', d); ipcRenderer.removeListener('netStreamEnd', en); };
+    ipcRenderer.on('netStreamData', d); ipcRenderer.on('netStreamEnd', en);
+    ipcRenderer.invoke('netStreamStart', id, String(url)).then((r) => { if (!r || !r.ok) { clean(); onEnd('blocked'); } }, () => { clean(); onEnd('failed'); });
+    return () => { clean(); ipcRenderer.send('netStreamStop', id); };
+  },
   getPrefs: () => ipcRenderer.invoke('getPrefs'),
   setPrefs: (p) => ipcRenderer.send('setPrefs', p),
   getUpdate: () => ipcRenderer.invoke('getUpdate'),

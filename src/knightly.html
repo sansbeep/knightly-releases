@@ -10486,11 +10486,11 @@ var watchAlerts = {
 var watchUI = { tab: 'live' };
 
 function viewWatch(root, param) {
-  var dead = false, poller = null, autoTimer = null, tickTimer = null, viewer = null;
+  var dead = false, poller = null, streamStop = null, autoTimer = null, tickTimer = null, viewer = null;
   if (param && typeof param === 'object' && param.tab) watchUI.tab = param.tab;
   function isDead() { return dead; }
   function stopGame() { if (autoTimer) { clearInterval(autoTimer); autoTimer = null; } if (tickTimer) { clearInterval(tickTimer); tickTimer = null; } }
-  function stop() { stopGame(); if (poller) { poller.stop(); poller = null; } }
+  function stop() { stopGame(); if (poller) { poller.stop(); poller = null; } if (streamStop) { streamStop(); streamStop = null; } }
   var page = h('div', { class: 'page wt' }), body = h('div', { class: 'wt-body' });
   function head(title, sub) { return h('div', { class: 'page-h' }, h('div', null, h('span', { class: 'eyebrow', text: 'Watch' }), h('h1', { text: title }), h('p', { text: sub }))); }
   function backBtn(label, fn) { return h('div', { class: 'cmp-back' }, h('button', { class: 'btn sm ghost', html: icon('left', 14) + '<span>' + label + '</span>', onclick: fn })); }
@@ -10771,14 +10771,40 @@ function viewWatch(root, param) {
       });
       if (!games.length && !grid.querySelector('.wt-none')) grid.appendChild(h('p', { class: 'muted wt-none', text: 'No games yet. They show up here when the round starts.' }));
     }
+    /* a game never goes backwards: a slower answer cannot undo a move the live stream already delivered */
+    function better(g) { var k = keyOf(g), old = null; games.forEach(function (x) { if (keyOf(x) === k) old = x; }); return old && old.moves.length > g.moves.length ? old : g; }
+    function push() {
+      if (cur === null) sync();
+      else if (viewer) { var m = games.filter(function (x) { return keyOf(x) === cur; })[0]; if (m) viewer.update(m); }
+    }
+    /* live stream (desktop app): Lichess pushes every move the moment it is played. The text arrives in arbitrary pieces, so keep the last game until its end is known. */
+    var sbuf = '', streamAt = 0, sfail = 0;
+    function onStream(txt) {
+      sbuf += String(txt).replace(/\r/g, '');
+      var parts = sbuf.split(/\n(?=\[Event )/), complete = /\n$/.test(sbuf), changed = false;
+      sbuf = parts[parts.length - 1];
+      parts.forEach(function (ch, i) {
+        if (i === parts.length - 1 && !complete) return;
+        var g = watchParseOne(ch); if (!g || !g.tags.White) return;
+        var k = keyOf(g), at = -1; games.forEach(function (x, j) { if (keyOf(x) === k) at = j; });
+        if (at < 0) { games.push(g); changed = true; }
+        else if (g.moves.length >= games[at].moves.length && (g.moves.length !== games[at].moves.length || g.result !== games[at].result)) { games[at] = g; changed = true; }
+      });
+      streamAt = Date.now(); sfail = 0;
+      if (changed) { loaded = true; lastOk = streamAt; push(); }
+    }
+    function openStream() {
+      var nat = window.knightlyNative;
+      if (!nat || !nat.netStream || !r.ongoing || r.finished || !r.id) return;
+      try { streamStop = nat.netStream('https://lichess.org/api/stream/broadcast/round/' + r.id + '.pgn', onStream, function () { streamStop = null; streamAt = 0; sfail++; if (!dead && !isDead()) setTimeout(function () { if (!dead && !streamStop && !isDead()) openStream(); }, Math.min(60000, 3000 * Math.pow(2, Math.min(sfail, 5)))); }); } catch (e) { streamStop = null; }
+    }
     function task() {
       return watchGet(WATCH_API + '/round/' + r.id + '.pgn').then(function (txt) {
         return new Promise(function (res) { watchParseAsync(txt, res, isDead); });
       }).then(function (gs) {
         if (dead) return; loaded = true; lastOk = Date.now();
-        games = gs;
-        if (cur === null) sync();
-        else if (viewer) { var m = gs.filter(function (x) { return keyOf(x) === cur; })[0]; if (m) viewer.update(m); }
+        games = gs.map(better);
+        push();
       }, function (e) {
         if (dead) return;
         if (cur !== null && viewer) viewer.fail();
@@ -10792,8 +10818,8 @@ function viewWatch(root, param) {
       openGame(g, { live: isLive, back: function () { cur = null; round(it); }, title: g.tags.Event || t.name });
       if (isLive && poller) poller.now();
     }
-    poller = watchPoll(task, function () { return cur === null ? 15000 : 6000; }, isDead);
-    poller.now();
+    poller = watchPoll(task, function () { return Date.now() - streamAt < 20000 ? 5000 : cur === null ? 8000 : 2000; }, isDead);
+    poller.now(); openStream();
   }
 
   function draw() {
@@ -12387,7 +12413,7 @@ function viewCampaign(root, param) {
 }
 
 /* the version this build ships as; the release step bumps it with package.json */
-var KN_VERSION = '3.24.0';
+var KN_VERSION = '3.25.0';
 /* ---- Today, Progress, Train, Settings ---- */
 function miniBoard(fen, size) {
   var pos = new C.Position(fen), b = new BoardView({ orientation: pos.turn === 0 ? 'w' : 'b', coords: false });
