@@ -46,6 +46,13 @@ Update later with `brew upgrade --cask knightly`. If Homebrew says the tap is no
 2. Make it executable: `chmod +x Knightly-*.AppImage`
 3. Run it: `./Knightly-*.AppImage` (or double-click it in your file manager).
 
+## What's new in 3.21
+
+- A new Campaign road, The Carnival of Misrule, for strong players: only-move positions, gambit lines, and bosses up to 2400. New goals for playing a Great, Brilliant or Blorne move.
+- Twelve new opponents, 120 in the Hall of Bosses in all.
+- Premoves are back to a single move, with no queue.
+- Fixed the board preview in Campaign stage cards, and the missing Pickpocket King icon.
+
 ## What's new in 3.20
 
 - The Campaign is now its own tab in the sidebar, rebuilt around eight roads: the Royal Road, Thieves' Quarter (tactics), Watchtower (calculation), Barrow (endgames), Gate (openings), Siege (playing material down), Crown (odds) and Hour (clock pressure).
