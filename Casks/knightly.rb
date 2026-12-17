@@ -1,8 +1,8 @@
 cask "knightly" do
-  version "3.27.0"
+  version "3.28.0"
   arch arm: "-arm64", intel: ""
-  sha256 arm:   "93108aa172a645cc724bb6cec00ac7f2b7e4b83796946d61b75f94f7a0a7d86a",
-         intel: "4c2657bba0d5540769e962839bd63f79916f69fb4a3ee03dca78fb9571df09c5"
+  sha256 arm:   "fb42ffbbe68d51fc9576a405b88fb03cd263df8bc62008b9ffe0c3c5f4ab0da1",
+         intel: "5f87b54a6639dfc4824d06e184580f7984cb4bbec16ec0bcf1f52c70b7901f89"
 
   url "https://github.com/sansbeep/knightly-releases/releases/download/v#{version}/Knightly-#{version}#{arch}-mac.zip"
   name "Knightly"
