@@ -2079,12 +2079,10 @@ svg.wmb rect.m{fill:#d9c55a;fill-opacity:.55;stroke:none}
 .wt-card-top .chip{flex:none;white-space:nowrap}
 .wt-card-top .wt-tags{min-width:0}
 .wt-card-top .wt-tags:empty{display:block}
-.wt-thumb.img img{transition:opacity .2s}
-.wt-card{content-visibility:auto;contain-intrinsic-size:auto 340px}
 .wt-gc{content-visibility:auto;contain-intrinsic-size:auto 240px}
 
 .wt-card>.wt-thumb.img{min-height:0}
-.wt-filter{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 6px}
+.wt-filter{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:20px 0 10px}
 .wt-filter .field{flex:1 1 220px;min-width:0;height:40px;padding:0 14px;box-sizing:border-box}
 .wt-filter .seg{flex:none}
 .wt-filter .seg button{padding:8px 14px;font-size:13px}
@@ -10772,10 +10770,10 @@ function viewWatch(root, param) {
         var g = h('div', { class: 'wt-grid' });
         arr.slice(0, kind === 'done' ? 12 : 30).forEach(function (it) {
           var r = roundOf(it), t = it.tour || {};
-          var src = t.image || t.imageUrl || '', img = /^https?:|^data:/.test(src) ? h('img', { src: src, alt: '', loading: 'lazy', decoding: 'async' }) : null;
+          var src = t.image || t.imageUrl || '', img = /^https?:|^data:/.test(src) ? h('img', { src: src, alt: '', decoding: 'async' }) : null;
           /* no picture, no picture box: a card without an organizer image is just its text */
           var thumb = img ? h('div', { class: 'wt-thumb img' }, img) : null;
-          if (img) { img.style.opacity = '0'; img.addEventListener('load', function () { img.style.opacity = ''; }); img.addEventListener('error', function () { thumb.remove(); }); }
+          if (img) img.addEventListener('error', function () { thumb.remove(); });
           var why = watchWhy(it), feat = kind === 'live' && liveHero === it, chip = kind === 'live' ? h('span', { class: 'chip live', text: 'Live' }) : kind === 'soon' ? h('span', { class: 'chip soon', text: when(r.startsAt) }) : h('span', { class: 'chip', text: 'Finished' });
           g.appendChild(h('button', { class: 'wt-card ' + kind + (feat ? ' feat' : ''), onclick: function () { round(it); } }, thumb,
             h('div', { class: 'wt-card-b' }, h('div', { class: 'wt-card-top' }, h('div', { class: 'wt-tags' }, why.major ? h('span', { class: 'wt-tag major', text: 'Major' }) : null, why.players.length ? h('span', { class: 'wt-tag fol', text: why.players.slice(0, 3).join(', ') + (why.players.length === 1 ? ' plays' : ' play') }) : null), chip),
@@ -12490,7 +12488,7 @@ function viewCampaign(root, param) {
 }
 
 /* the version this build ships as; the release step bumps it with package.json */
-var KN_VERSION = '3.26.0';
+var KN_VERSION = '3.27.0';
 /* ---- Today, Progress, Train, Settings ---- */
 function miniBoard(fen, size) {
   var pos = new C.Position(fen), b = new BoardView({ orientation: pos.turn === 0 ? 'w' : 'b', coords: false });

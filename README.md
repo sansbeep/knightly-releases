@@ -46,7 +46,11 @@ Update later with `brew upgrade --cask knightly`. If Homebrew says the tap is no
 2. Make it executable: `chmod +x Knightly-*.AppImage`
 3. Run it: `./Knightly-*.AppImage` (or double-click it in your file manager).
 
-## What's new in 3.26
+## What's new in 3.27
+
+(3.26 was replaced before it finished building, so this includes everything from it.)
+
+- Tournament images in Watch load again, and the search and filter row has more space above it.
 
 - **Finished games open on the final position** with the last move marked, so they no longer look empty. Replay plays them from the start.
 - **Watch cards line up.** Cards without an organizer image are now plain text, and the Live, Starting soon and Finished labels sit in one row.
