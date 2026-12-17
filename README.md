@@ -46,6 +46,19 @@ Update later with `brew upgrade --cask knightly`. If Homebrew says the tap is no
 2. Make it executable: `chmod +x Knightly-*.AppImage`
 3. Run it: `./Knightly-*.AppImage` (or double-click it in your file manager).
 
+## What's new in 3.24
+
+- **Watch shows what is live.** Tournaments are split into Live now, Starting soon and Finished, with a live count at the top. The biggest live event gets a large featured card.
+- **Alerts for major games and players** (desktop app). Knightly tells you about an hour before a major round starts and when it goes live, and when a player you follow is playing. Follow or unfollow players in the Alerts panel.
+- **Videos play inside Knightly**, with Chess.com, FIDE, Saint Louis Chess Club and Magnus Carlsen channels, a Live now button and the latest uploads. This also tries to fix the YouTube "Error 153" message.
+- **More classic games.** Six new ones: Fischer v Spassky game 6, Kasparov v Deep Blue game 6, Rubinstein's Immortal, Levitsky v Marshall, Reti v Tartakower and Legal v Saint Brie.
+- **Watch updates more reliably.** Live data is never served from a cached copy, and the game view says why if it cannot connect.
+- **Real move sounds.** Standard (new default), Thud, Woodland, Piano and Chime, recorded for move, capture and check. Choose one in Settings.
+- Fixed the clock on White's side being unreadable in Watch.
+- Fixed a piece staying enlarged after you picked it up and put it back.
+- Fixed Campaign headings ("Roads", "Quests") shrinking after the Watch update.
+- Watch spacing now matches the rest of Knightly.
+
 ## What's new in 3.23
 
 - **Watch is rebuilt.** Live games now show a running clock for the side to move, a clear Playing / Paused state with a Pause button that lights up, an evaluation bar, material count and playback speed. Board thumbnails are much lighter, so the tab stays smooth with a full round open.
@@ -194,6 +207,8 @@ Update later with `brew upgrade --cask knightly`. If Homebrew says the tap is no
 ## Credits
 
 The emblems in The Court are icons from [game-icons.net](https://game-icons.net) by Lorc, Delapouite and contributors, used under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+
+The move sounds are from the [Lichess sound library](https://github.com/lichess-org/lila/tree/master/public/sound), used under the AGPLv3 or later.
 
 ## Versions
 

@@ -1,5 +1,5 @@
 'use strict';
-const { app, BrowserWindow, Tray, Menu, Notification, ipcMain, nativeImage, shell, net } = require('electron');
+const { app, BrowserWindow, Tray, Menu, Notification, ipcMain, nativeImage, shell, net, session } = require('electron');
 const { spawn, execFile } = require('child_process');
 const path = require('path');
 const fs = require('fs');
@@ -220,8 +220,8 @@ ipcMain.on('sync', (e, s) => { if (s && typeof s === 'object') { S.sync = s; sav
 ipcMain.handle('netGet', async (e, url) => {
   try {
     url = String(url);
-    if (!/^https:\/\/lichess\.org\/api\/(broadcast|tv)\//.test(url)) return { ok: false, status: 0, text: 'blocked' };
-    const r = await net.fetch(url, { headers: { Accept: 'application/json, application/x-chess-pgn, text/plain', 'User-Agent': 'Knightly' } });
+    if (!/^https:\/\/(lichess\.org\/api\/(broadcast|tv)\/|www\.youtube\.com\/feeds\/videos\.xml\?channel_id=[\w-]+$)/.test(url)) return { ok: false, status: 0, text: 'blocked' };
+    const r = await net.fetch(url, { cache: 'no-store', headers: { Accept: 'application/json, application/x-chess-pgn, text/plain', 'User-Agent': 'Knightly' } });
     const text = await r.text();
     return { ok: r.ok, status: r.status, text: text.slice(0, 8000000) };
   } catch (err) { return { ok: false, status: 0, text: String(err && err.message || err) }; }
@@ -236,6 +236,12 @@ app.on('activate', () => openWindow());
 
 app.whenReady().then(() => {
   load();
+  /* YouTube refuses to play inside a page that has no web address (error 153). Give its player requests a referrer so Watch can play videos inside Knightly. */
+  try {
+    session.defaultSession.webRequest.onBeforeSendHeaders({ urls: ['https://www.youtube.com/*', 'https://www.youtube-nocookie.com/*'] }, (details, cb) => {
+      const h = details.requestHeaders; if (details.resourceType === 'subFrame' || details.resourceType === 'mainFrame') h['Referer'] = 'https://knightly.app/'; cb({ requestHeaders: h });
+    });
+  } catch (e) { }
   if (process.platform !== 'darwin') Menu.setApplicationMenu(null);
   applyPrefs();
   createWindow();
