@@ -217,6 +217,15 @@ function refreshTray() {
 
 ipcMain.on('notify', (e, title, body) => { notify(String(title || 'Knightly'), String(body || ''), 'today'); });
 ipcMain.on('sync', (e, s) => { if (s && typeof s === 'object') { S.sync = s; save(); } });
+ipcMain.handle('netGet', async (e, url) => {
+  try {
+    url = String(url);
+    if (!/^https:\/\/lichess\.org\/api\/(broadcast|tv)\//.test(url)) return { ok: false, status: 0, text: 'blocked' };
+    const r = await net.fetch(url, { headers: { Accept: 'application/json, application/x-chess-pgn, text/plain', 'User-Agent': 'Knightly' } });
+    const text = await r.text();
+    return { ok: r.ok, status: r.status, text: text.slice(0, 8000000) };
+  } catch (err) { return { ok: false, status: 0, text: String(err && err.message || err) }; }
+});
 ipcMain.handle('getPrefs', () => S.prefs);
 ipcMain.on('setPrefs', (e, p) => { S.prefs = { tray: !!(p && p.tray), launch: !!(p && p.launch) }; save(); applyPrefs(); });
 

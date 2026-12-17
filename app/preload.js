@@ -4,6 +4,7 @@ contextBridge.exposeInMainWorld('knightlyNative', {
   platform: process.platform,
   notify: (title, body) => ipcRenderer.send('notify', String(title), String(body)),
   sync: (state) => ipcRenderer.send('sync', state),
+  netGet: (url) => ipcRenderer.invoke('netGet', String(url)),
   getPrefs: () => ipcRenderer.invoke('getPrefs'),
   setPrefs: (p) => ipcRenderer.send('setPrefs', p),
   getUpdate: () => ipcRenderer.invoke('getUpdate'),

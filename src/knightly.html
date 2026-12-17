@@ -161,11 +161,28 @@ main{overflow:auto;padding:40px 48px 64px;min-width:0}
 .sq .rk{top:4%;left:5%}.sq .fl{bottom:4%;right:5%}
 .sq .rk,.sq .fl{color:var(--sq-d)}.sq.d .rk,.sq.d .fl{color:var(--sq-l)}
 .piece-layer{position:absolute;inset:0;pointer-events:none}
-.piece{position:absolute;left:0;top:0;width:12.5%;height:12.5%;transition:transform .3s var(--ease);will-change:transform}
-.piece svg{width:100%;height:100%;display:block;filter:drop-shadow(0 2px 2px rgba(0,0,0,.28))}
+.piece{position:absolute;left:0;top:0;width:12.5%;height:12.5%;transition:transform var(--pdur,.3s) var(--pease,var(--ease));will-change:transform}
+.piece svg{width:100%;height:100%;display:block;filter:drop-shadow(0 2px 2px rgba(0,0,0,.28));transition:transform .15s var(--ease),filter .15s var(--ease)}
 .piece.noanim{transition:none}
+.piece.lift{z-index:5}
+.piece.lift svg{transform:translateY(-5%) scale(1.07);filter:drop-shadow(0 5px 5px rgba(0,0,0,.32))}
 .piece.drag{transition:none;z-index:20;pointer-events:none}
-.piece.drag svg{transform:scale(1.12);filter:drop-shadow(0 8px 10px rgba(0,0,0,.4))}
+.piece.drag.catch{transition:transform .09s var(--ease)}
+.piece.drag svg{transform:scale(1.14);filter:drop-shadow(0 9px 9px rgba(0,0,0,.38))}
+.piece.land svg{animation:pland .2s var(--ease)}
+@keyframes pland{from{transform:scale(1.14);filter:drop-shadow(0 9px 9px rgba(0,0,0,.38))}to{transform:none}}
+.sq.hov{box-shadow:inset 0 0 0 3px rgba(255,255,255,.5)}
+/* piece movement styles: Settings, Piece movement */
+body[data-pmove=snap]{--pdur:0s}
+body[data-pmove=quick]{--pdur:.12s;--pease:cubic-bezier(.3,.7,.2,1)}
+body[data-pmove=smooth]{--pdur:.5s;--pease:cubic-bezier(.45,.05,.2,1)}
+body[data-pmove=spring]{--pdur:.42s;--pease:cubic-bezier(.34,1.5,.5,1)}
+body[data-pmove=hop]{--pdur:.4s;--pease:cubic-bezier(.3,.7,.2,1)}
+body[data-pmove=hop] .piece.moving svg{animation:phop .4s cubic-bezier(.3,.7,.3,1)}
+@keyframes phop{0%,100%{transform:none}45%{transform:translateY(-9%) scale(1.14)}}
+.pmprev{position:relative;display:grid;grid-template-columns:repeat(5,1fr);width:210px;height:42px;border-radius:9px;overflow:hidden;margin-top:12px}
+.pmprev i{background:var(--sq-l)}.pmprev i:nth-child(even){background:var(--sq-d)}
+.pmprev .piece{width:20%;height:100%}
 .arrows{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
 .arrows>*{animation:fade .3s}
 .promo{position:absolute;inset:0;background:rgba(8,9,12,.62);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;z-index:30;animation:fade .2s}
@@ -1719,6 +1736,7 @@ button.evh b{flex:1}
 }
 
 .g-blorne{background:rgba(212,75,242,.16);color:#e98bff}
+.g-tricky{background:rgba(138,99,216,.16);color:#b79af2}
 .blv-box{position:relative;width:min(400px,100%);padding:38px 30px 28px;border-radius:24px;border:1px solid rgba(212,75,242,.5);background:var(--panel);text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;animation:rupbox .6s var(--ease) backwards}
 .blv-box::before{content:'';position:absolute;inset:8px;border-radius:17px;border:1px solid rgba(212,75,242,.18);pointer-events:none}
 .blv-med{position:relative;width:84px;height:84px;margin-bottom:12px;animation:pop .6s var(--ease) .15s backwards}
@@ -1905,6 +1923,53 @@ button.evh b{flex:1}
   .cmp-modal .cmp-sm{padding:18px}
 }
 
+
+/* ---- Watch ---- */
+.wt .seg{margin-bottom:22px}
+.wt-body .cmp-lead{margin-bottom:20px}
+.cc-sec{margin:26px 0 12px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.wt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.wt-card{display:flex;flex-direction:column;gap:6px;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;cursor:pointer;transition:border-color .2s,background .2s}
+.wt-card:hover{border-color:var(--line2);background:var(--panel2)}
+.wt-card-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.wt-card-h b{font-size:15px;line-height:1.3}
+.wt-vs{font-size:13.5px;color:var(--text)}
+.wt-sub{font-size:12.5px;line-height:1.45}
+.chip.live{color:var(--bad);border-color:rgba(242,114,124,.35)}
+.wt-empty{max-width:52ch;padding:22px 24px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.wt-empty p{margin:8px 0 16px}
+.wt-empty .row{display:flex;gap:8px;flex-wrap:wrap}
+.wt-rh{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:18px}
+.wt-rh h2{margin:0;font-size:30px;font-family:var(--font-d);font-weight:400;line-height:1.1}
+.wt-boards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.wt-gc{display:flex;flex-direction:column;gap:8px;align-items:flex-start;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px;cursor:pointer;transition:border-color .2s}
+.wt-gc:hover{border-color:var(--line2)}
+.wt-gc .mini-board{width:100%;height:auto;aspect-ratio:1;--bs:100%!important}
+.wt-gc .board-wrap{width:100%;height:100%}
+.wt-gp{display:flex;flex-direction:column;gap:2px;font-size:13px;padding:0 4px;width:100%}
+.wt-gp span:first-child{color:var(--muted)}
+.wt-game{display:flex;gap:28px;align-items:flex-start}
+.wt-bd{flex:none;display:flex;flex-direction:column;gap:8px;width:var(--bs)}
+.wt-bd .mini-board{pointer-events:auto}
+.wt-pl{display:flex;align-items:center;gap:10px;height:36px;padding:0 12px;border-radius:10px;background:var(--panel);border:1px solid var(--line);font-size:14px}
+.wt-pl.on{border-color:var(--line2);background:var(--panel2)}
+.wt-pl .muted{font-size:12.5px}
+.wt-sq{width:10px;height:10px;border-radius:3px;border:1px solid var(--line2)}
+.wt-sq.w{background:#eceae4}.wt-sq.b{background:#15161a}
+.wt-clk{margin-left:auto;font-style:normal;font-variant-numeric:tabular-nums;font-weight:600}
+.wt-side{flex:1;min-width:260px;max-width:420px;display:flex;flex-direction:column;gap:14px}
+.wt-info{display:flex;flex-direction:column;gap:4px}
+.wt-info b{font-size:18px;font-family:var(--font-d);font-weight:400}
+.wt-row{display:flex;gap:10px;align-items:center;margin-top:6px}
+.wt-eval{font-variant-numeric:tabular-nums;font-size:13px}
+.wt-moves{display:grid;grid-template-columns:34px 1fr 1fr;gap:2px;max-height:300px;overflow:auto;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.wt-n{color:var(--dim);font-size:12.5px;align-self:center;text-align:right;padding-right:6px}
+.wt-m{background:none;border:0;border-radius:7px;padding:4px 8px;text-align:left;cursor:pointer;font-size:13.5px}
+.wt-m:hover{background:var(--panel2)}
+.wt-m.on{background:var(--panel3);font-weight:700}
+.wt-ctl{display:flex;gap:6px;flex-wrap:wrap}
+.wt-note{margin:0;font-size:13.5px;line-height:1.55}
+@media (max-width:900px){.wt-game{flex-direction:column}.wt-bd{width:100%}.wt-side{max-width:none;width:100%}}
 
 </style>
 </head>
@@ -3640,6 +3705,7 @@ var Coach = (function (C) {
 
   var GRADES = {
     blorne: { label: 'Blorne', sym: '\u00bf\u00a1', cls: 'g-blorne' },
+    tricky: { label: 'Tricky', sym: '!?', cls: 'g-tricky' },
     brilliant: { label: 'Brilliant', sym: '!!', cls: 'g-brill' },
     great: { label: 'Great move', sym: '!', cls: 'g-great' },
     best: { label: 'Best move', sym: '!', cls: 'g-best' },
@@ -3649,7 +3715,7 @@ var Coach = (function (C) {
     mistake: { label: 'Mistake', sym: '?', cls: 'g-mistake' },
     blunder: { label: 'Blunder', sym: '??', cls: 'g-blunder' }
   };
-  var GRADE_ORDER = ['blorne', 'brilliant', 'great', 'best', 'book', 'good', 'inacc', 'mistake', 'blunder'];
+  var GRADE_ORDER = ['blorne', 'brilliant', 'great', 'best', 'tricky', 'book', 'good', 'inacc', 'mistake', 'blunder'];
 
   /* win probability (0..100) from a centipawn score, and per-move accuracy from the drop in it */
   function winPct(cp) { cp = clamp(cp); return 50 + 50 * (2 / (1 + Math.exp(-0.00368 * cp)) - 1); }
@@ -3686,6 +3752,7 @@ var Coach = (function (C) {
   function hashStr(t) { var h = 2166136261; for (var i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
   function pick(list, seed) { return list[hashStr(String(seed)) % list.length]; }
   var VOICE = {
+    tricky: ['A tricky one. ', 'That sets them a problem. ', 'Now they have to find something. '],
     blorne: ['That makes no sense. ', 'Nobody plays that. ', 'What was that? '],
     brilliant: ['A sacrifice, and a sound one. ', 'That is a bold stroke, and it holds up. ', 'Fearless, and correct. '],
     great: ['Well found. ', 'Sharp eyes. That was the move the position asked for. ', 'You saw it. '],
@@ -3736,7 +3803,7 @@ var Coach = (function (C) {
   /* observations across the game so far. entries: your graded moves, oldest first. */
   function remark(entries) {
     var n = entries.length; if (!n) return '';
-    var last = entries[n - 1], isGood = function (g) { return g === 'best' || g === 'good' || g === 'great' || g === 'brilliant' || g === 'blorne' || g === 'book'; };
+    var last = entries[n - 1], isGood = function (g) { return g === 'best' || g === 'good' || g === 'great' || g === 'brilliant' || g === 'blorne' || g === 'tricky' || g === 'book'; };
     var bad = function (g) { return g === 'mistake' || g === 'blunder'; };
     var run = 0; for (var i = n - 1; i >= 0 && isGood(entries[i].grade); i--) run++;
     var hung = entries.filter(function (e) { return e.tags && e.tags.indexOf('hung') >= 0; }).length;
@@ -3796,6 +3863,68 @@ var Coach = (function (C) {
     } catch (e) { return null; }
   }
 
+
+  /* ---------- Tricky ----------
+     A Good move or an Inaccuracy that sets the opponent a real problem: a fork, a mate threat or a
+     sacrifice that most players would not play, where the engine's top move is not that kind of move.
+     Retreats and simple recaptures never count. Needs all of:
+       1. the move loses at most 100 centipawns against the best one, and is not the best one
+       2. it is a fork, a mate threat, a serious new threat or a real sacrifice
+       3. the engine's best move is not that kind of move, and a quick look does not already pick this one
+       4. the opponent is in a hard spot: few good replies, or the quick-look reply goes wrong */
+  var TRICKY = { shallow: 2, deep: 5, band: 60, hard: 120, floor: -250 };
+  function mateThreat(q, us) {
+    if (q.inCheck()) return false;
+    var z = q.clone(); z.turn = us; z.ep = -1;
+    var ms = z.legalMoves();
+    for (var i = 0; i < ms.length; i++) { var w = z.clone(); w.make(ms[i]); if (w.inCheck() && !w.legalMoves().length) return true; }
+    return false;
+  }
+  function trickyKind(pos, m) {
+    var us = pos.turn, them = us ^ 1, from = mFrom(m), to = mTo(m), fl = mFlags(m), t = pos.b[from] & 7, promo = mPromo(m);
+    if (fl & (C.FL_CK | C.FL_CQ)) return '';
+    var q = pos.clone(); q.make(m);
+    if (!q.legalMoves().length) return '';
+    var winBefore = hangingFor(pos, them), threats = hangingFor(q, them), myBefore = hangingFor(pos, us), myAfter = hangingFor(q, us);
+    var targets = threats.filter(function (h) { return h.attackers.indexOf(to) >= 0 && h.sq !== to; }).length;
+    if (q.inCheck() && q.attackers(q.king[them], us).indexOf(to) >= 0) targets++;
+    if (targets >= 2 && !promo) return 'fork';
+    if (mateThreat(q, us)) return 'mate';
+    var took = (fl & C.FL_CAP) ? ((fl & C.FL_EP) ? PAWN : (pos.b[to] & 7)) : 0;
+    if (took && PTS[took] >= PTS[t]) return '';                                   /* a simple recapture or an even trade */
+    var sac = myAfter.some(function (h) {
+      if (h.gain < 2) return false;
+      var was = h.sq === to ? myBefore.some(function (x) { return x.sq === from; }) : myBefore.some(function (x) { return x.sq === h.sq; });
+      return !was;
+    });
+    if (sac) return 'sac';
+    var known = winBefore.map(function (h) { return h.sq; });
+    var big = threats.some(function (h) { return known.indexOf(h.sq) < 0 && h.sq !== to && h.gain >= 3 && PTS[h.type] >= 5; });
+    return big ? 'threat' : '';
+  }
+  /* best / played: engine results from the mover's point of view. Resolves to {kind, only, natural, natDrop, reply} or null. */
+  async function trickyProbe(analyze, fenBefore, uci, best, played) {
+    try {
+      if (!best || !played || best.move === uci) return null;
+      var pos = new C.Position(fenBefore), m = pos.moveFromUci(uci); if (!m || pos.full < 4) return null;
+      var loss = clamp(best.score) - clamp(played.score);
+      if (loss > 100 || played.score < TRICKY.floor || best.score > MATE - 100) return null;
+      var kind = trickyKind(pos, m); if (!kind) return null;
+      var bm = pos.moveFromUci(best.move); if (bm && trickyKind(pos, bm)) return null;
+      var S = await analyze(fenBefore, { depth: TRICKY.shallow, exactRoot: true }); if (!S || S.move === uci) return null;
+      pos.make(m); if (pos.status().over) return null;
+      var fenAfter = pos.fen();
+      var O = await analyze(fenAfter, { depth: TRICKY.shallow, exactRoot: true }), natural = O && O.move;
+      var D = await analyze(fenAfter, { depth: TRICKY.deep, exactRoot: true }), drm = (D && D.rootMoves) || [];
+      if (!natural || drm.length < 4) return null;
+      var good = drm.filter(function (x) { return x.score >= D.score - TRICKY.band; });
+      var nat = drm.filter(function (x) { return x.move === natural; })[0];
+      var natDrop = nat ? clamp(D.score) - clamp(nat.score) : 0;
+      if (!((good.length <= 2 && drm.length >= 6) || natDrop >= TRICKY.hard)) return null;
+      return { kind: kind, only: good.length, natural: natural, natDrop: Math.round(natDrop), reply: D.move };
+    } catch (e) { return null; }
+  }
+
   /* bestRes / playedRes: engine results from the mover's point of view. */
   function gradeMove(fenBefore, uci, bestRes, playedRes, extra) {
     extra = extra || {};
@@ -3820,6 +3949,8 @@ var Coach = (function (C) {
     }
     if (key === 'best' && same && extra.second !== undefined && extra.second !== null && sB < MATE - 100 && clamp(sB) - clamp(extra.second) >= 160 && clamp(sB) > -300) { key = 'great'; special = 'only'; }
     if (extra.blorne && (key === 'best' || key === 'brilliant' || key === 'great' || key === 'good') && loss <= 40) { key = 'blorne'; special = 'blorne'; }
+    var trickyFrom = key;
+    if (extra.tricky && (key === 'good' || key === 'inacc') && !same) { key = 'tricky'; special = 'tricky'; }
     if ((key === 'best' || key === 'good') && extra.book) key = 'book';
     var g = GRADES[key];
     var mine = describeMove(pos, m, 'you');
@@ -3830,7 +3961,7 @@ var Coach = (function (C) {
     var replyUci = played.pv && played.pv[1] ? played.pv[1] : null, replyInfo = null;
     if (replyUci) { var rm = q.moveFromUci(replyUci); if (rm) replyInfo = describeMove(q, rm, 'opp'); }
 
-    if (key === 'best' || key === 'good' || key === 'brilliant' || key === 'great' || key === 'book' || key === 'blorne') {
+    if (key === 'best' || key === 'good' || key === 'brilliant' || key === 'great' || key === 'book' || key === 'blorne' || key === 'tricky') {
       var d = joinPhrases(mine.phrases, 2);
       var opener = pick(VOICE[key === 'best' && !same ? 'excellent' : key], fenBefore + uci);
       var phaseNow = pos.full <= 10 ? 'opening' : (function () { var c = 0; for (var z = 0; z < 128; z++) { if (z & 0x88) { z += 7; continue; } if (pos.b[z]) c++; } return c <= 14 ? 'endgame' : 'middlegame'; })();
@@ -3845,9 +3976,19 @@ var Coach = (function (C) {
         else lines.push('The reply anyone would play quietly loses ground, and they will not see why until it is too late.');
         lines.push('That is a Blorne: a move that makes no sense, with consequences nobody can see coming.');
       }
+      if (special === 'tricky') {
+        var tk = extra.tricky, q2 = new C.Position(fenBefore); q2.make(q2.moveFromUci(uci));
+        var KIND = { fork: 'It attacks two things at once, so they cannot save both.', mate: 'It threatens checkmate, so they have to answer it right now.', sac: 'It offers material on purpose, and taking it is not as simple as it looks.', threat: 'It creates a serious threat that has to be answered.' };
+        lines.push(KIND[tk.kind] || KIND.threat);
+        var rSan = tk.reply ? safeSan(q2, tk.reply) : '', nSan2 = tk.natural ? safeSan(q2, tk.natural) : '';
+        if (tk.natDrop >= 120 && nSan2) lines.push('The move most players would reach for is ' + nSan2 + ', and that goes wrong. They have to find ' + (rSan || 'the one good reply') + ' instead.');
+        else if (rSan) lines.push('They have very few good answers here, and ' + rSan + ' is the one that holds.');
+        lines.push('That is a Tricky move: not always the strongest one, but one that makes the other side work to survive.');
+        if (trickyFrom === 'inacc') lines.push('It does cost you a little compared with the best line, so use it when the position suits it.');
+      }
       if (special === 'only') lines.push('This was the only good move here. Almost anything else would have hurt you, so well spotted.');
       if (key === 'book' && extra.openingName) lines.push('This is a standard move in the ' + extra.openingName + '. Strong players have played it for a long time.');
-      if ((key === 'good' || key === 'book') && !same && bestInfo.san) lines.push('Another good option was ' + bestInfo.short + bestInfo.sanNote + '.');
+      if ((key === 'good' || key === 'book' || key === 'tricky') && !same && bestInfo.san) lines.push('Another good option was ' + bestInfo.short + bestInfo.sanNote + '.');
       var idea = key === 'book' ? '' : ideaFor(pos, m, mine, phaseNow); if (idea) lines.push(idea);
       var tip = earlyTip(pos, m); if (tip && !idea) lines.push(tip);
       lines.push(standing(sP));
@@ -4032,10 +4173,10 @@ var Coach = (function (C) {
     var ph = { opening: [], middlegame: [], endgame: [] };
     mine.forEach(function (e) { if (e.scoreBest !== undefined) ph[e.phase || 'middlegame'].push(e); });
     var phaseAcc = {}; Object.keys(ph).forEach(function (k) { phaseAcc[k] = ph[k].length ? accuracy(ph[k]) : null; });
-    var key = mine.filter(function (e) { return e.grade === 'blunder' || e.grade === 'mistake' || e.grade === 'brilliant' || e.grade === 'great' || e.grade === 'blorne'; });
+    var key = mine.filter(function (e) { return e.grade === 'blunder' || e.grade === 'mistake' || e.grade === 'brilliant' || e.grade === 'great' || e.grade === 'blorne' || e.grade === 'tricky'; });
     key.sort(function (x, y) { return (y.loss || 0) - (x.loss || 0) || x.ply - y.ply; });
     var worst = key.filter(function (e) { return e.grade === 'blunder' || e.grade === 'mistake'; }).slice(0, 3).sort(function (a2, b2) { return a2.ply - b2.ply; });
-    var best = key.filter(function (e) { return e.grade === 'blorne' || e.grade === 'brilliant' || e.grade === 'great'; }).slice(0, 2);
+    var best = key.filter(function (e) { return e.grade === 'blorne' || e.grade === 'brilliant' || e.grade === 'great' || e.grade === 'tricky'; }).slice(0, 2);
     var acc = accuracy(mine), todo = [];
     var tagN = {}; mine.forEach(function (e) { (e.tags || []).forEach(function (t) { tagN[t] = (tagN[t] || 0) + 1; }); });
     if ((tagN.hung || 0) >= 2) todo.push({ text: 'You left pieces hanging ' + tagN.hung + ' times. Before every move, ask: what does my move attack, and what does it leave undefended?', go: ['puzzles'] });
@@ -4086,7 +4227,7 @@ var Coach = (function (C) {
   return {
     insight: insight, report: report, summary: summary, words: words, winPct: winPct, moveAccuracy: moveAccuracy, accuracy: accuracy, GRADE_ORDER: GRADE_ORDER,
     NAME: NAME, PTS: PTS, seeSq: seeSq, hangingFor: hangingFor, hangText: hangText, describeMove: describeMove,
-    joinPhrases: joinPhrases, positionSafety: positionSafety, gradeMove: gradeMove, blorneProbe: blorneProbe, blorneCandidate: blorneCandidate, hintFor: hintFor, nullFen: nullFen,
+    joinPhrases: joinPhrases, positionSafety: positionSafety, gradeMove: gradeMove, blorneProbe: blorneProbe, blorneCandidate: blorneCandidate, trickyProbe: trickyProbe, trickyKind: trickyKind, hintFor: hintFor, nullFen: nullFen,
     scoreText: scoreText, GRADES: GRADES, cap: cap, a: a, PERSONA: PERSONA, remark: remark, greet: greet, standing: standing
   };
 })(typeof Chess !== 'undefined' ? Chess : require('./engine.js'));
@@ -4451,6 +4592,85 @@ CONTENT.openings.push(
   {"id": "shilling", "name": "Blackburne Shilling Gambit", "side": "b", "level": "Beginner", "blurb": "A Black trap. If White grabs the pawns, Black gets a quick mate on f3.", "ideas": ["Play ...Nd4 early and let White take on e5", "Bring the queen out to g5 and take on g2", "Finish with ...Nf3 mate"], "moves": [["e4", "White takes the centre."], ["e5", "Black does the same."], ["Nf3", "Attacks e5."], ["Nc6", "Black defends."], ["Bc4", "Aims at f7."], ["Nd4", "The Shilling Gambit. The knight attacks f3."], ["Nxe5", "White takes the pawn. This is the mistake."], ["Qg5", "The queen attacks the knight and g2."], ["Nxf7", "White takes a second pawn and attacks the queen and rook."], ["Qxg2", "Black takes g2 and attacks the rook on h1."], ["Rf1", "White defends the rook."], ["Qxe4+", "Check. The queen takes e4."], ["Be2", "White blocks the check."], ["Nf3#", "Checkmate. The knight on f3 is guarded by the queen and the king has no squares."]], "tag": "trap"}
 );
 
+CONTENT.openings.push(
+  {"id": "kings-gambit", "name": "King's Gambit", "side": "w", "level": "Intermediate", "blurb": "The old romantic opening: give up the f-pawn for a fast attack and a big centre.", "ideas": ["Offer the f-pawn to open the f-file and drag Black's pawn away from the centre", "Develop quickly and aim at the f7 square", "Expect sharp tactics from move two, so know the lines"], "moves": [["e4", "Claim the centre."], ["e5", "Black does the same."], ["f4", "The gambit. You offer the f-pawn to open a file for your rook and to attack e5."], ["exf4", "Black takes the pawn. Declining it is also possible."], ["Nf3", "Develop and stop Black's queen from reaching h4."], ["g5", "Black holds on to the extra pawn."], ["h4", "Attack the g5 pawn at once so it cannot stay."], ["g4", "Black pushes on."], ["Ne5", "The knight jumps into the centre and hits g4 and f7."], ["Nf6", "Black attacks the g4 pawn and develops."], ["Bc4", "The bishop aims at f7 again."], ["d5", "Black strikes back in the centre."], ["exd5", "Take it. Your attack stays active."], ["Bd6", "Black develops and attacks the knight on e5."]]},
+  {"id": "evans", "name": "Evans Gambit", "side": "w", "level": "Intermediate", "blurb": "A classic Italian Game gambit: give up the b-pawn to win time and build a big centre.", "ideas": ["Sacrifice the b-pawn to gain time for c3 and d4", "Take over the centre with pawns on c3 and d4", "Keep the bishops aimed at Black's king side"], "moves": [["e4", "Claim the centre."], ["e5", "Black takes a share of it."], ["Nf3", "Develop and attack e5."], ["Nc6", "Black defends the pawn."], ["Bc4", "Aim the bishop at f7."], ["Bc5", "Black copies you."], ["b4", "The Evans Gambit. The pawn attacks the bishop and opens the c3 square for another pawn."], ["Bxb4", "Black takes the pawn."], ["c3", "Attack the bishop and prepare d4."], ["Ba5", "The bishop retreats and keeps an eye on the king."], ["d4", "Now your two pawns control the centre."], ["exd4", "Black takes in the centre."], ["O-O", "Castle to safety and keep the pawn offer open."], ["d6", "Black defends and opens the bishop on c8."], ["cxd4", "Recapture so that your pawns fill the centre again."], ["Bb6", "The bishop retreats to a safe diagonal."]]},
+  {"id": "petrov", "name": "Petrov's Defense", "side": "b", "level": "Intermediate", "blurb": "A solid and symmetrical answer to 1.e4. Black counterattacks instead of defending.", "ideas": ["Hit White's e4 pawn at once with ...Nf6", "Do not copy blindly: after Nxe5, play ...d6 first", "Aim for an equal, safe position with chances to play for a win"], "moves": [["e4", "White claims the centre."], ["e5", "Black takes a share."], ["Nf3", "White attacks the e5 pawn."], ["Nf6", "Black counterattacks the e4 pawn instead of defending."], ["Nxe5", "White takes the pawn."], ["d6", "Kick the knight away before taking back."], ["Nf3", "The knight retreats."], ["Nxe4", "Now Black takes the e4 pawn. The material is equal."], ["d4", "White builds the centre."], ["d5", "Black matches it and blocks the centre."], ["Bd3", "Develop the bishop and keep an eye on the knight."], ["Be7", "Black develops and prepares to castle."], ["O-O", "White castles."], ["Nc6", "Black adds a piece to the fight for the centre."]]},
+  {"id": "slav", "name": "Slav Defense", "side": "b", "level": "Intermediate", "blurb": "A sturdy defence to the Queen's Gambit. Black protects d5 with a pawn and keeps the light bishop free.", "ideas": ["Play ...c6 to protect d5 and keep the bishop on c8 free", "Bring the light bishop out before you play ...e6", "Take on c4 and make it hard for White to hold the pawn"], "moves": [["d4", "White takes the centre."], ["d5", "Black does the same."], ["c4", "White offers the Queen's Gambit."], ["c6", "The Slav. The c-pawn protects d5 without blocking the bishop."], ["Nf3", "Develop a knight."], ["Nf6", "Black develops too."], ["Nc3", "White adds pressure on d5."], ["dxc4", "Black takes the c4 pawn and plans to hold it."], ["a4", "White stops ...b5 so the pawn cannot be protected."], ["Bf5", "The bishop comes out before the e-pawn locks it in."], ["e3", "White opens the bishop on f1."], ["e6", "Black closes the diagonal and prepares to develop."], ["Bxc4", "White wins the pawn back."], ["Bb4", "Black pins the knight on c3."]]},
+  {"id": "kid", "name": "King's Indian Defense", "side": "b", "level": "Intermediate", "blurb": "A fighting defence. Black lets White build a big centre and then attacks it from the side.", "ideas": ["Put the bishop on g7 and castle early", "Let White take the centre, then hit it with ...e5 or ...c5", "Attack on the king side when White is busy on the queen side"], "moves": [["d4", "White takes the centre."], ["Nf6", "Black develops and controls e4."], ["c4", "White adds a second centre pawn."], ["g6", "Black prepares to put the bishop on g7."], ["Nc3", "White develops."], ["Bg7", "The bishop aims at the long diagonal."], ["e4", "White now has three centre pawns."], ["d6", "Black prepares ...e5."], ["Nf3", "White develops."], ["O-O", "Black castles."], ["Be2", "White gets ready to castle."], ["e5", "The counterattack on White's centre."], ["O-O", "White castles."], ["Nc6", "Black piles up on d4."], ["d5", "White gains space and attacks the knight."], ["Ne7", "Black reroutes the knight and heads for a king side attack."]]},
+  {"id": "english", "name": "English Opening", "side": "w", "level": "Beginner", "blurb": "A flexible opening that starts with 1.c4. You control the centre from the side.", "ideas": ["Control d5 with the c-pawn", "Fianchetto the king bishop to g2 and castle early", "Choose your plan after seeing what Black does"], "moves": [["c4", "Control the d5 square and keep the centre flexible."], ["e5", "Black takes space in the centre."], ["Nc3", "Develop and add to the control of d5."], ["Nf6", "Black develops."], ["Nf3", "Attack the pawn on e5."], ["Nc6", "Black defends it."], ["g3", "Prepare to put the bishop on the long diagonal."], ["d5", "Black fights for the centre at once."], ["cxd5", "Take the pawn."], ["Nxd5", "Black takes back with a knight."], ["Bg2", "The bishop aims down the long diagonal at the knight."], ["Nb6", "The knight moves away and keeps the pieces together."], ["O-O", "Castle to safety."], ["Be7", "Black develops."]]},
+  {"id": "pirc", "name": "Pirc Defense", "side": "b", "level": "Intermediate", "blurb": "A flexible defence where Black lets White have the centre and then undermines it.", "ideas": ["Build with ...d6, ...Nf6 and ...g6 before you commit", "Put the bishop on g7 and castle", "Attack the centre with ...c5 or ...e5 at the right moment"], "moves": [["e4", "White claims the centre."], ["d6", "Black prepares ...Nf6 without allowing e5."], ["d4", "White takes more space."], ["Nf6", "Black attacks the e4 pawn."], ["Nc3", "White defends it by developing."], ["g6", "Black prepares the bishop on g7."], ["Nf3", "White develops."], ["Bg7", "The bishop hits the long diagonal."], ["Be2", "White prepares to castle."], ["O-O", "Black castles."], ["O-O", "White castles too."], ["c6", "Black gets ready for ...b5 or ...Qb6."], ["a4", "White gains space on the queen side."], ["Nbd7", "Black develops the last minor piece."]]},
+  {"id": "dutch", "name": "Dutch Defense", "side": "b", "level": "Intermediate", "blurb": "Black fights for e4 with 1...f5 and plays for an attack against the white king.", "ideas": ["Control e4 with the f-pawn", "Fianchetto or play ...e6 and castle", "Do not push your king side pawns without a plan"], "moves": [["d4", "White takes the centre."], ["f5", "The Dutch. Black fights for e4 from move one."], ["g3", "White prepares to put the bishop on g2."], ["Nf6", "Black develops and controls e4."], ["Bg2", "The bishop hits the long diagonal."], ["e6", "Black opens the light bishop and supports f5."], ["Nf3", "White develops."], ["Be7", "Black prepares to castle."], ["O-O", "White castles."], ["O-O", "Black castles."], ["c4", "White takes space."], ["d6", "Black supports e5 and keeps the structure solid."], ["Nc3", "White develops."], ["Qe8", "The queen steps behind the f-pawn and eyes the king side."]]},
+  {"id": "vienna", "name": "Vienna Game", "side": "w", "level": "Beginner", "blurb": "A friendly alternative to the Italian and Ruy Lopez. Develop the knight to c3 and use f4 to open the centre.", "ideas": ["Develop the queen side knight first", "Strike with f4 when it is safe", "Keep your options open for a quick attack"], "moves": [["e4", "Claim the centre."], ["e5", "Black takes a share of it."], ["Nc3", "Develop and defend e4."], ["Nf6", "Black develops and attacks e4."], ["f4", "Strike at the e5 pawn and open the f-file."], ["d5", "Black fights back in the centre."], ["fxe5", "Take the pawn."], ["Nxe4", "Black takes the e4 pawn."], ["Nf3", "Develop and defend e5."], ["Be7", "Black prepares to castle."], ["d4", "Take the centre."], ["O-O", "Black castles."], ["Bd3", "The bishop eyes the black knight."], ["f5", "Black defends the knight and holds the e5 pawn in place."]]}
+);
+
+/* Extra lessons (inserted into CONTENT.lessons in course order) and two new chapters */
+(function () {
+  var chapters = CONTENT.chapters, lessons = CONTENT.lessons;
+  function after(id, list) { var i = -1; lessons.forEach(function (l, k) { if (l.id === id) i = k; }); lessons.splice.apply(lessons, [i + 1, 0].concat(list)); }
+  function before(id, list) { var i = lessons.length; lessons.forEach(function (l, k) { if (l.id === id) i = k; }); lessons.splice.apply(lessons, [i, 0].concat(list)); }
+  var pi = chapters.map(function (c) { return c.id; }).indexOf('plan'); if (pi < 0) pi = chapters.length;
+  chapters.splice(pi, 0,
+    { id: 'strategy', title: 'Strategy', blurb: 'Pawn structure, passed pawns, outposts and open files: how to make a plan.' },
+    { id: 'endgames', title: 'Endgames', blurb: 'Kings, pawns and the ideas that win the last phase of the game.' });
+
+  after('hanging', [
+    { id: 'doublecheck', ch: 'tactics', title: 'Double Check', mins: 3, blurb: 'Two checks at once. Only the king can answer.', steps: [
+      { t: 'text', title: 'Check from two pieces', fen: '4kb1r/ppp2ppp/8/8/4N3/8/PPP2PPP/4RK2 w - - 0 1', arrows: [['e1', 'e8']], marks: ['e4'],
+        body: '<p>A <b>double check</b> is a check from <b>two pieces at the same time</b>. You cannot block both checks or capture both pieces, so the king <b>has to move</b>.</p><p>It usually comes from a <b>discovered attack</b>: the piece that moves away uncovers a check and gives a check of its own.</p><p>Here the knight on e4 stands in front of the rook on e1.</p>' },
+      { t: 'move', prompt: 'Find the double check. Move the knight so that it attacks the king and uncovers the rook.', fen: '4kb1r/ppp2ppp/8/8/4N3/8/PPP2PPP/4RK2 w - - 0 1', accept: ['Nf6+'], ok: 'Nf6+ is check from the knight and check from the rook on e1. Black cannot take the knight (gxf6 would leave the king in check), so the king has to move and the attack carries on.', hintSan: 'Nf6+' }
+    ] },
+    { id: 'smothered', ch: 'tactics', title: 'Smothered Mate', mins: 3, blurb: 'A knight mates a king boxed in by its own pieces.', steps: [
+      { t: 'text', title: 'Trapped by friends', fen: '6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1', arrows: [['g5', 'f7']], marks: ['h8'],
+        body: '<p>A <b>smothered mate</b> is checkmate where the king cannot move because <b>its own pieces fill every square around it</b>.</p><p>Only a <b>knight</b> can do it: it checks by jumping, so nothing can be put in its way. Look for a king in the corner with a rook and pawns beside it.</p>' },
+      { t: 'move', prompt: 'Checkmate with the knight.', fen: '6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1', accept: ['Nf7#'], ok: 'Nf7#. The king on h8 is attacked, and g8, g7 and h7 are all taken up by Black\'s own pieces.', hintSan: 'Nf7#' },
+      { t: 'choice', prompt: 'Why is a smothered mate always given by a knight?', fen: '6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1', options: ['A knight jumps, so no piece can block its check', 'A knight is worth more than a bishop', 'A knight can move diagonally'], answer: 0, explain: 'Rooks, bishops and queens check along a line, which the defenders could block. A knight jumps straight to its square.' }
+    ] }
+  ]);
+
+  before('routine', [
+    { id: 'structure', ch: 'strategy', title: 'Pawn Structure', mins: 4, blurb: 'Isolated and doubled pawns, and why they matter.', steps: [
+      { t: 'text', title: 'Pawns cannot move backwards', fen: '4k3/pp4pp/8/3p4/8/P1P5/P1P2PPP/4K3 w - - 0 1', marks: ['d5', 'a2', 'a3', 'c2', 'c3'],
+        body: '<p>Pawns never go back, so the way they are arranged shapes the whole game. Two weaknesses to know:</p><ul><li><b>Isolated pawn:</b> no friendly pawn on either side file. Nothing can protect it, so a piece has to.</li><li><b>Doubled pawns:</b> two pawns on the same file. They get in each other\'s way and cannot protect each other.</li></ul>' },
+      { t: 'select', prompt: 'Click the isolated pawn.', fen: '4k3/pp4pp/8/3p4/8/P1P5/P1P2PPP/4K3 w - - 0 1', targets: ['d5'], rule: 'Look at the c and e files. Black has no pawn on either of them, so the pawn on d5 stands alone.' },
+      { t: 'select', prompt: 'Click all four White pawns that are doubled.', fen: '4k3/pp4pp/8/3p4/8/P1P5/P1P2PPP/4K3 w - - 0 1', targets: ['a2', 'a3', 'c2', 'c3'], rule: 'Doubled pawns share a file. White has two on the a-file and two on the c-file.' }
+    ] },
+    { id: 'passed', ch: 'strategy', title: 'Passed Pawns', mins: 3, blurb: 'A pawn with a clear road to the end.', steps: [
+      { t: 'text', title: 'Nothing in its way', fen: '4k3/pp4pp/8/3P4/8/8/PP4PP/4K3 w - - 0 1', marks: ['d5'],
+        body: '<p>A <b>passed pawn</b> has no enemy pawn in front of it on its own file or on either side file. Nothing can block it or capture it on the way, so it can walk to the last rank and become a queen.</p><p>A passed pawn is a long-term asset. The enemy has to keep a piece nearby to stop it, and that piece cannot do anything else.</p>' },
+      { t: 'select', prompt: 'Click the only passed pawn on the board.', fen: '4k3/pp4pp/8/3P4/8/8/PP4PP/4K3 w - - 0 1', targets: ['d5'], rule: 'Check the c, d and e files in front of each pawn. Only the pawn on d5 has no black pawn ahead of it or beside its path.' },
+      { t: 'choice', prompt: 'You have a passed pawn. What is a good plan?', fen: '4k3/pp4pp/8/3P4/8/8/PP4PP/4K3 w - - 0 1', options: ['Push it, with your king and pieces helping', 'Never move it, it might get lost', 'Trade it for any enemy pawn'], answer: 0, explain: 'A passed pawn is worth the most when it moves. Support it with your pieces and push.' }
+    ] },
+    { id: 'outposts', ch: 'strategy', title: 'Outposts', mins: 3, blurb: 'A square no pawn can chase you from.', steps: [
+      { t: 'text', title: 'A knight that cannot be kicked', fen: '4k3/pp4pp/5p2/8/4P3/2N5/PP3PPP/4K3 w - - 0 1', marks: ['d5'], arrows: [['c3', 'd5']],
+        body: '<p>An <b>outpost</b> is a square deep in enemy territory that <b>no enemy pawn can ever attack</b>, ideally <b>protected by one of your own pawns</b>. A knight there is very hard to remove.</p><p>Knights love outposts because from there they attack many squares near the enemy king.</p>' },
+      { t: 'choice', prompt: 'Which square is the best outpost for the white knight?', fen: '4k3/pp4pp/5p2/8/4P3/2N5/PP3PPP/4K3 w - - 0 1', options: ['b5, where a pawn on a6 can kick it', 'd5, protected by the e4 pawn and out of reach of every black pawn', 'a4, on the edge of the board'], answer: 1, explain: 'No black pawn stands on the c or e file, so none can ever attack d5. The e4 pawn protects it.' }
+    ] },
+    { id: 'openfiles', ch: 'strategy', title: 'Rooks and Open Files', mins: 3, blurb: 'Put your rooks where the pawns are gone.', steps: [
+      { t: 'text', title: 'Give the rook a road', fen: '4k3/pp3ppp/8/8/8/8/PP3PPP/R5K1 w - - 0 1', arrows: [['a1', 'd1']],
+        body: '<p>A rook is strongest on an <b>open file</b>: a file with no pawns of either side. From there it can reach the enemy position.</p><p>A <b>half-open file</b> has only an enemy pawn on it, which gives your rook something to attack.</p><p>Here the c, d and e files are all open.</p>' },
+      { t: 'move', prompt: 'Move the rook to an open file.', fen: '4k3/pp3ppp/8/8/8/8/PP3PPP/R5K1 w - - 0 1', accept: ['Rc1', 'Rd1', 'Re1+'], fail: 'The c, d and e files have no pawns on them. Put the rook on one of them.', ok: 'Good. The rook now controls a whole open file, and Black has to watch where it can enter.', hintSan: 'Rd1' }
+    ] }
+  ]);
+  before('routine', [
+    { id: 'opposition', ch: 'endgames', title: 'Kings and the Opposition', mins: 4, blurb: 'In pawn endings, the king decides.', steps: [
+      { t: 'text', title: 'Kings face to face', fen: '8/8/4k3/8/4K3/8/8/8 w - - 0 1', marks: ['e4', 'e6'],
+        body: '<p>In an endgame the king is a <b>fighting piece</b>. Kings can never stand next to each other, so two kings often face off with one square between them. This is called the <b>opposition</b>.</p><p>When kings face off, the side that must move has to step aside and give ground. So you often want the move to <b>end</b> in the opposition, not start in it.</p><p>With a pawn, your king must get <b>in front of it</b>, and the opposition helps it get there.</p>' },
+      { t: 'move', prompt: 'White to move wins this pawn ending. Step the king to the side, not straight back.', fen: '8/8/3k4/3P4/3K4/8/8/8 w - - 0 1', accept: ['Kc4', 'Ke4'], fail: 'Stepping straight back lets Black keep the opposition and hold the draw. Go diagonally forward instead.', ok: 'Right. Stepping to the side keeps the pawn protected and lets your king work its way in front of it.', hintSan: 'Ke4' }
+    ] },
+    { id: 'square', ch: 'endgames', title: 'The Rule of the Square', mins: 3, blurb: 'Can the king catch the pawn?', steps: [
+      { t: 'text', title: 'Count with a square', fen: '8/8/8/7p/8/4K3/8/8 w - - 0 1', marks: ['h5', 'h1', 'e1', 'e4'],
+        body: '<p>A lone king can stop a passed pawn if it can <b>step inside the pawn\'s square</b>. Draw a square from the pawn to its queening square (here h5 to h1, 4 squares on each side).</p><p>If the defending king is in or can enter that square on its move, it catches the pawn. If not, the pawn queens.</p>' },
+      { t: 'choice', prompt: 'White to move. Can the white king catch the black pawn on h5?', fen: '8/8/8/7p/8/4K3/8/8 w - - 0 1', options: ['Yes, the king on e3 is inside the pawn\'s square', 'No, the pawn runs to h1'], answer: 0, explain: 'The square runs from e1 to h4 and e4. The king on e3 is inside it, so it will catch the pawn on h2 or h1.' }
+    ] },
+    { id: 'kingactive', ch: 'endgames', title: 'Wake Up the King', mins: 3, blurb: 'When queens go, the king becomes a fighter.', steps: [
+      { t: 'text', title: 'No more danger, more work', fen: '8/5pk1/6p1/8/8/5K2/5PP1/8 w - - 0 1', arrows: [['f3', 'e4']],
+        body: '<p>With the queens off the board there is no more danger of a quick checkmate. The king is worth about <b>4 points of fighting power</b> and should join in.</p><p>March it <b>towards the centre</b> and towards the pawns you want to win or protect. A king that stays at home does nothing.</p>' },
+      { t: 'choice', prompt: 'Only kings and pawns are left. What is the best plan?', fen: '8/5pk1/6p1/8/8/5K2/5PP1/8 w - - 0 1', options: ['Bring the king towards the centre', 'Keep the king on its back rank', 'Push every pawn as fast as you can'], answer: 0, explain: 'The more active king usually wins the pawn ending. Get it to the centre first.' }
+    ] }
+  ]);
+})();
+
 /* Generated puzzles: mined from engine self-play games and verified (mates proven, material wins confirmed by search) */
 CONTENT.puzzles.push.apply(CONTENT.puzzles, [{"id":"g1","title":"Mate in 1 #1","kind":"mate","fen":"4k3/r3p2r/pq5n/2p1Pppp/2P4P/P2n2R1/P2P2P1/K2R2N1 b - - 0 33","sol":["Qb2#"],"hint":"Look for a check where the king has nowhere to go.","why":"The finishing move Qb2# gives check and every escape square is covered.","diff":1,"n":1},{"id":"g2","title":"Mate in 1 #2","kind":"mate","fen":"1r3q1r/p1p4p/1p1k1B2/5BPb/2Q5/N7/P1P3PR/R5K1 w - - 3 39","sol":["Nb5#"],"hint":"Look for a check where the king has nowhere to go.","why":"The finishing move Nb5# gives check and every escape square is covered.","diff":1,"n":1},{"id":"g3","title":"Mate in 1 #3","kind":"mate","fen":"1r3q1r/p1p4p/1pk2B2/5BPb/3Q4/N7/P1P3PR/R5K1 w - - 5 40","sol":["Be4#"],"hint":"Look for a check where the king has nowhere to go.","why":"The finishing move Be4# gives check and every escape square is covered.","diff":1,"n":1},{"id":"g4","title":"Mate in 1 #4","kind":"mate","fen":"4Qn2/k5br/r2P4/R1NP2p1/1p4P1/1N5P/1P2P1B1/4K1B1 w - - 1 39","sol":["Rxa6#"],"hint":"Look for a check where the king has nowhere to go.","why":"The finishing move Rxa6# gives check and every escape square is covered.","diff":1,"n":1},{"id":"g5","title":"Mate in 1 #5","kind":"mate","fen":"1k3n2/4Q1br/r2P4/R1NP2p1/1p4P1/1N5P/1P2P1B1/4K1B1 w - - 3 40","sol":["Qb7#"],"hint":"Look for a check where the king has nowhere to go.","why":"The finishing move Qb7# gives check and every escape square is covered.","diff":1,"n":1},{"id":"g6","title":"Mate in 1 #6","kind":"mate","fen":"r1bqk1nr/ppppbppp/n7/4p3/5PP1/P1N5/1PPPP2P/R1BQKBNR b KQkq g3 0 4","sol":["Bh4#"],"hint":"Look for a check where the king has nowhere to go.","why":"The finishing move Bh4# gives check and every escape square is covered.","diff":1,"n":1},{"id":"g7","title":"Mate in 1 #7","kind":"mate","fen":"2b3k1/1rP3pr/2Q4p/pp2Pp1P/1P2P3/B1Pp3P/R2P2BR/1N1K2N1 w - - 2 36","sol":["Qe8#"],"hint":"Look for a check where the king has nowhere to go.","why":"The finishing move Qe8# gives check and every escape square is covered.","diff":1,"n":1},{"id":"g8","title":"Mate in 1 #8","kind":"mate","fen":"rnb1k1nr/pppp1ppp/4p3/3P2q1/1b6/2Q5/PPP1PPPP/RNB1KBNR b KQkq - 4 4","sol":["Qxc1#"],"hint":"Look for a check where the king has nowhere to go.","why":"The finishing move Qxc1# gives check and every escape square is covered.","diff":1,"n":1},{"id":"g9","title":"Mate in 1 #9","kind":"mate","fen":"rn3b1r/p3kp1p/2pp3n/1P2p1p1/Q3P3/NP3bPq/P2P1P1P/R1B2RK1 b - - 0 13","sol":["Qg2#"],"hint":"Look for a check where the king has nowhere to go.","why":"The finishing move Qg2# gives check and every escape square is covered.","diff":1,"n":1},{"id":"g10","title":"Mate in 1 #10","kind":"mate","fen":"5b2/2k1rpp1/p1p2n2/P1Pp1b2/1K1P3B/N3q2r/P7/1R4N1 b - - 1 34","sol":["Qxa3#"],"hint":"Look for a check where the king has nowhere to go.","why":"The finishing move Qxa3# gives check and every escape square is covered.","diff":1,"n":1},{"id":"g11","title":"Mate in 1 #11","kind":"mate","fen":"1n6/rb2kN2/p3P3/1p1p4/1P5p/P1PP4/7P/RNBq1Q1K b - - 3 33","sol":["Qxf1#"],"hint":"Look for a check where the king has nowhere to go.","why":"The finishing move Qxf1# gives check and every escape square is covered.","diff":1,"n":1},{"id":"g12","title":"Mate in 1 #12","kind":"mate","fen":"r1b1kb1r/5pp1/1p1p4/1p1p3R/1n1P1p2/4q3/2n1PNP1/R2K1B2 b kq - 3 21","sol":["Rxa1#"],"hint":"Look for a check where the king has nowhere to go.","why":"The finishing move Rxa1# gives check and every escape square is covered.","diff":1,"n":1},{"id":"g13","title":"Mate in 1 #13","kind":"mate","fen":"r2k1bQ1/p2p4/bp1Pp1pp/2p1P3/2P3N1/2K4P/P7/1R3B1R w - - 1 34","sol":["Qxf8#"],"hint":"Look for a check where the king has nowhere to go.","why":"The finishing move Qxf8# gives check and every escape square is covered.","diff":1,"n":1},{"id":"g14","title":"Mate in 1 #14","kind":"mate","fen":"r1b1r3/1p6/P1p2n2/2b5/P1BkP3/6QP/2PN4/4K3 w - - 11 35","sol":["c3#"],"hint":"Look for a check where the king has nowhere to go.","why":"The finishing move c3# gives check and every escape square is covered.","diff":1,"n":1},{"id":"g15","title":"Mate in 1 #15","kind":"mate","fen":"2r2br1/1pp1k2p/n2p3q/1Q2B1p1/PP4B1/q1PP3P/4P2K/6NR w - - 1 25","sol":["Qd7#"],"hint":"Look for a check where the king has nowhere to go.","why":"The finishing move Qd7# gives check and every escape square is covered.","diff":1,"n":1},{"id":"g16","title":"Mate in 1 #16","kind":"mate","fen":"7r/2Q3bn/p2p1p2/1B4p1/6Pp/k3P3/1R5P/3K2NR w - - 0 29","sol":["Qc3#"],"hint":"Look for a check where the king has nowhere to go.","why":"The finishing move Qc3# gives check and every escape square is covered.","diff":1,"n":1},{"id":"g17","title":"Mate in 1 #17","kind":"mate","fen":"2q2b1r/r2n3p/Pppp1P1k/5p1P/P2P2pR/N3P1K1/RBP1N1P1/5Q2 w - - 1 27","sol":["Qf4#"],"hint":"Look for a check where the king has nowhere to go.","why":"The finishing move Qf4# gives check and every escape square is covered.","diff":1,"n":1},{"id":"g18","title":"Mate in 1 #18","kind":"mate","fen":"1rb2br1/pp1ppPp1/n5Q1/q1pNk2p/P7/2N1P3/1PPP3P/R1B1K1RB w Q - 1 19","sol":["Rg5#"],"hint":"Look for a check where the king has nowhere to go.","why":"The finishing move Rg5# gives check and every escape square is covered.","diff":1,"n":1},{"id":"g19","title":"Mate in 1 #19","kind":"mate","fen":"1rb2br1/ppnppPp1/6Q1/q1pNk2p/P7/2N1P3/1PPP3P/R1B1KR1B w Q - 3 20","sol":["Rf5#"],"hint":"Look for a check where the king has nowhere to go.","why":"The finishing move Rf5# gives check and every escape square is covered.","diff":1,"n":1},{"id":"g20","title":"Mate in 1 #20","kind":"mate","fen":"r1b1k1nr/3p2b1/p1p5/1p3ppp/2P1p2P/KPq1PP2/6P1/R1BBn1NR b kq - 1 22","sol":["Qa5#"],"hint":"Look for a check where the king has nowhere to go.","why":"The finishing move Qa5# gives check and every escape square is covered.","diff":1,"n":1},{"id":"g21","title":"Mate in 1 #21","kind":"mate","fen":"r5nr/1b1pk1b1/p1p5/1p3ppP/2P1P2P/1PqnPN2/K1B5/R1B4R b - - 4 28","sol":["Qxa1#"],"hint":"Look for a check where the king has nowhere to go.","why":"The finishing move Qxa1# gives check and every escape square is covered.","diff":1,"n":1},{"id":"g22","title":"Mate in 1 #22","kind":"mate","fen":"3k2n1/p2P1R2/4n3/3Bp1p1/4N3/bP5r/P1QP3P/6KR w - - 1 32","sol":["Qc8#"],"hint":"Look for a check where the king has nowhere to go.","why":"The finishing move Qc8# gives check and every escape square is covered.","diff":1,"n":1},{"id":"g23","title":"Mate in 1 #23","kind":"mate","fen":"rnb1kbnr/p1p2ppp/4p3/1p6/2P2P1q/P2p2PP/RP1PP3/1NBQKBNR b Kkq - 0 7","sol":["Qxg3#"],"hint":"Look for a check where the king has nowhere to go.","why":"The finishing move Qxg3# gives check and every escape square is covered.","diff":1,"n":1},{"id":"g24","title":"Mate in 2 #1","kind":"mate","fen":"4k3/r3p1br/pq5n/2p1Qppp/2P2P1P/P2n2R1/P2P2P1/K2R2N1 b - - 1 32","sol":["Bxe5+","fxe5","Qb2#"],"hint":"Start with a check or a forcing move. Count the squares the king can still use.","why":"The finishing move Qb2# gives check and every escape square is covered.","diff":2,"n":2},{"id":"g25","title":"Mate in 2 #2","kind":"mate","fen":"1r3q1r/p1p4p/1p2QB2/2k2BPb/8/N7/P1P3PR/R5K1 w - - 1 38","sol":["Qc4+","Kd6","Nb5#"],"hint":"Start with a check or a forcing move. Count the squares the king can still use.","why":"The finishing move Nb5# gives check and every escape square is covered.","diff":2,"n":2},{"id":"g26","title":"Mate in 2 #3","kind":"mate","fen":"4Qn2/k5br/1r1P4/p1NP2p1/1p4P1/1N5P/RP2P1B1/4K1B1 w - - 1 38","sol":["Rxa5+","Ra6","Rxa6#"],"hint":"Start with a check or a forcing move. Count the squares the king can still use.","why":"The finishing move Rxa6# gives check and every escape square is covered.","diff":2,"n":2},{"id":"g27","title":"Mate in 2 #4","kind":"mate","fen":"rnbqkb1r/p3p3/5np1/1ppp2K1/2P2pp1/N3PP2/PP1P3P/R1BQ1BNR b kq - 1 11","sol":["Rh5+","Kxg6","Bf5#"],"hint":"Start with a check or a forcing move. Count the squares the king can still use.","why":"The finishing move Bf5# gives check and every escape square is covered.","diff":2,"n":2},{"id":"g28","title":"Mate in 2 #5","kind":"mate","fen":"5b2/2k1rpp1/p1p2n2/P1Pp1b2/3Pq2B/N1K1P2r/P7/1R4N1 b - - 1 33","sol":["Qxe3+","Kb4","Qxa3#"],"hint":"Start with a check or a forcing move. Count the squares the king can still use.","why":"The finishing move Qxa3# gives check and every escape square is covered.","diff":2,"n":2},{"id":"g29","title":"Mate in 2 #6","kind":"mate","fen":"1n6/rb2kN2/p3P3/1p1p4/1P5p/P1PP1q2/6QP/RNB4K b - - 1 32","sol":["Qd1+","Qf1","Qxf1#"],"hint":"Start with a check or a forcing move. Count the squares the king can still use.","why":"The finishing move Qxf1# gives check and every escape square is covered.","diff":2,"n":2},{"id":"g30","title":"Mate in 2 #7","kind":"mate","fen":"r1b1kb1r/4qpp1/1p1p4/1p1p3R/1n1P1p2/8/2nKPNP1/R4B2 b kq - 1 20","sol":["Qe3+","Kd1","Rxa1#"],"hint":"Start with a check or a forcing move. Count the squares the king can still use.","why":"The finishing move Rxa1# gives check and every escape square is covered.","diff":2,"n":2},{"id":"g31","title":"Mate in 2 #8","kind":"mate","fen":"1n1q1b2/1b2p1pr/rp1p2Bp/p1p5/P1Q2Pk1/1N2n1P1/1PPNK2P/R1B4R w - - 0 21","sol":["Qe6+","Nf5","Qxf5#"],"hint":"Start with a check or a forcing move. Count the squares the king can still use.","why":"The finishing move Qxf5# gives check and every escape square is covered.","diff":2,"n":2},{"id":"g32","title":"Mate in 2 #9","kind":"mate","fen":"r1b1r3/1p4Q1/P1p2n2/2b1k3/P1B1P3/7P/2PN4/4K3 w - - 9 34","sol":["Qg3+","Kd4","c3#"],"hint":"Start with a check or a forcing move. Count the squares the king can still use.","why":"The finishing move c3# gives check and every escape square is covered.","diff":2,"n":2},{"id":"g33","title":"Mate in 2 #10","kind":"mate","fen":"Qn5r/4k2p/5b1n/P7/P1q1p3/K4p2/5P2/8 b - - 1 34","sol":["Qc3+","Ka2","Qb2#"],"hint":"Start with a check or a forcing move. Count the squares the king can still use.","why":"The finishing move Qb2# gives check and every escape square is covered.","diff":2,"n":2},{"id":"g34","title":"Mate in 2 #11","kind":"mate","fen":"r1b2b1r/Npp1k2p/n2p4/3Qp1p1/PP5q/2PP1BnP/4P2K/R1B2qNR b - - 1 18","sol":["Qf2+","Bg2","Nf1#"],"hint":"Start with a check or a forcing move. Count the squares the king can still use.","why":"The finishing move Nf1# gives check and every escape square is covered.","diff":2,"n":2},{"id":"g35","title":"Mate in 2 #12","kind":"mate","fen":"7r/5Qbn/p2p1p2/k5p1/2B3Pp/P3P3/1R5P/3K2NR w - - 1 27","sol":["Qb7","Rg8","Qxa6#"],"hint":"Start with a check or a forcing move. Count the squares the king can still use.","why":"The finishing move Qxa6# gives check and every escape square is covered.","diff":2,"n":2},{"id":"g36","title":"Mate in 2 #13","kind":"mate","fen":"1r6/6bn/pQ1p1p2/6p1/6Pp/k2BP3/1R5P/3K2NR w - - 4 31","sol":["Qxb8","Bf8","Qb4#"],"hint":"Start with a check or a forcing move. Count the squares the king can still use.","why":"The finishing move Qb4# gives check and every escape square is covered.","diff":2,"n":2},{"id":"g37","title":"Mate in 2 #14","kind":"mate","fen":"r6r/ppp2k1p/n1b3pB/4Q3/PbpP2pP/5NP1/R4K2/1N5R w - - 10 21","sol":["Ng5+","Kg8","Qe6#"],"hint":"Start with a check or a forcing move. Count the squares the king can still use.","why":"The finishing move Qe6# gives check and every escape square is covered.","diff":2,"n":2},{"id":"g38","title":"Mate in 2 #15","kind":"mate","fen":"rn3bnr/p1p2p2/6q1/1QPk2pp/1P2pP2/B6P/P2P1K2/RN3B1R w - - 1 16","sol":["Bc4+","Kd4","Bb2#"],"hint":"Start with a check or a forcing move. Count the squares the king can still use.","why":"The finishing move Bb2# gives check and every escape square is covered.","diff":2,"n":2},{"id":"g39","title":"Mate in 2 #16","kind":"mate","fen":"8/rp3p1P/4q2B/2Pp4/bn1k3p/4r2B/4PK1P/1R2Q3 w - - 2 37","sol":["Qxb4+","Ke5","Qf4#"],"hint":"Start with a check or a forcing move. Count the squares the king can still use.","why":"The finishing move Qf4# gives check and every escape square is covered.","diff":2,"n":2},{"id":"g40","title":"Mate in 2 #17","kind":"mate","fen":"2k3n1/p2b1R2/2P1n3/3Bp1p1/4N3/bP5r/P1QP3P/6KR w - - 1 31","sol":["cxd7+","Kb8","Qc8#"],"hint":"Start with a check or a forcing move. Count the squares the king can still use.","why":"The finishing move Qc8# gives check and every escape square is covered.","diff":2,"n":2},{"id":"g41","title":"Mate in 2 #18","kind":"mate","fen":"rnbqkbnr/p1p2ppp/4p3/1p6/2P2P2/P2p3P/RP1PP1P1/1NBQKBNR b Kkq - 1 6","sol":["Qh4+","g3","Qxg3#"],"hint":"Start with a check or a forcing move. Count the squares the king can still use.","why":"The finishing move Qxg3# gives check and every escape square is covered.","diff":2,"n":2},{"id":"g42","title":"Free material #1","kind":"win","fen":"r1b1kbn1/p1p2p1r/1p2p1p1/2np4/1P3P1q/P1PP4/Q3PN1P/RNBR2KB b - - 3 18","sol":["Qxh2+","Kf1","Qxh1+"],"hint":"Check which enemy pieces are not protected, or are attacked more than they are defended.","why":"The line Qxh2+, Kf1, Qxh1+ wins about 2 points of material. Qxh2 wins their pawn on h2 for free and gives check.","diff":3},{"id":"g43","title":"Free material #2","kind":"win","fen":"1n3kr1/r1pp1p1p/3b1p2/p3pN2/1pP1b1n1/1P1B1N1P/P2P1P2/1RB1K1R1 w - - 0 19","sol":["Bxe4","Nh6","Nxh6"],"hint":"Check which enemy pieces are not protected, or are attacked more than they are defended.","why":"The line Bxe4, Nh6, Nxh6 wins about 2 points of material. Bxe4 wins their bishop on e4 for free and moves your bishop out of danger.","diff":3},{"id":"g44","title":"Free material #3","kind":"win","fen":"rnbqkbnr/4p1p1/2pp4/pp3p1p/1B5P/1PN2N2/P1PPPPP1/1R1QKB1R b Kkq - 1 8","sol":["axb4","Rb2","bxc3"],"hint":"Check which enemy pieces are not protected, or are attacked more than they are defended.","why":"The line axb4, Rb2, bxc3 wins about 3 points of material. axb4 wins their bishop on b4 for free and threatens their knight on c3.","diff":3},{"id":"g45","title":"Find the fork #1","kind":"win","fen":"rnbk2r1/p3n2Q/1qp5/2NpPRp1/4N3/1P4P1/PBPP3P/R5K1 b - - 4 26","sol":["Bxf5","Bd4","Bxh7"],"hint":"One move can attack two pieces at once. Look at squares your knight, pawn or queen can reach with a threat.","why":"The line Bxf5, Bd4, Bxh7 wins about 3 points of material. Bxf5 wins their rook on f5 for free and forks their queen and knight.","diff":4},{"id":"g46","title":"Win material #1","kind":"win","fen":"1nb1kbn1/1pp2p1r/r1q1p2p/p2p4/P2P2Pp/1PN1B3/2PKPP1R/R2Q1BN1 b - - 1 12","sol":["Bb4","Ra2","Qxc3+"],"hint":"Look at checks, captures and threats first. One of them wins material by force.","why":"The line Bb4, Ra2, Qxc3+ wins about 3 points of material. Bb4 threatens their knight on c3 and develops your bishop.","diff":4},{"id":"g47","title":"Find the fork #2","kind":"win","fen":"r1bq2nr/pppnbkpp/3p1p2/4P3/4P3/8/PPPQ1PPP/R1BNKBNR w KQ - 1 7","sol":["e6+","Kf8","exd7"],"hint":"One move can attack two pieces at once. Look at squares your knight, pawn or queen can reach with a threat.","why":"The line e6+, Kf8, exd7 wins about 2 points of material. e6 forks their king and knight.","diff":4},{"id":"g48","title":"Free material #4","kind":"win","fen":"rn2kbnr/1p2pp2/p2p3p/q1p3p1/8/1QP5/PP1PPPBP/RNB1K2R w KQkq g6 0 9","sol":["Qxb7","Nf6","Qxa8"],"hint":"Check which enemy pieces are not protected, or are attacked more than they are defended.","why":"The line Qxb7, Nf6, Qxa8 wins about 5 points of material. Qxb7 wins their pawn on b7 for free and threatens their rook on a8.","diff":4},{"id":"g49","title":"Win material #2","kind":"win","fen":"r1bqk3/3p2pr/ppp2n2/8/1b1n2Pp/1PNP1P1N/P1PQPK1P/1R3BR1 b q - 2 15","sol":["Nd5","Qg5","Nxc3"],"hint":"Look at checks, captures and threats first. One of them wins material by force.","why":"The line Nd5, Qg5, Nxc3 wins about 3 points of material. Nd5 threatens their knight on c3.","diff":4},{"id":"g50","title":"Find the fork #3","kind":"win","fen":"rnbq1bnr/pppk1ppp/3p4/4p1N1/2P1P3/8/PP1P1PPP/RNBQKB1R w KQ - 1 5","sol":["Nxf7"],"hint":"One move can attack two pieces at once. Look at squares your knight, pawn or queen can reach with a threat.","why":"The line Nxf7 wins about 4 points of material. Nxf7 wins their pawn on f7 for free and forks their queen and rook.","diff":4},{"id":"g51","title":"Find the fork #4","kind":"win","fen":"rnbq1bnr/pppk2pp/3p1p2/4p1N1/2P1P3/8/PP1PQPPP/RNB1KB1R w KQ - 0 6","sol":["Nf7","Qe7","Nxh8"],"hint":"One move can attack two pieces at once. Look at squares your knight, pawn or queen can reach with a threat.","why":"The line Nf7, Qe7, Nxh8 wins about 4 points of material. Nf7 forks their queen and rook and moves your knight out of danger.","diff":4},{"id":"g52","title":"Win material #3","kind":"win","fen":"r1b1kbn1/p1p2p1r/1p2p1p1/2np4/1P3P2/P1PP4/Q3PN1q/RNBR1K1B b - - 1 19","sol":["Qxh1+","Nxh1","Rxh1+"],"hint":"Look at checks, captures and threats first. One of them wins material by force.","why":"The line Qxh1+, Nxh1, Rxh1+ wins about 2 points of material. Qxh1 captures the bishop on h1, but your queen can be taken back and gives check.","diff":4},{"id":"g53","title":"Win material #4","kind":"win","fen":"rnbqkb1r/p1ppppp1/1p6/5n2/1P2P1p1/P1N2P2/2PP3P/R1BQKBNR b KQkq e3 0 6","sol":["Ng3","hxg3","Rxh1"],"hint":"Look at checks, captures and threats first. One of them wins material by force.","why":"The line Ng3, hxg3, Rxh1 wins about 2 points of material. Ng3 threatens their rook on h1.","diff":4},{"id":"g54","title":"Find the fork #5","kind":"win","fen":"r1b1kbnr/p1qpp3/1pn3p1/2p3Np/P1P2pP1/1P1P3P/4PP2/RNBQKB1R b KQkq - 0 9","sol":["Qe5","Nc3","Qxc3+"],"hint":"One move can attack two pieces at once. Look at squares your knight, pawn or queen can reach with a threat.","why":"The line Qe5, Nc3, Qxc3+ wins about 2 points of material. Qe5 forks their knight and rook.","diff":4},{"id":"g55","title":"Win material #5","kind":"win","fen":"1r2k1r1/p1p3p1/1pq2pPn/8/3p1P1p/NP5P/1P1QBK1R/R7 w - - 6 36","sol":["Bb5","Qxb5","Nxb5"],"hint":"Look at checks, captures and threats first. One of them wins material by force.","why":"The line Bb5, Qxb5, Nxb5 wins about 6 points of material. Bb5 threatens their queen on c6.","diff":4},{"id":"g56","title":"Win material #6","kind":"win","fen":"1n1qkbnr/r2pp2p/bp3pp1/2p4Q/p4N2/BPP1P3/P2P1PPP/RN2KB1R w KQk - 0 10","sol":["Nxg6","Kf7","Nxh8+"],"hint":"Look at checks, captures and threats first. One of them wins material by force.","why":"The line Nxg6, Kf7, Nxh8+ wins about 5 points of material. Nxg6 captures the pawn on g6, but your knight can be taken back and threatens their rook on h8.","diff":4},{"id":"g57","title":"Find the fork #6","kind":"win","fen":"r4bR1/1np1rk2/p1b4q/N2p1p1P/1P3P1p/PP1P4/RB1QP3/4KB2 w - - 1 25","sol":["Rg6"],"hint":"One move can attack two pieces at once. Look at squares your knight, pawn or queen can reach with a threat.","why":"The line Rg6 wins about 2 points of material. Rg6 forks their bishop and queen and moves your rook out of danger.","diff":4},{"id":"g58","title":"Win material #7","kind":"win","fen":"3k1b2/pr3pn1/3p1pr1/P1p3pp/1qPPBPP1/4B1Nb/1P2Q2P/1R2K2R w K - 1 24","sol":["Bd2","Bxg4","Bxb4"],"hint":"Look at checks, captures and threats first. One of them wins material by force.","why":"The line Bd2, Bxg4, Bxb4 wins about 3 points of material. Bd2 threatens their rook on b7 and saves your pawn on a5.","diff":4},{"id":"g59","title":"Win material #8","kind":"win","fen":"rnbk1br1/1p3ppp/p2p4/P1p5/5Q1P/4P1P1/1PPPB3/RNB2KNq b - - 0 15","sol":["Bh3+"],"hint":"Look at checks, captures and threats first. One of them wins material by force.","why":"The line Bh3+ wins about 4 points of material. Bh3 gives check and saves your pawn on f7.","diff":4},{"id":"g60","title":"Free material #5","kind":"win","fen":"r3k1r1/p2n3p/1p2Np1b/1PPpp3/4P3/B6N/P2PKP1P/R2Q3q b q - 2 22","sol":["Qxe4+"],"hint":"Check which enemy pieces are not protected, or are attacked more than they are defended.","why":"The line Qxe4+ wins about 3 points of material. Qxe4 wins their pawn on e4 for free and gives check.","diff":4},{"id":"g61","title":"Find the fork #7","kind":"win","fen":"rnb2bnr/ppqkp3/2pp3p/6N1/1PB2pP1/P3PP2/2PP1K1P/RNBQ3R w - - 0 11","sol":["Ne6","Qb6","Nxf8+"],"hint":"One move can attack two pieces at once. Look at squares your knight, pawn or queen can reach with a threat.","why":"The line Ne6, Qb6, Nxf8+ wins about 4 points of material. Ne6 forks their bishop and queen and moves your knight out of danger.","diff":5},{"id":"g62","title":"Win material #9","kind":"win","fen":"r1b1kb1r/p2p1ppp/1pp1p3/q4n2/1nP1P3/1Q4NP/P2P1PP1/R1B1KBNR b KQ - 1 11","sol":["Nd4"],"hint":"Look at checks, captures and threats first. One of them wins material by force.","why":"The line Nd4 wins about 2 points of material. Nd4 threatens their queen on b3 and moves your knight out of danger.","diff":5},{"id":"g63","title":"Win material #10","kind":"win","fen":"r1q1kbr1/p3p1p1/bppppn2/7p/3NP2P/1P4P1/P1QP1P2/R1B1KB1R w KQq - 0 16","sol":["Bxa6","Qd7","Nxc6"],"hint":"Look at checks, captures and threats first. One of them wins material by force.","why":"The line Bxa6, Qd7, Nxc6 wins about 3 points of material. Bxa6 captures the bishop on a6, but your bishop can be taken back and threatens their queen on c8.","diff":5},{"id":"g64","title":"Win material #11","kind":"win","fen":"6nr/1b5p/p1p1kp1P/6p1/PqPr1PP1/1P3P1B/1Q2p1K1/R6R b - - 3 35","sol":["Rd2","Qxd2","Qxd2"],"hint":"Look at checks, captures and threats first. One of them wins material by force.","why":"The line Rd2, Qxd2, Qxd2 wins about 5 points of material. Rd2 threatens their queen on b2 and moves your rook out of danger.","diff":5},{"id":"g65","title":"Free material #6","kind":"win","fen":"4qb2/n1kp1pp1/r1p4r/p1B1p3/3P4/N1N5/P1P4P/1R2K1RQ b - - 0 25","sol":["exd4+"],"hint":"Check which enemy pieces are not protected, or are attacked more than they are defended.","why":"The line exd4+ wins about 4 points of material. exd4 wins their pawn on d4 for free and gives check.","diff":5},{"id":"g66","title":"Find the fork #8","kind":"win","fen":"4kbr1/3rp3/2qpP3/pN4Pp/2Ppn1P1/1P5N/P6P/3K1QR1 w - - 1 30","sol":["Qf7+","Kd8","exd7"],"hint":"One move can attack two pieces at once. Look at squares your knight, pawn or queen can reach with a threat.","why":"The line Qf7+, Kd8, exd7 wins about 4 points of material. Qf7 forks their king and rook and saves your pawn on g5.","diff":5},{"id":"g67","title":"Win material #12","kind":"win","fen":"r1b1kbnr/p1pp1ppp/np6/4p3/7q/BP1P3N/P1P1PPPP/RN1QKB1R b KQkq - 2 5","sol":["Bxa3"],"hint":"Look at checks, captures and threats first. One of them wins material by force.","why":"The line Bxa3 wins about 2 points of material. Bxa3 captures the bishop on a3, but your bishop can be taken back.","diff":5},{"id":"g68","title":"Free material #7","kind":"win","fen":"2r1k1n1/2p1p1br/bp1q2pp/P2p1p2/1P1P2n1/2N5/2QBPPPP/1RNK1BR1 b - - 1 26","sol":["Qxh2","Bxh6","N8xh6"],"hint":"Check which enemy pieces are not protected, or are attacked more than they are defended.","why":"The line Qxh2, Bxh6, N8xh6 wins about 3 points of material. Qxh2 wins their pawn on h2 for free and threatens their rook on g1.","diff":5},{"id":"g69","title":"Win material #13","kind":"win","fen":"3q2r1/1Q1b2k1/2p5/r4np1/2PPpp2/P4P2/3R4/2KBB1R1 w - - 1 34","sol":["Rdg2","Nd6","Bxa5"],"hint":"Look at checks, captures and threats first. One of them wins material by force.","why":"The line Rdg2, Nd6, Bxa5 wins about 2 points of material. Rdg2 threatens their rook on a5.","diff":5},{"id":"g70","title":"Win material #14","kind":"win","fen":"rnb1kb2/p3pp2/3p1nr1/1ppP2pp/2P2Pq1/NP2P3/P2K2PP/R1BQ1BNR b q - 1 16","sol":["Ne4+","Kc2","Qxd1+"],"hint":"Look at checks, captures and threats first. One of them wins material by force.","why":"The line Ne4+, Kc2, Qxd1+ wins about 3 points of material. Ne4 gives check and threatens their pawn on c4.","diff":5},{"id":"g71","title":"Free material #8","kind":"win","fen":"r1b1kbnr/p2pppB1/2p4p/2n5/Pp6/1q3PPP/2PPN3/RN1QKB1R b Qkq - 0 11","sol":["Bxg7","Nbc3","bxc3"],"hint":"Check which enemy pieces are not protected, or are attacked more than they are defended.","why":"The line Bxg7, Nbc3, bxc3 wins about 3 points of material. Bxg7 wins their bishop on g7 for free and threatens their rook on a1.","diff":5},{"id":"g72","title":"Free material #9","kind":"win","fen":"r1k5/p1pP1pp1/1p3n2/b1q4N/2P1P1P1/P4B2/RP2K2P/2B3R1 b - - 0 28","sol":["Nxd7","e5","Qxg1"],"hint":"Check which enemy pieces are not protected, or are attacked more than they are defended.","why":"The line Nxd7, e5, Qxg1 wins about 4 points of material. Nxd7 wins their pawn on d7 for free and threatens their pawn on c4.","diff":5},{"id":"g73","title":"Free material #10","kind":"win","fen":"rnb2knr/1p6/2pp2Q1/p1q3Pp/P2pPpP1/1PP2P2/R4K2/1N3BNR b - e3 0 22","sol":["dxc3+"],"hint":"Check which enemy pieces are not protected, or are attacked more than they are defended.","why":"The line dxc3+ wins about 2 points of material. dxc3 wins their pawn on c3 for free and gives check.","diff":5},{"id":"g74","title":"Win material #15","kind":"win","fen":"r1b1kbnr/pp1ppp1p/n5p1/q7/2BpP3/1Q6/PPP2PPP/RNB1K1NR w KQkq - 2 6","sol":["Bd2","Qe5","Bxf7+"],"hint":"Look at checks, captures and threats first. One of them wins material by force.","why":"The line Bd2, Qe5, Bxf7+ wins about 2 points of material. Bd2 threatens their pawn on f7 and develops your bishop.","diff":5},{"id":"g75","title":"Win material #16","kind":"win","fen":"r1b2br1/p1pk2p1/2np4/1p1Pp3/Q3P1P1/7N/PPP2KPP/RNq3R1 w - - 0 19","sol":["dxc6+"],"hint":"Look at checks, captures and threats first. One of them wins material by force.","why":"The line dxc6+ wins about 4 points of material. dxc6 wins their knight on c6 and gives check.","diff":5},{"id":"g76","title":"Find the fork #9","kind":"win","fen":"r4b1r/Pp1b4/p2p2pk/P1p4p/2P1pP1P/2R1P1P1/1Q1P4/1N2KBn1 w - - 2 30","sol":["Qxb7","Bg7","Qxd7"],"hint":"One move can attack two pieces at once. Look at squares your knight, pawn or queen can reach with a threat.","why":"The line Qxb7, Bg7, Qxd7 wins about 2 points of material. Qxb7 wins their pawn on b7 for free and forks their rook and bishop.","diff":5},{"id":"g77","title":"Find the fork #10","kind":"win","fen":"r7/p2k1p2/1p3Qp1/P1p1p3/2PpP1b1/1P1P2Pr/K2N3P/8 w - - 1 35","sol":["Qxf7+"],"hint":"One move can attack two pieces at once. Look at squares your knight, pawn or queen can reach with a threat.","why":"The line Qxf7+ wins about 3 points of material. Qxf7 wins their pawn on f7 for free and forks their king and pawn.","diff":5},{"id":"g78","title":"Win material #17","kind":"win","fen":"1r1q1br1/p1k2pp1/3nB3/6P1/3NpP1p/P1PpK3/1B4RP/2RQ4 w - - 0 38","sol":["Bxf7","Rxb2","Rxb2"],"hint":"Look at checks, captures and threats first. One of them wins material by force.","why":"The line Bxf7, Rxb2, Rxb2 wins about 4 points of material. Bxf7 captures the pawn on f7, but your bishop can be taken back and threatens their rook on g8.","diff":5},{"id":"g79","title":"Find the fork #11","kind":"win","fen":"rn2k1r1/p1q4p/np3p1b/1Pppp1N1/4P3/7N/P1PP1PRP/R1BQK3 w Qq e6 0 17","sol":["Qh5+","Rg6","Nxh7"],"hint":"One move can attack two pieces at once. Look at squares your knight, pawn or queen can reach with a threat.","why":"The line Qh5+, Rg6, Nxh7 wins about 2 points of material. Qh5 forks their king and bishop and saves your knight on g5.","diff":5},{"id":"g80","title":"Mate in 1 #24","kind":"mate","fen":"r1b1Q2r/p5kp/2p5/PP1pnBP1/4P3/R1B4P/3P1P2/4K1NR w K - 7 29","sol":["Bxe5#"],"hint":"Look for a check where the king has nowhere to go.","why":"The finishing move Bxe5# gives check and every escape square is covered.","diff":1,"n":1},{"id":"g81","title":"Mate in 1 #25","kind":"mate","fen":"r5r1/2pPk1np/1b6/pp5P/2N1P1p1/8/PPP4q/R1B2K2 b - - 3 32","sol":["Qf2#"],"hint":"Look for a check where the king has nowhere to go.","why":"The finishing move Qf2# gives check and every escape square is covered.","diff":1,"n":1},{"id":"g82","title":"Mate in 1 #26","kind":"mate","fen":"2r1k2r/p7/1pp2b2/3b1P1p/5qP1/2p5/PPn1K3/R6R b - - 5 35","sol":["Qf3#"],"hint":"Look for a check where the king has nowhere to go.","why":"The finishing move Qf3# gives check and every escape square is covered.","diff":1,"n":1},{"id":"g83","title":"Mate in 1 #27","kind":"mate","fen":"2r1k2r/p7/1pp2b2/5P1p/2b2qP1/2p5/PPn5/R2K3R b - - 7 36","sol":["Qd2#"],"hint":"Look for a check where the king has nowhere to go.","why":"The finishing move Qd2# gives check and every escape square is covered.","diff":1,"n":1},{"id":"g84","title":"Mate in 1 #28","kind":"mate","fen":"2b1k1nr/8/r1Pbp1pp/3P4/pPq2B1P/4Pb1N/3K1N2/8 b - - 2 40","sol":["Bxb4#"],"hint":"Look for a check where the king has nowhere to go.","why":"The finishing move Bxb4# gives check and every escape square is covered.","diff":1,"n":1},{"id":"g85","title":"Mate in 1 #29","kind":"mate","fen":"n7/4Bk1p/b3p2n/1pPp4/1p5q/P3bP2/5NB1/3RK3 b - - 1 39","sol":["Qxf2#"],"hint":"Look for a check where the king has nowhere to go.","why":"The finishing move Qxf2# gives check and every escape square is covered.","diff":1,"n":1},{"id":"g86","title":"Mate in 1 #30","kind":"mate","fen":"2b5/r2pppQ1/1p1k4/p1p5/P7/3PR1P1/3K2BP/1N5R w - - 1 28","sol":["Qe5#"],"hint":"Look for a check where the king has nowhere to go.","why":"The finishing move Qe5# gives check and every escape square is covered.","diff":1,"n":1},{"id":"g87","title":"Mate in 1 #31","kind":"mate","fen":"6k1/1p2q1r1/r7/2bp1p1P/b3nP2/3nP2N/KP5P/2B2BRR b - - 4 39","sol":["Bc2#"],"hint":"Look for a check where the king has nowhere to go.","why":"The finishing move Bc2# gives check and every escape square is covered.","diff":1,"n":1},{"id":"g88","title":"Mate in 1 #32","kind":"mate","fen":"2bk4/6rp/p3p1n1/P1b1P1NQ/2p1K3/2P3P1/Pr3PBP/4R2R b - - 5 26","sol":["Bb7#"],"hint":"Look for a check where the king has nowhere to go.","why":"The finishing move Bb7# gives check and every escape square is covered.","diff":1,"n":1},{"id":"g89","title":"Mate in 1 #33","kind":"mate","fen":"2q3kr/rp6/2pp4/3pb1K1/2P5/1P1PPB1b/5P1P/1NB5 b - - 0 27","sol":["Qf5#"],"hint":"Look for a check where the king has nowhere to go.","why":"The finishing move Qf5# gives check and every escape square is covered.","diff":1,"n":1},{"id":"g90","title":"Mate in 1 #34","kind":"mate","fen":"2q4r/1p4k1/2pp1b2/3p4/2P2K2/rP1PP2b/5PBP/1NB5 b - - 8 31","sol":["Qg4#"],"hint":"Look for a check where the king has nowhere to go.","why":"The finishing move Qg4# gives check and every escape square is covered.","diff":1,"n":1},{"id":"g91","title":"Mate in 1 #35","kind":"mate","fen":"rnbqkbn1/p1ppp1pr/1p5p/8/3P1B2/3Q2PP/PPP1PP2/RN2KBNR w KQq - 0 6","sol":["Qg6#"],"hint":"Look for a check where the king has nowhere to go.","why":"The finishing move Qg6# gives check and every escape square is covered.","diff":1,"n":1},{"id":"g92","title":"Mate in 1 #36","kind":"mate","fen":"r1kr4/7p/pp4p1/P3q3/4N2n/3PK1p1/2b1N3/2R5 b - - 1 37","sol":["Rxd3#"],"hint":"Look for a check where the king has nowhere to go.","why":"The finishing move Rxd3# gives check and every escape square is covered.","diff":1,"n":1},{"id":"g93","title":"Mate in 1 #37","kind":"mate","fen":"1rkb2B1/2q5/2Qp4/3Pp2P/p4pp1/PP6/1B2PP1P/1NKR2NR w - - 1 39","sol":["Be6#"],"hint":"Look for a check where the king has nowhere to go.","why":"The finishing move Be6# gives check and every escape square is covered.","diff":1,"n":1},{"id":"g94","title":"Mate in 1 #38","kind":"mate","fen":"r2k1q2/1p2b2p/p1n1K1p1/P7/2p3nP/2NB1N2/1PP2PP1/R1B4R b - - 0 25","sol":["Qg8#"],"hint":"Look for a check where the king has nowhere to go.","why":"The finishing move Qg8# gives check and every escape square is covered.","diff":1,"n":1},{"id":"g95","title":"Mate in 1 #39","kind":"mate","fen":"r2k1q2/1p2b2p/p3K1B1/P7/1np3nP/2N2N2/1PP2PP1/R1B4R b - - 0 26","sol":["Qf6#"],"hint":"Look for a check where the king has nowhere to go.","why":"The finishing move Qf6# gives check and every escape square is covered.","diff":1,"n":1},{"id":"g96","title":"Mate in 1 #40","kind":"mate","fen":"1k4n1/3Q1r2/2B1pp2/P6P/4p1p1/8/P4PRP/2R2K2 w - - 2 36","sol":["Rb1#"],"hint":"Look for a check where the king has nowhere to go.","why":"The finishing move Rb1# gives check and every escape square is covered.","diff":1,"n":1},{"id":"g97","title":"Mate in 1 #41","kind":"mate","fen":"6nr/5ppp/2Qb1k2/3pp3/1P2PN1P/1P1P1P2/1q1NK1P1/r1R5 w - - 7 26","sol":["Qxd6#"],"hint":"Look for a check where the king has nowhere to go.","why":"The finishing move Qxd6# gives check and every escape square is covered.","diff":1,"n":1},{"id":"g98","title":"Mate in 1 #42","kind":"mate","fen":"6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1","sol":["Rd8#"],"hint":"Look for a check where the king has nowhere to go.","why":"The finishing move Rd8# gives check and every escape square is covered.","diff":1,"n":1},{"id":"g99","title":"Mate in 1 #43","kind":"mate","fen":"r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4","sol":["Qxf7#"],"hint":"Look for a check where the king has nowhere to go.","why":"The finishing move Qxf7# gives check and every escape square is covered.","diff":1,"n":1},{"id":"g100","title":"Mate in 1 #44","kind":"mate","fen":"rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq - 0 2","sol":["Qh4#"],"hint":"Look for a check where the king has nowhere to go.","why":"The finishing move Qh4# gives check and every escape square is covered.","diff":1,"n":1},{"id":"g101","title":"Mate in 1 #45","kind":"mate","fen":"6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1","sol":["Nf7#"],"hint":"Look for a check where the king has nowhere to go.","why":"The finishing move Nf7# gives check and every escape square is covered.","diff":1,"n":1},{"id":"g102","title":"Mate in 1 #46","kind":"mate","fen":"7k/R7/5N2/8/8/8/8/6K1 w - - 0 1","sol":["Rh7#"],"hint":"Look for a check where the king has nowhere to go.","why":"The finishing move Rh7# gives check and every escape square is covered.","diff":1,"n":1},{"id":"g103","title":"Mate in 2 #19","kind":"mate","fen":"1QQ2b2/4k3/3p4/3n1pp1/1P2p2r/4p2P/rP2P1PR/1N2KB2 w - - 2 27","sol":["Qxf8+","Kd7","Qbc8#"],"hint":"Start with a check or a forcing move. Count the squares the king can still use.","why":"The finishing move Qbc8# gives check and every escape square is covered.","diff":2,"n":2},{"id":"g104","title":"Mate in 2 #20","kind":"mate","fen":"1Q3Q2/3k4/3p4/3n1pp1/1P2p2r/4p2P/rP1NP1PR/4KB2 b - - 2 28","sol":["Ra1+","Nb1","Rxb1#"],"hint":"Start with a check or a forcing move. Count the squares the king can still use.","why":"The finishing move Rxb1# gives check and every escape square is covered.","diff":2,"n":2},{"id":"g105","title":"Mate in 2 #21","kind":"mate","fen":"5k2/r1p2p2/4p1B1/2bp3p/7N/N1P5/n4P1q/R1B1K3 b - - 1 40","sol":["Qxf2+","Kd1","Nxc3#"],"hint":"Start with a check or a forcing move. Count the squares the king can still use.","why":"The finishing move Nxc3# gives check and every escape square is covered.","diff":2,"n":2},{"id":"g106","title":"Mate in 2 #22","kind":"mate","fen":"rn6/2Rp1kp1/b2b4/5r2/p1P5/4P3/4K3/1q3B1Q b - - 3 34","sol":["Qc2+","Ke1","Bb4#"],"hint":"Start with a check or a forcing move. Count the squares the king can still use.","why":"The finishing move Bb4# gives check and every escape square is covered.","diff":2,"n":2},{"id":"g107","title":"Mate in 2 #23","kind":"mate","fen":"2r1k2r/p1q5/1pp2b2/3b1P1p/6P1/2p5/PPn2K2/R6R b - - 3 34","sol":["Qf4+","Ke2","Qf3#"],"hint":"Start with a check or a forcing move. Count the squares the king can still use.","why":"The finishing move Qf3# gives check and every escape square is covered.","diff":2,"n":2},{"id":"g108","title":"Mate in 2 #24","kind":"mate","fen":"2b1k1nr/8/r1Pbp1pp/3P4/pPq2B1P/4P2N/5N2/3K3b b - - 0 39","sol":["Bf3+","Kd2","Bxb4#"],"hint":"Start with a check or a forcing move. Count the squares the king can still use.","why":"The finishing move Bxb4# gives check and every escape square is covered.","diff":2,"n":2},{"id":"g109","title":"Mate in 2 #25","kind":"mate","fen":"1r2kbr1/1Pp1pp2/2q4p/1P6/2N1B2p/2P3Nn/Q4P2/1RB2R1K w - - 5 28","sol":["Bxc6+","Kd8","Qd2#"],"hint":"Start with a check or a forcing move. Count the squares the king can still use.","why":"The finishing move Qd2# gives check and every escape square is covered.","diff":2,"n":2},{"id":"g110","title":"Mate in 2 #26","kind":"mate","fen":"6k1/1p2q1r1/r7/2bp1p1P/bn2nP2/K3P2N/1P5P/2B2BRR b - - 2 38","sol":["Nd3+","Ka2","Bc2#"],"hint":"Start with a check or a forcing move. Count the squares the king can still use.","why":"The finishing move Bc2# gives check and every escape square is covered.","diff":2,"n":2},{"id":"g111","title":"Mate in 2 #27","kind":"mate","fen":"2q3kr/rp6/2pp3p/3pb1R1/2P4K/1P1PPB1b/5P1P/1NB5 b - - 0 26","sol":["hxg5+","Kxg5","Qf5#"],"hint":"Start with a check or a forcing move. Count the squares the king can still use.","why":"The finishing move Qf5# gives check and every escape square is covered.","diff":2,"n":2},{"id":"g112","title":"Mate in 2 #28","kind":"mate","fen":"1bQ3nr/4kppp/8/3pp3/1P2PN1P/1P1P1P2/1q1NK1P1/r1R5 w - - 3 24","sol":["Nxd5+","Kd6","Qc6#"],"hint":"Start with a check or a forcing move. Count the squares the king can still use.","why":"The finishing move Qc6# gives check and every escape square is covered.","diff":2,"n":2},{"id":"g113","title":"Mate in 2 #29","kind":"mate","fen":"1b4nr/1Q3ppp/5k2/3pp3/1P2PN1P/1P1P1P2/1q1NK1P1/r1R5 w - - 5 25","sol":["Rc6+","Bd6","Rxd6#"],"hint":"Start with a check or a forcing move. Count the squares the king can still use.","why":"The finishing move Rxd6# gives check and every escape square is covered.","diff":2,"n":2},{"id":"g114","title":"Mate in 2 #30","kind":"mate","fen":"7k/8/8/8/8/8/1R6/R5K1 w - - 0 1","sol":["Ra7","Kg8","Rb8#"],"hint":"Start with a check or a forcing move. Count the squares the king can still use.","why":"The finishing move Rb8# gives check and every escape square is covered.","diff":2,"n":2},{"id":"g115","title":"Find the fork #12","kind":"win","fen":"1r1qk3/pb1p1p2/2p1pnpr/1p4bp/P1P1P2P/3P4/RBB5/1N1QK1NR w K - 0 18","sol":["hxg5","Rh7","Bxf6"],"hint":"One move can attack two pieces at once. Look at squares your knight, pawn or queen can reach with a threat.","why":"The line hxg5, Rh7, Bxf6 wins about 4 points of material. hxg5 wins their bishop for free, because nothing was protecting it and attacks their knight and rook at the same time (this is called a fork, and they can only save one).","diff":3},{"id":"g116","title":"Win material #18","kind":"win","fen":"2k2r2/pnp3p1/4p2p/1Pp1N3/1P1P2bP/4P1PR/8/5RK1 b - - 0 39","sol":["Rxf1+","Kxf1","Bxh3+"],"hint":"Look at checks, captures and threats first. One of them wins material by force.","why":"The line Rxf1+, Kxf1, Bxh3+ wins about 2 points of material. Rxf1 leaves your rook open to being taken right back and puts their king in check, so they must deal with it right away.","diff":3},{"id":"g117","title":"Free material #11","kind":"win","fen":"1nqk3r/r1p1pNb1/1pP1b1pp/3p3n/p7/1P1PPPQ1/P1K1N1PP/1RB2B1R b - - 0 18","sol":["Bxf7","Qh4","axb3+"],"hint":"Check which enemy pieces are not protected, or are attacked more than they are defended.","why":"The line Bxf7, Qh4, axb3+ wins about 2 points of material. Bxf7 wins their knight for free, because nothing was protecting it and now threatens to take their pawn on c6.","diff":3},{"id":"g118","title":"Find the fork #13","kind":"win","fen":"r3kbnr/1pp1p1p1/p6p/3q1p2/1P1P1P2/P3pN1P/bP2P1P1/RN1QKB1R w KQkq - 0 13","sol":["Nc3","Qd6","Rxa2"],"hint":"One move can attack two pieces at once. Look at squares your knight, pawn or queen can reach with a threat.","why":"The line Nc3, Qd6, Rxa2 wins about 2 points of material. Nc3 attacks their queen and bishop at the same time (this is called a fork, and they can only save one) and brings your knight out into the game, toward the middle where it is strong.","diff":4},{"id":"g119","title":"Find the fork #14","kind":"win","fen":"r1b3nr/ppqp2pp/4p1k1/5p2/2pPB1P1/b1P1B1N1/PP3P1P/1RQ1K2R w K - 0 17","sol":["gxf5+","Kf7","bxa3"],"hint":"One move can attack two pieces at once. Look at squares your knight, pawn or queen can reach with a threat.","why":"The line gxf5+, Kf7, bxa3 wins about 3 points of material. gxf5 wins their pawn for free, because nothing was protecting it and attacks their king and pawn at the same time (this is called a fork, and they can only save one).","diff":4},{"id":"g120","title":"Win material #19","kind":"win","fen":"r1bqk2r/ppp2p2/n2p3N/4p3/1RP3p1/N2P2Pp/P3PPBP/2BQ1RK1 b kq - 0 14","sol":["hxg2","Rb3","gxf1=Q+"],"hint":"Look at checks, captures and threats first. One of them wins material by force.","why":"The line hxg2, Rb3, gxf1=Q+ wins about 3 points of material. hxg2 wins their bishop, which is worth more than what you used to take it and protects your pawn on b7.","diff":4},{"id":"g121","title":"Win material #20","kind":"win","fen":"1r1kb3/1p3R2/3p3p/2p1p3/P5P1/1QP5/P2P4/nNB3K1 b - - 5 38","sol":["Nxb3","Rf1","Nxc1"],"hint":"Look at checks, captures and threats first. One of them wins material by force.","why":"The line Nxb3, Rf1, Nxc1 wins about 2 points of material. Nxb3 wins their queen, which is worth more than what you used to take it and now threatens to take their pawn on a4.","diff":4},{"id":"g122","title":"Free material #12","kind":"win","fen":"1r1qkb1r/1bppp1p1/ppn4p/3Q1p2/3P1Pn1/4PNP1/PPPNK2P/R1B2B1R w k - 0 12","sol":["Qxf5"],"hint":"Check which enemy pieces are not protected, or are attacked more than they are defended.","why":"The line Qxf5 wins about 3 points of material. Qxf5 wins their pawn for free, because nothing was protecting it and now threatens to take their knight on g4.","diff":4},{"id":"g123","title":"Free material #13","kind":"win","fen":"rnbqk1nr/ppp3pp/3pp2P/5p2/5P2/b1P5/PP1PP1P1/RNBQKBNR w KQkq - 0 6","sol":["hxg7","Qf6","gxh8=Q"],"hint":"Check which enemy pieces are not protected, or are attacked more than they are defended.","why":"The line hxg7, Qf6, gxh8=Q wins about 6 points of material. hxg7 wins their pawn for free, because nothing was protecting it and now threatens to take their rook on h8.","diff":4},{"id":"g124","title":"Free material #14","kind":"win","fen":"3k2n1/pr6/2Pb4/Pp3N1r/1P1q2b1/2pP1QPP/2P4R/R4K2 w - - 0 39","sol":["hxg4","Rxf5","gxf5"],"hint":"Check which enemy pieces are not protected, or are attacked more than they are defended.","why":"The line hxg4, Rxf5, gxf5 wins about 2 points of material. hxg4 wins their bishop for free, because nothing was protecting it and now threatens to take their rook on h5.","diff":4},{"id":"g125","title":"Find the fork #15","kind":"win","fen":"rnbqkb1r/1ppppppp/p7/8/2PP2n1/P6P/1P1KPPP1/RNBQ1BNR b kq - 2 6","sol":["Nxf2","Qc2","Nxh1"],"hint":"One move can attack two pieces at once. Look at squares your knight, pawn or queen can reach with a threat.","why":"The line Nxf2, Qc2, Nxh1 wins about 4 points of material. Nxf2 wins their pawn for free, because nothing was protecting it and attacks their queen and rook at the same time (this is called a fork, and they can only save one).","diff":4},{"id":"g126","title":"Win material #21","kind":"win","fen":"1nq1k2r/r3p1b1/1pPpb1Qp/3p3n/p7/1P1PPP2/P1K1N1PP/1RB2B1R b - - 0 20","sol":["Bf7","Qg4","Qxc6+"],"hint":"Look at checks, captures and threats first. One of them wins material by force.","why":"The line Bf7, Qg4, Qxc6+ wins about 2 points of material. Bf7 now threatens to take their pawn on c6 and protects your knight on h5.","diff":4},{"id":"g127","title":"Free material #15","kind":"win","fen":"1rb1kb1r/p1n1qppn/1pp5/P2p3P/1P2NP1P/N2B4/1RPP4/2BQK1R1 b - h3 0 19","sol":["dxe4","Bc4","Qxh4+"],"hint":"Check which enemy pieces are not protected, or are attacked more than they are defended.","why":"The line dxe4, Bc4, Qxh4+ wins about 3 points of material. dxe4 wins their knight for free, because nothing was protecting it and now threatens to take their bishop on d3.","diff":4},{"id":"g128","title":"Win material #22","kind":"win","fen":"2bqr1nr/1p1pkp2/N6p/5Pp1/2P3QP/6B1/P2NP1P1/b3KBR1 w - - 0 22","sol":["Bc7"],"hint":"Look at checks, captures and threats first. One of them wins material by force.","why":"The line Bc7 wins about 2 points of material. Bc7 now threatens to take their queen on d8.","diff":4},{"id":"g129","title":"Free material #16","kind":"win","fen":"1r5r/nPk2N1p/2p1p2n/2P1Pp2/4b3/P1K3bP/7R/3Q1BN1 b - - 6 31","sol":["Nxf7","Qh5","Nxe5"],"hint":"Check which enemy pieces are not protected, or are attacked more than they are defended.","why":"The line Nxf7, Qh5, Nxe5 wins about 4 points of material. Nxf7 wins their knight for free, because nothing was protecting it and now threatens to take their pawn on e5.","diff":4},{"id":"g130","title":"Find the fork #16","kind":"win","fen":"r1b1kb1r/ppqpn1p1/4pp1n/7P/1pP2P2/P3P2B/1Q1P3P/RNB1K1NR b KQkq - 2 10","sol":["Qc6","Ke2","bxa3"],"hint":"One move can attack two pieces at once. Look at squares your knight, pawn or queen can reach with a threat.","why":"The line Qc6, Ke2, bxa3 wins about 4 points of material. Qc6 attacks their pawn and rook at the same time (this is called a fork, and they can only save one).","diff":5},{"id":"g131","title":"Free material #17","kind":"win","fen":"r1b3nr/ppqp2pp/4ppk1/8/2pPn1P1/b1P1B1N1/PP3PBP/1RQ1K2R w K - 0 16","sol":["Bxe4+","Kf7","bxa3"],"hint":"Check which enemy pieces are not protected, or are attacked more than they are defended.","why":"The line Bxe4+, Kf7, bxa3 wins about 2 points of material. Bxe4 wins their knight for free, because nothing was protecting it and puts their king in check, so they must deal with it right away.","diff":5},{"id":"g132","title":"Win material #23","kind":"win","fen":"r3k1nr/p1pn2b1/1p4pp/4Pp2/P2P3q/1pK4P/1B2P2P/RN1Q1B1R b kq - 1 14","sol":["Qe4","e6","Bxd4+"],"hint":"Look at checks, captures and threats first. One of them wins material by force.","why":"The line Qe4, e6, Bxd4+ wins about 3 points of material. Qe4 now threatens to take their rook on h1.","diff":5},{"id":"g133","title":"Free material #18","kind":"win","fen":"rn2kbr1/p3ppp1/1pP5/1N5p/8/NPK1B3/P1P2Pq1/R2b1B2 w q - 0 18","sol":["Bxg2","Na6","Rxd1"],"hint":"Check which enemy pieces are not protected, or are attacked more than they are defended.","why":"The line Bxg2, Na6, Rxd1 wins about 4 points of material. Bxg2 wins their queen for free, because nothing was protecting it and protects your pawn on c6.","diff":5},{"id":"g134","title":"Free material #19","kind":"win","fen":"rn2k1nq/1p6/p1ppb2P/1P4N1/P1P2p1b/8/3PPP1P/RN1QK2R w KQq - 0 16","sol":["Nxe6"],"hint":"Check which enemy pieces are not protected, or are attacked more than they are defended.","why":"The line Nxe6 wins about 3 points of material. Nxe6 wins their bishop for free, because nothing was protecting it and now threatens to take their pawn on f4.","diff":5},{"id":"g135","title":"Find the fork #17","kind":"win","fen":"r3kbnr/4ppp1/1pp1Nq2/p2n3p/8/2NP1P2/PPP1P1PP/2RQKBR1 w kq - 0 13","sol":["Nxd5"],"hint":"One move can attack two pieces at once. Look at squares your knight, pawn or queen can reach with a threat.","why":"The line Nxd5 wins about 3 points of material. Nxd5 leaves your knight open to being taken right back and attacks their pawn and queen at the same time (this is called a fork, and they can only save one).","diff":5},{"id":"g136","title":"Win material #24","kind":"win","fen":"r1b2b1r/1pp1k1pp/p1np1p1n/P7/BPq1p3/2N1P3/R1PP1PPP/2BQK1NR w - - 6 13","sol":["Bb3","Bg4","Bxc4"],"hint":"Look at checks, captures and threats first. One of them wins material by force.","why":"The line Bb3, Bg4, Bxc4 wins about 4 points of material. Bb3 now threatens to take their queen on c4.","diff":5},{"id":"g137","title":"Win material #25","kind":"win","fen":"r4b1r/1p2k1pp/p4p1n/P1ppn3/BPq3b1/1R2PN2/2PPN1PP/2BQK2R w - - 0 18","sol":["d3","Qxb4+","Rxb4"],"hint":"Look at checks, captures and threats first. One of them wins material by force.","why":"The line d3, Qxb4+, Rxb4 wins about 3 points of material. d3 now threatens to take their queen on c4.","diff":5},{"id":"g138","title":"Free material #20","kind":"win","fen":"1k2qbr1/1pp1p3/2n1P1pp/2N5/3P1P2/2R5/pB2P3/RQ2Kn2 w - - 0 31","sol":["Qxa2","Na5","Qxa5"],"hint":"Check which enemy pieces are not protected, or are attacked more than they are defended.","why":"The line Qxa2, Na5, Qxa5 wins about 12 points of material. Qxa2 wins their pawn for free, because nothing was protecting it.","diff":5},{"id":"g139","title":"Free material #21","kind":"win","fen":"r5r1/4k2p/1NPb2p1/p2Pp1n1/1p3P2/1P3P2/P3B2R/1bK3N1 w - - 1 40","sol":["fxg5","Rab8","Rxh7+"],"hint":"Check which enemy pieces are not protected, or are attacked more than they are defended.","why":"The line fxg5, Rab8, Rxh7+ wins about 3 points of material. fxg5 wins their knight for free, because nothing was protecting it and now threatens to take their pawn on h7.","diff":5},{"id":"g140","title":"Win material #26","kind":"win","fen":"1n2kb2/1pp1ppr1/8/R3Np1p/2bP3P/4P1P1/3N4/1KB2B1n w - - 0 29","sol":["Ra8","e6","Rxb8+"],"hint":"Look at checks, captures and threats first. One of them wins material by force.","why":"The line Ra8, e6, Rxb8+ wins about 4 points of material. Ra8 now threatens to take their knight on b8.","diff":5},{"id":"g141","title":"Free material #22","kind":"win","fen":"5b1r/p2kpN1p/n6n/1p2p3/PP5P/1pP5/R2P1P2/1NB1K2R b K - 0 18","sol":["bxa2"],"hint":"Check which enemy pieces are not protected, or are attacked more than they are defended.","why":"The line bxa2 wins about 8 points of material. bxa2 wins their rook for free, because nothing was protecting it and now threatens to take their pawn on a4.","diff":5},{"id":"g142","title":"Free material #23","kind":"win","fen":"r1b3kr/5p2/2p2P2/3P3p/B3p2p/b6P/1PRNK1P1/7R w - - 1 31","sol":["Bxc6","Rb8","bxa3"],"hint":"Check which enemy pieces are not protected, or are attacked more than they are defended.","why":"The line Bxc6, Rb8, bxa3 wins about 3 points of material. Bxc6 wins their pawn for free, because nothing was protecting it and now threatens to take their rook on a8.","diff":5},{"id":"g143","title":"Find the fork #18","kind":"win","fen":"2bq2nr/1ppkbppp/r1n1p3/p2p2N1/5P2/P1NP3P/1PPQP1P1/R1B1KBR1 w Q - 3 10","sol":["Nxf7","Qe8","Nxh8"],"hint":"One move can attack two pieces at once. Look at squares your knight, pawn or queen can reach with a threat.","why":"The line Nxf7, Qe8, Nxh8 wins about 2 points of material. Nxf7 wins their pawn for free, because nothing was protecting it and attacks their queen and rook at the same time (this is called a fork, and they can only save one).","diff":5},{"id":"g144","title":"Find the fork #19","kind":"win","fen":"rnb1kbnr/1pp1p3/3q1p1p/p2p2p1/4PP2/N1QP4/PPP3PP/R1B1KBNR w KQkq g6 0 7","sol":["Nb5","Qc6","Nxc7+"],"hint":"One move can attack two pieces at once. Look at squares your knight, pawn or queen can reach with a threat.","why":"The line Nb5, Qc6, Nxc7+ wins about 5 points of material. Nb5 attacks their pawn and queen at the same time (this is called a fork, and they can only save one).","diff":5},{"id":"g145","title":"Find the fork #20","kind":"win","fen":"1rb1r3/2p1kqpp/pp1pp3/4Pn2/PQPR1p1P/2NK1P2/2P3PR/5BN1 b - - 2 31","sol":["c5","exd6+","Nxd6"],"hint":"One move can attack two pieces at once. Look at squares your knight, pawn or queen can reach with a threat.","why":"The line c5, exd6+, Nxd6 wins about 2 points of material. c5 attacks their queen and rook at the same time (this is called a fork, and they can only save one).","diff":5},{"id":"g146","title":"Win material #27","kind":"win","fen":"r4k1r/1pq2nb1/p1p1b2p/4npPQ/P6P/1P1P2N1/2PNK1P1/1RB2B1R b - - 1 22","sol":["hxg5","hxg5","Rxh5"],"hint":"Look at checks, captures and threats first. One of them wins material by force.","why":"The line hxg5, hxg5, Rxh5 wins about 3 points of material. hxg5 leaves your pawn open to being taken right back and now threatens to take their queen on h5.","diff":5},{"id":"g147","title":"Win material #28","kind":"win","fen":"rnbq1b1r/pp1k1ppp/5n2/2p1p1P1/N2p1P2/7P/PPPPP1B1/R1BQ1KNR b - - 3 9","sol":["Nh5","Qe1","exf4"],"hint":"Look at checks, captures and threats first. One of them wins material by force.","why":"The line Nh5, Qe1, exf4 wins about 2 points of material. Nh5 moves your knight out of danger.","diff":5},{"id":"g148","title":"Find the fork #21","kind":"win","fen":"1nbq1bnr/1pppkp1p/8/5Pp1/1p1p3P/1N2rN2/P1P1PBP1/R2QKB1R w KQ g6 0 13","sol":["Qxd4","Bg7","Qxg7"],"hint":"One move can attack two pieces at once. Look at squares your knight, pawn or queen can reach with a threat.","why":"The line Qxd4, Bg7, Qxg7 wins about 4 points of material. Qxd4 wins their pawn for free, because nothing was protecting it and attacks their rook and pawn at the same time (this is called a fork, and they can only save one).","diff":5},{"id":"g149","title":"Win material #29","kind":"win","fen":"q3k3/2pr3p/2rb3B/5N2/P3P1PP/1K6/4QP2/5R2 b - - 0 34","sol":["Rb6+","Kc2","Qxa4+"],"hint":"Look at checks, captures and threats first. One of them wins material by force.","why":"The line Rb6+, Kc2, Qxa4+ wins about 5 points of material. Rb6 puts their king in check, so they must deal with it right away and now threatens to take their pawn on e4.","diff":5},{"id":"g150","title":"Find the fork #22","kind":"win","fen":"r1bqkbr1/1ppppppp/p1n5/3nP1N1/8/3P4/PPPNQPPP/R1B1KB1R w KQq - 3 8","sol":["Qf3","Nxe5","Qxd5"],"hint":"One move can attack two pieces at once. Look at squares your knight, pawn or queen can reach with a threat.","why":"The line Qf3, Nxe5, Qxd5 wins about 2 points of material. Qf3 attacks their pawn and knight at the same time (this is called a fork, and they can only save one).","diff":5},{"id":"g151","title":"Mate in 1 #47","kind":"mate","fen":"1nbq1b1r/3pk3/2p2nQ1/rpP5/p1B4P/8/PP1P2P1/1RBNK1R1 w - - 0 23","sol":["Qf7#"],"hint":"Look for a check where the king has nowhere to go.","why":"The finishing move Qf7# gives check and every escape square is covered.","diff":1,"n":1},{"id":"g152","title":"Mate in 1 #48","kind":"mate","fen":"r2k3r/7n/bp2p2p/5P2/2pnB1Pb/P1NP1P2/1B1K4/6q1 b - - 1 35","sol":["Qe1#"],"hint":"Look for a check where the king has nowhere to go.","why":"The finishing move Qe1# gives check and every escape square is covered.","diff":1,"n":1},{"id":"g153","title":"Mate in 1 #49","kind":"mate","fen":"r1bk2nr/pp1npp1p/2p1q2b/P2p2p1/1P2P1P1/5N2/N2PKP1P/R1BQ1B1R b - - 0 12","sol":["Qxe4#"],"hint":"Look for a check where the king has nowhere to go.","why":"The finishing move Qxe4# gives check and every escape square is covered.","diff":1,"n":1},{"id":"g154","title":"Mate in 1 #50","kind":"mate","fen":"rn3r2/p2p1k2/1q6/p1pP2R1/5NPP/2K2P2/1PP2n2/R1B2b2 b - - 5 36","sol":["Qb4#"],"hint":"Look for a check where the king has nowhere to go.","why":"The finishing move Qb4# gives check and every escape square is covered.","diff":1,"n":1},{"id":"g155","title":"Mate in 1 #51","kind":"mate","fen":"r1b2b1r/5Bp1/1npp3p/ppP1pp2/3PP1k1/P5q1/1P3P2/RNBK2NR w - - 0 21","sol":["Bh5#"],"hint":"Look for a check where the king has nowhere to go.","why":"The finishing move Bh5# gives check and every escape square is covered.","diff":1,"n":1},{"id":"g156","title":"Mate in 1 #52","kind":"mate","fen":"rnbqkbnr/p2pp3/1p3pp1/1Bp4Q/4P3/P1N5/1PPP1PPP/R1B1K1NR w KQkq - 0 6","sol":["Qxg6#"],"hint":"Look for a check where the king has nowhere to go.","why":"The finishing move Qxg6# gives check and every escape square is covered.","diff":1,"n":1},{"id":"g157","title":"Mate in 1 #53","kind":"mate","fen":"5b2/4kpr1/p2p1npP/nq1P2N1/b2KPP2/Pp2R3/R2B3P/2r5 b - - 2 36","sol":["Qc4#"],"hint":"Look for a check where the king has nowhere to go.","why":"The finishing move Qc4# gives check and every escape square is covered.","diff":1,"n":1},{"id":"g158","title":"Mate in 1 #54","kind":"mate","fen":"5b2/4kpr1/pq1p1npP/n2P2N1/b3PP2/Pp1KR3/R2B3P/2r5 b - - 4 37","sol":["Bb5#"],"hint":"Look for a check where the king has nowhere to go.","why":"The finishing move Bb5# gives check and every escape square is covered.","diff":1,"n":1},{"id":"g159","title":"Mate in 1 #55","kind":"mate","fen":"1nb4r/4k3/1p4pp/2p4n/2P3pP/3P4/r3PqBK/3R3R b - - 12 38","sol":["g3#"],"hint":"Look for a check where the king has nowhere to go.","why":"The finishing move g3# gives check and every escape square is covered.","diff":1,"n":1},{"id":"g160","title":"Mate in 1 #56","kind":"mate","fen":"1rq1k3/4Pr2/1p1B1p1b/1b1p4/p7/R5RP/3N1p2/1BnK4 b - - 1 39","sol":["Be2#"],"hint":"Look for a check where the king has nowhere to go.","why":"The finishing move Be2# gives check and every escape square is covered.","diff":1,"n":1},{"id":"g161","title":"Mate in 1 #57","kind":"mate","fen":"rnb1k2r/4p2p/pB1pP1pn/5p2/2Q5/P6P/1PP1K1PR/RN3BN1 w - - 1 20","sol":["Qxc8#"],"hint":"Look for a check where the king has nowhere to go.","why":"The finishing move Qxc8# gives check and every escape square is covered.","diff":1,"n":1},{"id":"g162","title":"Mate in 1 #58","kind":"mate","fen":"1n1qbbn1/r3p3/1pp1Bpr1/p7/2P2k1p/2QPpP2/PP2K2P/R5NR w - - 0 27","sol":["Nh3#"],"hint":"Look for a check where the king has nowhere to go.","why":"The finishing move Nh3# gives check and every escape square is covered.","diff":1,"n":1},{"id":"g163","title":"Mate in 1 #59","kind":"mate","fen":"2b1k2r/r1p1p3/p5pb/2N2p1p/2pn3P/P4PPR/RP2PKB1/2q3N1 b k - 1 24","sol":["Be3#"],"hint":"Look for a check where the king has nowhere to go.","why":"The finishing move Be3# gives check and every escape square is covered.","diff":1,"n":1},{"id":"g164","title":"Mate in 2 #31","kind":"mate","fen":"1nbqkbnr/3p4/2p2p2/rpP2QP1/p1B4P/8/PP1P2P1/1RBNK1R1 w - - 5 21","sol":["Qg6+","Ke7","Qf7#"],"hint":"Start with a check or a forcing move. Count the squares the king can still use.","why":"The finishing move Qf7# gives check and every escape square is covered.","diff":2,"n":2},{"id":"g165","title":"Mate in 2 #32","kind":"mate","fen":"r2k3r/7n/bpn1p2p/5P2/2pPB1Pb/P1N2P2/1B1PK1pq/6R1 b - - 3 30","sol":["Qxg1","f6","Nxd4#"],"hint":"Start with a check or a forcing move. Count the squares the king can still use.","why":"The finishing move Nxd4# gives check and every escape square is covered.","diff":2,"n":2},{"id":"g166","title":"Mate in 2 #33","kind":"mate","fen":"r2k3r/7n/bp2p2p/5P2/2pnB1Pb/P1NP1P2/1B6/3K2Rq b - - 2 34","sol":["Qxg1+","Kd2","Qe1#"],"hint":"Start with a check or a forcing move. Count the squares the king can still use.","why":"The finishing move Qe1# gives check and every escape square is covered.","diff":2,"n":2},{"id":"g167","title":"Mate in 2 #34","kind":"mate","fen":"r1b1kr2/1p5p/4p1p1/B3P3/2p1P1B1/P3b3/q6P/3K3R b - - 0 37","sol":["Rxa5","Bf5","Qd2#"],"hint":"Start with a check or a forcing move. Count the squares the king can still use.","why":"The finishing move Qd2# gives check and every escape square is covered.","diff":2,"n":2},{"id":"g168","title":"Mate in 2 #35","kind":"mate","fen":"5r2/pp5p/2pp1kp1/4p3/2q1P1P1/P3bP1P/1nBn3K/R1Q4R b - - 3 38","sol":["Qe2+","Kg3","Qf2#"],"hint":"Start with a check or a forcing move. Count the squares the king can still use.","why":"The finishing move Qf2# gives check and every escape square is covered.","diff":2,"n":2},{"id":"g169","title":"Mate in 2 #36","kind":"mate","fen":"4qb2/4kpr1/p2p1npP/n2P2N1/b3PP2/Pp1KR3/R2B3P/2r5 b - - 0 35","sol":["Qb5+","Kd4","Qc4#"],"hint":"Start with a check or a forcing move. Count the squares the king can still use.","why":"The finishing move Qc4# gives check and every escape square is covered.","diff":2,"n":2},{"id":"g170","title":"Mate in 2 #37","kind":"mate","fen":"rnb2bnr/4p1p1/pp2kpQ1/1Np2q1P/5P1P/2p4B/PP2P3/1RB1K1NR w K - 2 16","sol":["Qxf5+","Kf7","Qg6#"],"hint":"Start with a check or a forcing move. Count the squares the king can still use.","why":"The finishing move Qg6# gives check and every escape square is covered.","diff":2,"n":2},{"id":"g171","title":"Mate in 2 #38","kind":"mate","fen":"1nb1k1r1/2rp3p/p7/bp2NP2/5P1P/2NP4/4q3/2K4R b - - 3 37","sol":["Rg2","Nxd7","Qc2#"],"hint":"Start with a check or a forcing move. Count the squares the king can still use.","why":"The finishing move Qc2# gives check and every escape square is covered.","diff":2,"n":2},{"id":"g172","title":"Mate in 2 #39","kind":"mate","fen":"1nb1k1r1/3p3p/p7/b1r2P2/2p2P1P/3P4/4q3/2K4R b - - 1 40","sol":["Rg2","f6","Qc2#"],"hint":"Start with a check or a forcing move. Count the squares the king can still use.","why":"The finishing move Qc2# gives check and every escape square is covered.","diff":2,"n":2},{"id":"g173","title":"Mate in 2 #40","kind":"mate","fen":"rnb4r/3kp2p/pB1p2pn/4Pp2/2Q5/P6P/1PP1K1PR/RN3BN1 w - - 1 19","sol":["e6+","Ke8","Qxc8#"],"hint":"Start with a check or a forcing move. Count the squares the king can still use.","why":"The finishing move Qxc8# gives check and every escape square is covered.","diff":2,"n":2},{"id":"g174","title":"Mate in 2 #41","kind":"mate","fen":"rq2kbr1/5p1Q/1pp1P1p1/3p4/pP2P2P/N2P1PP1/PB2K3/R5NR w - - 1 28","sol":["Qxf7+","Kd8","Qd7#"],"hint":"Start with a check or a forcing move. Count the squares the king can still use.","why":"The finishing move Qd7# gives check and every escape square is covered.","diff":2,"n":2},{"id":"g175","title":"Mate in 2 #42","kind":"mate","fen":"2b1k2r/r1p1p3/p5pb/2N2p1p/2pn3P/P4PPR/RPp1P1B1/4K1N1 b k - 0 23","sol":["c1=Q+","Kf2","Be3#"],"hint":"Start with a check or a forcing move. Count the squares the king can still use.","why":"The finishing move Be3# gives check and every escape square is covered.","diff":2,"n":2},{"id":"g176","title":"Free material #24","kind":"win","fen":"rn1r2k1/p1p2p1p/4bBp1/1p1p1q1P/5P1P/PP1pP2Q/2PP4/RN2KB1R b KQ - 1 17","sol":["Qxf6","Qxe6","fxe6"],"hint":"Check which enemy pieces are not protected, or are attacked more than they are defended.","why":"The line Qxf6, Qxe6, fxe6 wins about 4 points of material. Qxf6 wins their bishop for free, because nothing was protecting it and now threatens to take their queen on h3.","diff":3},{"id":"g177","title":"Free material #25","kind":"win","fen":"rnb1kb1r/ppqpp1p1/5p2/2p5/3PnP2/NQPBB2p/PP4PP/3RK1NR b K - 1 12","sol":["hxg2","Bxe4","gxh1=Q"],"hint":"Check which enemy pieces are not protected, or are attacked more than they are defended.","why":"The line hxg2, Bxe4, gxh1=Q wins about 2 points of material. hxg2 wins their pawn for free, because nothing was protecting it and now threatens to take their rook on h1.","diff":3},{"id":"g178","title":"Free material #26","kind":"win","fen":"b6r/6k1/1p2nQ1p/3p2p1/3PP3/P3B3/1pq2N1P/RN4KR b - - 0 39","sol":["Kxf6"],"hint":"Check which enemy pieces are not protected, or are attacked more than they are defended.","why":"The line Kxf6 wins about 7 points of material. Kxf6 wins their queen for free, because nothing was protecting it and now threatens to take their pawn on e4.","diff":3},{"id":"g179","title":"Win material #30","kind":"win","fen":"r3kb2/pp3p1p/1qppn1p1/1B2p2n/1P2P1P1/P1N5/2bP1PQP/RN3K1R b - - 4 17","sol":["Nhf4","Bxc6+","Qxc6"],"hint":"Look at checks, captures and threats first. One of them wins material by force.","why":"The line Nhf4, Bxc6+, Qxc6 wins about 2 points of material. Nhf4 now threatens to take their queen on g2 and moves your knight out of danger.","diff":4},{"id":"g180","title":"Find the fork #23","kind":"win","fen":"r1b1kbnr/pp5p/2np4/1q6/8/PPP1BP1p/4P2R/RN1QKBN1 b Q - 1 13","sol":["Qe5","Rh1","Qxe3"],"hint":"One move can attack two pieces at once. Look at squares your knight, pawn or queen can reach with a threat.","why":"The line Qe5, Rh1, Qxe3 wins about 3 points of material. Qe5 attacks their bishop and rook at the same time (this is called a fork, and they can only save one).","diff":4},{"id":"g181","title":"Win material #31","kind":"win","fen":"rn1r2k1/p1p2p1p/4b1p1/1p1pq2P/5P1P/PP2P2Q/2RP4/1N2KB1R b K - 0 20","sol":["Qa1","Qf3","Qxb1+"],"hint":"Look at checks, captures and threats first. One of them wins material by force.","why":"The line Qa1, Qf3, Qxb1+ wins about 2 points of material. Qa1 now threatens to take their knight on b1 and moves your queen out of danger.","diff":4},{"id":"g182","title":"Win material #32","kind":"win","fen":"1n3rk1/rp3q1p/5b1n/pNpp4/6pp/BP1PP1R1/P2K2P1/1R1Q1BN1 w - c6 0 24","sol":["Rxg4+","Nxg4","Qxg4+"],"hint":"Look at checks, captures and threats first. One of them wins material by force.","why":"The line Rxg4+, Nxg4, Qxg4+ wins about 2 points of material. Rxg4 leaves your rook open to being taken right back and puts their king in check, so they must deal with it right away.","diff":4},{"id":"g183","title":"Find the fork #24","kind":"win","fen":"5br1/1r1qkp2/p2p2p1/P1PQ3p/4PP1P/4R1P1/P3B1b1/R3K3 w - - 5 40","sol":["c6","Rb5","Bxb5"],"hint":"One move can attack two pieces at once. Look at squares your knight, pawn or queen can reach with a threat.","why":"The line c6, Rb5, Bxb5 wins about 3 points of material. c6 attacks their rook and queen at the same time (this is called a fork, and they can only save one).","diff":4},{"id":"g184","title":"Win material #33","kind":"win","fen":"rn2kb1r/pBp2ppp/4pn2/8/3q1P2/1P1P2PN/P1pQP2P/R1B1K2R b Kq - 1 21","sol":["Bb4","Bxa8","Bxd2+"],"hint":"Look at checks, captures and threats first. One of them wins material by force.","why":"The line Bb4, Bxa8, Bxd2+ wins about 4 points of material. Bb4 now threatens to take their queen on d2 and protects your pawn on c2.","diff":4},{"id":"g185","title":"Win material #34","kind":"win","fen":"r2qkb1r/pp3p2/2pp1np1/2n2bPp/1P2Pp2/2N2N1P/P1PP4/R1BQKBR1 w Qkq - 3 11","sol":["exf5","Nce4","gxf6"],"hint":"Look at checks, captures and threats first. One of them wins material by force.","why":"The line exf5, Nce4, gxf6 wins about 2 points of material. exf5 wins their bishop, which is worth more than what you used to take it.","diff":4},{"id":"g186","title":"Find the fork #25","kind":"win","fen":"rnb1kbnr/ppqp1p1p/2p5/4p1p1/3P1B2/2N5/PPP1PPPP/R1Q1KBNR w KQkq g6 0 5","sol":["Bxe5","Qd8","Bxh8"],"hint":"One move can attack two pieces at once. Look at squares your knight, pawn or queen can reach with a threat.","why":"The line Bxe5, Qd8, Bxh8 wins about 4 points of material. Bxe5 wins their pawn for free, because nothing was protecting it and attacks their rook and queen at the same time (this is called a fork, and they can only save one).","diff":4},{"id":"g187","title":"Find the fork #26","kind":"win","fen":"rnb1k1nr/ppqp1p1p/2p5/2b1p1p1/3P1B2/8/PPP1PPPP/RNQ1KBNR w KQkq - 2 6","sol":["Bxe5"],"hint":"One move can attack two pieces at once. Look at squares your knight, pawn or queen can reach with a threat.","why":"The line Bxe5 wins about 2 points of material. Bxe5 wins their pawn for free, because nothing was protecting it and attacks their rook and queen at the same time (this is called a fork, and they can only save one).","diff":4},{"id":"g188","title":"Find the fork #27","kind":"win","fen":"1r3bnr/n1p1k3/b2p3p/pp3Bp1/P1P4Q/1P2P2P/3P1Nq1/1RB1K1NR w K - 0 18","sol":["Qd4","Nf6","Qxa7"],"hint":"One move can attack two pieces at once. Look at squares your knight, pawn or queen can reach with a threat.","why":"The line Qd4, Nf6, Qxa7 wins about 2 points of material. Qd4 attacks their rook and knight at the same time (this is called a fork, and they can only save one) and moves your queen out of danger.","diff":4},{"id":"g189","title":"Find the fork #28","kind":"win","fen":"2r1kbnr/2p2p2/bn5p/1N1qp1PR/1P3PQ1/3B4/P2P2P1/R1BK2N1 w - - 0 20","sol":["Qxc8+","Bxc8","Nxc7+"],"hint":"One move can attack two pieces at once. Look at squares your knight, pawn or queen can reach with a threat.","why":"The line Qxc8+, Bxc8, Nxc7+ wins about 2 points of material. Qxc8 leaves your queen open to being taken right back and attacks their king and pawn at the same time (this is called a fork, and they can only save one).","diff":4},{"id":"g190","title":"Free material #27","kind":"win","fen":"2b1kb1r/r1p1p3/p5pB/2N2p1p/2pn3P/P5PR/RPp1PPB1/4K1N1 b k - 0 22","sol":["Bxh6"],"hint":"Check which enemy pieces are not protected, or are attacked more than they are defended.","why":"The line Bxh6 wins about 3 points of material. Bxh6 wins their bishop for free, because nothing was protecting it.","diff":4},{"id":"g191","title":"Win material #35","kind":"win","fen":"r1b1qbnr/2p1p1p1/pp1p3p/n3k3/P5Q1/7N/1PPP1PPP/RNB1KB1R w KQ - 0 11","sol":["Qf4+"],"hint":"Look at checks, captures and threats first. One of them wins material by force.","why":"The line Qf4+ wins about 4 points of material. Qf4 puts their king in check, so they must deal with it right away and now threatens to take their pawn on a6.","diff":4},{"id":"g192","title":"Win material #36","kind":"win","fen":"2bqkbnr/r2pp2p/1pn5/p4pp1/P1Q4N/2P1P1PB/3P1P1P/RNB2K1R b - - 2 14","sol":["Ba6","Qxa6","Rxa6"],"hint":"Look at checks, captures and threats first. One of them wins material by force.","why":"The line Ba6, Qxa6, Rxa6 wins about 3 points of material. Ba6 now threatens to take their queen on c4 and brings your bishop out into the game.","diff":4},{"id":"g193","title":"Free material #28","kind":"win","fen":"rn1qk1nr/pbppppb1/6p1/1p4Bp/3P2P1/P1P2N2/1P2PP1P/RN1QKB1R b KQkq - 3 6","sol":["hxg4","Nbd2","gxf3"],"hint":"Check which enemy pieces are not protected, or are attacked more than they are defended.","why":"The line hxg4, Nbd2, gxf3 wins about 2 points of material. hxg4 wins their pawn for free, because nothing was protecting it and now threatens to take their knight on f3.","diff":4},{"id":"g194","title":"Win material #37","kind":"win","fen":"1rb2knB/1p1pn2p/3qp3/1P1p4/p4PpP/1P3P2/P2NK1P1/3R1BNR w - - 0 22","sol":["Be5","Qb6","Bxb8"],"hint":"Look at checks, captures and threats first. One of them wins material by force.","why":"The line Be5, Qb6, Bxb8 wins about 4 points of material. Be5 now threatens to take their queen on d6 and protects your pawn on f4.","diff":4},{"id":"g195","title":"Find the fork #29","kind":"win","fen":"1n2kr2/4nqPp/2pp4/8/7P/2B3p1/3Pb1B1/1Q2K3 w - - 1 34","sol":["Qxb8+","Nc8","Qxc8+"],"hint":"One move can attack two pieces at once. Look at squares your knight, pawn or queen can reach with a threat.","why":"The line Qxb8+, Nc8, Qxc8+ wins about 3 points of material. Qxb8 wins their knight for free, because nothing was protecting it and attacks their king and pawn at the same time (this is called a fork, and they can only save one).","diff":4},{"id":"g196","title":"Free material #29","kind":"win","fen":"rn1q2n1/pbppk1p1/3b4/5p1r/1PpQ3p/PN3NPP/1B2PP2/1R2KB1R w K - 0 15","sol":["Qxg7+","Ke8","Qxg8+"],"hint":"Check which enemy pieces are not protected, or are attacked more than they are defended.","why":"The line Qxg7+, Ke8, Qxg8+ wins about 7 points of material. Qxg7 wins their pawn for free, because nothing was protecting it and puts their king in check, so they must deal with it right away.","diff":4},{"id":"g197","title":"Find the fork #30","kind":"win","fen":"5br1/1r1q1p2/p2pk1p1/P1P4p/4PP1P/4R1P1/P3B1b1/R2QK3 w - - 3 39","sol":["Qd5+"],"hint":"One move can attack two pieces at once. Look at squares your knight, pawn or queen can reach with a threat.","why":"The line Qd5+ wins about 6 points of material. Qd5 attacks their king and pawn at the same time (this is called a fork, and they can only save one) and protects your pawn on c5.","diff":5},{"id":"g198","title":"Free material #30","kind":"win","fen":"1nqk1br1/1r1p4/b1p1NpN1/pp6/1P4Pp/P3nP1P/R1PPB3/3QK2R b K - 0 20","sol":["dxe6"],"hint":"Check which enemy pieces are not protected, or are attacked more than they are defended.","why":"The line dxe6 wins about 3 points of material. dxe6 wins their knight for free, because nothing was protecting it and now threatens to take their knight on g6.","diff":5},{"id":"g199","title":"Find the fork #31","kind":"win","fen":"rn2kbnr/1ppqpppb/p7/3p3p/P3P3/1Q6/1PPP1PPP/RNB1KBNR w KQkq - 2 7","sol":["Qxb7","Bxe4","Qxa8"],"hint":"One move can attack two pieces at once. Look at squares your knight, pawn or queen can reach with a threat.","why":"The line Qxb7, Bxe4, Qxa8 wins about 4 points of material. Qxb7 wins their pawn for free, because nothing was protecting it and attacks their rook and pawn at the same time (this is called a fork, and they can only save one).","diff":5},{"id":"g200","title":"Win material #38","kind":"win","fen":"rnbqkb1r/pppp2pp/4p3/3n1p2/P1P2P2/4P2Q/RP1P2PP/1NB1KBNR b Kkq - 0 9","sol":["Nb4"],"hint":"Look at checks, captures and threats first. One of them wins material by force.","why":"The line Nb4 wins about 2 points of material. Nb4 now threatens to take their rook on a2 and moves your knight out of danger.","diff":5},{"id":"g201","title":"Find the fork #32","kind":"win","fen":"rnbqr3/p2pkp2/1p1N1npb/4p1Np/1P3PP1/2p5/P1PPP2P/R1BQKB1R w Q - 0 13","sol":["Ngxf7","Bg5","fxg5"],"hint":"One move can attack two pieces at once. Look at squares your knight, pawn or queen can reach with a threat.","why":"The line Ngxf7, Bg5, fxg5 wins about 3 points of material. Ngxf7 wins their pawn for free, because nothing was protecting it and attacks their queen and bishop at the same time (this is called a fork, and they can only save one).","diff":5},{"id":"g202","title":"Find the fork #33","kind":"win","fen":"1rbq2nr/5p2/p1k5/1pp1P1pp/3b2P1/PQ5P/RP1P4/1NBK1B1R b - - 1 22","sol":["Be6","Bc4","Bxc4"],"hint":"One move can attack two pieces at once. Look at squares your knight, pawn or queen can reach with a threat.","why":"The line Be6, Bc4, Bxc4 wins about 3 points of material. Be6 attacks their pawn and queen at the same time (this is called a fork, and they can only save one) and protects your pawn on f7.","diff":5},{"id":"g203","title":"Win material #39","kind":"win","fen":"r1bqk1nr/ppp1ppbp/n2p2p1/3N4/P5P1/5P2/1PPPP2P/R1BQKBNR b KQkq - 1 5","sol":["e6","e4","exd5"],"hint":"Look at checks, captures and threats first. One of them wins material by force.","why":"The line e6, e4, exd5 wins about 2 points of material. e6 now threatens to take their knight on d5.","diff":5},{"id":"g204","title":"Win material #40","kind":"win","fen":"rn2kb2/1p3p2/p4pn1/2pp1b1r/2PPp3/1P2KNP1/P2QPP1P/RN3B1R b q - 1 14","sol":["Bh6+","Ng5","Bxg5+"],"hint":"Look at checks, captures and threats first. One of them wins material by force.","why":"The line Bh6+, Ng5, Bxg5+ wins about 5 points of material. Bh6 puts their king in check, so they must deal with it right away and now threatens to take their pawn on c4.","diff":5},{"id":"g205","title":"Win material #41","kind":"win","fen":"5nr1/2rbb1p1/p1k1pq1p/P1p4P/2PPPPp1/1PN5/Q7/1RB2K1R w - - 1 32","sol":["e5","Qxf4+","Bxf4"],"hint":"Look at checks, captures and threats first. One of them wins material by force.","why":"The line e5, Qxf4+, Bxf4 wins about 7 points of material. e5 now threatens to take their queen on f6.","diff":5},{"id":"g206","title":"Win material #42","kind":"win","fen":"r1b1qbnr/2p1p1p1/pp1pk2p/n3P3/P7/7N/1PPPQPPP/RNB1KB1R w KQ - 3 10","sol":["Qg4+"],"hint":"Look at checks, captures and threats first. One of them wins material by force.","why":"The line Qg4+ wins about 3 points of material. Qg4 puts their king in check, so they must deal with it right away and now threatens to take their pawn on a6.","diff":5},{"id":"g207","title":"Win material #43","kind":"win","fen":"r6r/p1p1pk1p/1p3n1b/3p2p1/1PbP2n1/1QP4P/P7/R1BK1B1N w - - 1 22","sol":["Bxc4"],"hint":"Look at checks, captures and threats first. One of them wins material by force.","why":"The line Bxc4 wins about 3 points of material. Bxc4 wins their bishop, which is worth more than what you used to take it and now threatens to take their pawn on d5.","diff":5},{"id":"g208","title":"Free material #31","kind":"win","fen":"b6r/4b1k1/1p2nP1p/3p2p1/3PP3/P3BQ2/1pq2N1P/RN4KR b - - 0 38","sol":["Bxf6","Bxg5","Bxg5"],"hint":"Check which enemy pieces are not protected, or are attacked more than they are defended.","why":"The line Bxf6, Bxg5, Bxg5 wins about 8 points of material. Bxf6 wins their pawn for free, because nothing was protecting it and now threatens to take their pawn on d4.","diff":5},{"id":"g209","title":"Win material #44","kind":"win","fen":"4k3/1p1n1p2/n1pP1b2/4P1r1/P3PPP1/7Q/1r1BK1B1/q4R2 b - - 2 39","sol":["Qa2"],"hint":"Look at checks, captures and threats first. One of them wins material by force.","why":"The line Qa2 wins about 1 point of material. Qa2 now threatens to take their bishop on d2 and moves your queen out of danger.","diff":5}]);
 
@@ -4715,7 +4935,7 @@ function BoardView(opts) {
   this.marks = { last: {}, check: {}, extra: {}, sel: {}, pre: {} };
   this.arrows = []; this.preArrows = [];
   this.userArrows = []; this.userHL = {};
-  this.selected = -1;
+  this.selected = -1; this.hoverSq = -1; this.landSq = -1; this.liftedEl = null;
   this.pieces = {};
   this.sideSkin = {};             // {w: prefix, b: prefix}: draw one colour with another piece set
   this.coords = opts.coords !== false;
@@ -4778,15 +4998,21 @@ BP.setPos = function (pos, o) {
     this.place(el, s);
     this.pieceLayer.appendChild(el); this.pieces[s] = el;
   }
-  if (!o.noAnim && o.anim) {
-    for (var i = 0; i < o.anim.length; i++) {
-      var a = o.anim[i], pe = this.pieces[a.to];
+  var anim = o.anim;
+  if (anim && this.landSq >= 0) { var lsq = this.landSq, lfr = this.dropFrom; anim = anim.filter(function (a) { return !(a.to === lsq && a.from === lfr); }); }   /* a dragged piece is already where it was dropped */
+  if (!o.noAnim && anim) {
+    for (var i = 0; i < anim.length; i++) {
+      var a = anim[i], pe = this.pieces[a.to];
       if (!pe) continue;
       pe.classList.add('noanim'); this.place(pe, a.from);
       void pe.offsetWidth;
       pe.classList.remove('noanim'); this.place(pe, a.to);
+      if (document.body.getAttribute('data-pmove') === 'hop') { pe.classList.add('moving'); (function (el) { setTimeout(function () { el.classList.remove('moving'); }, 450); })(pe); }
     }
   }
+  this.liftedEl = null; if (this.selected >= 0) this.lift(this.selected);
+  var ls = this.landSq; this.landSq = -1;
+  if (ls >= 0 && this.pieces[ls]) { var le = this.pieces[ls]; le.classList.add('land'); setTimeout(function () { le.classList.remove('land'); }, 260); }
   if (this.preHook) this.preHook();
 };
 BP.place = function (el, sq) { el.style.transform = 'translate(' + this.col(sq) * 100 + '%,' + this.row(sq) * 100 + '%)'; };
@@ -4818,7 +5044,7 @@ BP.shake = function () { var el = this.el; el.classList.remove('shake'); void el
 
 /* Chess.com style move-rating badge on the corner of the destination square */
 var BADGES = {
-  blorne: { c: '#d44bf2', g: 'flip' }, brilliant: { c: '#1baca6', g: '!!' }, great: { c: '#5c8bb0', g: '!' }, best: { c: '#81b64c', g: 'star' },
+  blorne: { c: '#d44bf2', g: 'flip' }, tricky: { c: '#8a63d8', g: '!?' }, brilliant: { c: '#1baca6', g: '!!' }, great: { c: '#5c8bb0', g: '!' }, best: { c: '#81b64c', g: 'star' },
   good: { c: '#95b776', g: 'check' }, book: { c: '#a88865', g: 'book' },
   inacc: { c: '#f0c030', g: '?!' }, mistake: { c: '#e58f2a', g: '?' }, blunder: { c: '#ca3431', g: '??' }
 };
@@ -4864,13 +5090,20 @@ BP.renderArrows = function () {
   });
 };
 
-BP.clearSelection = function () { this.selected = -1; this.setMarks('sel', {}); };
+BP.clearSelection = function () { this.selected = -1; this.setMarks('sel', {}); this.lift(-1); };
+/* the picked-up piece rises a touch off the board */
+BP.lift = function (sq) {
+  if (this.liftedEl) this.liftedEl.classList.remove('lift');
+  var el = sq >= 0 ? this.pieces[sq] : null; this.liftedEl = el || null;
+  if (el) el.classList.add('lift');
+};
 BP.select = function (sq) {
   this.selected = sq;
   var m = {}; m[sq] = ['sel'];
   var self = this;
   if (this.mode && this.mode.targets && !this.mode.noDots) this.mode.targets(sq).forEach(function (t) { (m[t.to] = m[t.to] || []).push(t.cap ? 'capdot' : 'dot'); });
   this.setMarks('sel', m);
+  this.lift(sq);
 };
 
 BP.eventSq = function (e) {
@@ -4907,10 +5140,15 @@ BP.bind = function () {
   this.el.addEventListener('pointermove', function (e) {
     if (!drag || e.pointerId !== drag.id) return;
     if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 5) return;
-    drag.moved = true;
     var r = self.el.getBoundingClientRect(), s = r.width / 8;
+    if (!drag.moved) { var de = drag.el; de.classList.add('catch'); setTimeout(function () { de.classList.remove('catch'); }, 110); }
+    drag.moved = true;
     drag.el.classList.add('drag');
     drag.el.style.transform = 'translate(' + (e.clientX - r.left - s / 2) + 'px,' + (e.clientY - r.top - s / 2) + 'px)';
+    /* ring the square a legal drop would land on */
+    var hs = self.eventSq(e), ok = hs >= 0 && hs !== drag.sq && self.mode && self.mode.targets(drag.sq).some(function (t) { return t.to === hs; });
+    if (!ok) hs = -1;
+    if (hs !== self.hoverSq) { if (self.hoverSq >= 0 && self.sqEls[self.hoverSq]) self.sqEls[self.hoverSq].classList.remove('hov'); self.hoverSq = hs; if (hs >= 0 && self.sqEls[hs]) self.sqEls[hs].classList.add('hov'); }
   });
   function end(e) {
     if (e.button === 2 && rstart >= 0) {
@@ -4930,13 +5168,14 @@ BP.bind = function () {
     try { self.el.releasePointerCapture(e.pointerId); } catch (x) { }
     if (!d.moved) return;
     d.el.classList.remove('drag');
+    if (self.hoverSq >= 0 && self.sqEls[self.hoverSq]) self.sqEls[self.hoverSq].classList.remove('hov'); self.hoverSq = -1;
     var to2 = self.eventSq(e);
     var tg = to2 >= 0 && self.mode.targets(d.sq).filter(function (t) { return t.to === to2; })[0];
-    if (tg && to2 !== d.sq) self.tryMove(d.sq, to2, tg);
+    if (tg && to2 !== d.sq) { self.landSq = to2; self.dropFrom = d.sq; setTimeout(function () { self.landSq = -1; }, 400); self.tryMove(d.sq, to2, tg); }
     else { self.place(d.el, d.sq); }
   }
   this.el.addEventListener('pointerup', end);
-  this.el.addEventListener('pointercancel', function (e) { if (drag) { self.place(drag.el, drag.sq); drag = null; } });
+  this.el.addEventListener('pointercancel', function (e) { if (drag) { self.place(drag.el, drag.sq); drag.el.classList.remove('drag'); drag = null; } if (self.hoverSq >= 0 && self.sqEls[self.hoverSq]) self.sqEls[self.hoverSq].classList.remove('hov'); self.hoverSq = -1; });
 };
 
 BP.tryMove = function (from, to, tg) {
@@ -5396,6 +5635,8 @@ function blorneReveal(san) {
 }
 
 var ACH = [
+  { id: 'tricky', t: 'Tricky', d: 'Play a Tricky move: a trap that most players would miss.', i: 'star', f: function () { return (ST.c.tricky || 0) >= 1; } },
+  { id: 'tricky_10', t: 'Set a trap', d: 'Play ten Tricky moves.', i: 'star', f: function () { return (ST.c.tricky || 0) >= 10; } },
   { id: 'blorne', t: 'Blorne', d: 'Play a move that made no sense, and was right.', i: 'star', secret: true, quiet: true, f: function () { return (ST.c.blorne || 0) >= 1; } },
   { id: 'blorne_3', t: 'Unreadable', d: 'Play three Blorne moves.', i: 'star', secret: true, f: function () { return (ST.c.blorne || 0) >= 3; } },
   { id: 'court_first', t: 'Admitted to court', d: 'Beat any historical opponent in the Campaign.', i: 'shield', f: function () { return courtCount('all') + courtCount('yule') >= 1; } },
@@ -5489,6 +5730,11 @@ var Stats = {
     if (first) setTimeout(function () { blorneReveal(san); }, 700);
     else setTimeout(function () { toast('Blorne'); }, 500);
     return true;
+  },
+  /* A Tricky move was played. key is the position plus move, so the same one is never counted twice. */
+  tricky: function (key) {
+    ST.tk = ST.tk || {}; if (ST.tk[key]) return false; ST.tk[key] = 1;
+    Stats.bump('tricky'); setTimeout(function () { toast('Tricky move'); }, 500); return true;
   },
   check: function () {
     if (typeof Skins !== 'undefined') Skins.check();
@@ -6299,6 +6545,65 @@ var BOOK_DATA = [
   'C44|Goring Gambit|w|e4 e5 Nf3 Nc6 d4 exd4/ c3 dxc3 Nxc3 Nf6 Bc4 Bb4',
   'A00|Dunst Opening|w|Nc3 d5 e4 d4/ Nce2 e5 Ng3 g6',
   'A00|Orangutan Opening|w|b4 e5 Bb2 Bxb4/ Bxe5 Nf6 Nf3 O-O',
+  'B12|Alien Gambit|w|e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Ng5 h6 Nxf7 Kxf7 Nf3 Bf5 Ne5+ Kg8 Bc4+ e6 g4 Bg6 h4/',
+  'B12|Martian Gambit|w|e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng5 Bg6 N1f3 h6 Ne6 fxe6 Ne5 Bf5 g4/',
+  'B01|Gotham Scandi|b|e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 Bf5 Bc4 e6/',
+  'B10|Hector Gambit|w|e4 c6 Nc3 d5 Nf3 dxe4 Ng5/',
+  'B10|Schaeffer Gambit|w|e4 c6 Bc4 d5 Bb3 dxe4 Qh5/',
+  'C47|Halloween Gambit|w|e4 e5 Nf3 Nc6 Nc3 Nf6 Nxe5 Nxe5 d4 Ng6 e5 Ng8 Bc4/',
+  'C42|Stafford Gambit|b|e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 d3 Bc5/',
+  'C41|Legal\'s Mate|w|e4 e5 Nf3 d6 Bc4 Bg4 Nc3 g6 Nxe5 Bxd1 Bxf7+ Ke7 Nd5#/',
+  'C20|Blackburne Shilling Gambit|b|e4 e5 Nf3 Nc6 Bc4 Nd4 Nxe5 Qg5 Nxf7 Qxg2 Rf1 Qxe4+ Be2 Nf3#/',
+  // --- more 1.e4 e5 ---
+  'C33|King\'s Gambit: Bishop\'s Gambit|w|e4 e5 f4 exf4 Bc4/ Nf6 Nc3 c6 Bb3 d5 exd5 cxd5',
+  'C36|King\'s Gambit Accepted: Modern Defense|b|e4 e5 f4 exf4 Nf3 d5/ exd5 Nf6 Bb5+ c6 dxc6 Nxc6 O-O Bc5',
+  'C37|King\'s Gambit: Kieseritzky Gambit|w|e4 e5 f4 exf4 Nf3 g5 h4 g4 Ne5/ Nf6 Bc4 d5 exd5 Bd6 d4 Nh5',
+  'C31|King\'s Gambit: Falkbeer Countergambit|b|e4 e5 f4 d5/ exd5 e4 d3 Nf6 dxe4 Nxe4 Nf3 Bc5',
+  'C46|Four Knights Game: Scotch Variation|w|e4 e5 Nf3 Nc6 Nc3 Nf6 d4/ exd4 Nxd4 Bb4 Nxc6 bxc6 Bd3 d5',
+  'C46|Three Knights Game|w|e4 e5 Nf3 Nc6 Nc3/ Bb4 Nd5 Nf6 Nxb4 Nxb4 d4 d6',
+  'C44|Scotch Game: Scotch Gambit|w|e4 e5 Nf3 Nc6 d4 exd4 Bc4/ Nf6 e5 d5 Bb5 Ne4 Nxd4 Bd7',
+  'C45|Scotch Game: Classical Variation|w|e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5/ Be3 Qf6 c3 Nge7 Bc4 Ne5 Be2 Qg6',
+  'C64|Ruy Lopez: Classical Defense|b|e4 e5 Nf3 Nc6 Bb5 Bc5/ c3 Nf6 O-O O-O d4 Bb6',
+  'C84|Ruy Lopez: Closed Variation|b|e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7/ Re1 b5 Bb3 d6 c3 O-O h3 Nb8',
+  'C51|Evans Gambit Declined|b|e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bb6/ a4 a6 Nc3 Nf6 d3 d6',
+  'C50|Italian Game: Hungarian Defense|b|e4 e5 Nf3 Nc6 Bc4 Be7/ d4 d6 dxe5 dxe5 Qxd8+ Bxd8',
+  'C24|Bishop\'s Opening: Berlin Defense|b|e4 e5 Bc4 Nf6/ d3 c6 Nf3 d5 Bb3 Bd6 O-O O-O',
+  // --- more Sicilian ---
+  'B31|Sicilian Defense: Rossolimo, ...g6 Line|b|e4 c5 Nf3 Nc6 Bb5 g6/ O-O Bg7 Re1 Nf6 c3 O-O d4 cxd4',
+  'B33|Sicilian Defense: Lasker-Pelikan Variation|b|e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5/ Ndb5 d6 Bg5 a6 Na3 b5 Nd5 Be7',
+  'B90|Najdorf: English Attack|w|e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3/ e5 Nb3 Be6 f3 Be7 Qd2 O-O O-O-O',
+  'B97|Najdorf: Poisoned Pawn Variation|b|e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 e6 f4 Qb6/ Qd2 Qxb2 Rb1 Qa3 f5 Nc6 fxe6 fxe6',
+  // --- more Caro-Kann, French, others ---
+  'B17|Caro-Kann Defense: Steinitz Variation|b|e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nd7/ Nf3 Ngf6 Nxf6+ Nxf6 Bd3 Bg4',
+  'B12|Caro-Kann Defense: Fantasy Variation|w|e4 c6 d4 d5 f3/ dxe4 fxe4 e5 Nf3 exd4 Bc4 Nf6',
+  'B13|Caro-Kann Defense: Exchange Variation|w|e4 c6 d4 d5 exd5/ cxd5 Bd3 Nc6 c3 Nf6 Bf4 Bg4',
+  'B10|Caro-Kann Defense: Hillbilly Attack|w|e4 c6 Bc4/ d5 exd5 cxd5 Bb5+ Nc6 Nf3 Bg4',
+  'C18|French Defense: Winawer, Poisoned Pawn|b|e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7 Qg4/ Qc7 Qxg7 Rg8 Qxh7 cxd4 Ne2 Nbc6',
+  'C07|French Defense: Tarrasch, Open System|b|e4 e6 d4 d5 Nd2 c5/ exd5 exd5 Ngf3 Nc6 Bb5 Bd6 dxc5 Bxc5',
+  'C00|French Defense: King\'s Indian Attack|w|e4 e6 d3 d5 Nd2/ Nf6 Ngf3 c5 g3 Nc6 Bg2 Be7 O-O O-O',
+  'B01|Scandinavian Defense: Icelandic-Palme Gambit|b|e4 d5 exd5 Nf6 c4 e6/ dxe6 Bxe6 Nf3 Nc6 d4 Bb4+',
+  'B01|Scandinavian Defense: Portuguese Gambit|b|e4 d5 exd5 Nf6 d4 Bg4/ f3 Bf5 c4 e6 dxe6 Nc6',
+  'B03|Alekhine\'s Defense: Modern Variation|b|e4 Nf6 e5 Nd5 d4 d6 Nf3/ Bg4 Be2 e6 O-O Be7 c4 Nb6',
+  'B08|Pirc Defense: Classical Variation|b|e4 d6 d4 Nf6 Nc3 g6 Nf3/ Bg7 Be2 O-O O-O c6 a4 Nbd7',
+  'B00|Borg Defense|b|e4 g5/ d4 Bg7 Nc3 d6 h4 h6',
+  // --- more 1.d4 and flank ---
+  'D43|Semi-Slav Defense: Moscow Variation|b|d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 Bg5 h6/ Bh4 dxc4 e4 g5 Bg3 b5',
+  'D44|Semi-Slav Defense: Botvinnik System|b|d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 Bg5 dxc4/ e4 b5 e5 h6 Bh4 g5 Nxg5 hxg5 Bxg5 Nbd7',
+  'D15|Slav Defense: Chebanenko Variation|b|d4 d5 c4 c6 Nf3 Nf6 Nc3 a6/ e3 b5 b3 Bg4 Be2 e6',
+  'D17|Slav Defense: Czech Variation|b|d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5/ e3 e6 Bxc4 Bb4 O-O Nbd7',
+  'D27|Queen\'s Gambit Accepted: Classical Variation|b|d4 d5 c4 dxc4 Nf3 Nf6 e3 e6 Bxc4 c5/ O-O a6 Qe2 b5 Bb3 Nc6',
+  'D00|Queen\'s Pawn Game: Levitsky Attack|w|d4 d5 Bg5/ h6 Bh4 c6 e3 Qb6 Qc1 Nf6',
+  'A60|Benoni Defense: Modern Variation|b|d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6/ e4 g6 Nf3 Bg7 Be2 O-O',
+  'E60|King\'s Indian Defense: Fianchetto Variation|b|d4 Nf6 c4 g6 g3 Bg7/ Bg2 O-O Nc3 d6 Nf3 Nbd7 O-O e5',
+  'E75|King\'s Indian Defense: Four Pawns Attack|w|d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f4/ O-O Nf3 c5 d5 e6 Be2 exd5',
+  'E97|King\'s Indian Defense: Mar del Plata|b|d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7/ Ne1 Nd7 Be3 f5 f3 f4',
+  'D70|Neo-Grunfeld Defense|b|d4 Nf6 c4 g6 g3 d5/ cxd5 Nxd5 Bg2 Nb6 Nc3 Nc6 e3 Bg7',
+  'E15|Queen\'s Indian Defense: Fianchetto Variation|b|d4 Nf6 c4 e6 Nf3 b6 g3 Ba6/ b3 Bb4+ Bd2 Be7 Bg2 c6 Bc3 d5',
+  'E04|Catalan Opening: Open Defense|b|d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Nf3/ Be7 O-O O-O Qc2 a6 Qxc4 b5',
+  'A80|Dutch Defense: Classical Variation|b|d4 f5 c4 Nf6 g3 e6 Bg2 Be7 Nc3 O-O Nf3 d6/ O-O Qe8 Re1 Qh5',
+  'A82|Dutch Defense: Staunton Gambit|w|d4 f5 e4/ fxe4 Nc3 Nf6 Bg5 e6 Nxe4 Be7 Bxf6 Bxf6',
+  'A26|English Opening: Closed System|w|c4 e5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6/ Rb1 Nge7 b4 O-O Nf3 f5',
+  'A02|Bird Opening: From\'s Gambit|b|f4 e5 fxe5 d6 exd6 Bxd6/ Nf3 g5 d4 g4 Ne5 Bxe5 dxe5 Qxd1+',
 ];
 
 var Book = (function () {
@@ -8975,7 +9280,7 @@ function playScreen(root, cfg) {
     if (g.grade === 'blunder' || g.grade === 'mistake') sfx('bad'); else if (g.grade === 'best' || g.grade === 'brilliant' || g.grade === 'great') sfx('good');
     if (g.grade === 'blorne' && ply.by === 'u') Stats.blorne(ply.fenBefore.split(' ').slice(0, 4).join(' ') + ' ' + ply.uci, ply.san);
     renderEval(); renderCoach(); renderMoves(); renderBanner(); renderBadge(st.view === null ? st.plies.length : st.view);
-    if (ply.by === 'u' && !isBook && !tc.base) blorneLater(ply);
+    if (ply.by === 'u' && !isBook && !tc.base) { blorneLater(ply); trickyLater(ply, J); }
     return g;
   }
   /* A Blorne looks wrong at a shallow look, so the normal grade comes first and this second look may upgrade it. */
@@ -8989,6 +9294,17 @@ function playScreen(root, cfg) {
       g2.ok = [ply.uci]; ply.grade = g2; ply.blorne = bl; ply.pv = J3.best.pv || ply.pv;
       sfx('good'); renderCoach(); renderMoves(); renderBanner(); renderBadge(st.view === null ? st.plies.length : st.view);
       Stats.blorne(ply.fenBefore.split(' ').slice(0, 4).join(' ') + ' ' + ply.uci, ply.san);
+    } catch (e) { console.error(e); }
+  }
+  /* A Tricky move is a Good move or an Inaccuracy that sets a real problem, so it is found after the normal grade. */
+  async function trickyLater(ply, J) {
+    try {
+      var gk = ply.grade && ply.grade.grade; if ((gk !== 'good' && gk !== 'inacc') || !J) return;
+      var tr = await K.trickyProbe(engine.analyze, ply.fenBefore, ply.uci, J.best, J.played); if (st.dead || !tr || !ply.grade || ply.grade.grade !== gk) return;
+      var g2 = K.gradeMove(ply.fenBefore, ply.uci, J.best, J.played, { second: J.rm.length > 1 ? J.rm[1].score : null, tricky: tr });
+      g2.ok = ply.grade.ok; ply.grade = g2; ply.tricky = tr;
+      sfx('good'); renderCoach(); renderMoves(); renderBanner(); renderBadge(st.view === null ? st.plies.length : st.view);
+      Stats.tricky(ply.fenBefore.split(' ').slice(0, 4).join(' ') + ' ' + ply.uci);
     } catch (e) { console.error(e); }
   }
   async function analyzeAll() {
@@ -9882,6 +10198,217 @@ function viewRef(root) {
   );
   page.appendChild(g); root.appendChild(page);
   return function () { };
+}
+
+/* ---- Watch: follow live tournament games (Lichess broadcasts) and replay classic championship games ---- */
+var WATCH_API = 'https://lichess.org/api/broadcast';
+var WATCH_CLASSICS = [
+  { t: 'The Opera Game', y: 1858, w: 'Paul Morphy', b: 'Duke of Brunswick and Count Isouard', ev: 'Paris, at the opera', note: 'Morphy develops every piece with tempo while his opponents do not, then finishes with a queen sacrifice.',
+    pgn: '1. e4 e5 2. Nf3 d6 3. d4 Bg4 4. dxe5 Bxf3 5. Qxf3 dxe5 6. Bc4 Nf6 7. Qb3 Qe7 8. Nc3 c6 9. Bg5 b5 10. Nxb5 cxb5 11. Bxb5+ Nbd7 12. O-O-O Rd8 13. Rxd7 Rxd7 14. Rd1 Qe6 15. Bxd7+ Nxd7 16. Qb8+ Nxb8 17. Rd8# 1-0' },
+  { t: 'The Immortal Game', y: 1851, w: 'Adolf Anderssen', b: 'Lionel Kieseritzky', ev: 'London', note: 'Anderssen gives up both rooks and his queen and still mates with three minor pieces.',
+    pgn: '1. e4 e5 2. f4 exf4 3. Bc4 Qh4+ 4. Kf1 b5 5. Bxb5 Nf6 6. Nf3 Qh6 7. d3 Nh5 8. Nh4 Qg5 9. Nf5 c6 10. g4 Nf6 11. Rg1 cxb5 12. h4 Qg6 13. h5 Qg5 14. Qf3 Ng8 15. Bxf4 Qf6 16. Nc3 Bc5 17. Nd5 Qxb2 18. Bd6 Bxg1 19. e5 Qxa1+ 20. Ke2 Na6 21. Nxg7+ Kd8 22. Qf6+ Nxf6 23. Be7# 1-0' },
+  { t: 'The Evergreen Game', y: 1852, w: 'Adolf Anderssen', b: 'Jean Dufresne', ev: 'Berlin', note: 'A gambit, a queen sacrifice and a mating net built from rook and bishops.',
+    pgn: '1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4 Bxb4 5. c3 Ba5 6. d4 exd4 7. O-O d3 8. Qb3 Qf6 9. e5 Qg6 10. Re1 Nge7 11. Ba3 b5 12. Qxb5 Rb8 13. Qa4 Bb6 14. Nbd2 Bb7 15. Ne4 Qf5 16. Bxd3 Qh5 17. Nf6+ gxf6 18. exf6 Rg8 19. Rad1 Qxf3 20. Rxe7+ Nxe7 21. Qxd7+ Kxd7 22. Bf5+ Ke8 23. Bd7+ Kf8 24. Bxe7# 1-0' },
+  { t: 'The Game of the Century', y: 1956, w: 'Donald Byrne', b: 'Bobby Fischer', ev: 'Rosenwald Memorial, New York', note: 'Thirteen-year-old Fischer sacrifices his queen for a swarm of pieces.',
+    pgn: '1. Nf3 Nf6 2. c4 g6 3. Nc3 Bg7 4. d4 O-O 5. Bf4 d5 6. Qb3 dxc4 7. Qxc4 c6 8. e4 Nbd7 9. Rd1 Nb6 10. Qc5 Bg4 11. Bg5 Na4 12. Qa3 Nxc3 13. bxc3 Nxe4 14. Bxe7 Qb6 15. Bc4 Nxc3 16. Bc5 Rfe8+ 17. Kf1 Be6 18. Bxb6 Bxc4+ 19. Kg1 Ne2+ 20. Kf1 Nxd4+ 21. Kg1 Ne2+ 22. Kf1 Nc3+ 23. Kg1 axb6 24. Qb4 Ra4 25. Qxb6 Nxd1 26. h3 Rxa2 27. Kh2 Nxf2 28. Re1 Rxe1 29. Qd8+ Bf8 30. Nxe1 Bd5 31. Nf3 Ne4 32. Qb8 b5 33. h4 h5 34. Ne5 Kg7 35. Kg1 Bc5+ 36. Kf1 Ng3+ 37. Ke1 Bb4+ 38. Kd1 Bb3+ 39. Kc1 Ne2+ 40. Kb1 Nc3+ 41. Kc1 Rc2# 0-1' },
+  { t: 'Kasparov\'s Immortal', y: 1999, w: 'Garry Kasparov', b: 'Veselin Topalov', ev: 'Wijk aan Zee', note: 'A rook sacrifice on move 24 starts a king hunt across the whole board.',
+    pgn: '1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Be3 Bg7 5. Qd2 c6 6. f3 b5 7. Nge2 Nbd7 8. Bh6 Bxh6 9. Qxh6 Bb7 10. a3 e5 11. O-O-O Qe7 12. Kb1 a6 13. Nc1 O-O-O 14. Nb3 exd4 15. Rxd4 c5 16. Rd1 Nb6 17. g3 Kb8 18. Na5 Ba8 19. Bh3 d5 20. Qf4+ Ka7 21. Rhe1 d4 22. Nd5 Nbxd5 23. exd5 Qd6 24. Rxd4 cxd4 25. Re7+ Kb6 26. Qxd4+ Kxa5 27. b4+ Ka4 28. Qc3 Qxd5 29. Ra7 Bb7 30. Rxb7 Qc4 31. Qxf6 Kxa3 32. Qxa6+ Kxb4 33. c3+ Kxc3 34. Qa1+ Kd2 35. Qb2+ Kd1 36. Bf1 Rd2 37. Rd7 Rxd7 38. Bxc4 bxc4 39. Qxh8 Rd3 40. Qa8 c3 41. Qa4+ Ke1 42. f4 f5 43. Kc1 Rd2 44. Qa7 1-0' }
+];
+
+/* PGN text -> games [{tags, moves:[{san, uci, clk}], fens:[start, ...after each move], result}] */
+function watchParse(txt) {
+  var out = [], chunks = String(txt || '').replace(/\r/g, '').split(/\n\s*\n(?=\s*\[)/);
+  chunks.forEach(function (ch) {
+    var tags = {}, re = /\[(\w+)\s+"((?:[^"\\]|\\.)*)"\]/g, m;
+    while ((m = re.exec(ch))) tags[m[1]] = m[2];
+    var body = ch.replace(/^\s*(\[[^\]]*\]\s*)+/, '');
+    if (!body.trim() && !Object.keys(tags).length) return;
+    var pos = new C.Position(tags.FEN || undefined), fens = [pos.fen()], moves = [], tk = [];
+    var rx = /\{([^}]*)\}|\([^)]*\)|;[^\n]*|\$\d+|(\d+\.(?:\.\.)?)|(1-0|0-1|1\/2-1\/2|\*)|([^\s{}()]+)/g, last = null;
+    body = body.replace(/\([^()]*(\([^()]*\)[^()]*)*\)/g, ' ');
+    while ((m = rx.exec(body))) {
+      if (m[1] !== undefined) { var c = /\[%clk\s+(\d+):(\d+):(\d+)/.exec(m[1]); if (c && last) last.clk = (+c[1]) * 3600 + (+c[2]) * 60 + (+c[3]); continue; }
+      if (m[4]) {
+        var san = m[4].replace(/[!?]+$/, ''), mv = pos.moveFromSan(san); if (!mv) break;
+        last = { san: san, uci: pos.uci(mv), clk: null }; pos.make(mv); moves.push(last); fens.push(pos.fen());
+      }
+    }
+    if (moves.length || Object.keys(tags).length) out.push({ tags: tags, moves: moves, fens: fens, result: tags.Result || '*' });
+  });
+  return out;
+}
+function watchGet(url) {
+  var nat = window.knightlyNative;
+  if (nat && nat.netGet) return nat.netGet(url).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text; });
+  return fetch(url).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); });
+}
+function watchClock(sec) { if (sec === null || sec === undefined) return ''; var h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60; return (h ? h + ':' + ('0' + m).slice(-2) : m) + ':' + ('0' + s).slice(-2); }
+function watchName(n) { n = String(n || '?'); var p = n.split(','); return p.length === 2 ? p[1].trim() + ' ' + p[0].trim() : n; }
+function watchWho(tags, c) { return watchName(tags[c]) + (tags[c + 'Title'] ? '' : ''); }
+
+var watchUI = { tab: 'live' };
+
+function viewWatch(root, param) {
+  var dead = false, timer = null, autoTimer = null, viewer = null, rm = false;
+  if (param && typeof param === 'object' && param.tab) watchUI.tab = param.tab;
+  function stop() { if (timer) { clearInterval(timer); timer = null; } if (autoTimer) { clearInterval(autoTimer); autoTimer = null; } }
+  var page = h('div', { class: 'page wt' }), body = h('div', { class: 'wt-body' });
+  function head(title, sub) { return h('div', { class: 'page-h' }, h('div', null, h('span', { class: 'eyebrow', text: 'Watch' }), h('h1', { text: title }), h('p', { text: sub }))); }
+
+  /* ---- one game: board, players, clocks, moves ---- */
+  function openGame(g, opt) {
+    stop(); opt = opt || {}; root.scrollTop = 0; page.textContent = '';
+    var st = { ply: opt.live ? g.moves.length : 0, auto: false, flip: false, follow: !!opt.live }, board = new BoardView({ orientation: 'w' }); board.locked = true;
+    var t = g.tags, evalEl = h('span', { class: 'wt-eval muted' }), evalTick = 0;
+    var topBar = h('div', { class: 'wt-pl' }), botBar = h('div', { class: 'wt-pl' }), list = h('div', { class: 'wt-moves' }), live = h('span', { class: 'chip', text: '' });
+    function plyOf(c) { return c === 'White' ? 'w' : 'b'; }
+    function bar(el, c) {
+      var side = plyOf(c), clk = null;
+      for (var i = Math.min(st.ply, g.moves.length) - 1; i >= 0; i--) if ((i % 2 === 0) === (side === 'w') && g.moves[i].clk !== null && g.moves[i].clk !== undefined) { clk = g.moves[i].clk; break; }
+      var turn = (st.ply % 2 === 0) ? 'w' : 'b', over = st.ply >= g.moves.length && g.result !== '*';
+      el.className = 'wt-pl' + (!over && turn === side ? ' on' : '');
+      el.textContent = '';
+      el.append(h('span', { class: 'wt-sq ' + side }), h('b', { text: watchWho(t, c) }), t[c + 'Elo'] && t[c + 'Elo'] !== '?' ? h('span', { class: 'muted', text: t[c + 'Elo'] }) : null, h('i', { class: 'wt-clk', text: watchClock(clk) }));
+    }
+    function paint() {
+      var n = Math.max(0, Math.min(st.ply, g.moves.length)); st.ply = n;
+      var pos = new C.Position(g.fens[n]), mv = n ? (function () { var p = new C.Position(g.fens[n - 1]); return p.moveFromUci ? p.moveFromUci(g.moves[n - 1].uci) : null; })() : null;
+      board.setOrientation(st.flip ? 'b' : 'w');
+      board.setPos(pos, { noAnim: true, force: true });
+      board.setMarks('last', mv ? lastMarks(mv) : {}); board.setMarks('check', checkMarks(pos));
+      var wb = st.flip ? 'Black' : 'White'; bar(topBar, st.flip ? 'White' : 'Black'); bar(botBar, wb);
+      list.querySelectorAll('.on').forEach(function (e) { e.classList.remove('on'); });
+      var cur = list.querySelector('[data-p="' + n + '"]'); if (cur) { cur.classList.add('on'); var r = cur.getBoundingClientRect(), lr = list.getBoundingClientRect(); if (r.top < lr.top || r.bottom > lr.bottom) cur.scrollIntoView({ block: 'nearest' }); }
+      live.textContent = opt.live && g.result === '*' ? (st.ply >= g.moves.length ? 'Live' : 'Behind live') : g.result === '1-0' ? 'White won' : g.result === '0-1' ? 'Black won' : g.result === '1/2-1/2' ? 'Draw' : '';
+      live.className = 'chip' + (opt.live && g.result === '*' && st.ply >= g.moves.length ? ' live' : '');
+      evalEl.textContent = ''; var tick = ++evalTick;
+      try {
+        if (typeof engine !== 'undefined' && engine.analyze) engine.analyze(g.fens[n], { depth: 8 }).then(function (r) {
+          if (dead || tick !== evalTick || !r) return; var sc = r.score, w = new C.Position(g.fens[n]).turn === 0 ? sc : -sc;
+          evalEl.textContent = Math.abs(w) > 29000 ? (w > 0 ? 'Mate for White' : 'Mate for Black') : (w >= 0 ? '+' : '') + (w / 100).toFixed(1);
+        }).catch(function () { });
+      } catch (e) { }
+    }
+    function drawMoves() {
+      list.textContent = '';
+      g.moves.forEach(function (m, i) {
+        if (i % 2 === 0) list.appendChild(h('span', { class: 'wt-n', text: (i / 2 + 1) + '.' }));
+        list.appendChild(h('button', { class: 'wt-m', 'data-p': i + 1, text: m.san, onclick: function () { st.follow = false; st.ply = i + 1; paint(); } }));
+      });
+    }
+    function go(d) { st.follow = false; st.ply += d; paint(); }
+    function toggleAuto() {
+      st.auto = !st.auto; playBtn.textContent = st.auto ? 'Pause' : 'Play';
+      if (autoTimer) { clearInterval(autoTimer); autoTimer = null; }
+      if (st.auto) { if (st.ply >= g.moves.length) st.ply = 0; autoTimer = setInterval(function () { if (st.ply >= g.moves.length) { toggleAuto(); return; } st.ply++; paint(); }, 1100); }
+    }
+    var playBtn = h('button', { class: 'btn sm', text: 'Play', onclick: toggleAuto });
+    function key(e) { if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return; if (e.key === 'ArrowLeft') { go(-1); e.preventDefault(); } else if (e.key === 'ArrowRight') { go(1); e.preventDefault(); } else if (e.key === 'Home') { go(-999); } else if (e.key === 'End') { go(999); } }
+    document.addEventListener('keydown', key);
+    var ctl = h('div', { class: 'wt-ctl' },
+      h('button', { class: 'btn sm', 'aria-label': 'First move', html: icon('left', 14) + icon('left', 14), onclick: function () { go(-999); } }),
+      h('button', { class: 'btn sm', 'aria-label': 'Previous move', html: icon('left', 14), onclick: function () { go(-1); } }),
+      playBtn,
+      h('button', { class: 'btn sm', 'aria-label': 'Next move', html: icon('right', 14), onclick: function () { go(1); } }),
+      h('button', { class: 'btn sm', 'aria-label': 'Last move', html: icon('right', 14) + icon('right', 14), onclick: function () { go(999); } }),
+      h('button', { class: 'btn sm ghost', text: 'Flip', onclick: function () { st.flip = !st.flip; paint(); } }));
+    var side = h('div', { class: 'wt-side' },
+      h('div', { class: 'wt-info' }, h('b', { text: opt.title || t.Event || 'Game' }), h('span', { class: 'muted', text: [t.Round && t.Round !== '?' ? 'Round ' + t.Round : '', t.Site && t.Site !== '?' ? t.Site : '', t.Date && t.Date !== '????.??.??' ? t.Date : ''].filter(Boolean).join(' · ') }), h('div', { class: 'wt-row' }, live, evalEl)),
+      list, ctl, opt.note ? h('p', { class: 'wt-note muted', text: opt.note }) : null);
+    var wrap = h('div', { class: 'wt-game' }, h('div', { class: 'wt-bd' }, topBar, h('div', { class: 'mini-board wt-board' }, board.root), botBar), side);
+    page.append(h('div', { class: 'cmp-back' }, h('button', { class: 'btn sm ghost', html: icon('left', 14) + '<span>Back</span>', onclick: function () { document.removeEventListener('keydown', key); stop(); viewer = null; opt.back(); } })), wrap);
+    drawMoves(); paint();
+    viewer = { key: key, update: function (ng) {
+      var atEnd = st.follow || st.ply >= g.moves.length; g.moves = ng.moves; g.fens = ng.fens; g.result = ng.result; g.tags = ng.tags; t = ng.tags;
+      drawMoves(); if (atEnd) st.ply = g.moves.length; paint();
+    } };
+    return viewer;
+  }
+
+  /* ---- classics ---- */
+  function classics() {
+    body.textContent = '';
+    body.appendChild(h('p', { class: 'cmp-lead muted', text: 'Famous games, replayed move by move with an engine evaluation. These work offline.' }));
+    var grid = h('div', { class: 'wt-grid' });
+    WATCH_CLASSICS.forEach(function (c) {
+      var gm = watchParse(c.pgn)[0]; if (!gm || !gm.moves.length) return;
+      gm.tags = { Event: c.t, White: c.w, Black: c.b, Site: c.ev, Date: String(c.y), Result: /1-0|0-1|1\/2/.exec(c.pgn.slice(-8)) ? /1-0|0-1|1\/2-1\/2/.exec(c.pgn.slice(-8))[0] : '*' }; gm.result = gm.tags.Result;
+      grid.appendChild(h('button', { class: 'wt-card', onclick: function () { openGame(gm, { title: c.t, note: c.note, back: function () { draw(); } }); } },
+        h('div', { class: 'wt-card-h' }, h('b', { text: c.t }), h('span', { class: 'chip', text: String(c.y) })),
+        h('span', { class: 'wt-vs', text: c.w + ' vs ' + c.b }), h('span', { class: 'muted wt-sub', text: c.note }), h('span', { class: 'muted wt-sub', text: gm.moves.length + ' moves' })));
+    });
+    body.appendChild(grid);
+  }
+
+  /* ---- live ---- */
+  function roundOf(it) { return it.roundToLink || it.round || {}; }
+  function live() {
+    body.textContent = '';
+    var msg = h('p', { class: 'muted', text: 'Loading live tournaments…' }); body.appendChild(msg);
+    watchGet(WATCH_API + '/top').then(function (txt) {
+      if (dead) return; var d = JSON.parse(txt), act = d.active || [], past = (d.past && d.past.currentPageResults) || [];
+      body.textContent = '';
+      body.appendChild(h('p', { class: 'cmp-lead muted', text: 'Official tournament broadcasts, relayed move by move from the board. Pick a round to see every game.' }));
+      function section(title, arr, isLive) {
+        if (!arr.length) return;
+        body.appendChild(h('h3', { class: 'cc-sec', text: title }));
+        var g = h('div', { class: 'wt-grid' });
+        arr.slice(0, isLive ? 30 : 12).forEach(function (it) {
+          var r = roundOf(it), t = it.tour || {}; if (!r.id) return;
+          g.appendChild(h('button', { class: 'wt-card', onclick: function () { round(it); } },
+            h('div', { class: 'wt-card-h' }, h('b', { text: t.name || 'Tournament' }), isLive && r.ongoing ? h('span', { class: 'chip live', text: 'Live' }) : r.finished ? h('span', { class: 'chip', text: 'Finished' }) : h('span', { class: 'chip', text: 'Upcoming' })),
+            h('span', { class: 'wt-vs', text: r.name || '' }), t.info && t.info.players ? h('span', { class: 'muted wt-sub', text: t.info.players }) : null,
+            r.startsAt ? h('span', { class: 'muted wt-sub', text: new Date(r.startsAt).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) }) : null));
+        });
+        body.appendChild(g);
+      }
+      section('Happening now', act, true); section('Recent', past, false);
+      if (!act.length && !past.length) body.appendChild(h('p', { class: 'muted', text: 'No broadcasts are listed right now.' }));
+    }).catch(function (e) { if (dead) return; body.textContent = ''; body.appendChild(unavailable(e)); });
+  }
+  function unavailable(e) {
+    return h('div', { class: 'wt-empty' }, h('b', { text: 'Live games are not reachable here' }),
+      h('p', { class: 'muted', text: 'Live tournaments need a connection to Lichess. The Knightly desktop app can make it. The web version blocks outside requests, so use Classic games there.' }),
+      h('div', { class: 'row' }, h('button', { class: 'btn sm', text: 'Try again', onclick: function () { live(); } }), h('button', { class: 'btn sm ghost', text: 'Classic games', onclick: function () { watchUI.tab = 'classics'; draw(); } })));
+  }
+  function round(it) {
+    stop(); page.textContent = ''; var r = roundOf(it), t = it.tour || {}, games = [], cards = {}, cur = null;
+    var grid = h('div', { class: 'wt-boards' }), status = h('span', { class: 'muted' });
+    page.append(h('div', { class: 'cmp-back' }, h('button', { class: 'btn sm ghost', html: icon('left', 14) + '<span>All tournaments</span>', onclick: function () { stop(); draw(); } })),
+      h('div', { class: 'wt-rh' }, h('div', null, h('span', { class: 'eyebrow', text: t.name || 'Tournament' }), h('h2', { text: r.name || 'Round' })), status), grid);
+    function renderGrid() {
+      grid.textContent = '';
+      games.forEach(function (g, gi) {
+        var bv = new BoardView({ orientation: 'w', coords: false }); bv.locked = true;
+        var n = g.moves.length, pos = new C.Position(g.fens[n]); bv.setPos(pos, { noAnim: true, force: true });
+        var lm = n ? (function () { var p = new C.Position(g.fens[n - 1]); return p.moveFromUci ? p.moveFromUci(g.moves[n - 1].uci) : null; })() : null; if (lm) bv.setMarks('last', lastMarks(lm));
+        var res = g.result === '*' ? (r.ongoing ? 'Live' : '') : g.result.replace('1/2-1/2', '½-½');
+        grid.appendChild(h('button', { class: 'wt-gc', onclick: function () { cur = gi; show(gi); } }, h('div', { class: 'mini-board', style: '--bs:200px' }, bv.root),
+          h('div', { class: 'wt-gp' }, h('span', { text: watchName(g.tags.Black) }), h('span', { text: watchName(g.tags.White) })), h('span', { class: 'chip' + (res === 'Live' ? ' live' : ''), text: res || ' ' })));
+      });
+      if (!games.length) grid.appendChild(h('p', { class: 'muted', text: 'No games yet. Check back when the round starts.' }));
+    }
+    function show(gi) {
+      var g = games[gi]; stop();
+      var v = openGame(g, { live: g.result === '*' && !!r.ongoing, back: function () { cur = null; round(it); }, title: g.tags.Event || t.name });
+      timer = setInterval(function () { fetchRound(function (ng) { var m = ng.filter(function (x) { return x.tags.White === g.tags.White && x.tags.Black === g.tags.Black; })[0]; if (m && viewer) viewer.update(m); }); }, 8000);
+    }
+    function fetchRound(cb) {
+      watchGet(WATCH_API + '/round/' + r.id + '.pgn').then(function (txt) { if (dead) return; var gs = watchParse(txt).filter(function (g) { return g.moves.length || g.tags.White; }); games = gs; if (cb) cb(gs); else { status.textContent = gs.length + ' games'; renderGrid(); } }).catch(function (e) { if (dead) return; status.textContent = ''; grid.textContent = ''; grid.appendChild(unavailable(e)); });
+    }
+    fetchRound();
+    timer = setInterval(function () { if (cur === null) fetchRound(); }, 15000);
+  }
+
+  function draw() {
+    stop(); viewer = null; page.textContent = ''; body.textContent = '';
+    page.appendChild(head('Watch', 'Follow tournament chess as it happens, and replay the games everyone studies.'));
+    var tabs = h('div', { class: 'seg' }); [['live', 'Live'], ['classics', 'Classic games']].forEach(function (x) { tabs.appendChild(h('button', { class: watchUI.tab === x[0] ? 'on' : '', text: x[1], onclick: function () { watchUI.tab = x[0]; draw(); } })); });
+    page.append(tabs, body);
+    if (watchUI.tab === 'classics') classics(); else live();
+  }
+  root.scrollTop = 0; root.textContent = ''; root.appendChild(page); draw();
+  return function () { dead = true; stop(); if (viewer) document.removeEventListener('keydown', viewer.key); };
 }
 
 /* ---- Daily boss: one opponent a day, picked by the date, with a quirk, scaled to how strong you are ---- */
@@ -10893,6 +11420,7 @@ function viewBoard(root, param) {
         var pl = res.rootMoves.filter(function (x) { return x.move === ply.uci; })[0] || { score: res.score };
         var g;
         if (r.g === 'blorne' && r.bl) { var bs = { move: ply.uci, score: r.bl.score === undefined ? pl.score : r.bl.score, pv: [] }; g = K.gradeMove(ply.fenBefore, ply.uci, bs, bs, { blorne: r.bl }); }
+        else if (r.g === 'tricky' && r.tk) g = K.gradeMove(ply.fenBefore, ply.uci, res, { move: ply.uci, score: pl.score, pv: [] }, { tricky: r.tk });
         else g = K.gradeMove(ply.fenBefore, ply.uci, res, { move: ply.uci, score: pl.score, pv: [] });
         g.lines.forEach(function (l) { holder.appendChild(h('div', { class: 'coachline' + (/^Tip:/.test(l) ? ' tip' : ''), text: l })); });
         if (g.grade !== 'best' && g.grade !== 'blorne' && g.bestUci !== ply.uci) holder.appendChild(h('div', { class: 'row', style: 'margin-top:6px' }, h('button', { class: 'btn sm', text: 'Show better move', onclick: function () { showBetter(i, g.bestUci); } })));
@@ -11141,20 +11669,28 @@ function viewBoard(root, param) {
           if (bl) { ent.g = 'blorne'; ent.bl = bl; ent.loss = 0; Stats.blorne(ply.fenBefore.split(' ').slice(0, 4).join(' ') + ' ' + ply.uci, ply.san); }
         }
       }
+      if (isUserPly(i) && (ent.g === 'good' || ent.g === 'inacc') && r.move !== ply.uci) {
+        var td = await engine.analyze(ply.fenBefore, { depth: 4, exactRoot: true }); if (dead) return;
+        var tp = (td.rootMoves || []).filter(function (x) { return x.move === ply.uci; })[0];
+        if (tp && td.move !== ply.uci) {
+          var tk = await K.trickyProbe(engine.analyze, ply.fenBefore, ply.uci, { move: td.move, score: td.score }, { move: ply.uci, score: tp.score }); if (dead) return;
+          if (tk) { ent.g = 'tricky'; ent.tk = tk; Stats.tricky(ply.fenBefore.split(' ').slice(0, 4).join(' ') + ' ' + ply.uci); }
+        }
+      }
       rv.push(ent);
       st.prog = ' (' + (i + 1) + '/' + st.line.length + ')'; st.progPct = Math.round((i + 1) / st.line.length * 100);
       if (i % 3 === 0) { renderGraph(); renderCoach(); }
     }
     if (dead) return;
     st.rv = rv; st.running = false;
-    Games.update(game.id, { rv: rv.map(function (r) { return r.bl ? [Math.round(r.loss), r.g, Math.round(r.e), r.b, r.bl] : [Math.round(r.loss), r.g, Math.round(r.e), r.b]; }) });
+    Games.update(game.id, { rv: rv.map(function (r) { return r.bl || r.tk ? [Math.round(r.loss), r.g, Math.round(r.e), r.b, r.bl || r.tk] : [Math.round(r.loss), r.g, Math.round(r.e), r.b]; }) });
     renderAll();
   }
 
   if (game) {
     if (game.fen) startFen = game.fen;
     loadLine(game.sans); st.cur = st.line.length; board.setOrientation(game.color === 0 ? 'w' : 'b');
-    if (game.rv && game.rv.length === st.line.length) st.rv = game.rv.map(function (a) { return { loss: a[0], g: a[1], e: a[2], b: a[3], bl: a[4] }; });
+    if (game.rv && game.rv.length === st.line.length) st.rv = game.rv.map(function (a) { return { loss: a[0], g: a[1], e: a[2], b: a[3], bl: a[1] === 'blorne' ? a[4] : undefined, tk: a[1] === 'tricky' ? a[4] : undefined }; });
   }
   drawBoard(); renderAll(); analyze();
   if (game && !st.rv) runReview();
@@ -11455,7 +11991,7 @@ function viewCampaign(root, param) {
 }
 
 /* the version this build ships as; the release step bumps it with package.json */
-var KN_VERSION = '3.21.0';
+var KN_VERSION = '3.22.0';
 /* ---- Today, Progress, Train, Settings ---- */
 function miniBoard(fen, size) {
   var pos = new C.Position(fen), b = new BoardView({ orientation: pos.turn === 0 ? 'w' : 'b', coords: false });
@@ -11798,6 +12334,23 @@ function viewSettings(root) {
   });
   sects.push(['appearance', 'Appearance', sSect('appearance', 'Appearance and sound', 'Board colours and move sounds.', [
     sRow('Board theme', 'Applies to every board in the app.', null, 'block'),
+    sRow('Piece movement', 'How pieces travel from one square to the next. Dragging a piece lifts it either way.', (function () {
+      var wrap = h('div', { class: 'sndset' }), prev = h('div', { class: 'pmprev' }), pc = h('div', { class: 'piece', html: pieceSvg('wn') }), at = 0, tm = null;
+      for (var i = 0; i < 5; i++) prev.appendChild(h('i'));
+      prev.appendChild(pc); pc.style.transform = 'translate(0,0)';
+      function hop() {
+        at = at ? 0 : 400; pc.style.transform = 'translate(' + at + '%,0)';
+        if (document.body.getAttribute('data-pmove') === 'hop') { pc.classList.add('moving'); setTimeout(function () { pc.classList.remove('moving'); }, 450); }
+      }
+      function run() { if (tm) clearInterval(tm); hop(); tm = setInterval(function () { if (!document.body.contains(prev)) { clearInterval(tm); return; } hop(); }, 1300); }
+      [['slide', 'Slide'], ['snap', 'Instant'], ['quick', 'Quick'], ['smooth', 'Smooth'], ['spring', 'Spring'], ['hop', 'Hop']].forEach(function (o) {
+        var b = h('button', { class: 'sndb' + ((settings.pmove || 'slide') === o[0] ? ' on' : ''), text: o[1] });
+        b.addEventListener('click', function () { settings.pmove = o[0]; saveSettings(); applyBoard(); Array.prototype.forEach.call(wrap.children, function (x) { x.classList.remove('on'); }); b.classList.add('on'); run(); });
+        wrap.appendChild(b);
+      });
+      setTimeout(run, 300);
+      return h('div', null, wrap, prev);
+    })(), 'block'),
     sRow('Sound effects', 'Moves, captures and checks make a sound.', sSwitch('Sound', !!settings.sound, function (on) { settings.sound = on; saveSettings(); if (on) sfx('move'); })),
     sRow('Sound style', 'Auto layers a piece sound that matches your piece set on top of a board sound that matches your board theme.', (function () {
       var wrap = h('div', { class: 'sndset' });
@@ -15277,6 +15830,7 @@ var VIEWS = {
   play: { title: 'Play', icon: 'play', fn: viewPlay },
   campaign: { title: 'Campaign', icon: 'flag', fn: viewCampaign },
   online: { title: 'Online', icon: 'globe', fn: viewOnline },
+  watch: { title: 'Watch', icon: 'eye', fn: viewWatch },
   boss: { nav: 'play', fn: viewBoss },
   midwinter: { title: 'Midwinter', icon: 'star', fn: viewMidwinter },
   variants: { title: 'Variants', icon: 'variants', fn: viewVariants },
@@ -15288,7 +15842,7 @@ var VIEWS = {
   openings: { title: 'Openings', icon: 'openings', fn: viewOpenings },
   ref: { title: 'Cheat sheet', icon: 'ref', fn: viewRef }
 };
-var NAV = [['', ['today']], ['Learn', ['learn', 'play', 'campaign'].concat(yuleOn() ? ['midwinter'] : [], ['online', 'variants', 'puzzles', 'openings'])], ['Practice', ['review', 'calc', 'train', 'tournament', 'board']], ['You', ['progress', 'skins', 'ref', 'settings']]];
+var NAV = [['', ['today']], ['Learn', ['learn', 'play', 'campaign'].concat(yuleOn() ? ['midwinter'] : [], ['online', 'watch', 'variants', 'puzzles', 'openings'])], ['Practice', ['review', 'calc', 'train', 'tournament', 'board']], ['You', ['progress', 'skins', 'ref', 'settings']]];
 var curCleanup = null, curView = null, curParam = null;
 var appEl, navEl, mainEl, meEl;
 function refreshMe() {
@@ -15319,7 +15873,7 @@ function go(view, param, noHash) {
   if (!noHash) { try { history.replaceState(null, '', '#' + view + (param ? '-' + param : '')); } catch (e) { } }
 }
 
-function applyBoard() { document.body.setAttribute('data-board', settings.board || 'slate'); }
+function applyBoard() { document.body.setAttribute('data-board', settings.board || 'slate'); document.body.setAttribute('data-pmove', settings.pmove || 'slide'); }
 function moveIndicator() {
   var on = navEl && navEl.querySelector('button.nv.on'), ind = navEl && navEl.querySelector('.ind');
   if (!on || !ind) return;

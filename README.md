@@ -46,6 +46,14 @@ Update later with `brew upgrade --cask knightly`. If Homebrew says the tap is no
 2. Make it executable: `chmod +x Knightly-*.AppImage`
 3. Run it: `./Knightly-*.AppImage` (or double-click it in your file manager).
 
+## What's new in 3.22
+
+- **Watch tab.** Follow live tournament games (Lichess broadcasts) with clocks and an engine evaluation, or replay famous classic games. Live games need the desktop app.
+- **Tricky moves.** A new purple "!?" grade for Good moves or Inaccuracies that set the opponent a hard problem.
+- **Piece movement styles.** Slide, Instant, Quick, Smooth, Spring or Hop, in Settings. Picking up a piece is nicer too.
+- **Openings.** Every opening now shows up in the Play dropdown. 55 new lines and 9 new explained openings.
+- **Lessons.** 9 new lessons, including new Strategy and Endgames chapters.
+
 ## What's new in 3.21
 
 - A new Campaign road, The Carnival of Misrule, for strong players: only-move positions, gambit lines, and bosses up to 2400. New goals for playing a Great, Brilliant or Blorne move.
