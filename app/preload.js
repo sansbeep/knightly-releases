@@ -2,8 +2,10 @@
 const { contextBridge, ipcRenderer } = require('electron');
 contextBridge.exposeInMainWorld('knightlyNative', {
   platform: process.platform,
+  webview: true,
   notify: (title, body) => ipcRenderer.send('notify', String(title), String(body)),
   sync: (state) => ipcRenderer.send('sync', state),
+  netImage: (url) => ipcRenderer.invoke('netImage', String(url)),
   netGet: (url) => ipcRenderer.invoke('netGet', String(url)),
   netStream: (url, onData, onEnd) => {
     const id = Date.now() * 1000 + Math.floor(Math.random() * 1000);

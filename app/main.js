@@ -138,7 +138,7 @@ let win = null, tray = null, quitting = false, pendingRoute = null;
 function createWindow() {
   win = new BrowserWindow(Object.assign({ width: 1280, height: 860 }, S.bounds || {}, {
     minWidth: 420, minHeight: 600, backgroundColor: '#0b0c0f', show: false, autoHideMenuBar: true, icon: ICON, title: 'Knightly',
-    webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: true, nodeIntegration: false }
+    webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: true, nodeIntegration: false, webviewTag: true }
   }));
   win.loadFile(path.join(__dirname, 'index.html'));
   win.once('ready-to-show', () => { if (!startHidden) win.show(); });
@@ -146,6 +146,15 @@ function createWindow() {
   win.on('close', (e) => {
     try { S.bounds = win.getBounds(); save(); } catch (er) { }
     if (!quitting && S.prefs.tray && tray) { e.preventDefault(); win.hide(); }
+  });
+  /* the in-app video player is a webview that may only show YouTube: no preload, no Node, no other site */
+  win.webContents.on('will-attach-webview', (e, wp, params) => {
+    delete wp.preload; delete wp.preloadURL; wp.nodeIntegration = false; wp.contextIsolation = true; wp.sandbox = true; wp.webSecurity = true;
+    if (!/^https:\/\/(www\.)?youtube\.com\//.test(String(params.src || ''))) e.preventDefault();
+  });
+  win.webContents.on('did-attach-webview', (e, wc) => {
+    wc.setWindowOpenHandler(({ url }) => { if (/^https?:/.test(url)) shell.openExternal(url); return { action: 'deny' }; });
+    wc.on('will-navigate', (ev, url) => { if (!/^https:\/\/([\w-]+\.)?(youtube\.com|google\.com|gstatic\.com|youtube-nocookie\.com|accounts\.youtube\.com)\//.test(url)) ev.preventDefault(); });
   });
   win.on('closed', () => { win = null; });
   win.webContents.setWindowOpenHandler(({ url }) => { if (/^https?:/.test(url)) shell.openExternal(url); return { action: 'deny' }; });
@@ -220,11 +229,24 @@ ipcMain.on('sync', (e, s) => { if (s && typeof s === 'object') { S.sync = s; sav
 ipcMain.handle('netGet', async (e, url) => {
   try {
     url = String(url);
-    if (!/^https:\/\/(lichess\.org\/api\/(broadcast|tv)\/|www\.youtube\.com\/feeds\/videos\.xml\?channel_id=[\w-]+$)/.test(url)) return { ok: false, status: 0, text: 'blocked' };
-    const r = await net.fetch(url, { cache: 'no-store', headers: { Accept: 'application/json, application/x-chess-pgn, text/plain', 'User-Agent': 'Knightly' } });
+    if (!/^https:\/\/(lichess\.org\/(api\/(broadcast|tv)\/|api\/users\/status\?ids=[\w,-]+&withGameIds=true(&_=\d+)?$|game\/export\/[\w]{8,12}\?)|www\.youtube\.com\/feeds\/videos\.xml\?channel_id=[\w-]+$)/.test(url)) return { ok: false, status: 0, text: 'blocked' };
+    const r = await net.fetch(url, { cache: 'no-store', headers: { Accept: /\/game\/export\/|\/api\/tv\/(?!channels)[a-zA-Z0-9]+\?/.test(url) ? 'application/x-chess-pgn' : 'application/json, application/x-chess-pgn, text/plain', 'User-Agent': 'Knightly' } });
     const text = await r.text();
     return { ok: r.ok, status: r.status, text: text.slice(0, 8000000) };
   } catch (err) { return { ok: false, status: 0, text: String(err && err.message || err) }; }
+});
+/* pictures from the event organizers: fetched here, by the app itself, so a site's hotlink or cross-origin rules can never leave a card without its thumbnail */
+ipcMain.handle('netImage', async (e, url) => {
+  try {
+    url = String(url);
+    if (!/^https:\/\/([\w-]+\.)?(lichess1?\.org|ytimg\.com)\//.test(url)) return { ok: false };
+    const r = await net.fetch(url, { headers: { 'User-Agent': 'Knightly' } });
+    const type = String(r.headers.get('content-type') || '').split(';')[0];
+    if (!r.ok || !/^image\//.test(type)) return { ok: false };
+    const buf = Buffer.from(await r.arrayBuffer());
+    if (buf.length > 4000000) return { ok: false };
+    return { ok: true, url: 'data:' + type + ';base64,' + buf.toString('base64') };
+  } catch (err) { return { ok: false }; }
 });
 /* live broadcast streams: Lichess pushes each move as it happens. Only the round-PGN stream may be opened, and only one per window at a time. */
 const { startStream } = require('./netstream');

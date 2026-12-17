@@ -46,6 +46,15 @@ Update later with `brew upgrade --cask knightly`. If Homebrew says the tap is no
 2. Make it executable: `chmod +x Knightly-*.AppImage`
 3. Run it: `./Knightly-*.AppImage` (or double-click it in your file manager).
 
+## What's new in 3.28.0
+
+- **Watch is rebuilt.** The Live tab is now a wall of live Lichess games: the strongest games right now, with Top, Blitz, Bullet, Rapid and Classical chips, plus any players you follow. Tap a board to follow the game move by move.
+- **Tournaments** has its own tab, and Live shows a strip when official events are on.
+- **Videos play inside Knightly.** In the desktop app, Watch live and every video play in a built-in YouTube view, with no trip to the browser. Channels: Chess.com, FIDE and Saint Louis Chess Club.
+- **Thumbnails** from event organizers are now downloaded by the app itself.
+- Headings and spacing in Watch follow Knightly's style, and the tabs fit on a phone.
+- Chess.com events can't be shown as boards. Use Videos, Chess.com, Watch live for those.
+
 ## What's new in 3.27
 
 (3.26 was replaced before it finished building, so this includes everything from it.)

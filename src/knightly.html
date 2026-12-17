@@ -2057,8 +2057,8 @@ svg.wmb rect.m{fill:#d9c55a;fill-opacity:.55;stroke:none}
 .wt-card.feat .wt-vs{font-size:15px}
 .wt-chans{margin-bottom:18px;flex-wrap:wrap}
 .wt-vbar{display:flex;align-items:center;gap:14px;margin-bottom:22px;flex-wrap:wrap}
-.wt-player:empty{display:none}
-.wt-player{margin:0 0 26px}
+.wt-player{display:none;margin:0 0 26px}
+.wt-player.open{display:block}
 .wt-thumb.vid{aspect-ratio:16/9}
 .wt-thumb.vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .wt-playic{position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:50%;background:var(--panel);display:flex;align-items:center;justify-content:center;border:1px solid var(--line2)}
@@ -2108,6 +2108,64 @@ svg.wmb rect.m{fill:#d9c55a;fill-opacity:.55;stroke:none}
 .me-rank .rnk-em{width:20px;height:20px;flex:none}
 @media(max-width:700px){.tcgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.tcgrid button:last-child{grid-column:1/-1}.playrow .btn.big{flex-basis:100%}}
 .qplay h3{margin-bottom:10px}
+
+/* Watch: live wall, player, tournaments */
+.wt-wallbox{margin:4px 0 8px}
+.wt-wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.wt-tv{display:flex;flex-direction:column;gap:10px;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 10px 12px;cursor:pointer;transition:border-color .2s;min-width:0}
+.wt-tv:hover{border-color:var(--line2)}
+.wt-tv .wt-thumb.sq{border-radius:8px}
+.wt-tvn{display:flex;flex-direction:column;gap:3px;padding:0 3px;font-size:13px;min-width:0}
+.wt-tvp{display:flex;align-items:center;gap:7px;min-width:0}
+.wt-tvp b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.wt-tvp em{font-style:normal;color:var(--muted);font-size:12px;margin-left:auto;flex:none}
+.wt-dot{width:9px;height:9px;border-radius:50%;flex:none;border:1px solid var(--line2)}
+.wt-dot.w{background:#e8e6df}.wt-dot.b{background:#1b1c20}
+.wt-tvtag{padding:0 3px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.wt-tv.done{opacity:.7}
+.wt-tours{margin-top:8px}
+.wt-stage{position:relative;aspect-ratio:16/9;max-height:70vh;width:100%;border-radius:14px;overflow:hidden;background:#000;border:1px solid var(--line)}
+.wt-stage .wt-wv{position:absolute;inset:0;width:100%;height:100%;border:0;display:flex}
+.wt-stage .wt-frame{position:absolute;inset:0;aspect-ratio:auto;border:0;border-radius:0}
+.wt-stage-msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font-size:14px}
+.wt-pl-t{font-size:15px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wt-vtop{display:flex;align-items:center;justify-content:space-between;gap:14px 20px;flex-wrap:wrap;margin:0 0 22px}
+.wt-vtop .wt-chans,.wt-vtop .wt-vbar{margin:0}
+@media (max-width:560px){.wt-wall{grid-template-columns:repeat(2,1fr);gap:10px}.wt-tv{padding:8px 8px 10px}}
+.wt-wallh{display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:wrap;margin:26px 0 12px}
+.wt .wt-wallh .cc-sec{margin:0}
+.wt-cats{flex:none}
+.wt-cats button{padding:8px 14px;font-size:13px}
+.wt-wallbox .wt-secsub{margin:0 0 16px}
+.wt-stripbox:empty{display:none}
+.wt-strip{display:flex;align-items:center;gap:14px;width:100%;margin:18px 0 0;padding:12px 16px;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;cursor:pointer;transition:border-color .2s}
+.wt-strip:hover{border-color:var(--line2)}
+.wt-strip-t{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1;font-size:13px}
+.wt-strip-t b{font-size:14px}
+.wt-strip-t .muted{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wt-strip-go{color:var(--dim);display:flex;flex:none}
+.wt-wallhost{margin:0}
+
+/* Watch: headings in Knightly's serif, calmer spacing */
+.wt .cc-sec{display:flex;align-items:baseline;gap:10px;margin:36px 0 6px;font-family:var(--font-d);font-size:26px;font-weight:400;letter-spacing:-.01em;text-transform:none;color:var(--text)}
+.wt .cc-sec.live,.wt .cc-sec.soon,.wt .cc-sec.done{color:var(--text)}
+.wt .cc-sec.live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--bad);align-self:center;flex:none}
+.wt .wt-cnt{font-family:var(--font,inherit);font-size:14px;color:var(--dim);font-weight:500}
+.wt-wallh{margin:28px 0 8px}
+.wt .wt-wallh .cc-sec{margin:0}
+.wt-filter{margin:16px 0 4px}
+.wt-secsub{margin:0 0 18px}
+.wt-wallbox .wt-secsub{margin:0 0 18px}
+.wt>.seg{max-width:100%}
+@media (max-width:560px){
+  .wt>.seg{display:flex}.wt>.seg button{flex:1;padding:8px 6px;font-size:13px;white-space:nowrap}
+  .wt .cc-sec{font-size:23px;margin-top:30px}
+  .wt-wallh{margin:22px 0 6px;gap:10px}
+  .wt-cats{max-width:100%;display:flex}.wt-cats button{flex:1;padding:8px 6px;font-size:12.5px}
+  .wt-filter{margin:12px 0 2px}
+  .wt-strip{margin-top:14px}
+}
+@media (max-width:560px){.wt-cats{width:100%;box-sizing:border-box}}
 
 </style>
 </head>
@@ -10438,11 +10496,34 @@ function watchName(n) { n = String(n || '?'); var p = n.split(','); return p.len
 
 
 
+
+/* Lichess TV channels worth showing as a wall, and the Lichess handles whose live games are shown when they play */
+var WATCH_TV = ['Top Rated', 'Bullet', 'Blitz', 'Rapid', 'Classical', 'UltraBullet'];
+var WATCH_LI_DEFAULT = ['DrNykterstein', 'Hikaru', 'nihalsarin2004', 'alireza2003', 'penguingim1', 'LyonBeast', 'Zhigalko_Sergei', 'EricRosen'];
+function watchLiFollow() { return Array.isArray(settings.watchLichess) ? settings.watchLichess : WATCH_LI_DEFAULT; }
+function watchExportUrl(id) { return 'https://lichess.org/game/export/' + encodeURIComponent(id) + '?clocks=true&opening=false&literate=false'; }
+
+/* the organizer's picture: whichever field Lichess put it in */
+function watchTourImage(t, r) {
+  t = t || {}; r = r || {}; var u = t.image || t.imageUrl || t.thumbnail || r.image || '';
+  if (!u) [t, r].forEach(function (o) { Object.keys(o).forEach(function (k) { var v = o[k]; if (!u && typeof v === 'string' && /^https?:\/\//.test(v) && (/image|\.(png|jpe?g|webp)(\?|$)/i.test(v)) && !/^https?:\/\/lichess\.org\/broadcast\//.test(v)) u = v; }); });
+  return /^https?:|^data:/.test(u) ? u : '';
+}
+var watchImgMemo = {};
+/* in the desktop app the picture is fetched by the app itself (no hotlink or cross-origin rules to trip over); on the web it is a plain image */
+function watchLoadImg(img, src, onFail) {
+  var nat = window.knightlyNative;
+  function plain() { img.addEventListener('error', onFail); img.src = src; }
+  if (nat && nat.netImage && /^https:\/\//.test(src)) {
+    var m = watchImgMemo[src];
+    if (m) { if (m === 'x') onFail(); else img.src = m; return; }
+    nat.netImage(src).then(function (r) { if (r && r.ok) { watchImgMemo[src] = r.url; img.src = r.url; } else { plain(); } }, plain);
+  } else plain();
+}
 var WATCH_CHANNELS = [
-  { id: 'chesscom', name: 'Chess.com', ch: 'UC5kS0l76kC0xOzMPtOmSFGw' },
-  { id: 'fide', name: 'FIDE', ch: 'UC9B47GnzCRFHTT1BIBWvStQ' },
-  { id: 'stlouis', name: 'Saint Louis Chess Club', ch: 'UCM-ONC2bCHytG2mYtKDmIeA' },
-  { id: 'magnus', name: 'Magnus Carlsen', ch: 'UCbdcpQ5uPPymv7Ea0nnFfOw' }
+  { id: 'chesscom', name: 'Chess.com', ch: 'UC5kS0l76kC0xOzMPtOmSFGw', at: 'chess' },
+  { id: 'fide', name: 'FIDE', ch: 'UC9B47GnzCRFHTT1BIBWvStQ', at: 'FIDE_chess' },
+  { id: 'stlouis', name: 'Saint Louis Chess Club', ch: 'UCM-ONC2bCHytG2mYtKDmIeA', at: 'STLChessClub' }
 ];
 function watchFeed(xml) {
   var doc = new DOMParser().parseFromString(xml, 'text/xml'), out = [];
@@ -10529,7 +10610,7 @@ function viewWatch(root, param) {
   if (param && typeof param === 'object' && param.tab) watchUI.tab = param.tab;
   function isDead() { return dead; }
   function stopGame() { if (autoTimer) { clearInterval(autoTimer); autoTimer = null; } if (tickTimer) { clearInterval(tickTimer); tickTimer = null; } }
-  function stop() { stopGame(); if (poller) { poller.stop(); poller = null; } if (streamStop) { streamStop(); streamStop = null; } }
+  function stop() { stopGame(); wallStop(); if (poller) { poller.stop(); poller = null; } if (streamStop) { streamStop(); streamStop = null; } }
   var page = h('div', { class: 'page wt' }), body = h('div', { class: 'wt-body' });
   function head(title, sub) { return h('div', { class: 'page-h' }, h('div', null, h('span', { class: 'eyebrow', text: 'Watch' }), h('h1', { text: title }), h('p', { text: sub }))); }
   function backBtn(label, fn) { return h('div', { class: 'cmp-back' }, h('button', { class: 'btn sm ghost', html: icon('left', 14) + '<span>' + label + '</span>', onclick: fn })); }
@@ -10605,7 +10686,7 @@ function viewWatch(root, param) {
       playBtn.className = 'btn sm wt-play' + (st.auto ? ' pri' : '');
       playBtn.innerHTML = (st.auto ? WATCH_PAUSE : icon('play', 14)) + '<span>' + (st.auto ? 'Pause' : (st.ply >= g.moves.length && g.moves.length ? 'Replay' : 'Play')) + '</span>';
       playBtn.setAttribute('aria-pressed', st.auto ? 'true' : 'false');
-      stateEl.className = 'wt-state' + (st.auto ? ' on' : ''); stateEl.textContent = st.auto ? 'Playing' : 'Paused';
+      stateEl.className = 'wt-state' + (st.auto ? ' on' : ''); stateEl.textContent = st.auto ? 'Playing' : (live && st.follow ? 'Live' : 'Paused');
     }
     function startAuto() {
       if (autoTimer) clearInterval(autoTimer);
@@ -10633,7 +10714,7 @@ function viewWatch(root, param) {
       h('button', { class: 'btn sm icon', 'aria-label': 'Last move', html: icon('last', 14), onclick: function () { go(999); } }),
       speedBtn, h('button', { class: 'btn sm icon ghost', title: 'Flip board', 'aria-label': 'Flip board', html: icon('flip', 14), onclick: function () { st.flip = !st.flip; paint(); } }));
     var side = h('div', { class: 'wt-side' },
-      h('div', { class: 'wt-info' }, h('b', { text: opt.title || t.Event || 'Game' }), h('span', { class: 'muted', text: [t.Round && t.Round !== '?' ? 'Round ' + t.Round : '', t.Site && t.Site !== '?' ? t.Site : '', t.Date && t.Date !== '????.??.??' ? t.Date : ''].filter(Boolean).join(' · ') }),
+      h('div', { class: 'wt-info' }, h('b', { text: opt.title || t.Event || 'Game' }), h('span', { class: 'muted', text: [t.Round && t.Round !== '?' ? 'Round ' + t.Round : '', t.Site && t.Site !== '?' && !/^https?:/.test(t.Site) ? t.Site : '', t.Date && t.Date !== '????.??.??' ? t.Date : ''].filter(Boolean).join(' · ') }),
         h('div', { class: 'wt-row' }, status, evNum, upd)),
       list, h('div', { class: 'wt-controls' }, h('div', { class: 'wt-ph' }, stateEl, prog), ctl), h('div', { class: 'wt-share' },
         h('button', { class: 'btn sm ghost', html: icon('copy', 14) + '<span>Copy PGN</span>', onclick: function () { copyText(watchPgn(g)); toast('PGN copied'); } }),
@@ -10672,37 +10753,50 @@ function viewWatch(root, param) {
 
   /* ---- videos: played inside Knightly ---- */
   var watchVid = { ch: 0 };
+  /* the player: inside the desktop app it is a real browser view of YouTube (so live streams, chat-free, just play); on the web it can only embed, so it falls back to a link */
+  function ytPlayer(box) {
+    var nat = window.knightlyNative, wv = !!(nat && nat.webview), cur = null;
+    var title = h('b', { class: 'wt-pl-t', text: '' }), stage = h('div', { class: 'wt-stage' });
+    var ext = h('button', { class: 'btn sm ghost', html: icon('globe', 14) + '<span>Open on YouTube</span>', onclick: function () { if (cur) watchOpen(cur.open); } });
+    var close = h('button', { class: 'btn sm ghost', text: 'Close', onclick: function () { stage.textContent = ''; box.classList.remove('open'); cur = null; } });
+    box.append(h('div', { class: 'wt-pl-h' }, title, h('div', { class: 'row' }, ext, close)), stage);
+    return function (url, label, embed) {
+      cur = { open: url }; title.textContent = label; stage.textContent = ''; box.classList.add('open');
+      var msg = h('div', { class: 'wt-stage-msg muted', text: 'Loading…' });
+      if (wv) {
+        var v = document.createElement('webview'); v.setAttribute('src', url); v.setAttribute('partition', 'persist:knightly-video'); v.className = 'wt-wv';
+        v.addEventListener('dom-ready', function () { try { v.insertCSS('ytd-masthead,#masthead-container,ytd-mini-guide-renderer,tp-yt-app-drawer,#secondary,#below,ytd-watch-metadata,#comments{display:none!important}ytd-page-manager{margin-top:0!important}ytd-watch-flexy{--ytd-masthead-height:0px!important}body{overflow:hidden!important}'); } catch (e) { } msg.remove(); });
+        v.addEventListener('did-fail-load', function (e) { if (e.errorCode === -3 || e.isMainFrame === false) return; msg.textContent = 'This could not load. YouTube may be blocked on this network. Use Open on YouTube.'; });
+        stage.append(msg, v);
+      } else if (embed) {
+        stage.append(h('div', { class: 'wt-frame' }, h('iframe', { src: embed, title: label, allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', allowfullscreen: 'true', referrerpolicy: 'strict-origin-when-cross-origin' })));
+      }
+      try { box.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) { }
+    };
+  }
   function videos() {
     body.textContent = '';
-    var desk = !!(window.knightlyNative && window.knightlyNative.netGet), gen = {};
-    body.appendChild(h('p', { class: 'cmp-lead muted', text: 'Official chess channels. Pick a video and it plays right here.' }));
-    var chans = h('div', { class: 'seg wt-chans' }), player = h('div', { class: 'wt-player' }), list = h('div', { class: 'wt-grid wt-vids' });
+    var desk = !!(window.knightlyNative && window.knightlyNative.netGet);
+    var chans = h('div', { class: 'seg wt-chans' }), box = h('div', { class: 'wt-player' }), list = h('div', { class: 'wt-grid wt-vids' });
     WATCH_CHANNELS.forEach(function (c, i) { chans.appendChild(h('button', { class: i === watchVid.ch ? 'on' : '', text: c.name, onclick: function () { watchVid.ch = i; videos(); } })); });
-    var c = WATCH_CHANNELS[watchVid.ch];
-    function play(src, title, open) {
-      player.textContent = '';
-      player.append(h('div', { class: 'wt-pl-h' }, h('b', { text: title }), h('div', { class: 'row' },
-        h('button', { class: 'btn sm ghost', html: icon('globe', 14) + '<span>Open on YouTube</span>', onclick: function () { watchOpen(open); } }), h('button', { class: 'btn sm ghost', text: 'Close', onclick: function () { player.textContent = ''; } }))),
-        h('div', { class: 'wt-frame' }, h('iframe', { src: src, title: title, allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', allowfullscreen: 'true', referrerpolicy: 'strict-origin-when-cross-origin' })));
-      try { player.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) { }
-    }
-    function live() { play('https://www.youtube.com/embed/live_stream?channel=' + c.ch + '&autoplay=1&rel=0', c.name + ': live', 'https://www.youtube.com/channel/' + c.ch + '/live'); }
-    var bar = h('div', { class: 'wt-vbar' }, h('button', { class: 'btn sm', html: icon('play', 14) + '<span>Live now</span>', onclick: live }),
-      h('span', { class: 'muted wt-sub', text: 'Plays the channel\'s live stream when there is one.' }));
-    body.append(chans, bar, player, list);
-    if (!desk) { list.appendChild(h('p', { class: 'muted wt-sub wt-vnote', text: 'The list of latest videos loads in the Knightly desktop app. Use Live now, or open the channel on YouTube.' })); return; }
+    var c = WATCH_CHANNELS[watchVid.ch], play = ytPlayer(box);
+    function goLive() { play('https://www.youtube.com/@' + c.at + '/live', c.name + ' live', 'https://www.youtube.com/embed/live_stream?channel=' + c.ch + '&autoplay=1&rel=0'); }
+    var bar = h('div', { class: 'wt-vbar' }, h('button', { class: 'btn sm', html: icon('play', 14) + '<span>Watch live</span>', onclick: goLive }),
+      h('span', { class: 'muted wt-sub', text: 'Opens the channel\'s live stream if one is on. Otherwise it shows the channel\'s latest.' }));
+    body.append(h('div', { class: 'wt-vtop' }, chans, bar), box, list);
+    if (!desk) { list.appendChild(h('p', { class: 'muted wt-sub wt-vnote', text: 'The list of latest videos, and playing streams inside Knightly, work in the desktop app.' })); return; }
     list.appendChild(h('p', { class: 'muted wt-load', text: 'Loading videos…' }));
     watchGet('https://www.youtube.com/feeds/videos.xml?channel_id=' + c.ch).then(function (xml) {
       if (dead || watchUI.tab !== 'videos' || WATCH_CHANNELS[watchVid.ch] !== c) return;
       var vs = watchFeed(xml); list.textContent = '';
       if (!vs.length) { list.appendChild(h('p', { class: 'muted', text: 'No videos found.' })); return; }
       vs.slice(0, 15).forEach(function (v) {
-        var th = h('div', { class: 'wt-thumb vid' }, h('img', { src: 'https://i.ytimg.com/vi/' + v.id + '/mqdefault.jpg', alt: '', loading: 'lazy', decoding: 'async' }), h('span', { class: 'wt-playic', html: icon('play', 18) }));
-        th.firstChild.addEventListener('error', function () { th.firstChild.remove(); th.classList.add('none'); });
-        list.appendChild(h('button', { class: 'wt-card vcard', onclick: function () { play('https://www.youtube.com/embed/' + v.id + '?autoplay=1&rel=0', v.title, 'https://www.youtube.com/watch?v=' + v.id); } }, th,
+        var vimg = h('img', { alt: '', decoding: 'async' }), th = h('div', { class: 'wt-thumb vid' }, vimg, h('span', { class: 'wt-playic', html: icon('play', 18) }));
+        watchLoadImg(vimg, 'https://i.ytimg.com/vi/' + v.id + '/mqdefault.jpg', function () { vimg.remove(); th.classList.add('none'); });
+        list.appendChild(h('button', { class: 'wt-card vcard', onclick: function () { play('https://www.youtube.com/watch?v=' + v.id, v.title, 'https://www.youtube.com/embed/' + v.id + '?autoplay=1&rel=0'); } }, th,
           h('div', { class: 'wt-card-b' }, h('b', { class: 'wt-vt', text: v.title }), v.date ? h('span', { class: 'muted wt-sub', text: v.date.toLocaleDateString([], { dateStyle: 'medium' }) }) : null)));
       });
-    }).catch(function (e) { if (dead) return; list.textContent = ''; list.appendChild(h('p', { class: 'muted wt-sub wt-vnote', text: 'Could not load this channel\'s videos (' + (e && e.message || 'offline') + '). Live now and Open on YouTube still work.' })); });
+    }).catch(function (e) { if (dead) return; list.textContent = ''; list.appendChild(h('p', { class: 'muted wt-sub wt-vnote', text: 'Could not load this channel\'s videos (' + (e && e.message || 'offline') + '). Watch live still works.' })); });
   }
 
   /* ---- alerts: who and what to be told about ---- */
@@ -10735,13 +10829,12 @@ function viewWatch(root, param) {
 
   /* ---- live ---- */
   function roundOf(it) { return it.roundToLink || it.round || {}; }
-  function live() {
-    body.textContent = '';
-    body.appendChild(h('p', { class: 'muted', text: 'Loading live tournaments…' }));
+  function tournaments(box, hooks) {
+    box.textContent = '';
+    box.appendChild(h('p', { class: 'muted wt-load', text: 'Loading tournaments…' }));
     watchGet(WATCH_API + '/top').then(function (txt) {
       if (dead) return; var d = JSON.parse(txt), act = d.active || [], past = (d.past && d.past.currentPageResults) || [];
-      body.textContent = '';
-      body.appendChild(h('p', { class: 'cmp-lead muted', text: 'Official tournament broadcasts, relayed move by move from the board. Pick a round to see every game.' }));
+      box.textContent = '';
       var all = act.concat(past), seen = {}, liveL = [], soonL = [], doneL = [];
       all.forEach(function (it) { var r = roundOf(it); if (!r.id || seen[r.id]) return; seen[r.id] = 1; (r.ongoing ? liveL : r.finished ? doneL : soonL).push(it); });
       soonL.sort(function (x, y) { return (roundOf(x).startsAt || 0) - (roundOf(y).startsAt || 0); });
@@ -10752,10 +10845,6 @@ function viewWatch(root, param) {
         var m = Math.round(d / 60000); if (m < 60) return 'Starts in ' + m + ' min'; var hr = Math.round(m / 60); if (hr < 24) return 'Starts in ' + hr + ' h';
         return 'Starts ' + new Date(ts).toLocaleDateString([], { month: 'short', day: 'numeric' });
       }
-      body.appendChild(h('div', { class: 'wt-sum' },
-        h('span', { class: 'wt-pill live' + (liveL.length ? '' : ' off'), text: liveL.length + ' live now' }),
-        h('span', { class: 'wt-pill', text: soonL.length + ' starting soon' }), h('span', { class: 'wt-pill', text: doneL.length + ' finished' })));
-      body.appendChild(alertsPanel());
       var secs = h('div', { class: 'wt-secs' });
       function match(it) {
         var q = (watchUI.q || '').trim().toLowerCase(), t = it.tour || {}, r = roundOf(it), w = watchWhy(it);
@@ -10765,15 +10854,15 @@ function viewWatch(root, param) {
       var liveHero = null;
       function section(title, sub, arr, kind) {
         if (!arr.length) return;
-        secs.appendChild(h('h3', { class: 'cc-sec ' + kind, text: title }));
+        secs.appendChild(h('h3', { class: 'cc-sec ' + kind }, title, h('span', { class: 'wt-cnt', text: arr.length })));
         if (sub) secs.appendChild(h('p', { class: 'muted wt-secsub', text: sub }));
         var g = h('div', { class: 'wt-grid' });
         arr.slice(0, kind === 'done' ? 12 : 30).forEach(function (it) {
           var r = roundOf(it), t = it.tour || {};
-          var src = t.image || t.imageUrl || '', img = /^https?:|^data:/.test(src) ? h('img', { src: src, alt: '', decoding: 'async' }) : null;
+          var src = watchTourImage(t, r), img = src ? h('img', { alt: '', decoding: 'async' }) : null;
           /* no picture, no picture box: a card without an organizer image is just its text */
           var thumb = img ? h('div', { class: 'wt-thumb img' }, img) : null;
-          if (img) img.addEventListener('error', function () { thumb.remove(); });
+          if (img) watchLoadImg(img, src, function () { thumb.remove(); });
           var why = watchWhy(it), feat = kind === 'live' && liveHero === it, chip = kind === 'live' ? h('span', { class: 'chip live', text: 'Live' }) : kind === 'soon' ? h('span', { class: 'chip soon', text: when(r.startsAt) }) : h('span', { class: 'chip', text: 'Finished' });
           g.appendChild(h('button', { class: 'wt-card ' + kind + (feat ? ' feat' : ''), onclick: function () { round(it); } }, thumb,
             h('div', { class: 'wt-card-b' }, h('div', { class: 'wt-card-top' }, h('div', { class: 'wt-tags' }, why.major ? h('span', { class: 'wt-tag major', text: 'Major' }) : null, why.players.length ? h('span', { class: 'wt-tag fol', text: why.players.slice(0, 3).join(', ') + (why.players.length === 1 ? ' plays' : ' play') }) : null), chip),
@@ -10788,20 +10877,139 @@ function viewWatch(root, param) {
         secs.textContent = ''; shown = 0;
         var L = liveL.filter(match), S = soonL.filter(match), D = doneL.filter(match); shown = L.length + S.length + D.length;
         liveHero = L[0] && (watchWhy(L[0]).major || watchWhy(L[0]).players.length) ? L[0] : null;
-        section('Live now', 'Games are being played right now. Pick one to follow it move by move.', L, 'live');
-        section('Starting soon', 'Nothing to watch yet. These rounds have not started.', S, 'soon');
-        section('Finished', 'Replay games from recent rounds.', D, 'done');
+        section('Live tournaments', 'Official broadcasts, move by move. Open a round to see every board.', L, 'live');
+        section('Starting soon', 'These rounds have not started yet.', S, 'soon');
+        section('Recently finished', 'Replay the games.', D, 'done');
         if (!all.length) secs.appendChild(h('p', { class: 'muted', text: 'No broadcasts are listed right now.' }));
         else if (!shown) secs.appendChild(h('p', { class: 'muted wt-none', text: 'Nothing matches that. Clear the search or pick All.' }));
       }
-      var fbar = h('div', { class: 'wt-filter' });
-      var qin = h('input', { class: 'field', type: 'search', placeholder: 'Search tournaments or players', value: watchUI.q || '', 'aria-label': 'Search tournaments or players' });
-      qin.addEventListener('keydown', function (e) { e.stopPropagation(); });
-      var qt = null; qin.addEventListener('input', function () { clearTimeout(qt); qt = setTimeout(function () { watchUI.q = qin.value; renderSecs(); }, 160); });
-      var chips = h('div', { class: 'seg wt-fseg' });
-      [['all', 'All'], ['major', 'Major'], ['follow', 'Following']].forEach(function (x) { chips.appendChild(h('button', { class: (watchUI.f || 'all') === x[0] ? 'on' : '', text: x[1], onclick: function () { watchUI.f = x[0]; Array.prototype.forEach.call(chips.children, function (b) { b.classList.toggle('on', b === this); }, this); renderSecs(); } })); });
-      fbar.append(qin, chips); body.appendChild(fbar); body.appendChild(secs); renderSecs();
-    }).catch(function (e) { if (dead) return; body.textContent = ''; body.appendChild(unavailable(e)); });
+      hooks.push(renderSecs); box.appendChild(secs); renderSecs();
+    }).catch(function (e) { if (dead) return; box.textContent = ''; box.appendChild(unavailable(e)); });
+  }
+  /* ---- the wall: the best games on Lichess right now, plus the players you follow ---- */
+  var WALL = null;
+  function wallTile(t, onOpen) {
+    var g = t.g, n = g.moves.length, T = g.tags;
+    var el = h('button', { class: 'wt-tv', onclick: function () { onOpen(t); } });
+    var thumb = h('div', { class: 'wt-thumb sq' }), names = h('div', { class: 'wt-tvn' }), tag = h('span', { class: 'wt-tvtag', text: t.label });
+    el.append(thumb, names, tag);
+    t.el = el;
+    t.paint = function () {
+      var G = t.g, N = G.moves.length, X = G.tags, live = G.result === '*';
+      thumb.innerHTML = watchMini(G.fens[N], watchLast(G, N));
+      names.textContent = '';
+      [['b', X.Black, X.BlackElo, X.BlackTitle], ['w', X.White, X.WhiteElo, X.WhiteTitle]].forEach(function (p) {
+        names.appendChild(h('span', { class: 'wt-tvp' }, h('i', { class: 'wt-dot ' + p[0] }), h('b', { text: (p[3] ? p[3] + ' ' : '') + (p[1] || '?') }), p[2] && p[2] !== '?' ? h('em', { text: p[2] }) : null));
+      });
+      el.classList.toggle('done', !live);
+      tag.textContent = live ? t.label : t.label + ' · ' + G.result.replace('1/2-1/2', '½-½');
+    };
+    t.shown = -1; t.paint();
+    return el;
+  }
+  var WALL_CATS = [['best', 'Top'], ['blitz', 'Blitz'], ['bullet', 'Bullet'], ['rapid', 'Rapid'], ['classical', 'Classical']];
+  function pgnId(g) { var m = /lichess\.org\/(\w{8})/.exec(g.tags.Site || ''); return m ? m[1] : null; }
+  function wallStart(box, hooks) {
+    var tiles = {}, order = [], grid = h('div', { class: 'wt-wall' }), failed = null, firstDone = false, cat = watchUI.cat || 'best';
+    var head = h('h3', { class: 'cc-sec live' }, 'Live games');
+    var cats = h('div', { class: 'seg wt-cats' });
+    WALL_CATS.forEach(function (c) { cats.appendChild(h('button', { class: c[0] === cat ? 'on' : '', text: c[1], onclick: function (e) { cat = watchUI.cat = c[0]; Array.prototype.forEach.call(cats.children, function (x) { x.classList.toggle('on', x === e.currentTarget); }); tiles = {}; order = []; firstDone = false; render(); if (WALL) WALL.now(); } })); });
+    var holder = h('div', { class: 'wt-wallbox' }, h('div', { class: 'wt-wallh' }, head, cats), h('p', { class: 'muted wt-secsub', text: 'The strongest games on Lichess right now, plus players you follow. Tap a board to watch.' }), grid);
+    box.appendChild(holder);
+    function matchT(t) {
+      var q = (watchUI.q || '').trim().toLowerCase(), f = watchUI.f || 'all';
+      if (f === 'major') return false; if (f === 'follow' && !t.follow) return false;
+      var T = t.g.tags; return !q || ((T.White || '') + ' ' + (T.Black || '') + ' ' + t.label).toLowerCase().indexOf(q) >= 0;
+    }
+    function render() {
+      grid.textContent = ''; var n = 0;
+      order.forEach(function (id) { var t = tiles[id]; if (t && matchT(t)) { grid.appendChild(t.el); n++; } });
+      head.textContent = ''; head.append('Live games'); if (n) head.appendChild(h('span', { class: 'wt-cnt', text: n }));
+      if (!n) grid.appendChild(h('p', { class: 'muted wt-none', text: !firstDone ? 'Loading live games…' : failed ? 'Live games are not reachable right now.' : 'No live games match that.' }));
+    }
+    hooks.push(render);
+    render();
+    function take(g, label, follow, list) { var id = pgnId(g); if (!id || !g.tags.White) return; for (var i = 0; i < list.length; i++) if (list[i].id === id) { list[i].follow = list[i].follow || follow; return; } list.push({ id: id, g: g, label: label, follow: follow }); }
+    function task() {
+      var mine = cat, list = [], followIds = [];
+      return watchGet('https://lichess.org/api/tv/' + mine + '?nb=12&clocks=true&opening=false').then(function (txt) {
+        watchSplit(txt).forEach(function (ch) { var g = watchParseOne(ch); if (g) take(g, WALL_CATS.filter(function (c) { return c[0] === mine; })[0][1], false, list); });
+      }).then(function () {
+        var ids = watchLiFollow().map(function (x) { return encodeURIComponent(x); }).join(',');
+        if (!ids) return;
+        return watchGet('https://lichess.org/api/users/status?ids=' + ids + '&withGameIds=true').then(function (txt) {
+          JSON.parse(txt).forEach(function (u) { if (u && u.playingId) followIds.push([u.playingId, u.name || u.id]); });
+        }, function () { });
+      }).then(function () {
+        var chain = Promise.resolve();
+        followIds.forEach(function (f) {
+          var hit = null; list.forEach(function (x) { if (x.id === f[0]) hit = x; }); if (hit) { hit.follow = true; return; }
+          chain = chain.then(function () { if (dead) return; return watchGet(watchExportUrl(f[0])).then(function (txt) { var g = watchParseOne(String(txt).replace(/\r/g, '')); if (g) take(g, f[1], true, list); }, function () { }); });
+        });
+        return chain;
+      }).then(function () {
+        if (dead || mine !== cat) return;
+        var next = {};
+        list.forEach(function (x) {
+          var t = tiles[x.id];
+          if (!t) { t = { id: x.id, label: x.label, follow: x.follow, g: x.g }; wallTile(t, function (y) { lgame(y.id, y.label); }); }
+          else { t.label = x.label; t.follow = x.follow; if (t.g.moves.length !== x.g.moves.length || t.g.result !== x.g.result) { t.g = x.g; t.paint(); } }
+          next[x.id] = t;
+        });
+        tiles = next;
+        order = list.map(function (x) { return x.id; }); order.sort(function (a, b) { return (tiles[b].follow ? 1 : 0) - (tiles[a].follow ? 1 : 0); });
+        failed = null; firstDone = true; render();
+      }, function (e) { if (mine !== cat) return; failed = e; firstDone = true; render(); throw e; });
+    }
+    WALL = watchPoll(task, function () { return 8000; }, isDead);
+    WALL.now();
+  }
+  function wallStop() { if (WALL) { WALL.stop(); WALL = null; } }
+
+  /* ---- one live Lichess game, followed move by move ---- */
+  function lgame(id, label) {
+    stop(); page.textContent = ''; mainScroll();
+    page.append(backBtn('Back', function () { stop(); draw(); }), h('p', { class: 'muted wt-load', text: 'Opening the game…' }));
+    function parse(txt) { var g = watchParseOne(String(txt).replace(/\r/g, '')); if (!g || !g.tags.White) throw new Error('no game'); return g; }
+    watchGet(watchExportUrl(id), 'application/x-chess-pgn').then(parse).then(function (g) {
+      if (dead) return;
+      openGame(g, { live: g.result === '*', title: label + ' on Lichess', back: function () { stop(); draw(); } });
+      poller = watchPoll(function () {
+        return watchGet(watchExportUrl(id), 'application/x-chess-pgn').then(parse).then(function (ng) {
+          if (dead || !viewer) return; viewer.update(ng); if (ng.result !== '*' && poller) { poller.stop(); poller = null; }
+        }, function (e) { if (viewer) viewer.fail(); throw e; });
+      }, function () { return 1500; }, isDead);
+    }).catch(function (e) { if (dead) return; page.textContent = ''; page.append(backBtn('Back', function () { draw(); }), unavailable(e)); });
+  }
+
+  function live(mode) {
+    body.textContent = '';
+    var hooks = [], games = mode !== 'tours';
+    if (games && watchUI.f === 'major') watchUI.f = 'all';
+    var fbar = h('div', { class: 'wt-filter' }), qin = h('input', { class: 'field', type: 'search', placeholder: games ? 'Search players' : 'Search tournaments or players', value: watchUI.q || '', 'aria-label': 'Search' });
+    qin.addEventListener('keydown', function (e) { e.stopPropagation(); });
+    var qt = null; qin.addEventListener('input', function () { clearTimeout(qt); qt = setTimeout(function () { watchUI.q = qin.value; hooks.forEach(function (f) { f(); }); }, 160); });
+    var chips = h('div', { class: 'seg wt-fseg' });
+    (games ? [['all', 'All'], ['follow', 'Following']] : [['all', 'All'], ['major', 'Major'], ['follow', 'Following']]).forEach(function (x) { chips.appendChild(h('button', { class: (watchUI.f || 'all') === x[0] ? 'on' : '', text: x[1], onclick: function (e) { watchUI.f = x[0]; Array.prototype.forEach.call(chips.children, function (b) { b.classList.toggle('on', b === e.currentTarget); }); hooks.forEach(function (f) { f(); }); } })); });
+    fbar.append(qin, chips);
+    if (games) {
+      var strip = h('div', { class: 'wt-stripbox' });
+      body.append(fbar, strip, h('div', { class: 'wt-wallhost' }));
+      wallStart(body.lastChild, hooks);
+      /* official broadcasts live right now: one quiet look, so a big event is never missed */
+      watchGet(WATCH_API + '/top').then(function (txt) {
+        if (dead || watchUI.tab !== 'live') return;
+        var d = JSON.parse(txt), seen = {}, n = 0, big = null;
+        (d.active || []).forEach(function (it) { var r = roundOf(it); if (!r.id || seen[r.id] || !r.ongoing) return; seen[r.id] = 1; n++; if (!big || watchWhy(it).major) big = big && watchWhy(big).major && !watchWhy(it).major ? big : it; });
+        if (!n) return;
+        strip.appendChild(h('button', { class: 'wt-strip', onclick: function () { watchUI.tab = 'tours'; draw(); } },
+          h('span', { class: 'chip live', text: 'Live' }), h('span', { class: 'wt-strip-t' }, h('b', { text: n + (n === 1 ? ' official tournament' : ' official tournaments') + ' on now' }), big && big.tour && big.tour.name ? h('span', { class: 'muted', text: big.tour.name + (n > 1 ? ' and more' : '') }) : null), h('span', { class: 'wt-strip-go', html: icon('right', 16) })));
+      }, function () { });
+    } else {
+      var tourBox = h('div', { class: 'wt-tours' });
+      body.append(fbar, tourBox, alertsPanel());
+      tournaments(tourBox, hooks);
+    }
   }
   /* says in plain words what a failed connection most likely means, without pretending to know */
   function netReason(e) {
@@ -10822,8 +11030,8 @@ function viewWatch(root, param) {
     stop(); page.textContent = ''; mainScroll(); var r = roundOf(it), t = it.tour || {}, games = [], cards = {}, cur = null, loaded = false, lastOk = 0;
     var grid = h('div', { class: 'wt-boards' }), status = h('span', { class: 'muted' });
     var refresh = h('button', { class: 'btn sm ghost', html: icon('reset', 14) + '<span>Refresh</span>', onclick: function () { if (poller) poller.now(); } });
-    var hsrc = t.image || t.imageUrl || '', hero = /^https?:|^data:/.test(hsrc) ? h('div', { class: 'wt-hero' }, h('img', { src: hsrc, alt: '' })) : null;
-    if (hero) hero.firstChild.addEventListener('error', function () { hero.remove(); });
+    var hsrc = watchTourImage(t, r), hero = hsrc ? h('div', { class: 'wt-hero' }, h('img', { alt: '' })) : null;
+    if (hero) watchLoadImg(hero.firstChild, hsrc, function () { hero.remove(); });
     page.append.apply(page, [backBtn('All tournaments', function () { stop(); draw(); }), hero,
       h('div', { class: 'wt-rh' }, h('div', null, h('span', { class: 'eyebrow', text: t.name || 'Tournament' }), h('h2', { text: r.name || 'Round' })), h('div', { class: 'row' }, status, refresh)), grid].filter(Boolean));
     grid.appendChild(h('p', { class: 'muted wt-load', text: 'Loading games…' }));
@@ -10899,10 +11107,10 @@ function viewWatch(root, param) {
 
   function draw() {
     stop(); viewer = null; page.textContent = ''; body.textContent = '';
-    page.appendChild(head('Watch', 'Follow tournament chess as it happens, replay the games everyone studies, and watch official coverage.'));
-    var tabs = h('div', { class: 'seg' }); [['live', 'Live'], ['classics', 'Classic games'], ['videos', 'Videos']].forEach(function (x) { tabs.appendChild(h('button', { class: watchUI.tab === x[0] ? 'on' : '', text: x[1], onclick: function () { watchUI.tab = x[0]; draw(); } })); });
+    page.appendChild(head('Watch', 'Live games and tournaments, classic games to study, and official streams.'));
+    var tabs = h('div', { class: 'seg' }); [['live', 'Live'], ['tours', 'Tournaments'], ['classics', 'Classics'], ['videos', 'Videos']].forEach(function (x) { tabs.appendChild(h('button', { class: watchUI.tab === x[0] ? 'on' : '', text: x[1], onclick: function () { watchUI.tab = x[0]; draw(); } })); });
     page.append(tabs, body);
-    if (watchUI.tab === 'classics') classics(); else if (watchUI.tab === 'videos') videos(); else live();
+    if (watchUI.tab === 'classics') classics(); else if (watchUI.tab === 'videos') videos(); else live(watchUI.tab === 'tours' ? 'tours' : 'games');
   }
   mainScroll(); root.textContent = ''; root.appendChild(page); draw();
   return function () { dead = true; stop(); if (viewer) document.removeEventListener('keydown', viewer.key); };
@@ -12488,7 +12696,7 @@ function viewCampaign(root, param) {
 }
 
 /* the version this build ships as; the release step bumps it with package.json */
-var KN_VERSION = '3.27.0';
+var KN_VERSION = '3.28.0';
 /* ---- Today, Progress, Train, Settings ---- */
 function miniBoard(fen, size) {
   var pos = new C.Position(fen), b = new BoardView({ orientation: pos.turn === 0 ? 'w' : 'b', coords: false });
