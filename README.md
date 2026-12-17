@@ -46,6 +46,17 @@ Update later with `brew upgrade --cask knightly`. If Homebrew says the tap is no
 2. Make it executable: `chmod +x Knightly-*.AppImage`
 3. Run it: `./Knightly-*.AppImage` (or double-click it in your file manager).
 
+## What's new in 3.26
+
+- **Finished games open on the final position** with the last move marked, so they no longer look empty. Replay plays them from the start.
+- **Watch cards line up.** Cards without an organizer image are now plain text, and the Live, Starting soon and Finished labels sit in one row.
+- **Search and filters in Watch.** Search tournaments and players, or show only Major events or ones with players you follow.
+- **Copy PGN and Copy position** in the game view.
+- **Watch is lighter.** Thumbnails are smaller, off-screen cards are skipped, and a check with nothing new no longer redraws the board, restarts the engine or resets the running clock. The freshness label now says "Up to date" instead of counting up and resetting.
+- **Clear messages on school and work networks.** When a network blocks Lichess or the game server, Knightly says what it looks like and what to ask IT for. Classic games, the computer and same-device play work without a connection.
+- **Online is simpler.** Pick a time from a grid of tiles, with Rated or Casual right next to Play. The rank card is now one line.
+- Release builds now create the release once before the three builds start, so the files stay together.
+
 ## What's new in 3.25
 
 - **Live games in real time.** Watch now keeps a live connection to Lichess while a round is open, so each move appears the moment it is played. A quick check every few seconds runs alongside it as a backup, and a game never goes backwards if the backup answers late. This needs the desktop app.

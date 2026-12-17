@@ -6,7 +6,22 @@ on:
 permissions:
   contents: write
 jobs:
+  release:
+    # Creates the release once, before the builds start, so three parallel builds cannot each make their own and split the files.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create the release if it does not exist
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          TAG="v$VERSION"
+          if ! gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --title "$VERSION" --notes "Knightly $VERSION" --target "$GITHUB_SHA"
+          fi
   build:
+    needs: release
     strategy:
       fail-fast: false
       matrix:

@@ -1944,11 +1944,11 @@ button.evh b{flex:1}
 .wt-thumb>svg.wmb{height:100%;aspect-ratio:1;width:auto}
 .wt-thumb.img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .wt-thumb.none{background:var(--panel2)}
-.wt-thumb.none::after{content:"";width:34px;height:34px;opacity:.35;background:currentColor;-webkit-mask:var(--wt-ic) center/contain no-repeat;mask:var(--wt-ic) center/contain no-repeat;--wt-ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 6h18v12H3zM5 8v8h14V8z'/%3E%3C/svg%3E")}
+.wt-thumb.none-unused::after{content:"";width:34px;height:34px;opacity:.35;background:currentColor;-webkit-mask:var(--wt-ic) center/contain no-repeat;mask:var(--wt-ic) center/contain no-repeat;--wt-ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 6h18v12H3zM5 8v8h14V8z'/%3E%3C/svg%3E")}
 .wt-thumb.sq{width:100%;aspect-ratio:1;border-radius:10px}
 .wt-over{position:absolute;left:10px;top:10px;background:var(--panel)}
 svg.wmb{display:block}
-svg.wmb rect.l{fill:var(--sq-l)}svg.wmb rect.d{fill:var(--sq-d)}
+svg.wmb .l{fill:var(--sq-l)}svg.wmb .d{fill:var(--sq-d)}
 svg.wmb rect.m{fill:#d9c55a;fill-opacity:.55;stroke:none}
 .chip.live{color:var(--bad);border-color:rgba(242,114,124,.35);display:inline-flex;align-items:center;gap:6px}
 .chip.live::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;animation:wtpulse 1.6s ease-in-out infinite}
@@ -2074,6 +2074,42 @@ svg.wmb rect.m{fill:#d9c55a;fill-opacity:.55;stroke:none}
 .wt-play{min-width:96px}
 .wt-hero{aspect-ratio:4/1;max-height:170px}
 @media (max-width:900px){.wt-bd{--bs:min(calc(100vw - 80px),560px)}.wt-ctl{flex-wrap:wrap}}
+
+.wt-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:26px}
+.wt-card-top .chip{flex:none;white-space:nowrap}
+.wt-card-top .wt-tags{min-width:0}
+.wt-card-top .wt-tags:empty{display:block}
+.wt-thumb.img img{transition:opacity .2s}
+.wt-card{content-visibility:auto;contain-intrinsic-size:auto 340px}
+.wt-gc{content-visibility:auto;contain-intrinsic-size:auto 240px}
+
+.wt-card>.wt-thumb.img{min-height:0}
+.wt-filter{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 6px}
+.wt-filter .field{flex:1 1 220px;min-width:0;height:40px;padding:0 14px;box-sizing:border-box}
+.wt-filter .seg{flex:none}
+.wt-filter .seg button{padding:8px 14px;font-size:13px}
+.wt-share{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+
+/* ---- Online: pick a time, press play ---- */
+.tcgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:6px}
+.tcgrid button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--panel2);color:var(--text);cursor:pointer;text-align:left;font:inherit;transition:background .2s,border-color .2s}
+.tcgrid button b{font-size:16px;font-weight:700;white-space:nowrap}
+.tcgrid button span{font-size:12px;color:var(--muted);font-weight:500}
+.tcgrid button:hover{border-color:var(--line2)}
+.tcgrid button.on{background:var(--panel3);border-color:var(--text)}
+.tcgrid button.on span{color:var(--text)}
+.tccust{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:12px}
+.tccust .muted{font-size:13px}
+.tccust .tcin{width:70px!important}
+.playrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px}
+.playrow .btn.big{flex:1 1 200px;justify-content:center;min-height:48px}
+.ratedseg{flex:none}
+.playhint{font-size:13px;margin:10px 2px 0;line-height:1.5}
+.me-rank{display:flex;align-items:center;gap:8px;background:none;border:0;padding:0;margin-top:2px;color:var(--muted);font:inherit;font-size:13.5px;cursor:pointer;text-align:left}
+.me-rank:hover{color:var(--text)}
+.me-rank .rnk-em{width:20px;height:20px;flex:none}
+@media(max-width:700px){.tcgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.tcgrid button:last-child{grid-column:1/-1}.playrow .btn.big{flex-basis:100%}}
+.qplay h3{margin-bottom:10px}
 
 </style>
 </head>
@@ -10380,7 +10416,7 @@ function watchGet(url) {
   var nat = window.knightlyNative, req;
   /* the live feeds must never come from a cached copy */
   if (/lichess\.org/.test(url)) url += (url.indexOf('?') < 0 ? '?' : '&') + '_=' + Date.now();
-  if (nat && nat.netGet) req = nat.netGet(url).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text; });
+  if (nat && nat.netGet) req = nat.netGet(url).then(function (r) { if (!r.ok) throw new Error(r.status ? 'HTTP ' + r.status : String(r.text || 'offline').slice(0, 120)); return r.text; });
   else req = fetch(url, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); });
   /* a request that never answers used to freeze updates for good: give up after 15 s so the next poll can run */
   return Promise.race([req, new Promise(function (_, no) { setTimeout(function () { no(new Error('timeout')); }, 15000); })]);
@@ -10422,14 +10458,19 @@ var WATCH_PAUSE = '<svg viewBox="0 0 24 24" width="14" height="14" fill="current
 function watchOpen(url) { try { window.open(url, '_blank', 'noopener'); } catch (e) { } }
 
 /* a light, static board for thumbnails: one SVG, no per-square DOM */
+/* a thumbnail is 3 shapes for the board plus one element per piece: the dark squares are a single path, not 32 rectangles */
+var WATCH_DARK = (function () { var d = ''; for (var r = 0; r < 8; r++) for (var c = 0; c < 8; c++) if ((r + c) & 1) d += 'M' + c + ' ' + r + 'h1v1h-1z'; return d; })();
 function watchMini(fen, lm) {
-  var pos = new C.Position(fen), pre = typeof Skins !== 'undefined' ? Skins.prefix() : '', s = '<svg viewBox="0 0 8 8" class="wmb" aria-hidden="true">';
-  for (var r = 0; r < 8; r++) for (var c = 0; c < 8; c++) {
-    var sq = r * 16 + c, mark = lm && (lm.from === sq || lm.to === sq);
-    s += '<rect x="' + c + '" y="' + r + '" width="1" height="1" class="' + (((r + c) & 1) ? 'd' : 'l') + (mark ? ' m' : '') + '"/>';
-  }
-  for (var r2 = 0; r2 < 8; r2++) for (var c2 = 0; c2 < 8; c2++) { var p = pos.b[r2 * 16 + c2]; if (p) s += '<svg x="' + c2 + '" y="' + r2 + '" width="1" height="1" viewBox="0 0 45 45"><use href="#' + pre + pieceId(p) + '"/></svg>'; }
+  var pos = new C.Position(fen), pre = typeof Skins !== 'undefined' ? Skins.prefix() : '', s = '<svg viewBox="0 0 8 8" class="wmb" aria-hidden="true"><rect width="8" height="8" class="l"/><path d="' + WATCH_DARK + '" class="d"/>';
+  if (lm) [lm.from, lm.to].forEach(function (q) { s += '<rect x="' + (q & 7) + '" y="' + (q >> 4) + '" width="1" height="1" class="m"/>'; });
+  for (var r2 = 0; r2 < 8; r2++) for (var c2 = 0; c2 < 8; c2++) { var p = pos.b[r2 * 16 + c2]; if (p) s += '<use href="#' + pre + pieceId(p) + '" x="' + c2 + '" y="' + r2 + '" width="1" height="1"/>'; }
   return s + '</svg>';
+}
+function watchPgn(g) {
+  var order = ['Event', 'Site', 'Date', 'Round', 'White', 'Black', 'Result', 'WhiteElo', 'BlackElo'], t = g.tags || {}, out = '';
+  order.forEach(function (k) { if (t[k]) out += '[' + k + ' "' + String(t[k]).replace(/"/g, "'") + '"]\n'; });
+  var mv = ''; g.moves.forEach(function (m, i) { mv += (i % 2 === 0 ? (i / 2 + 1) + '. ' : '') + m.san + ' '; });
+  return out + '\n' + mv + (g.result || '*') + '\n';
 }
 function watchMat(fen) {
   var pos = new C.Position(fen), v = [0, 1, 3, 3, 5, 9, 0], w = 0, b = 0;
@@ -10499,9 +10540,9 @@ function viewWatch(root, param) {
   function openGame(g, opt) {
     stopGame(); opt = opt || {}; mainScroll(); page.textContent = '';
     var live = !!opt.live && g.result === '*';
-    var st = { ply: live ? g.moves.length : 0, auto: false, flip: false, follow: live, speed: 1, fetched: Date.now(), updated: Date.now(), err: false, drawn: 0 };
+    var st = { ply: opt.atStart ? 0 : g.moves.length, auto: false, flip: false, follow: live, speed: 1, fetched: Date.now(), updated: Date.now(), err: false, drawn: 0 };
     var board = new BoardView({ orientation: 'w' }); board.locked = true;
-    var t = g.tags, evalTick = 0, evalT = null;
+    var t = g.tags, evalTick = 0, evalT = null, memo = {};
     var evbFill = h('i'), evb = h('div', { class: 'wt-evb' }, evbFill), evNum = h('span', { class: 'wt-eval' });
     var topBar = h('div', { class: 'wt-pl' }), botBar = h('div', { class: 'wt-pl' }), list = h('div', { class: 'wt-moves' });
     var status = h('span', { class: 'chip' }), upd = h('span', { class: 'muted wt-upd' }), stateEl = h('span', { class: 'wt-state' }), prog = h('div', { class: 'wt-prog' }, h('i'));
@@ -10520,7 +10561,7 @@ function viewWatch(root, param) {
       [h('span', { class: 'wt-sq ' + side }), h('b', { text: watchName(t[color]) }), t[color + 'Elo'] && t[color + 'Elo'] !== '?' ? h('span', { class: 'muted', text: t[color + 'Elo'] }) : null,
         mine > 0 ? h('span', { class: 'wt-mat', text: '+' + mine }) : null, h('i', { class: 'wt-clk' + (running() && !over && turn === side ? ' run' : ''), text: clockText(side) })].forEach(function (x) { if (x) el.appendChild(x); });
     }
-    function updText() { upd.textContent = !live ? '' : st.err ? 'Reconnecting…' : 'Updated ' + Math.max(0, Math.round((Date.now() - st.updated) / 1000)) + 's ago'; upd.className = 'muted wt-upd' + (st.err ? ' bad' : ''); }
+    function updText() { var age = Math.round((Date.now() - st.updated) / 1000); upd.textContent = !live ? '' : st.err ? 'Reconnecting…' : age < 12 ? 'Up to date' : 'Last update ' + age + 's ago'; upd.className = 'muted wt-upd' + (st.err ? ' bad' : ''); }
     function tickClocks() { updText();
       var bs = [topBar, botBar]; bs.forEach(function (el, k) { var side = (k === 0) === !st.flip ? 'b' : 'w'; var c = el.querySelector('.wt-clk'); if (c) c.textContent = clockText(side); });
     }
@@ -10530,9 +10571,10 @@ function viewWatch(root, param) {
     }
     function askEval() {
       clearTimeout(evalT); var tick = ++evalTick, n = st.ply;
+      if (memo[g.fens[n]]) { setEval(memo[g.fens[n]].cp, memo[g.fens[n]].w); return; }
       evalT = setTimeout(function () {
         if (dead || tick !== evalTick || document.hidden) return;
-        try { engine.analyze(g.fens[n], { depth: 6 }).then(function (r) { if (dead || tick !== evalTick || !r) return; setEval(r.score, new C.Position(g.fens[n]).turn === 0); }).catch(function () { }); } catch (e) { }
+        try { engine.analyze(g.fens[n], { depth: 6 }).then(function (r) { if (dead || tick !== evalTick || !r) return; var w = new C.Position(g.fens[n]).turn === 0; memo[g.fens[n]] = { cp: r.score, w: w }; setEval(r.score, w); }).catch(function () { }); } catch (e) { }
       }, st.auto ? 700 : 240);
     }
     function paint(prev) {
@@ -10595,12 +10637,16 @@ function viewWatch(root, param) {
     var side = h('div', { class: 'wt-side' },
       h('div', { class: 'wt-info' }, h('b', { text: opt.title || t.Event || 'Game' }), h('span', { class: 'muted', text: [t.Round && t.Round !== '?' ? 'Round ' + t.Round : '', t.Site && t.Site !== '?' ? t.Site : '', t.Date && t.Date !== '????.??.??' ? t.Date : ''].filter(Boolean).join(' · ') }),
         h('div', { class: 'wt-row' }, status, evNum, upd)),
-      list, h('div', { class: 'wt-controls' }, h('div', { class: 'wt-ph' }, stateEl, prog), ctl), opt.note ? h('p', { class: 'wt-note muted', text: opt.note }) : null);
+      list, h('div', { class: 'wt-controls' }, h('div', { class: 'wt-ph' }, stateEl, prog), ctl), h('div', { class: 'wt-share' },
+        h('button', { class: 'btn sm ghost', html: icon('copy', 14) + '<span>Copy PGN</span>', onclick: function () { copyText(watchPgn(g)); toast('PGN copied'); } }),
+        h('button', { class: 'btn sm ghost', html: icon('copy', 14) + '<span>Copy position</span>', onclick: function () { copyText(g.fens[Math.min(st.ply, g.moves.length)]); toast('Position copied'); } })), opt.note ? h('p', { class: 'wt-note muted', text: opt.note }) : null);
     var wrap = h('div', { class: 'wt-game' }, h('div', { class: 'wt-bd' }, topBar, h('div', { class: 'wt-bw' }, evb, h('div', { class: 'mini-board wt-board' }, board.root)), botBar), side);
     page.append(backBtn('Back', function () { document.removeEventListener('keydown', key); stopGame(); viewer = null; opt.back(); }), wrap);
     addMoves(); setPlayUi(); paint(); updText();
     if (live) tickTimer = setInterval(function () { if (!document.hidden) tickClocks(); }, 1000);
     viewer = { key: key, update: function (ng) {
+      /* a check that found nothing new must not repaint the board, restart the engine, or reset the running clock */
+      if (ng.moves.length === g.moves.length && ng.result === g.result) { st.updated = Date.now(); st.err = false; updText(); return; }
       var atEnd = st.follow || st.ply >= g.moves.length, grew = ng.moves.length > g.moves.length, prev = st.ply;
       g.moves = ng.moves; g.fens = ng.fens; g.result = ng.result; g.tags = ng.tags; t = ng.tags; st.fetched = st.updated = Date.now(); st.err = false; live = opt.live && g.result === '*';
       addMoves(); if (atEnd && grew) { st.ply = g.moves.length; paint(prev); } else paint();
@@ -10618,7 +10664,7 @@ function viewWatch(root, param) {
       var gm = watchParse(c.pgn)[0]; if (!gm || !gm.moves.length) return;
       var rs = /1-0|0-1|1\/2-1\/2/.exec(c.pgn.slice(-8)); gm.tags = { Event: c.t, White: c.w, Black: c.b, Site: c.ev, Date: String(c.y), Result: rs ? rs[0] : '*' }; gm.result = gm.tags.Result;
       var n = gm.moves.length;
-      grid.appendChild(h('button', { class: 'wt-card', onclick: function () { openGame(gm, { title: c.t, note: c.note, back: function () { draw(); } }); } },
+      grid.appendChild(h('button', { class: 'wt-card', onclick: function () { openGame(gm, { atStart: true, title: c.t, note: c.note, back: function () { draw(); } }); } },
         h('div', { class: 'wt-thumb', html: watchMini(gm.fens[n], watchLast(gm, n)) }),
         h('div', { class: 'wt-card-b' }, h('div', { class: 'wt-card-h' }, h('b', { text: c.t }), h('span', { class: 'chip', text: String(c.y) })),
           h('span', { class: 'wt-vs', text: c.w + ' vs ' + c.b }), h('span', { class: 'muted wt-sub', text: c.note }))));
@@ -10712,35 +10758,66 @@ function viewWatch(root, param) {
         h('span', { class: 'wt-pill live' + (liveL.length ? '' : ' off'), text: liveL.length + ' live now' }),
         h('span', { class: 'wt-pill', text: soonL.length + ' starting soon' }), h('span', { class: 'wt-pill', text: doneL.length + ' finished' })));
       body.appendChild(alertsPanel());
-      var liveHero = liveL[0] && (watchWhy(liveL[0]).major || watchWhy(liveL[0]).players.length) ? liveL[0] : null;
+      var secs = h('div', { class: 'wt-secs' });
+      function match(it) {
+        var q = (watchUI.q || '').trim().toLowerCase(), t = it.tour || {}, r = roundOf(it), w = watchWhy(it);
+        if (watchUI.f === 'major' && !w.major) return false; if (watchUI.f === 'follow' && !w.players.length) return false;
+        return !q || ((t.name || '') + ' ' + (r.name || '') + ' ' + ((t.info && t.info.players) || '')).toLowerCase().indexOf(q) >= 0;
+      }
+      var liveHero = null;
       function section(title, sub, arr, kind) {
         if (!arr.length) return;
-        body.appendChild(h('h3', { class: 'cc-sec ' + kind, text: title }));
-        if (sub) body.appendChild(h('p', { class: 'muted wt-secsub', text: sub }));
+        secs.appendChild(h('h3', { class: 'cc-sec ' + kind, text: title }));
+        if (sub) secs.appendChild(h('p', { class: 'muted wt-secsub', text: sub }));
         var g = h('div', { class: 'wt-grid' });
         arr.slice(0, kind === 'done' ? 12 : 30).forEach(function (it) {
           var r = roundOf(it), t = it.tour || {};
           var src = t.image || t.imageUrl || '', img = /^https?:|^data:/.test(src) ? h('img', { src: src, alt: '', loading: 'lazy', decoding: 'async' }) : null;
-          var thumb = h('div', { class: 'wt-thumb img' + (img ? '' : ' none') }, img, kind === 'live' ? h('span', { class: 'chip live wt-over', text: 'Live' }) : null);
-          if (img) img.addEventListener('error', function () { img.remove(); thumb.classList.add('none'); });
-          var why = watchWhy(it), feat = kind === 'live' && liveHero === it, chip = kind === 'live' ? null : kind === 'soon' ? h('span', { class: 'chip soon', text: when(r.startsAt) }) : h('span', { class: 'chip', text: 'Finished' });
+          /* no picture, no picture box: a card without an organizer image is just its text */
+          var thumb = img ? h('div', { class: 'wt-thumb img' }, img) : null;
+          if (img) { img.style.opacity = '0'; img.addEventListener('load', function () { img.style.opacity = ''; }); img.addEventListener('error', function () { thumb.remove(); }); }
+          var why = watchWhy(it), feat = kind === 'live' && liveHero === it, chip = kind === 'live' ? h('span', { class: 'chip live', text: 'Live' }) : kind === 'soon' ? h('span', { class: 'chip soon', text: when(r.startsAt) }) : h('span', { class: 'chip', text: 'Finished' });
           g.appendChild(h('button', { class: 'wt-card ' + kind + (feat ? ' feat' : ''), onclick: function () { round(it); } }, thumb,
-            h('div', { class: 'wt-card-b' }, h('div', { class: 'wt-tags' }, why.major ? h('span', { class: 'wt-tag major', text: 'Major' }) : null, why.players.length ? h('span', { class: 'wt-tag fol', text: why.players.slice(0, 3).join(', ') + (why.players.length === 1 ? ' plays' : ' play') }) : null),
-              h('div', { class: 'wt-card-h' }, h('b', { text: t.name || 'Tournament' }), chip),
+            h('div', { class: 'wt-card-b' }, h('div', { class: 'wt-card-top' }, h('div', { class: 'wt-tags' }, why.major ? h('span', { class: 'wt-tag major', text: 'Major' }) : null, why.players.length ? h('span', { class: 'wt-tag fol', text: why.players.slice(0, 3).join(', ') + (why.players.length === 1 ? ' plays' : ' play') }) : null), chip),
+              h('div', { class: 'wt-card-h' }, h('b', { text: t.name || 'Tournament' })),
               h('span', { class: 'wt-vs', text: r.name || '' }), t.info && t.info.players ? h('span', { class: 'muted wt-sub', text: t.info.players }) : null,
               kind === 'soon' && r.startsAt ? h('span', { class: 'muted wt-sub', text: new Date(r.startsAt).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) }) : null)));
         });
-        body.appendChild(g);
+        secs.appendChild(g);
       }
-      section('Live now', 'Games are being played right now. Pick one to follow it move by move.', liveL, 'live');
-      section('Starting soon', 'Nothing to watch yet. These rounds have not started.', soonL, 'soon');
-      section('Finished', 'Replay games from recent rounds.', doneL, 'done');
-      if (!all.length) body.appendChild(h('p', { class: 'muted', text: 'No broadcasts are listed right now.' }));
+      var shown = 0;
+      function renderSecs() {
+        secs.textContent = ''; shown = 0;
+        var L = liveL.filter(match), S = soonL.filter(match), D = doneL.filter(match); shown = L.length + S.length + D.length;
+        liveHero = L[0] && (watchWhy(L[0]).major || watchWhy(L[0]).players.length) ? L[0] : null;
+        section('Live now', 'Games are being played right now. Pick one to follow it move by move.', L, 'live');
+        section('Starting soon', 'Nothing to watch yet. These rounds have not started.', S, 'soon');
+        section('Finished', 'Replay games from recent rounds.', D, 'done');
+        if (!all.length) secs.appendChild(h('p', { class: 'muted', text: 'No broadcasts are listed right now.' }));
+        else if (!shown) secs.appendChild(h('p', { class: 'muted wt-none', text: 'Nothing matches that. Clear the search or pick All.' }));
+      }
+      var fbar = h('div', { class: 'wt-filter' });
+      var qin = h('input', { class: 'field', type: 'search', placeholder: 'Search tournaments or players', value: watchUI.q || '', 'aria-label': 'Search tournaments or players' });
+      qin.addEventListener('keydown', function (e) { e.stopPropagation(); });
+      var qt = null; qin.addEventListener('input', function () { clearTimeout(qt); qt = setTimeout(function () { watchUI.q = qin.value; renderSecs(); }, 160); });
+      var chips = h('div', { class: 'seg wt-fseg' });
+      [['all', 'All'], ['major', 'Major'], ['follow', 'Following']].forEach(function (x) { chips.appendChild(h('button', { class: (watchUI.f || 'all') === x[0] ? 'on' : '', text: x[1], onclick: function () { watchUI.f = x[0]; Array.prototype.forEach.call(chips.children, function (b) { b.classList.toggle('on', b === this); }, this); renderSecs(); } })); });
+      fbar.append(qin, chips); body.appendChild(fbar); body.appendChild(secs); renderSecs();
     }).catch(function (e) { if (dead) return; body.textContent = ''; body.appendChild(unavailable(e)); });
   }
-  function unavailable() {
-    return h('div', { class: 'wt-empty' }, h('b', { text: 'Live games are not reachable here' }),
-      h('p', { class: 'muted', text: 'Live tournaments need a connection to Lichess. The Knightly desktop app can make it. The web version blocks outside requests, so use Classic games there.' }),
+  /* says in plain words what a failed connection most likely means, without pretending to know */
+  function netReason(e) {
+    var m = String((e && e.message) || e || ''), desk = !!(window.knightlyNative && window.knightlyNative.netGet);
+    if (!desk) return { t: 'Live games are not reachable here', d: 'Live tournaments need a connection to Lichess. The Knightly desktop app can make it. The web version blocks outside requests, so use Classic games there.' };
+    if (/CERT|SSL|AUTHORITY/i.test(m)) return { t: 'Your network is checking secure connections', d: 'School and office networks (Sophos and similar) can inspect HTTPS traffic with their own certificate. If this computer has not been set up to trust it, Lichess cannot be reached. Your IT team can fix that.' };
+    if (/PROXY|407|TUNNEL|AUTH/i.test(m)) return { t: 'Your network wants a sign-in first', d: 'A proxy on this network refused the connection. Sign in to the network (or the web filter) in your browser, then press Try again.' };
+    if (/NAME_NOT_RESOLVED|REFUSED|RESET|CLOSED|HTTP 403|HTTP 451|blocked|timeout|offline|INTERNET_DISCONNECTED/i.test(m)) return { t: 'Lichess is not reachable on this network', d: 'Many schools and workplaces block lichess.org. If you are allowed to use it, ask your IT team to allow lichess.org. Check that you are online, too. Classic games work without any connection.' };
+    return { t: 'Could not load live games', d: 'Something went wrong while contacting Lichess' + (m ? ' (' + m.slice(0, 60) + ')' : '') + '. Press Try again in a moment. Classic games work without any connection.' };
+  }
+  function unavailable(e) {
+    var why = netReason(e);
+    return h('div', { class: 'wt-empty' }, h('b', { text: why.t }),
+      h('p', { class: 'muted', text: why.d }),
       h('div', { class: 'row' }, h('button', { class: 'btn sm', text: 'Try again', onclick: function () { live(); } }), h('button', { class: 'btn sm ghost', text: 'Classic games', onclick: function () { watchUI.tab = 'classics'; draw(); } })));
   }
   function round(it) {
@@ -10808,7 +10885,7 @@ function viewWatch(root, param) {
       }, function (e) {
         if (dead) return;
         if (cur !== null && viewer) viewer.fail();
-        else if (!loaded) { grid.textContent = ''; grid.appendChild(unavailable()); status.textContent = ''; }
+        else if (!loaded) { grid.textContent = ''; grid.appendChild(unavailable(e)); status.textContent = ''; }
         else status.textContent = games.length + ' games · reconnecting (' + (e && e.message || 'offline') + ')';
         throw e;
       });
@@ -12413,7 +12490,7 @@ function viewCampaign(root, param) {
 }
 
 /* the version this build ships as; the release step bumps it with package.json */
-var KN_VERSION = '3.25.0';
+var KN_VERSION = '3.26.0';
 /* ---- Today, Progress, Train, Settings ---- */
 function miniBoard(fen, size) {
   var pos = new C.Position(fen), b = new BoardView({ orientation: pos.turn === 0 ? 'w' : 'b', coords: false });
@@ -14031,15 +14108,29 @@ function viewOnline(root, param) {
     ov.appendChild(box); ov.addEventListener('click', function (e) { if (e.target === ov) ov.remove(); }); document.body.appendChild(ov); pass.focus();
   }
 
+  function tcCat(id) { var m = /^(\d+)\+(\d+)$/.exec(id || ''); if (!m) return 'Untimed'; var est = +m[1] * 60 + (+m[2]) * 40; return est < 180 ? 'Bullet' : est < 480 ? 'Blitz' : est < 1500 ? 'Rapid' : 'Classical'; }
   function tcPicker() {
-    var wrap = h('div'), cur = h('div', { class: 'muted', style: 'font-size:12.5px;margin-top:8px' });
-    var segEl = h('div', { class: 'seg tcseg' });
-    function mark() { Array.prototype.forEach.call(segEl.children, function (b) { b.classList.toggle('on', b.getAttribute('data-tc') === sel.tc); }); var custom = !TCS.some(function (t) { return t.id === sel.tc; }); cur.textContent = custom ? 'Custom: ' + tcLabel(sel.tc) : ''; }
-    TCS.forEach(function (t) { segEl.appendChild(h('button', { 'data-tc': t.id, text: t.label, onclick: function () { sel.tc = t.id; persistSel(); mark(); } })); });
+    var wrap = h('div', { class: 'tcwrap' }), grid = h('div', { class: 'tcgrid' }), cust = h('div', { class: 'tccust' });
+    var isCustom = function () { return !TCS.some(function (t) { return t.id === sel.tc; }); };
+    var customOpen = isCustom();
     var mi = h('input', { class: 'field tcin', type: 'number', min: 1, max: 60, value: 7, 'aria-label': 'Minutes' }), inc = h('input', { class: 'field tcin', type: 'number', min: 0, max: 30, value: 0, 'aria-label': 'Increment seconds' });
-    var useB = h('button', { class: 'btn sm', text: 'Use custom', onclick: function () { var a = Math.max(1, Math.min(60, Math.round(+mi.value) || 5)), b = Math.max(0, Math.min(30, Math.round(+inc.value) || 0)); sel.tc = a + '+' + b; persistSel(); mark(); } });
-    wrap.append(segEl, h('div', { class: 'tcrow' }, h('span', { class: 'muted', text: 'Custom' }), mi, h('span', { class: 'muted', text: 'min +' }), inc, h('span', { class: 'muted', text: 's' }), useB), cur);
-    mark(); return wrap;
+    var cm = /^(\d+)\+(\d+)$/.exec(sel.tc || ''); if (cm && isCustom()) { mi.value = cm[1]; inc.value = cm[2]; }
+    function apply() { var a = Math.max(1, Math.min(60, Math.round(+mi.value) || 5)), b = Math.max(0, Math.min(30, Math.round(+inc.value) || 0)); sel.tc = a + '+' + b; persistSel(); mark(); }
+    mi.addEventListener('input', apply); inc.addEventListener('input', apply);
+    [mi, inc].forEach(function (i) { i.addEventListener('keydown', function (e) { e.stopPropagation(); }); });
+    cust.append(h('span', { class: 'muted', text: 'Minutes' }), mi, h('span', { class: 'muted', text: 'Plus seconds per move' }), inc);
+    var customBtn = h('button', { 'data-tc': 'custom', onclick: function () { customOpen = true; apply(); } });
+    TCS.forEach(function (t) {
+      grid.appendChild(h('button', { 'data-tc': t.id, onclick: function () { sel.tc = t.id; customOpen = false; persistSel(); mark(); } }, h('b', { text: t.label }), h('span', { text: tcCat(t.id) })));
+    });
+    grid.appendChild(customBtn);
+    function mark() {
+      var custom = isCustom() || customOpen;
+      Array.prototype.forEach.call(grid.children, function (b) { var id = b.getAttribute('data-tc'); b.classList.toggle('on', id === 'custom' ? custom : (!custom && id === sel.tc)); });
+      customBtn.textContent = ''; customBtn.append(h('b', { text: custom && isCustom() ? tcLabel(sel.tc) : 'Custom' }), h('span', { text: custom && isCustom() ? tcCat(sel.tc) : 'Your own' }));
+      cust.style.display = custom ? '' : 'none';
+    }
+    wrap.append(grid, cust); mark(); return wrap;
   }
 
   /* an invite link only exists when the page was opened over http(s) as the top window; desktop apps and embedded copies have no shareable address */
@@ -14059,10 +14150,14 @@ function viewOnline(root, param) {
   var seekF = store.get('seekf', { tc: 'all', ra: 'all' });
   var BANDS = [[0, 'Any rating'], [200, '± 200'], [400, '± 400']];
   var openClub = store.get('openclub', '');
+  function rankLine() {
+    var r = Acct.rec.rating, k = rankOf(r), placing = Acct.rec.n < PLACEMENT;
+    return [h('span', { class: 'rnk-em', style: '--rk:' + k.rgb + ';--s:20px', html: '<svg viewBox="0 0 512 512" aria-hidden="true">' + RANK_ICONS[k.id] + '</svg>' }), h('span', { text: (placing ? 'Placement ' + Acct.rec.n + ' of ' + PLACEMENT : k.label) + ' · ' + k.rating + ' Elo' })];
+  }
   function lobby() {
     var L = {};
     var page = h('div', { class: 'page' });
-    page.appendChild(h('div', { class: 'page-h' }, h('div', null, h('span', { class: 'eyebrow', text: 'Online' }), h('h1', { text: 'Play people' }), h('p', { text: 'Find a game in one tap, challenge friends, or join an event. No coach here, so it is just you and the board.' }))));
+    page.appendChild(h('div', { class: 'page-h' }, h('div', null, h('span', { class: 'eyebrow', text: 'Online' }), h('h1', { text: 'Play people' }), h('p', { text: 'Pick a time and press play. We find you an opponent.' }))));
     L.status = h('span', { class: 'chip' }); L.btnConn = h('button', { class: 'btn sm' });
     if (sel.club && !Soc.clubOf(sel.club)) sel.club = '';
     sel.band = sel.band | 0; sel.note = sel.note || '';
@@ -14081,11 +14176,10 @@ function viewOnline(root, param) {
             h('span', { class: 'me-edit', html: icon('sliders', 12) })),
           h('div', { class: 'me-id' },
             h('b', { class: 'big3', text: Acct.rec.handle + '#' + shortId(Acct.rec.id) }),
-            h('div', { class: 'muted', text: Acct.rec.n + ' online game' + (Acct.rec.n === 1 ? '' : 's') + ' played' })),
+            h('button', { class: 'me-rank', title: 'See all ranks', onclick: function () { showTab('ranking', true); } }, rankLine())),
           L.status),
-        rankStrip(Acct.rec.rating, Acct.rec.n, function () { showTab('ranking', true); }),
-        h('div', { class: 'presrow' }, h('div', null, h('span', { class: 'plab', text: 'Status' }), L.pmSeg), h('div', { class: 'grow' }, h('span', { class: 'plab', text: 'Message' }), stIn)),
-        h('details', { class: 'accdet' }, h('summary', { text: 'Account and connection' }),
+        h('details', { class: 'accdet' }, h('summary', { text: 'Status, account and connection' }),
+          h('div', { class: 'presrow' }, h('div', null, h('span', { class: 'plab', text: 'Status' }), L.pmSeg), h('div', { class: 'grow' }, h('span', { class: 'plab', text: 'Message' }), stIn)),
           h('p', { class: 'muted me-warn', text: 'Your account lives on this device only. Back it up, or a cleared browser takes your rank and friends with it.' }),
           h('div', { class: 'row', style: 'margin:10px 0 14px' },
             ibtn('download', 'Back up', 'btn sm', backupModal),
@@ -14116,12 +14210,11 @@ function viewOnline(root, param) {
     noteIn.addEventListener('input', function () { sel.note = noteIn.value.slice(0, 40); persistSel(); });
     optsDet = h('details', { class: 'accdet moreopt' }, h('summary', { text: 'More options' }),
       h('div', { class: 'ol-opts' },
-        h('div', null, h('div', { class: 'muted lbl2', text: 'Game type' }), seg([[true, 'Rated'], [false, 'Casual']], sel.rated !== false, function (v) { sel.rated = v; persistSel(); })),
         h('div', null, h('div', { class: 'muted lbl2', text: 'Rating range' }), seg(BANDS, sel.band, function (v) { sel.band = v; persistSel(); })),
         h('div', null, h('div', { class: 'muted lbl2', text: 'Colour when you challenge' }), seg([['w', 'White'], ['r', 'Random'], ['b', 'Black']], sel.col, function (v) { sel.col = v; persistSel(); }))),
       clubSel, h('div', { class: 'muted lbl2', style: 'margin-top:12px', text: 'Note' }), noteIn,
-      h('p', { class: 'muted', style: 'font-size:12.5px;margin:10px 0 0', text: 'Casual games do not change your rank and allow takeback requests.' }));
-    var qm = h('div', { class: 'box qplay' }, h('h3', { text: 'Play now' }), tcPicker(), L.find, optsDet);
+      );
+    var qm = h('div', { class: 'box qplay' }, h('h3', { text: 'Choose a time' }), tcPicker(), L.find, optsDet);
     var tickT = null;
     function renderFind() {
       L.find.textContent = ''; clearInterval(tickT);
@@ -14138,7 +14231,10 @@ function viewOnline(root, param) {
           if (r.indexOf('joined:') === 0) toast('Joining ' + r.slice(7) + '…'); else if (r === 'club') toast('Posted to ' + Soc.clubOf(sel.club).name);
         }) : ibtn('right', 'Connect', 'btn pri big', function () { NCFG.auto = true; saveNet(); Net.connect(); });
         b.disabled = !!active || Net.status === 'connecting';
-        L.find.appendChild(h('div', { class: 'row', style: 'margin-top:16px' }, b, h('span', { class: 'muted', style: 'font-size:13px', text: on ? 'Joins an open game that fits, or posts yours and waits.' : Net.status === 'connecting' ? 'Connecting…' : 'Not connected yet.' })));
+        var rated = seg([[true, 'Rated'], [false, 'Casual']], sel.rated !== false, function (v) { sel.rated = v; persistSel(); });
+        rated.classList.add('ratedseg');
+        L.find.appendChild(h('div', { class: 'playrow' }, b, rated));
+        L.find.appendChild(h('p', { class: 'muted playhint', text: on ? (sel.rated !== false ? 'Rated games change your Elo. ' : 'Casual games do not change your Elo and allow takeback requests. ') + 'We join an open game that fits, or post yours and wait.' : Net.status === 'connecting' ? 'Connecting…' : 'Not connected yet.' }));
       }
     }
     function renderStatus() {
@@ -14146,7 +14242,7 @@ function viewOnline(root, param) {
       L.status.className = 'chip' + (s === 'online' ? ' gold' : ''); L.status.textContent = t;
       L.btnConn.textContent = s === 'offline' || s === 'error' ? 'Connect' : 'Disconnect';
       L.btnConn.onclick = function () { if (Net.c) { NCFG.auto = false; saveNet(); Net.disconnect(); } else { NCFG.auto = true; saveNet(); Net.connect(); } };
-      L.msgEl && err(L.msgEl, s === 'error' ? (Net.err || 'Could not reach the broker.') + ' If this is the web version, the browser may block this connection. The desktop app connects reliably.' : '');
+      L.msgEl && err(L.msgEl, s === 'error' ? 'Could not reach the game server' + (Net.err ? ' (' + String(Net.err).slice(0, 70) + ')' : '') + '. Some school and office networks (Sophos and similar) block this kind of connection, and so can the browser version. Try another network or the desktop app. You can still play the computer, or a friend on this device, meanwhile.' : '');
       renderFind();
     }
     function renderChals() {
