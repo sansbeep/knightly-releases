@@ -1928,48 +1928,91 @@ button.evh b{flex:1}
 .wt .seg{margin-bottom:22px}
 .wt-body .cmp-lead{margin-bottom:20px}
 .cc-sec{margin:26px 0 12px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
-.wt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
-.wt-card{display:flex;flex-direction:column;gap:6px;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;cursor:pointer;transition:border-color .2s,background .2s}
+.wt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.wt-card{display:flex;flex-direction:column;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:0;overflow:hidden;cursor:pointer;transition:border-color .2s,background .2s}
 .wt-card:hover{border-color:var(--line2);background:var(--panel2)}
+.wt-card.static{cursor:default}.wt-card.static:hover{background:var(--panel);border-color:var(--line)}
+.wt-card-b{display:flex;flex-direction:column;gap:6px;padding:14px 16px 16px}
 .wt-card-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .wt-card-h b{font-size:15px;line-height:1.3}
 .wt-vs{font-size:13.5px;color:var(--text)}
 .wt-sub{font-size:12.5px;line-height:1.45}
-.chip.live{color:var(--bad);border-color:rgba(242,114,124,.35)}
+.wt-thumb{position:relative;background:var(--panel2);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.wt-thumb:not(.sq){aspect-ratio:2/1}
+.wt-thumb>svg.wmb{height:100%;aspect-ratio:1;width:auto}
+.wt-thumb.img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wt-thumb.none{background:var(--panel2)}
+.wt-thumb.none::after{content:"";width:34px;height:34px;opacity:.35;background:currentColor;-webkit-mask:var(--wt-ic) center/contain no-repeat;mask:var(--wt-ic) center/contain no-repeat;--wt-ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 6h18v12H3zM5 8v8h14V8z'/%3E%3C/svg%3E")}
+.wt-thumb.sq{width:100%;aspect-ratio:1;border-radius:10px}
+.wt-over{position:absolute;left:10px;top:10px;background:var(--panel)}
+svg.wmb{display:block}
+svg.wmb rect.l{fill:var(--sq-l)}svg.wmb rect.d{fill:var(--sq-d)}
+svg.wmb rect.m{fill:#d9c55a;fill-opacity:.55;stroke:none}
+.chip.live{color:var(--bad);border-color:rgba(242,114,124,.35);display:inline-flex;align-items:center;gap:6px}
+.chip.live::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;animation:wtpulse 1.6s ease-in-out infinite}
+@keyframes wtpulse{50%{opacity:.25}}
 .wt-empty{max-width:52ch;padding:22px 24px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
 .wt-empty p{margin:8px 0 16px}
-.wt-empty .row{display:flex;gap:8px;flex-wrap:wrap}
+.wt-empty .row,.wt-card-b .row,.wt-pl-h .row{display:flex;gap:8px;flex-wrap:wrap}
 .wt-rh{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:18px}
 .wt-rh h2{margin:0;font-size:30px;font-family:var(--font-d);font-weight:400;line-height:1.1}
-.wt-boards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
-.wt-gc{display:flex;flex-direction:column;gap:8px;align-items:flex-start;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px;cursor:pointer;transition:border-color .2s}
+.wt-boards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;contain:layout}
+.wt-gc{display:grid;grid-template-columns:1fr auto;gap:8px 10px;align-items:center;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px;cursor:pointer;transition:border-color .2s;content-visibility:auto;contain-intrinsic-size:auto 280px}
 .wt-gc:hover{border-color:var(--line2)}
-.wt-gc .mini-board{width:100%;height:auto;aspect-ratio:1;--bs:100%!important}
-.wt-gc .board-wrap{width:100%;height:100%}
-.wt-gp{display:flex;flex-direction:column;gap:2px;font-size:13px;padding:0 4px;width:100%}
+.wt-gc .wt-thumb{grid-column:1/-1}
+.wt-gp{display:flex;flex-direction:column;gap:2px;font-size:13px;padding:0 4px;min-width:0}
+.wt-gp span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .wt-gp span:first-child{color:var(--muted)}
 .wt-game{display:flex;gap:28px;align-items:flex-start}
-.wt-bd{flex:none;display:flex;flex-direction:column;gap:8px;width:var(--bs)}
-.wt-bd .mini-board{pointer-events:auto}
-.wt-pl{display:flex;align-items:center;gap:10px;height:36px;padding:0 12px;border-radius:10px;background:var(--panel);border:1px solid var(--line);font-size:14px}
+.wt-bd{--bs:min(calc(100vw - 120px),560px);flex:none;display:flex;flex-direction:column;gap:8px;width:calc(var(--bs) + 20px)}
+.wt-bw{display:flex;gap:8px}
+.wt-bw .mini-board{pointer-events:auto;width:var(--bs);height:var(--bs)}
+.wt-evb{flex:none;width:12px;border-radius:6px;overflow:hidden;background:#15161a;border:1px solid var(--line2);position:relative}
+.wt-evb i{position:absolute;left:0;right:0;bottom:0;height:50%;background:#eceae4;transition:height .45s var(--ease,ease)}
+.wt-pl{display:flex;align-items:center;gap:10px;height:38px;padding:0 12px;border-radius:10px;background:var(--panel);border:1px solid var(--line);font-size:14px;transition:border-color .2s,background .2s}
 .wt-pl.on{border-color:var(--line2);background:var(--panel2)}
+.wt-pl b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wt-pl .muted{font-size:12.5px}
-.wt-sq{width:10px;height:10px;border-radius:3px;border:1px solid var(--line2)}
+.wt-mat{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.wt-sq{flex:none;width:10px;height:10px;border-radius:3px;border:1px solid var(--line2)}
 .wt-sq.w{background:#eceae4}.wt-sq.b{background:#15161a}
-.wt-clk{margin-left:auto;font-style:normal;font-variant-numeric:tabular-nums;font-weight:600}
+.wt-clk{margin-left:auto;font-style:normal;font-variant-numeric:tabular-nums;font-weight:600;font-size:15px;padding:3px 9px;border-radius:7px;background:var(--panel3,var(--panel2));color:var(--muted);min-width:58px;text-align:center}
+.wt-pl.on .wt-clk{color:var(--text)}
+.wt-clk:empty{display:none}
+.wt-clk.run{background:var(--accent);color:var(--accent-ink)}
 .wt-side{flex:1;min-width:260px;max-width:420px;display:flex;flex-direction:column;gap:14px}
 .wt-info{display:flex;flex-direction:column;gap:4px}
 .wt-info b{font-size:18px;font-family:var(--font-d);font-weight:400}
 .wt-row{display:flex;gap:10px;align-items:center;margin-top:6px}
-.wt-eval{font-variant-numeric:tabular-nums;font-size:13px}
-.wt-moves{display:grid;grid-template-columns:34px 1fr 1fr;gap:2px;max-height:300px;overflow:auto;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.wt-eval{font-variant-numeric:tabular-nums;font-size:13px;color:var(--muted)}
+.wt-moves{display:grid;grid-template-columns:34px 1fr 1fr;gap:2px;max-height:300px;overflow:auto;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--panel);align-content:start}
 .wt-n{color:var(--dim);font-size:12.5px;align-self:center;text-align:right;padding-right:6px}
 .wt-m{background:none;border:0;border-radius:7px;padding:4px 8px;text-align:left;cursor:pointer;font-size:13.5px}
 .wt-m:hover{background:var(--panel2)}
 .wt-m.on{background:var(--panel3);font-weight:700}
+.wt-controls{display:flex;flex-direction:column;gap:10px}
+.wt-ph{display:flex;align-items:center;gap:12px}
+.wt-state{flex:none;display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);min-width:84px}
+.wt-state::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--dim)}
+.wt-state.on{color:var(--text)}
+.wt-state.on::before{background:var(--good,#6fd3a0);border-radius:50%}
+.wt-prog{flex:1;height:4px;border-radius:2px;background:var(--panel3,var(--panel2));overflow:hidden}
+.wt-prog i{display:block;height:100%;width:0;background:var(--muted);transition:width .25s}
 .wt-ctl{display:flex;gap:6px;flex-wrap:wrap}
+.wt-play{min-width:104px;gap:7px}
+.wt-play[aria-pressed="true"]{box-shadow:none}
 .wt-note{margin:0;font-size:13.5px;line-height:1.55}
+.wt-upd{font-size:12.5px;font-variant-numeric:tabular-nums}.wt-upd.bad{color:var(--bad)}
+.wt-hero{aspect-ratio:3/1;max-height:200px;width:100%;border-radius:14px;overflow:hidden;margin-bottom:16px;background:var(--panel2);border:1px solid var(--line)}
+.wt-hero img{width:100%;height:100%;object-fit:cover;display:block}
+.wt-rh .row{display:flex;gap:10px;align-items:center}
+.wt-player{margin-top:22px}
+.wt-pl-h{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.wt-frame{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;border:1px solid var(--line)}
+.wt-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 @media (max-width:900px){.wt-game{flex-direction:column}.wt-bd{width:100%}.wt-side{max-width:none;width:100%}}
+.setrow.block .sc{display:block;max-width:none}
+@media (max-width:900px){.wt-moves{max-height:150px}.wt-bd{--bs:min(calc(100vw - 80px),560px)}}
 
 </style>
 </head>
@@ -10216,114 +10259,216 @@ var WATCH_CLASSICS = [
 ];
 
 /* PGN text -> games [{tags, moves:[{san, uci, clk}], fens:[start, ...after each move], result}] */
-function watchParse(txt) {
-  var out = [], chunks = String(txt || '').replace(/\r/g, '').split(/\n\s*\n(?=\s*\[)/);
-  chunks.forEach(function (ch) {
-    var tags = {}, re = /\[(\w+)\s+"((?:[^"\\]|\\.)*)"\]/g, m;
-    while ((m = re.exec(ch))) tags[m[1]] = m[2];
-    var body = ch.replace(/^\s*(\[[^\]]*\]\s*)+/, '');
-    if (!body.trim() && !Object.keys(tags).length) return;
-    var pos = new C.Position(tags.FEN || undefined), fens = [pos.fen()], moves = [], tk = [];
-    var rx = /\{([^}]*)\}|\([^)]*\)|;[^\n]*|\$\d+|(\d+\.(?:\.\.)?)|(1-0|0-1|1\/2-1\/2|\*)|([^\s{}()]+)/g, last = null;
-    body = body.replace(/\([^()]*(\([^()]*\)[^()]*)*\)/g, ' ');
-    while ((m = rx.exec(body))) {
-      if (m[1] !== undefined) { var c = /\[%clk\s+(\d+):(\d+):(\d+)/.exec(m[1]); if (c && last) last.clk = (+c[1]) * 3600 + (+c[2]) * 60 + (+c[3]); continue; }
-      if (m[4]) {
-        var san = m[4].replace(/[!?]+$/, ''), mv = pos.moveFromSan(san); if (!mv) break;
-        last = { san: san, uci: pos.uci(mv), clk: null }; pos.make(mv); moves.push(last); fens.push(pos.fen());
-      }
+var watchCache = {};
+function watchParseOne(ch) {
+  var tags = {}, re = /\[(\w+)\s+"((?:[^"\\]|\\.)*)"\]/g, m;
+  while ((m = re.exec(ch))) tags[m[1]] = m[2];
+  var body = ch.replace(/^\s*(\[[^\]]*\]\s*)+/, '');
+  if (!body.trim() && !Object.keys(tags).length) return null;
+  var pos = new C.Position(tags.FEN || undefined), fens = [pos.fen()], moves = [], last = null;
+  body = body.replace(/\([^()]*(\([^()]*\)[^()]*)*\)/g, ' ');
+  var rx = /\{([^}]*)\}|;[^\n]*|\$\d+|(\d+\.(?:\.\.)?)|(1-0|0-1|1\/2-1\/2|\*)|([^\s{}()]+)/g;
+  while ((m = rx.exec(body))) {
+    if (m[1] !== undefined) { var c = /\[%clk\s+(\d+):(\d+):(\d+)/.exec(m[1]); if (c && last) last.clk = (+c[1]) * 3600 + (+c[2]) * 60 + (+c[3]); continue; }
+    if (m[4]) {
+      var san = m[4].replace(/[!?]+$/, ''), mv = pos.moveFromSan(san); if (!mv) break;
+      last = { san: san, uci: pos.uci(mv), clk: null }; pos.make(mv); moves.push(last); fens.push(pos.fen());
     }
-    if (moves.length || Object.keys(tags).length) out.push({ tags: tags, moves: moves, fens: fens, result: tags.Result || '*' });
-  });
-  return out;
+  }
+  return { tags: tags, moves: moves, fens: fens, result: tags.Result || '*' };
+}
+function watchSplit(txt) { return String(txt || '').replace(/\r/g, '').split(/\n\s*\n(?=\s*\[)/); }
+function watchParse(txt) { var out = []; watchSplit(txt).forEach(function (ch) { var g = watchParseOne(ch); if (g && (g.moves.length || g.tags.White)) out.push(g); }); return out; }
+/* parses in small slices so a big round never freezes the page; unchanged games come from a cache */
+function watchParseAsync(txt, done, isDead) {
+  var chunks = watchSplit(txt), out = [], i = 0;
+  (function step() {
+    if (isDead && isDead()) return;
+    var t0 = Date.now();
+    while (i < chunks.length && Date.now() - t0 < 12) {
+      var ch = chunks[i++], g = watchCache[ch];
+      if (!g) { g = watchParseOne(ch); if (g) { watchCache[ch] = g; var ks = Object.keys(watchCache); if (ks.length > 600) delete watchCache[ks[0]]; } }
+      if (g && (g.moves.length || g.tags.White)) out.push(g);
+    }
+    if (i < chunks.length) setTimeout(step, 0); else done(out);
+  })();
 }
 function watchGet(url) {
-  var nat = window.knightlyNative;
-  if (nat && nat.netGet) return nat.netGet(url).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text; });
-  return fetch(url).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); });
+  var nat = window.knightlyNative, req;
+  if (nat && nat.netGet) req = nat.netGet(url).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text; });
+  else req = fetch(url).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); });
+  /* a request that never answers used to freeze updates for good: give up after 15 s so the next poll can run */
+  return Promise.race([req, new Promise(function (_, no) { setTimeout(function () { no(new Error('timeout')); }, 15000); })]);
+}
+/* one request at a time, never overlapping; backs off on errors (a 429 waits a full minute, as Lichess asks), pauses while the tab is hidden */
+function watchPoll(task, msOf, isDead) {
+  var t = null, stopped = false, fails = 0, running = false;
+  function next(d) { if (stopped || (isDead && isDead())) return; clearTimeout(t); t = setTimeout(run, d); }
+  function run() {
+    if (stopped || (isDead && isDead())) return;
+    if (document.hidden) { next(800); return; }
+    if (running) return; running = true;
+    var p; try { p = Promise.resolve(task()); } catch (e) { p = Promise.reject(e); }
+    p.then(function () { running = false; fails = 0; next(msOf()); }, function (e) { running = false; fails++; next(/429/.test(e && e.message) ? 60000 : Math.min(30000, msOf() * Math.pow(2, Math.min(fails - 1, 3)))); });
+  }
+  next(msOf());
+  return { stop: function () { stopped = true; clearTimeout(t); }, now: function () { if (!running) { clearTimeout(t); run(); } } };
 }
 function watchClock(sec) { if (sec === null || sec === undefined) return ''; var h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60; return (h ? h + ':' + ('0' + m).slice(-2) : m) + ':' + ('0' + s).slice(-2); }
 function watchName(n) { n = String(n || '?'); var p = n.split(','); return p.length === 2 ? p[1].trim() + ' ' + p[0].trim() : n; }
-function watchWho(tags, c) { return watchName(tags[c]) + (tags[c + 'Title'] ? '' : ''); }
+
+
+
+var WATCH_CHANNELS = [
+  { id: 'chesscom', name: 'Chess.com', ch: 'UC5kS0l76kC0xOzMPtOmSFGw', note: 'Live shows, event coverage and lessons from the biggest chess site.' },
+  { id: 'stlouis', name: 'Saint Louis Chess Club', ch: 'UCM-ONC2bCHytG2mYtKDmIeA', note: 'Coverage of top tournaments and grandmaster lectures.' }
+];
+var WATCH_PAUSE = '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>';
+function watchOpen(url) { try { window.open(url, '_blank', 'noopener'); } catch (e) { } }
+
+/* a light, static board for thumbnails: one SVG, no per-square DOM */
+function watchMini(fen, lm) {
+  var pos = new C.Position(fen), pre = typeof Skins !== 'undefined' ? Skins.prefix() : '', s = '<svg viewBox="0 0 8 8" class="wmb" aria-hidden="true">';
+  for (var r = 0; r < 8; r++) for (var c = 0; c < 8; c++) {
+    var sq = r * 16 + c, mark = lm && (lm.from === sq || lm.to === sq);
+    s += '<rect x="' + c + '" y="' + r + '" width="1" height="1" class="' + (((r + c) & 1) ? 'd' : 'l') + (mark ? ' m' : '') + '"/>';
+  }
+  for (var r2 = 0; r2 < 8; r2++) for (var c2 = 0; c2 < 8; c2++) { var p = pos.b[r2 * 16 + c2]; if (p) s += '<svg x="' + c2 + '" y="' + r2 + '" width="1" height="1" viewBox="0 0 45 45"><use href="#' + pre + pieceId(p) + '"/></svg>'; }
+  return s + '</svg>';
+}
+function watchMat(fen) {
+  var pos = new C.Position(fen), v = [0, 1, 3, 3, 5, 9, 0], w = 0, b = 0;
+  for (var s = 0; s < 128; s++) { if (s & 0x88) { s += 7; continue; } var p = pos.b[s]; if (p) { if (p >> 3) b += v[p & 7]; else w += v[p & 7]; } }
+  return w - b;
+}
+function watchLast(g, n) { if (!n) return null; var p = new C.Position(g.fens[n - 1]), m = p.moveFromUci(g.moves[n - 1].uci); return m ? { from: C.mFrom(m), to: C.mTo(m) } : null; }
+function watchWin(cp) { cp = Math.max(-1500, Math.min(1500, cp)); return 50 + 50 * (2 / (1 + Math.exp(-0.00368 * cp)) - 1); }
 
 var watchUI = { tab: 'live' };
 
 function viewWatch(root, param) {
-  var dead = false, timer = null, autoTimer = null, viewer = null, rm = false;
+  var dead = false, poller = null, autoTimer = null, tickTimer = null, viewer = null;
   if (param && typeof param === 'object' && param.tab) watchUI.tab = param.tab;
-  function stop() { if (timer) { clearInterval(timer); timer = null; } if (autoTimer) { clearInterval(autoTimer); autoTimer = null; } }
+  function isDead() { return dead; }
+  function stopGame() { if (autoTimer) { clearInterval(autoTimer); autoTimer = null; } if (tickTimer) { clearInterval(tickTimer); tickTimer = null; } }
+  function stop() { stopGame(); if (poller) { poller.stop(); poller = null; } }
   var page = h('div', { class: 'page wt' }), body = h('div', { class: 'wt-body' });
   function head(title, sub) { return h('div', { class: 'page-h' }, h('div', null, h('span', { class: 'eyebrow', text: 'Watch' }), h('h1', { text: title }), h('p', { text: sub }))); }
+  function backBtn(label, fn) { return h('div', { class: 'cmp-back' }, h('button', { class: 'btn sm ghost', html: icon('left', 14) + '<span>' + label + '</span>', onclick: fn })); }
 
-  /* ---- one game: board, players, clocks, moves ---- */
+  /* ---- one game: board, eval bar, players with live clocks, moves, play / pause ---- */
   function openGame(g, opt) {
-    stop(); opt = opt || {}; root.scrollTop = 0; page.textContent = '';
-    var st = { ply: opt.live ? g.moves.length : 0, auto: false, flip: false, follow: !!opt.live }, board = new BoardView({ orientation: 'w' }); board.locked = true;
-    var t = g.tags, evalEl = h('span', { class: 'wt-eval muted' }), evalTick = 0;
-    var topBar = h('div', { class: 'wt-pl' }), botBar = h('div', { class: 'wt-pl' }), list = h('div', { class: 'wt-moves' }), live = h('span', { class: 'chip', text: '' });
-    function plyOf(c) { return c === 'White' ? 'w' : 'b'; }
-    function bar(el, c) {
-      var side = plyOf(c), clk = null;
-      for (var i = Math.min(st.ply, g.moves.length) - 1; i >= 0; i--) if ((i % 2 === 0) === (side === 'w') && g.moves[i].clk !== null && g.moves[i].clk !== undefined) { clk = g.moves[i].clk; break; }
-      var turn = (st.ply % 2 === 0) ? 'w' : 'b', over = st.ply >= g.moves.length && g.result !== '*';
+    stopGame(); opt = opt || {}; mainScroll(); page.textContent = '';
+    var live = !!opt.live && g.result === '*';
+    var st = { ply: live ? g.moves.length : 0, auto: false, flip: false, follow: live, speed: 1, fetched: Date.now(), updated: Date.now(), err: false, drawn: 0 };
+    var board = new BoardView({ orientation: 'w' }); board.locked = true;
+    var t = g.tags, evalTick = 0, evalT = null;
+    var evbFill = h('i'), evb = h('div', { class: 'wt-evb' }, evbFill), evNum = h('span', { class: 'wt-eval' });
+    var topBar = h('div', { class: 'wt-pl' }), botBar = h('div', { class: 'wt-pl' }), list = h('div', { class: 'wt-moves' });
+    var status = h('span', { class: 'chip' }), upd = h('span', { class: 'muted wt-upd' }), stateEl = h('span', { class: 'wt-state' }), prog = h('div', { class: 'wt-prog' }, h('i'));
+    function clkAt(side, n) { for (var i = Math.min(n, g.moves.length) - 1; i >= 0; i--) if ((i % 2 === 0) === (side === 'w') && g.moves[i].clk !== null && g.moves[i].clk !== undefined) return g.moves[i].clk; return null; }
+    function running() { return live && g.result === '*' && st.ply >= g.moves.length; }
+    function clockText(side) {
+      var c = clkAt(side, st.ply); if (c === null) return '';
+      if (running() && (st.ply % 2 === 0) === (side === 'w')) c = Math.max(0, c - (Date.now() - st.fetched) / 1000);
+      return watchClock(Math.floor(c));
+    }
+    function bar(el, side) {
+      var color = side === 'w' ? 'White' : 'Black', turn = (st.ply % 2 === 0) ? 'w' : 'b', over = st.ply >= g.moves.length && g.result !== '*';
+      var d = watchMat(g.fens[Math.min(st.ply, g.moves.length)]), mine = side === 'w' ? d : -d;
       el.className = 'wt-pl' + (!over && turn === side ? ' on' : '');
       el.textContent = '';
-      el.append(h('span', { class: 'wt-sq ' + side }), h('b', { text: watchWho(t, c) }), t[c + 'Elo'] && t[c + 'Elo'] !== '?' ? h('span', { class: 'muted', text: t[c + 'Elo'] }) : null, h('i', { class: 'wt-clk', text: watchClock(clk) }));
+      [h('span', { class: 'wt-sq ' + side }), h('b', { text: watchName(t[color]) }), t[color + 'Elo'] && t[color + 'Elo'] !== '?' ? h('span', { class: 'muted', text: t[color + 'Elo'] }) : null,
+        mine > 0 ? h('span', { class: 'wt-mat', text: '+' + mine }) : null, h('i', { class: 'wt-clk' + (running() && !over && turn === side ? ' run' : ''), text: clockText(side) })].forEach(function (x) { if (x) el.appendChild(x); });
     }
-    function paint() {
+    function updText() { upd.textContent = !live ? '' : st.err ? 'Reconnecting…' : 'Updated ' + Math.max(0, Math.round((Date.now() - st.updated) / 1000)) + 's ago'; upd.className = 'muted wt-upd' + (st.err ? ' bad' : ''); }
+    function tickClocks() { updText();
+      var bs = [topBar, botBar]; bs.forEach(function (el, k) { var side = (k === 0) === !st.flip ? 'b' : 'w'; var c = el.querySelector('.wt-clk'); if (c) c.textContent = clockText(side); });
+    }
+    function setEval(cp, turnWhite) {
+      var w = turnWhite ? cp : -cp; evbFill.style.height = watchWin(w).toFixed(1) + '%';
+      evNum.textContent = Math.abs(w) > 29000 ? (w > 0 ? 'Mate for White' : 'Mate for Black') : (w >= 0 ? '+' : '') + (w / 100).toFixed(1);
+    }
+    function askEval() {
+      clearTimeout(evalT); var tick = ++evalTick, n = st.ply;
+      evalT = setTimeout(function () {
+        if (dead || tick !== evalTick || document.hidden) return;
+        try { engine.analyze(g.fens[n], { depth: 6 }).then(function (r) { if (dead || tick !== evalTick || !r) return; setEval(r.score, new C.Position(g.fens[n]).turn === 0); }).catch(function () { }); } catch (e) { }
+      }, st.auto ? 700 : 240);
+    }
+    function paint(prev) {
       var n = Math.max(0, Math.min(st.ply, g.moves.length)); st.ply = n;
-      var pos = new C.Position(g.fens[n]), mv = n ? (function () { var p = new C.Position(g.fens[n - 1]); return p.moveFromUci ? p.moveFromUci(g.moves[n - 1].uci) : null; })() : null;
+      var pos = new C.Position(g.fens[n]), lm = watchLast(g, n);
       board.setOrientation(st.flip ? 'b' : 'w');
-      board.setPos(pos, { noAnim: true, force: true });
-      board.setMarks('last', mv ? lastMarks(mv) : {}); board.setMarks('check', checkMarks(pos));
-      var wb = st.flip ? 'Black' : 'White'; bar(topBar, st.flip ? 'White' : 'Black'); bar(botBar, wb);
-      list.querySelectorAll('.on').forEach(function (e) { e.classList.remove('on'); });
-      var cur = list.querySelector('[data-p="' + n + '"]'); if (cur) { cur.classList.add('on'); var r = cur.getBoundingClientRect(), lr = list.getBoundingClientRect(); if (r.top < lr.top || r.bottom > lr.bottom) cur.scrollIntoView({ block: 'nearest' }); }
-      live.textContent = opt.live && g.result === '*' ? (st.ply >= g.moves.length ? 'Live' : 'Behind live') : g.result === '1-0' ? 'White won' : g.result === '0-1' ? 'Black won' : g.result === '1/2-1/2' ? 'Draw' : '';
-      live.className = 'chip' + (opt.live && g.result === '*' && st.ply >= g.moves.length ? ' live' : '');
-      evalEl.textContent = ''; var tick = ++evalTick;
-      try {
-        if (typeof engine !== 'undefined' && engine.analyze) engine.analyze(g.fens[n], { depth: 8 }).then(function (r) {
-          if (dead || tick !== evalTick || !r) return; var sc = r.score, w = new C.Position(g.fens[n]).turn === 0 ? sc : -sc;
-          evalEl.textContent = Math.abs(w) > 29000 ? (w > 0 ? 'Mate for White' : 'Mate for Black') : (w >= 0 ? '+' : '') + (w / 100).toFixed(1);
-        }).catch(function () { });
-      } catch (e) { }
+      var one = prev !== undefined && n === prev + 1 && lm;
+      if (one) board.setPos(pos, { anim: [{ from: lm.from, to: lm.to }] }); else board.setPos(pos, { noAnim: true, force: true });
+      board.setMarks('last', lm ? (function () { var o = {}; o[lm.from] = ['last']; o[lm.to] = ['last']; return o; })() : {}); board.setMarks('check', checkMarks(pos));
+      if (one && typeof sfx === 'function') sfx(/x/.test(g.moves[n - 1].san) ? 'cap' : 'move');
+      bar(topBar, st.flip ? 'w' : 'b'); bar(botBar, st.flip ? 'b' : 'w');
+      var cur = list.querySelector('.on'); if (cur) cur.classList.remove('on');
+      cur = list.querySelector('[data-p="' + n + '"]'); if (cur) { cur.classList.add('on'); var r = cur.getBoundingClientRect(), lr = list.getBoundingClientRect(); if (r.top < lr.top || r.bottom > lr.bottom) cur.scrollIntoView({ block: 'nearest' }); }
+      var res = g.result;
+      status.textContent = live && res === '*' ? (st.ply >= g.moves.length ? 'Live' : 'Behind live') : res === '1-0' ? 'White won' : res === '0-1' ? 'Black won' : res === '1/2-1/2' ? 'Draw' : (opt.live ? 'In progress' : '');
+      status.className = 'chip' + (live && res === '*' && st.ply >= g.moves.length ? ' live' : '');
+      prog.firstChild.style.width = (g.moves.length ? n / g.moves.length * 100 : 0) + '%';
+      askEval();
     }
-    function drawMoves() {
-      list.textContent = '';
-      g.moves.forEach(function (m, i) {
+    function addMoves() {
+      for (var i = st.drawn; i < g.moves.length; i++) {
         if (i % 2 === 0) list.appendChild(h('span', { class: 'wt-n', text: (i / 2 + 1) + '.' }));
-        list.appendChild(h('button', { class: 'wt-m', 'data-p': i + 1, text: m.san, onclick: function () { st.follow = false; st.ply = i + 1; paint(); } }));
-      });
+        (function (k) { list.appendChild(h('button', { class: 'wt-m', 'data-p': k + 1, text: g.moves[k].san, onclick: function () { st.follow = false; var p = st.ply; st.ply = k + 1; paint(p); } })); })(i);
+      }
+      st.drawn = g.moves.length;
     }
-    function go(d) { st.follow = false; st.ply += d; paint(); }
-    function toggleAuto() {
-      st.auto = !st.auto; playBtn.textContent = st.auto ? 'Pause' : 'Play';
+    function go(d) { st.follow = false; var p = st.ply; st.ply = Math.max(0, Math.min(g.moves.length, st.ply + d)); paint(p); }
+    var playBtn = h('button', { class: 'btn sm wt-play' }), speedBtn = h('button', { class: 'btn sm ghost', title: 'Playback speed', text: '1x', onclick: function () { st.speed = st.speed === 1 ? 2 : st.speed === 2 ? 4 : 1; speedBtn.textContent = st.speed + 'x'; if (st.auto) startAuto(); } });
+    function setPlayUi() {
+      playBtn.className = 'btn sm wt-play' + (st.auto ? ' pri' : '');
+      playBtn.innerHTML = (st.auto ? WATCH_PAUSE : icon('play', 14)) + '<span>' + (st.auto ? 'Pause' : (st.ply >= g.moves.length && g.moves.length ? 'Replay' : 'Play')) + '</span>';
+      playBtn.setAttribute('aria-pressed', st.auto ? 'true' : 'false');
+      stateEl.className = 'wt-state' + (st.auto ? ' on' : ''); stateEl.textContent = st.auto ? 'Playing' : 'Paused';
+    }
+    function startAuto() {
+      if (autoTimer) clearInterval(autoTimer);
+      autoTimer = setInterval(function () { if (st.ply >= g.moves.length) { toggleAuto(false); return; } var p = st.ply; st.ply++; paint(p); }, 1100 / st.speed);
+    }
+    function toggleAuto(on) {
+      st.auto = on === undefined ? !st.auto : on;
       if (autoTimer) { clearInterval(autoTimer); autoTimer = null; }
-      if (st.auto) { if (st.ply >= g.moves.length) st.ply = 0; autoTimer = setInterval(function () { if (st.ply >= g.moves.length) { toggleAuto(); return; } st.ply++; paint(); }, 1100); }
+      if (st.auto) { if (st.ply >= g.moves.length) { st.ply = 0; paint(); } st.follow = false; startAuto(); }
+      setPlayUi();
     }
-    var playBtn = h('button', { class: 'btn sm', text: 'Play', onclick: toggleAuto });
-    function key(e) { if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return; if (e.key === 'ArrowLeft') { go(-1); e.preventDefault(); } else if (e.key === 'ArrowRight') { go(1); e.preventDefault(); } else if (e.key === 'Home') { go(-999); } else if (e.key === 'End') { go(999); } }
+    playBtn.addEventListener('click', function () { toggleAuto(); });
+    function key(e) {
+      if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+      if (e.key === 'ArrowLeft') { go(-1); e.preventDefault(); } else if (e.key === 'ArrowRight') { go(1); e.preventDefault(); }
+      else if (e.key === 'Home') go(-999); else if (e.key === 'End') go(999);
+      else if (e.key === ' ' && !/BUTTON/.test((e.target || {}).tagName || '')) { toggleAuto(); e.preventDefault(); }
+    }
     document.addEventListener('keydown', key);
     var ctl = h('div', { class: 'wt-ctl' },
-      h('button', { class: 'btn sm', 'aria-label': 'First move', html: icon('left', 14) + icon('left', 14), onclick: function () { go(-999); } }),
-      h('button', { class: 'btn sm', 'aria-label': 'Previous move', html: icon('left', 14), onclick: function () { go(-1); } }),
+      h('button', { class: 'btn sm icon', 'aria-label': 'First move', html: icon('first', 14), onclick: function () { go(-999); } }),
+      h('button', { class: 'btn sm icon', 'aria-label': 'Previous move', html: icon('prev', 14), onclick: function () { go(-1); } }),
       playBtn,
-      h('button', { class: 'btn sm', 'aria-label': 'Next move', html: icon('right', 14), onclick: function () { go(1); } }),
-      h('button', { class: 'btn sm', 'aria-label': 'Last move', html: icon('right', 14) + icon('right', 14), onclick: function () { go(999); } }),
-      h('button', { class: 'btn sm ghost', text: 'Flip', onclick: function () { st.flip = !st.flip; paint(); } }));
+      h('button', { class: 'btn sm icon', 'aria-label': 'Next move', html: icon('next', 14), onclick: function () { go(1); } }),
+      h('button', { class: 'btn sm icon', 'aria-label': 'Last move', html: icon('last', 14), onclick: function () { go(999); } }),
+      speedBtn, h('button', { class: 'btn sm icon ghost', title: 'Flip board', 'aria-label': 'Flip board', html: icon('flip', 14), onclick: function () { st.flip = !st.flip; paint(); } }));
     var side = h('div', { class: 'wt-side' },
-      h('div', { class: 'wt-info' }, h('b', { text: opt.title || t.Event || 'Game' }), h('span', { class: 'muted', text: [t.Round && t.Round !== '?' ? 'Round ' + t.Round : '', t.Site && t.Site !== '?' ? t.Site : '', t.Date && t.Date !== '????.??.??' ? t.Date : ''].filter(Boolean).join(' · ') }), h('div', { class: 'wt-row' }, live, evalEl)),
-      list, ctl, opt.note ? h('p', { class: 'wt-note muted', text: opt.note }) : null);
-    var wrap = h('div', { class: 'wt-game' }, h('div', { class: 'wt-bd' }, topBar, h('div', { class: 'mini-board wt-board' }, board.root), botBar), side);
-    page.append(h('div', { class: 'cmp-back' }, h('button', { class: 'btn sm ghost', html: icon('left', 14) + '<span>Back</span>', onclick: function () { document.removeEventListener('keydown', key); stop(); viewer = null; opt.back(); } })), wrap);
-    drawMoves(); paint();
+      h('div', { class: 'wt-info' }, h('b', { text: opt.title || t.Event || 'Game' }), h('span', { class: 'muted', text: [t.Round && t.Round !== '?' ? 'Round ' + t.Round : '', t.Site && t.Site !== '?' ? t.Site : '', t.Date && t.Date !== '????.??.??' ? t.Date : ''].filter(Boolean).join(' · ') }),
+        h('div', { class: 'wt-row' }, status, evNum, upd)),
+      list, h('div', { class: 'wt-controls' }, h('div', { class: 'wt-ph' }, stateEl, prog), ctl), opt.note ? h('p', { class: 'wt-note muted', text: opt.note }) : null);
+    var wrap = h('div', { class: 'wt-game' }, h('div', { class: 'wt-bd' }, topBar, h('div', { class: 'wt-bw' }, evb, h('div', { class: 'mini-board wt-board' }, board.root)), botBar), side);
+    page.append(backBtn('Back', function () { document.removeEventListener('keydown', key); stopGame(); viewer = null; opt.back(); }), wrap);
+    addMoves(); setPlayUi(); paint(); updText();
+    if (live) tickTimer = setInterval(function () { if (!document.hidden) tickClocks(); }, 1000);
     viewer = { key: key, update: function (ng) {
-      var atEnd = st.follow || st.ply >= g.moves.length; g.moves = ng.moves; g.fens = ng.fens; g.result = ng.result; g.tags = ng.tags; t = ng.tags;
-      drawMoves(); if (atEnd) st.ply = g.moves.length; paint();
-    } };
+      var atEnd = st.follow || st.ply >= g.moves.length, grew = ng.moves.length > g.moves.length, prev = st.ply;
+      g.moves = ng.moves; g.fens = ng.fens; g.result = ng.result; g.tags = ng.tags; t = ng.tags; st.fetched = st.updated = Date.now(); st.err = false; live = opt.live && g.result === '*';
+      addMoves(); if (atEnd && grew) { st.ply = g.moves.length; paint(prev); } else paint();
+    }, fail: function () { st.err = true; updText(); } };
     return viewer;
   }
+  function mainScroll() { try { root.scrollTop = 0; } catch (e) { } }
 
   /* ---- classics ---- */
   function classics() {
@@ -10332,19 +10477,43 @@ function viewWatch(root, param) {
     var grid = h('div', { class: 'wt-grid' });
     WATCH_CLASSICS.forEach(function (c) {
       var gm = watchParse(c.pgn)[0]; if (!gm || !gm.moves.length) return;
-      gm.tags = { Event: c.t, White: c.w, Black: c.b, Site: c.ev, Date: String(c.y), Result: /1-0|0-1|1\/2/.exec(c.pgn.slice(-8)) ? /1-0|0-1|1\/2-1\/2/.exec(c.pgn.slice(-8))[0] : '*' }; gm.result = gm.tags.Result;
+      var rs = /1-0|0-1|1\/2-1\/2/.exec(c.pgn.slice(-8)); gm.tags = { Event: c.t, White: c.w, Black: c.b, Site: c.ev, Date: String(c.y), Result: rs ? rs[0] : '*' }; gm.result = gm.tags.Result;
+      var n = gm.moves.length;
       grid.appendChild(h('button', { class: 'wt-card', onclick: function () { openGame(gm, { title: c.t, note: c.note, back: function () { draw(); } }); } },
-        h('div', { class: 'wt-card-h' }, h('b', { text: c.t }), h('span', { class: 'chip', text: String(c.y) })),
-        h('span', { class: 'wt-vs', text: c.w + ' vs ' + c.b }), h('span', { class: 'muted wt-sub', text: c.note }), h('span', { class: 'muted wt-sub', text: gm.moves.length + ' moves' })));
+        h('div', { class: 'wt-thumb', html: watchMini(gm.fens[n], watchLast(gm, n)) }),
+        h('div', { class: 'wt-card-b' }, h('div', { class: 'wt-card-h' }, h('b', { text: c.t }), h('span', { class: 'chip', text: String(c.y) })),
+          h('span', { class: 'wt-vs', text: c.w + ' vs ' + c.b }), h('span', { class: 'muted wt-sub', text: c.note }))));
     });
     body.appendChild(grid);
+  }
+
+  /* ---- videos ---- */
+  function videos() {
+    body.textContent = '';
+    body.appendChild(h('p', { class: 'cmp-lead muted', text: 'Official channels that cover top tournaments. Pick one to watch right here, or open it on YouTube.' }));
+    var player = h('div', { class: 'wt-player' }), grid = h('div', { class: 'wt-grid wt-ch' });
+    function play(c, kind) {
+      var src = kind === 'live' ? 'https://www.youtube.com/embed/live_stream?channel=' + c.ch + '&autoplay=1' : 'https://www.youtube.com/embed/videoseries?list=UU' + c.ch.slice(2);
+      var open = kind === 'live' ? 'https://www.youtube.com/channel/' + c.ch + '/live' : 'https://www.youtube.com/channel/' + c.ch + '/videos';
+      player.textContent = '';
+      var fr = h('iframe', { src: src, title: c.name, allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', allowfullscreen: 'true', referrerpolicy: 'strict-origin-when-cross-origin' });
+      player.append(h('div', { class: 'wt-pl-h' }, h('b', { text: c.name + (kind === 'live' ? ': live' : ': latest videos') }), h('div', { class: 'row' },
+        h('button', { class: 'btn sm', html: icon('globe', 14) + '<span>Open on YouTube</span>', onclick: function () { watchOpen(open); } }), h('button', { class: 'btn sm ghost', text: 'Close', onclick: function () { player.textContent = ''; } }))),
+        h('div', { class: 'wt-frame' }, fr), h('p', { class: 'muted wt-sub', text: 'If the player stays blank, or a channel is not live right now, use Open on YouTube.' }));
+      try { player.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) { }
+    }
+    WATCH_CHANNELS.forEach(function (c) {
+      grid.appendChild(h('div', { class: 'wt-card static' }, h('div', { class: 'wt-card-b' }, h('b', { text: c.name }), h('span', { class: 'muted wt-sub', text: c.note }),
+        h('div', { class: 'row', style: 'margin-top:12px' }, h('button', { class: 'btn sm pri', html: icon('play', 14) + '<span>Live</span>', onclick: function () { play(c, 'live'); } }), h('button', { class: 'btn sm', text: 'Latest videos', onclick: function () { play(c, 'videos'); } })))));
+    });
+    body.append(grid, player);
   }
 
   /* ---- live ---- */
   function roundOf(it) { return it.roundToLink || it.round || {}; }
   function live() {
     body.textContent = '';
-    var msg = h('p', { class: 'muted', text: 'Loading live tournaments…' }); body.appendChild(msg);
+    body.appendChild(h('p', { class: 'muted', text: 'Loading live tournaments…' }));
     watchGet(WATCH_API + '/top').then(function (txt) {
       if (dead) return; var d = JSON.parse(txt), act = d.active || [], past = (d.past && d.past.currentPageResults) || [];
       body.textContent = '';
@@ -10355,10 +10524,13 @@ function viewWatch(root, param) {
         var g = h('div', { class: 'wt-grid' });
         arr.slice(0, isLive ? 30 : 12).forEach(function (it) {
           var r = roundOf(it), t = it.tour || {}; if (!r.id) return;
-          g.appendChild(h('button', { class: 'wt-card', onclick: function () { round(it); } },
-            h('div', { class: 'wt-card-h' }, h('b', { text: t.name || 'Tournament' }), isLive && r.ongoing ? h('span', { class: 'chip live', text: 'Live' }) : r.finished ? h('span', { class: 'chip', text: 'Finished' }) : h('span', { class: 'chip', text: 'Upcoming' })),
-            h('span', { class: 'wt-vs', text: r.name || '' }), t.info && t.info.players ? h('span', { class: 'muted wt-sub', text: t.info.players }) : null,
-            r.startsAt ? h('span', { class: 'muted wt-sub', text: new Date(r.startsAt).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) }) : null));
+          var src = t.image || t.imageUrl || '', img = /^https?:|^data:/.test(src) ? h('img', { src: src, alt: '', loading: 'lazy', decoding: 'async' }) : null;
+          if (img) img.addEventListener('error', function () { img.remove(); thumb.classList.add('none'); });
+          var thumb = h('div', { class: 'wt-thumb img' + (img ? '' : ' none') }, img, isLive && r.ongoing ? h('span', { class: 'chip live wt-over', text: 'Live' }) : null);
+          g.appendChild(h('button', { class: 'wt-card', onclick: function () { round(it); } }, thumb,
+            h('div', { class: 'wt-card-b' }, h('div', { class: 'wt-card-h' }, h('b', { text: t.name || 'Tournament' }), r.finished ? h('span', { class: 'chip', text: 'Finished' }) : !r.ongoing ? h('span', { class: 'chip', text: 'Upcoming' }) : null),
+              h('span', { class: 'wt-vs', text: r.name || '' }), t.info && t.info.players ? h('span', { class: 'muted wt-sub', text: t.info.players }) : null,
+              r.startsAt ? h('span', { class: 'muted wt-sub', text: new Date(r.startsAt).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) }) : null)));
         });
         body.appendChild(g);
       }
@@ -10366,48 +10538,72 @@ function viewWatch(root, param) {
       if (!act.length && !past.length) body.appendChild(h('p', { class: 'muted', text: 'No broadcasts are listed right now.' }));
     }).catch(function (e) { if (dead) return; body.textContent = ''; body.appendChild(unavailable(e)); });
   }
-  function unavailable(e) {
+  function unavailable() {
     return h('div', { class: 'wt-empty' }, h('b', { text: 'Live games are not reachable here' }),
       h('p', { class: 'muted', text: 'Live tournaments need a connection to Lichess. The Knightly desktop app can make it. The web version blocks outside requests, so use Classic games there.' }),
       h('div', { class: 'row' }, h('button', { class: 'btn sm', text: 'Try again', onclick: function () { live(); } }), h('button', { class: 'btn sm ghost', text: 'Classic games', onclick: function () { watchUI.tab = 'classics'; draw(); } })));
   }
   function round(it) {
-    stop(); page.textContent = ''; var r = roundOf(it), t = it.tour || {}, games = [], cards = {}, cur = null;
+    stop(); page.textContent = ''; mainScroll(); var r = roundOf(it), t = it.tour || {}, games = [], cards = {}, cur = null, loaded = false, lastOk = 0;
     var grid = h('div', { class: 'wt-boards' }), status = h('span', { class: 'muted' });
-    page.append(h('div', { class: 'cmp-back' }, h('button', { class: 'btn sm ghost', html: icon('left', 14) + '<span>All tournaments</span>', onclick: function () { stop(); draw(); } })),
-      h('div', { class: 'wt-rh' }, h('div', null, h('span', { class: 'eyebrow', text: t.name || 'Tournament' }), h('h2', { text: r.name || 'Round' })), status), grid);
-    function renderGrid() {
-      grid.textContent = '';
-      games.forEach(function (g, gi) {
-        var bv = new BoardView({ orientation: 'w', coords: false }); bv.locked = true;
-        var n = g.moves.length, pos = new C.Position(g.fens[n]); bv.setPos(pos, { noAnim: true, force: true });
-        var lm = n ? (function () { var p = new C.Position(g.fens[n - 1]); return p.moveFromUci ? p.moveFromUci(g.moves[n - 1].uci) : null; })() : null; if (lm) bv.setMarks('last', lastMarks(lm));
-        var res = g.result === '*' ? (r.ongoing ? 'Live' : '') : g.result.replace('1/2-1/2', '½-½');
-        grid.appendChild(h('button', { class: 'wt-gc', onclick: function () { cur = gi; show(gi); } }, h('div', { class: 'mini-board', style: '--bs:200px' }, bv.root),
-          h('div', { class: 'wt-gp' }, h('span', { text: watchName(g.tags.Black) }), h('span', { text: watchName(g.tags.White) })), h('span', { class: 'chip' + (res === 'Live' ? ' live' : ''), text: res || ' ' })));
+    var refresh = h('button', { class: 'btn sm ghost', html: icon('reset', 14) + '<span>Refresh</span>', onclick: function () { if (poller) poller.now(); } });
+    var hsrc = t.image || t.imageUrl || '', hero = /^https?:|^data:/.test(hsrc) ? h('div', { class: 'wt-hero' }, h('img', { src: hsrc, alt: '' })) : null;
+    if (hero) hero.firstChild.addEventListener('error', function () { hero.remove(); });
+    page.append.apply(page, [backBtn('All tournaments', function () { stop(); draw(); }), hero,
+      h('div', { class: 'wt-rh' }, h('div', null, h('span', { class: 'eyebrow', text: t.name || 'Tournament' }), h('h2', { text: r.name || 'Round' })), h('div', { class: 'row' }, status, refresh)), grid].filter(Boolean));
+    grid.appendChild(h('p', { class: 'muted wt-load', text: 'Loading games…' }));
+    function keyOf(g) { return (g.tags.White || '') + '|' + (g.tags.Black || '') + '|' + (g.tags.Board || ''); }
+    /* only the cards whose game changed are touched */
+    function sync() {
+      var ld = grid.querySelector('.wt-load'); if (ld) ld.remove();
+      status.textContent = games.length + ' games';
+      games.forEach(function (g) {
+        var k = keyOf(g), n = g.moves.length, res = g.result === '*' ? (r.ongoing ? 'Live' : '') : g.result.replace('1/2-1/2', '½-½'), c = cards[k];
+        if (!c) {
+          c = cards[k] = { el: h('button', { class: 'wt-gc' }), n: -1, res: null, g: g, key: k };
+          c.thumb = h('div', { class: 'wt-thumb sq' }); c.names = h('div', { class: 'wt-gp' }); c.chip = h('span', { class: 'chip' });
+          c.el.append(c.thumb, c.names, c.chip); grid.appendChild(c.el);
+          c.el.addEventListener('click', function () { cur = c.key; show(c.key); });
+        }
+        c.g = g;
+        if (c.n !== n) { c.n = n; c.thumb.innerHTML = watchMini(g.fens[n], watchLast(g, n)); c.names.textContent = ''; c.names.appendChild(h('span', { text: watchName(g.tags.Black) })); c.names.appendChild(h('span', { text: watchName(g.tags.White) })); }
+        if (c.res !== res) { c.res = res; c.chip.textContent = res || ' '; c.chip.className = 'chip' + (res === 'Live' ? ' live' : ''); }
       });
-      if (!games.length) grid.appendChild(h('p', { class: 'muted', text: 'No games yet. Check back when the round starts.' }));
+      if (!games.length && !grid.querySelector('.wt-none')) grid.appendChild(h('p', { class: 'muted wt-none', text: 'No games yet. They show up here when the round starts.' }));
     }
-    function show(gi) {
-      var g = games[gi]; stop();
-      var v = openGame(g, { live: g.result === '*' && !!r.ongoing, back: function () { cur = null; round(it); }, title: g.tags.Event || t.name });
-      timer = setInterval(function () { fetchRound(function (ng) { var m = ng.filter(function (x) { return x.tags.White === g.tags.White && x.tags.Black === g.tags.Black; })[0]; if (m && viewer) viewer.update(m); }); }, 8000);
+    function task() {
+      return watchGet(WATCH_API + '/round/' + r.id + '.pgn').then(function (txt) {
+        return new Promise(function (res) { watchParseAsync(txt, res, isDead); });
+      }).then(function (gs) {
+        if (dead) return; loaded = true; lastOk = Date.now();
+        games = gs;
+        if (cur === null) sync();
+        else if (viewer) { var m = gs.filter(function (x) { return keyOf(x) === cur; })[0]; if (m) viewer.update(m); }
+      }, function (e) {
+        if (dead) return;
+        if (cur !== null && viewer) viewer.fail();
+        else if (!loaded) { grid.textContent = ''; grid.appendChild(unavailable()); status.textContent = ''; }
+        else status.textContent = games.length + ' games · reconnecting…';
+        throw e;
+      });
     }
-    function fetchRound(cb) {
-      watchGet(WATCH_API + '/round/' + r.id + '.pgn').then(function (txt) { if (dead) return; var gs = watchParse(txt).filter(function (g) { return g.moves.length || g.tags.White; }); games = gs; if (cb) cb(gs); else { status.textContent = gs.length + ' games'; renderGrid(); } }).catch(function (e) { if (dead) return; status.textContent = ''; grid.textContent = ''; grid.appendChild(unavailable(e)); });
+    function show(k) {
+      var g = cards[k].g, isLive = g.result === '*' && !!r.ongoing;
+      openGame(g, { live: isLive, back: function () { cur = null; round(it); }, title: g.tags.Event || t.name });
+      if (isLive && poller) poller.now();
     }
-    fetchRound();
-    timer = setInterval(function () { if (cur === null) fetchRound(); }, 15000);
+    poller = watchPoll(task, function () { return cur === null ? 15000 : 6000; }, isDead);
+    poller.now();
   }
 
   function draw() {
     stop(); viewer = null; page.textContent = ''; body.textContent = '';
-    page.appendChild(head('Watch', 'Follow tournament chess as it happens, and replay the games everyone studies.'));
-    var tabs = h('div', { class: 'seg' }); [['live', 'Live'], ['classics', 'Classic games']].forEach(function (x) { tabs.appendChild(h('button', { class: watchUI.tab === x[0] ? 'on' : '', text: x[1], onclick: function () { watchUI.tab = x[0]; draw(); } })); });
+    page.appendChild(head('Watch', 'Follow tournament chess as it happens, replay the games everyone studies, and watch official coverage.'));
+    var tabs = h('div', { class: 'seg' }); [['live', 'Live'], ['classics', 'Classic games'], ['videos', 'Videos']].forEach(function (x) { tabs.appendChild(h('button', { class: watchUI.tab === x[0] ? 'on' : '', text: x[1], onclick: function () { watchUI.tab = x[0]; draw(); } })); });
     page.append(tabs, body);
-    if (watchUI.tab === 'classics') classics(); else live();
+    if (watchUI.tab === 'classics') classics(); else if (watchUI.tab === 'videos') videos(); else live();
   }
-  root.scrollTop = 0; root.textContent = ''; root.appendChild(page); draw();
+  mainScroll(); root.textContent = ''; root.appendChild(page); draw();
   return function () { dead = true; stop(); if (viewer) document.removeEventListener('keydown', viewer.key); };
 }
 
@@ -11991,7 +12187,7 @@ function viewCampaign(root, param) {
 }
 
 /* the version this build ships as; the release step bumps it with package.json */
-var KN_VERSION = '3.22.0';
+var KN_VERSION = '3.23.0';
 /* ---- Today, Progress, Train, Settings ---- */
 function miniBoard(fen, size) {
   var pos = new C.Position(fen), b = new BoardView({ orientation: pos.turn === 0 ? 'w' : 'b', coords: false });
@@ -12208,11 +12404,13 @@ function viewTrain(root) {
   function hub() {
     if (cleanup) { cleanup(); cleanup = null; }
     root.textContent = '';
-    var page = h('div', { class: 'page' }, h('div', { class: 'page-h' }, h('div', null, h('span', { class: 'eyebrow', text: 'Train' }), h('h1', { text: 'Sharpen your eye' }), h('p', { text: 'Short timed rounds that build board vision and tactical instincts. Every round earns XP.' }))));
+    var page = h('div', { class: 'page' }, h('div', { class: 'page-h' }, h('div', null, h('span', { class: 'eyebrow', text: 'Train' }), h('h1', { text: 'Train' }), h('p', { text: 'Short timed rounds that build board vision and tactical instincts. Every round earns XP.' }))));
     var cards = h('div', { class: 'cards big' });
     [
       ['bolt', 'Puzzle Rush', 'Solve as many puzzles as you can in three minutes. Three strikes and you are out.', 'Best ' + (ST.c.rushBest || 0), function () { go('rush'); }],
       ['grid', 'Coordinates blitz', 'Find named squares as fast as you can in 60 seconds. The foundation of reading notation.', 'Best ' + (ST.c.coordBest || 0), function () { coords(); }],
+      ['undo', 'Review', 'Go back over your own games and mistakes, and replay the positions you got wrong.', 'Your games', function () { go('review'); }],
+      ['bulb', 'Calculation', 'Work out lines in your head before you move a piece, and check yourself.', 'Think ahead', function () { go('calc'); }],
       ['eye', 'Hanging-piece spotter', 'Ten positions. Click the piece that can be captured for free, or say nothing hangs.', 'Best ' + (ST.c.spotBest || 0) + ' / 10', function () { spotter(); }]
     ].forEach(function (c) {
       cards.appendChild(h('button', { class: 'card dcard', onclick: c[4] }, h('div', { class: 'dic', html: icon(c[0], 22) }), h('h4', { text: c[1] }), h('p', { text: c[2] }), h('span', { class: 'chip gold', text: c[3] })));
@@ -15837,12 +16035,12 @@ var VIEWS = {
   vplay: { nav: 'variants', fn: viewVPlay },
   vlobby: { nav: 'variants', fn: viewVLobby },
   puzzles: { title: 'Puzzles', icon: 'puzzles', fn: viewPuzzles },
-  review: { title: 'Review', icon: 'undo', fn: viewReview },
-  calc: { title: 'Calculation', icon: 'bulb', fn: viewCalc },
+  review: { title: 'Review', icon: 'undo', nav: 'train', fn: viewReview },
+  calc: { title: 'Calculation', icon: 'bulb', nav: 'train', fn: viewCalc },
   openings: { title: 'Openings', icon: 'openings', fn: viewOpenings },
   ref: { title: 'Cheat sheet', icon: 'ref', fn: viewRef }
 };
-var NAV = [['', ['today']], ['Learn', ['learn', 'play', 'campaign'].concat(yuleOn() ? ['midwinter'] : [], ['online', 'watch', 'variants', 'puzzles', 'openings'])], ['Practice', ['review', 'calc', 'train', 'tournament', 'board']], ['You', ['progress', 'skins', 'ref', 'settings']]];
+var NAV = [['', ['today']], ['Learn', ['learn', 'play', 'campaign'].concat(yuleOn() ? ['midwinter'] : [], ['online', 'watch', 'variants', 'puzzles', 'openings'])], ['Practice', ['train', 'tournament', 'board']], ['You', ['progress', 'skins', 'ref', 'settings']]];
 var curCleanup = null, curView = null, curParam = null;
 var appEl, navEl, mainEl, meEl;
 function refreshMe() {

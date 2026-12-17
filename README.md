@@ -46,6 +46,15 @@ Update later with `brew upgrade --cask knightly`. If Homebrew says the tap is no
 2. Make it executable: `chmod +x Knightly-*.AppImage`
 3. Run it: `./Knightly-*.AppImage` (or double-click it in your file manager).
 
+## What's new in 3.23
+
+- **Watch is rebuilt.** Live games now show a running clock for the side to move, a clear Playing / Paused state with a Pause button that lights up, an evaluation bar, material count and playback speed. Board thumbnails are much lighter, so the tab stays smooth with a full round open.
+- **Watch keeps updating.** A stalled request used to freeze a live game for good. Requests now time out and retry, slow down if Lichess asks you to, and the game view shows "Updated Ns ago" or "Reconnecting".
+- **Official tournament images** from the organizers show on tournament cards and as a banner on each round.
+- **Videos tab** with the Chess.com and Saint Louis Chess Club channels: watch live or the latest uploads inside Knightly, or open them on YouTube.
+- **Review and Calculation moved into Train.**
+- Fixed the Piece movement row in Settings, which sat too far to the right.
+
 ## What's new in 3.22
 
 - **Watch tab.** Follow live tournament games (Lichess broadcasts) with clocks and an engine evaluation, or replay famous classic games. Live games need the desktop app.
